@@ -1,0 +1,60 @@
+// Finding a project, the round thing full of cells, the puck that looks at you, and the ways to reach someone.
+{
+  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('[data-mark]').forEach(el => { if (!el.matches('.sheet')) el.innerHTML = DRAW.mark[el.dataset.mark]; });
+
+  // ---- find a project: names that start with it, then words that do, then anything that has it ----
+  const MOST = 4, plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const all = TABS.projects.map(p => ({ p, name: plain(p.name), more: plain(p.name + ' ' + p.line) }));
+  const rank = (a, q) => a.name.startsWith(q) ? 0 : (' ' + a.name).includes(' ' + q) ? 1 : a.name.includes(q) ? 2 : a.more.includes(q) ? 3 : 9;
+  function search() {
+    const q = plain($('ask').value);
+    const hits = q ? all.map(a => [rank(a, q), a.p]).filter(h => h[0] < 9).sort((a, b) => a[0] - b[0] || a[1].i - b[1].i).map(h => h[1]) : all.map(a => a.p);
+    $('found').replaceChildren(...hits.slice(0, MOST).map(p => {
+      const li = document.createElement('li');
+      li.innerHTML = `<a><span class="mark project ${p.color}">${DRAW.mark[p.mark] || ''}</span><span class="words"><b></b><span></span></span></a>`;
+      li.firstChild.href = '#' + p.id; li.querySelector('b').textContent = p.name; li.querySelector('.words span').textContent = p.line;
+      return li; }));
+    const n = hits.length.toLocaleString('en-US');
+    $('count').textContent = !hits.length ? 'No project by that name yet.' : hits.length > MOST ? `Showing ${MOST} of ${n}. Type to narrow it down.` : '';
+    return hits;
+  }
+  $('ask').addEventListener('input', search);
+  $('find').addEventListener('submit', e => { e.preventDefault(); const h = search(); if ($('ask').value.trim() && h[0]) { $('ask').blur(); TABS.open(h[0].id); } });
+  search();
+
+  $('globe').innerHTML = DRAW.globe(TABS.projects.slice(0, 5));
+
+  // ---- the puck looks around, and at your finger or mouse ----
+  const pic = $('puck-picture');
+  pic.innerHTML = DRAW.puck();
+  if (!calm.matches) {
+    const pupils = pic.querySelectorAll('.pupil'), eyes = pic.querySelectorAll('.eye'), here = () => TABS.now === 'puck-wallet' && !TABS.home && !document.hidden;
+    const look = (x, y) => pupils.forEach(p => { p.style.transition = 'transform .25s'; p.style.transform = `translate(${x}px, ${y}px)`; });
+    let seen = 0;
+    addEventListener('pointermove', e => { if (!here()) return; const r = pic.getBoundingClientRect();
+      const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height * .2, d = Math.hypot(dx, dy) || 1, k = Math.min(.36, d / 500);
+      seen = Date.now(); look(dx / d * k, dy / d * k); }, { passive: true });
+    setInterval(() => { if (here() && Date.now() - seen > 4000) look((Math.random() - .5) * .6, (Math.random() - .5) * .4); }, 2600);
+    setInterval(() => { if (here()) eyes.forEach(e => e.animate?.([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.06)' }, { transform: 'scaleY(1)' }], { duration: 190 })); }, 4300);
+  }
+
+  // ---- ways to reach Maya ----
+  const ways = [
+    ['call', 'Call', '#26B9FC', 'Call: your phone rings Maya’s. You never had to look up the number.'],
+    ['mail', 'Mail', '#F8BF4C', 'Mail: your own mail app opens, with Maya’s address filled in.'],
+    ['chat', 'Chat', '#1CC580', 'Chat: the chat app Maya likes best opens, on your conversation.'],
+    ['meet', 'Meet', '#FF6162', 'Meet: Maya shares a place on the map with friends only, and you’re one.'],
+    ['photos', 'Photos', '#FF64FE', 'Photos: Maya’s page opens in the photo app you both use.'],
+    ['video', 'Video', '#6E4CD4', 'Video: a video call starts in the app you both have.']];
+  const at = [[34.5, 31.3], [18, 2.4], [51, 2.4], [67.5, 31.3], [51, 60.3], [18, 60.3], [1.5, 31.3]];
+  const comb = $('comb'), place = ([x, y]) => `left:${x}%;top:${y}%`;
+  comb.innerHTML = `<div class="cell person" style="${place(at[0])};--c:var(--white)">${DRAW.hex}<span>Maya</span></div>`
+    + ways.map(([k, name, c], i) => `<button type="button" class="cell${k === 'video' ? ' on-dark' : ''}" aria-pressed="false" style="${place(at[i + 1])};--c:${c}">${DRAW.hex}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg><span>${name}</span></button>`).join('');
+  comb.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const every = [...comb.querySelectorAll('button')];
+    every.forEach(o => o.setAttribute('aria-pressed', o === b));
+    $('reach').textContent = ways[every.indexOf(b)][3];
+  });
+}

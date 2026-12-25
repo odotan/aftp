@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automatic for the People</title>
+<meta name="description" content="A place to make things together and sell them. Have an idea? Find the people who can make it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#110D1C">
+<link rel="canonical" href="https://aftpeople.net/">
+<meta property="og:title" content="Automatic for the People">
+<meta property="og:description" content="Have an idea? Find the people who can make it.">
+<meta property="og:url" content="https://aftpeople.net/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tabs.css">
+<link rel="stylesheet" href="css/inside.css">
+</head>
+<body>
+
+<!-- Always two tabs: the open project on the left, the platform on the right. -->
+<nav class="tabs" aria-label="Pages">
+  <a class="tab project" id="tab-project" href="#puck-wallet"></a>
+  <a class="tab platform" id="tab-platform" href="#platform"><span class="mark" data-mark="platform"></span><span class="words">Automatic<br>for the People</span></a>
+</nav>
+
+<main id="sheets">
+  <section class="sheet platform" id="platform" aria-label="Automatic for the People">
+    <div class="inside">
+      <div class="first">
+        <div class="say">
+          <h1>Have an idea? Find the people who can make it.</h1>
+          <p class="lead">Automatic for the People is a place to make things together and sell them. Every project has its own page here.</p>
+          <form class="find" id="find" role="search">
+            <label for="ask">Find a project</label>
+            <input id="ask" type="search" placeholder="Type a name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+            <ul id="found"></ul>
+            <p class="note" id="count" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="globe" id="globe"></div>
+      </div>
+      <dl class="three">
+        <div><dt>Bring an idea</dt><dd>You don’t have to know how to make it.</dd></div>
+        <div><dt>Bring a skill</dt><dd>Design it, code it, paint it or build it.</dd></div>
+        <div><dt>Buy what gets made</dt><dd>What people pay for is what goes ahead.</dd></div>
+      </dl>
+      <h2>Coins that come from real sales</h2>
+      <dl class="three">
+        <div><dt>No sale, no new coins</dt><dd>Every project has its own coin, and so does the platform. New ones are only made when someone really buys something.</dd></div>
+        <div><dt>Spend them on the real thing</dt><dd>Use puck coins to pay for a puck wallet, or to take something off its price.</dd></div>
+        <div><dt>Still being worked out</dt><dd>Who gets how many coins from each sale isn’t settled yet.</dd></div>
+      </dl>
+      <p class="note foot">First draft. Nothing here takes money, makes coins, signs you up or sends anything. Version 0.1.0</p>
+    </div>
+  </section>
+
+  <!-- A project is a section with a name, a mark, one line and a color. Add one here and it can be found, swiped to and opened. -->
+  <section class="sheet project sky" id="puck-wallet" data-name="Puck wallet" data-mark="puck" data-line="A little round wallet that never goes online">
+    <div class="inside"><div class="first">
+      <div class="say">
+        <h2 class="big">A little round wallet that never goes online</h2>
+        <p class="lead">The puck keeps the keys to your coins away from the internet. Your phone prepares a payment, and the puck checks it, shows it to you and signs it.</p>
+        <dl class="ways">
+          <div><dt>Your wallet is a poem</dt><dd>It turns your keys into a short poem that you write down on paper, by hand or with a printer.</dd></div>
+          <div><dt>It listens, then shows</dt><dd>The payment goes in as sound and comes back as a QR code. No cable, no Wi-Fi.</dd></div>
+          <div><dt>You see it before you sign</dt><dd>Who gets paid, how much and the fee are all on its own screen.</dd></div>
+        </dl>
+        <p class="state">In the making. The code is open for anyone to read.</p>
+      </div>
+      <div class="picture" id="puck-picture"></div>
+    </div></div>
+  </section>
+
+  <section class="sheet project green" id="any-network" data-name="ANY network" data-mark="any" data-line="Find a person once, reach them anywhere">
+    <div class="inside"><div class="first">
+      <div class="say">
+        <h2 class="big">First the person, then the network</h2>
+        <p class="lead">A phone book for every way there is to reach someone. You find a person once, then pick how to talk to them, and the right app opens.</p>
+        <dl class="ways">
+          <div><dt>Private until you share</dt><dd>You decide who sees your number, your mail or anything else, one by one.</dd></div>
+          <div><dt>Your card is yours</dt><dd>Your own phone makes it, and no company holds it for you.</dd></div>
+          <div><dt>Less noise</dt><dd>A stranger’s phone has to do a little work before it can ask for your details.</dd></div>
+        </dl>
+        <p class="state">In the making.</p>
+      </div>
+      <div class="picture">
+        <div class="comb" id="comb" role="group" aria-label="Ways to reach Maya, an example"></div>
+        <p class="note" id="reach" aria-live="polite">Maya is only an example. Tap one to try it.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sheet project amber" id="your-idea" data-name="Your idea" data-mark="idea" data-line="An empty page, waiting for yours">
+    <div class="inside"><div class="first">
+      <div class="say">
+        <h2 class="big">This one is empty. It could be yours.</h2>
+        <p class="lead">Put in what you wish existed, and what you can and can’t do yourself. People who like it can join and make it with you.</p>
+        <p class="lead">Already made something? It gets a page too.</p>
+        <p class="state">Posting isn’t open yet, so the form is only a drawing.</p>
+      </div>
+      <div class="picture"><div class="form" role="img" aria-label="A drawing of a form with four questions and empty lines">
+        <p>What should exist?</p><i></i><i></i>
+        <p>What can you do yourself?</p><i></i>
+        <p>Who are you looking for?</p><i></i>
+        <p>What would it sell?</p><i></i>
+      </div></div>
+    </div></div>
+  </section>
+</main>
+
+<script src="js/drawings.js"></script>
+<script src="js/tabs.js"></script>
+<script src="js/inside.js"></script>
+</body>
+</html>

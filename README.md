@@ -1,0 +1,23 @@
+# Automatic for the People
+
+The website of Automatic for the People, a place to make things together and sell them: https://aftpeople.net
+
+It's a first draft. Nothing on it takes money, makes coins, signs anyone up or sends anything.
+
+## How it's put together
+
+Plain HTML, CSS and JavaScript. There's nothing to install or build, and nothing is loaded from other sites: open `index.html`, or let GitHub Pages serve this folder as it is.
+
+- `index.html`: every page. There are always two tabs: the open project in the left corner, the platform in the right one.
+- `css/tabs.css`: colors, type, the tabs and the sheets. `css/inside.css`: what's on the sheets.
+- `js/tabs.js`: opening, swiping and the arrow keys. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
+- `fonts/`: [Familjen Grotesk](https://github.com/googlefonts/Familjen-Grotesk), at commit `de7dfe09f6014e43bfad3724ac4a07b95972763c`, packed as woff2. Its license is in `fonts/OFL.txt`.
+- `CNAME`: the domain that GitHub Pages serves the site on.
+
+## Adding a project
+
+Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`. It can then be found, swiped to and opened. `COLOR` is one of sky, green, amber, coral or pink.
+
+## Versions
+
+Every change gets a new version, shown at the foot of the first page, and an entry in `CHANGELOG.md`.
