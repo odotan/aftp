@@ -56,9 +56,8 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .mark svg { display: block; width: 100%; height: 100%; }
 .tab:focus-visible { outline-offset: -6px; border-radius: 16px; }
 
-#sheets { background: var(--paper); clip-path: inset(var(--edge) round var(--round)); }      /* the platform's card, still at the back of the deck */
-
-#sheets { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }      /* js/tabs.js measures this to draw the deck */
+/* js/tabs.js measures this to draw the deck. The clip is the outline that every card shares. */
+#sheets { position: absolute; top: 0; left: 0; width: 100%; height: 100%; clip-path: inset(var(--edge) round var(--round)); }
 .sheet { position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: var(--ink); visibility: hidden; }
 .sheet.on { visibility: visible; }
 .sheet.project { touch-action: pan-y pinch-zoom; }

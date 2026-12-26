@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.7 (2026-12-26)
+
+- The browser's back and forward buttons now go from card to card. Back used to leave the site.
+- Every way of changing cards has the same motion: tabs, edges, arrows, keys, swipes, the list, the globe and the back button.
+
 ## 0.1.6 (2026-12-26)
 
 - Every card in the deck is now the same size, with the same round corners, in front or at the back. The card at the back used to run to the edges of the screen.

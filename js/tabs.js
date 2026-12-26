@@ -66,7 +66,7 @@ const TABS = (() => {
   }
 
   // ---- drawing the deck ----
-  // Everything is painted past the edges of the cards, and one outline with round corners cuts it, so no card can stick out.
+  // Everything is painted past the edges of the cards, and #sheets cuts it to one outline with round corners, so no card can stick out.
   const deck = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   deck.setAttribute('class', 'deck'); deck.setAttribute('aria-hidden', 'true'); box.prepend(deck);
   const mix = (a, b, g) => a + (b - a) * g, part = (g, from, to) => Math.max(0, Math.min(1, (g - from) / (to - from)));
@@ -82,6 +82,7 @@ const TABS = (() => {
     return out;
   }
   const body = (l, left, right, seen) => paint(l.front ? l.front.color : 'paper', `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, seen);
+  const idOf = l => l.front ? l.front.id : 'platform';
   const elOf = l => l.front ? l.front.el : platform;
 
   // one moment of a change from layout a to layout b. g: how far along it is, from 0 to 1.
@@ -137,7 +138,6 @@ const TABS = (() => {
     show({ a: l, b: l, all: [...l.items.keys()] }, 1);
     right.setAttribute('aria-current', home ? 'page' : 'false');
     for (const [p, a] of tabs) { a.setAttribute('aria-current', !home && p === now ? 'page' : 'false'); a.classList.toggle('open', p === now); }
-    history.replaceState(null, '', '#' + (home ? 'platform' : now.id));
   }
 
   // ---- changing the front card ----
@@ -148,12 +148,17 @@ const TABS = (() => {
     to.style.opacity = 0; to.inert = true; to.classList.add('on'); to.querySelector('.inside').scrollTop = 0;
     return { a, b, g: 0, all: [...new Set([...a.items.keys(), ...b.items.keys()])].sort((x, y) => x.i - y.i) };
   }
+  // every change goes through here: tabs, edges, arrows, keys, swipes, the list, the globe and the browser's back button
+  let going = null;                          // the page that a running change ends on
   function finish(c, go, ms, curveOf) {
     const from = c.g, to = go ? 1 : 0;
+    going = idOf(go ? c.b : c.a);
+    if (location.hash !== '#' + going) history.pushState(null, '', '#' + going);
     move(ms, t => show(c, mix(from, to, t)), () => { if (go) { now = c.b.p; home = !c.b.front; } rest(); }, curveOf);
   }
   function open(id) {
     const p = byId.get(id);
+    if (run && going === (p ? id : 'platform')) return;
     settle();
     if (p ? !home && p === now : home) return;
     finish(begin(p || now, !p), true, 440, ease);
@@ -206,13 +211,14 @@ const TABS = (() => {
     e.preventDefault(); open(a.getAttribute('href').slice(1));
   });
   const fromAddress = () => { const id = location.hash.slice(1); return byId.has(id) ? id : 'platform'; };
-  addEventListener('hashchange', () => open(fromAddress()));
+  addEventListener('popstate', () => open(fromAddress())); addEventListener('hashchange', () => open(fromAddress()));
 
   // ---- start, and fit again whenever the window changes ----
-  const fit = () => { settle(); measure(); deck.setAttribute('viewBox', `0 0 ${W} ${H}`); deck.style.clipPath = `inset(${E}px round ${R}px)`; if (!home) foot(now); rest(); };
+  const fit = () => { settle(); measure(); deck.setAttribute('viewBox', `0 0 ${W} ${H}`); if (!home) foot(now); rest(); };
   const first = byId.get(fromAddress());
   if (first) { now = first; home = false; }
   platform.inert = true; projects.forEach(p => { p.el.inert = true; });
+  history.replaceState(null, '', '#' + (home ? 'platform' : now.id));
   fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
   return { projects, open, step, get home() { return home; }, get now() { return now.id; } };
 })();
