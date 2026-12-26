@@ -1,8 +1,6 @@
 /* Colors, type, the two tabs and the deck of cards. Every card (the platform and each project) is the same size, with the same round corners,
    whether it is in front or at the back. The platform is near-white with near-black ink, and every project has a color of its own.
-   What shows around the deck is the desk: always dark, in a color opposite
-   to the card in front, so the two never look alike. One rule below works it out for every project, new ones too. A thin edge, lit from above,
-   runs round every card. */
+   What shows around the deck is the desk: the exact inverse of the color of the card in front. js/tabs.js works it out, for new projects too. */
 @font-face { font-family: "Familjen Grotesk"; src: url("../fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 :root {
   /* from the old design's own swatches */
@@ -10,8 +8,6 @@
   --paper: #F8F8F8; --field: #F0F0F0; --field-edge: #D9D9DD;
   --sky: #26B9FC;   --green: #1CC580; --amber: #F8BF4C; --coral: #FF6162; --violet: #6E4CD4; --deep: #184667;
   --aqua: #00F6FF;  --pink: #FF64FE;
-  /* the desk behind the platform's card, and its light */
-  --desk: #0B1030; --glow: var(--sky); --glow-low: var(--pink);
   --edge: 14px;       /* how much of the desk shows around the deck */
   --round: 30px;      /* the corners of every card */
   --tab-h: 90px;
@@ -25,7 +21,7 @@
   --bar: 64px;        /* previous and next project */
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { background: var(--desk); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { background: #070707; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; position: fixed; inset: 0; overflow: hidden; color: var(--night); font: 400 17px/1.5 "Familjen Grotesk", "Avenir Next", "Segoe UI", sans-serif; }
 h1, h2, h3, p, dl, dd, dt, ul { margin: 0; padding: 0; }
 li { list-style: none; }
@@ -45,13 +41,6 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .project.amber { --sheet: var(--amber); }
 .project.coral { --sheet: var(--coral); }
 .project.sky { --sheet: var(--sky); }
-/* the desk behind a project: its color turned to the opposite side of the color circle, kept dark, and a little less dark behind the darkest cards */
-@supports (color: oklch(from red l c h)) {
-  .project {
-    --desk: oklch(from var(--sheet) clamp(.22, .38 - l * .35, .34) .07 calc(h + 150));
-    --glow: oklch(from var(--sheet) .75 .14 calc(h + 150)); --glow-low: oklch(from var(--sheet) .55 .12 calc(h + 150));
-  }
-}
 
 /* the tabs. js/tabs.js says where each one stands: the open project shows its name, the others only their mark. */
 .tabs { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 0; }
@@ -67,20 +56,12 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .mark svg { display: block; width: 100%; height: 100%; }
 .tab:focus-visible { outline-offset: -6px; border-radius: 16px; }
 
-/* the light that falls from the deck onto the desk. js/tabs.js fades from one card's light to the next. */
-.desk { position: absolute; inset: var(--edge); color: var(--desk); opacity: 0; }
-.desk::before { content: ""; position: absolute; inset: -1px; border-radius: var(--round); background: linear-gradient(160deg, var(--glow), var(--glow-low)); filter: blur(calc(var(--edge) * .36)); opacity: .75; }
-
 /* js/tabs.js measures this to draw the deck. The clip is the outline that every card shares. */
 #sheets { position: absolute; top: 0; left: 0; width: 100%; height: 100%; clip-path: inset(var(--edge) round var(--round)); }
 .sheet { position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: var(--ink); visibility: hidden; }
 .sheet.on { visibility: visible; }
 .sheet.project { touch-action: pan-y pinch-zoom; }
 .deck { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-/* the edge of a card, lit from above */
-.line { fill: none; stroke: url(#lit); stroke-width: 1.5px; }
-#lit stop { stop-color: var(--white); stop-opacity: .6; }
-#lit stop + stop { stop-opacity: .18; }
 .inside { position: absolute; top: var(--tab-h); left: var(--edge); right: var(--edge); bottom: var(--edge); overflow: hidden auto; overscroll-behavior: contain; border-radius: 0 0 var(--round) var(--round); padding: 0 calc(var(--side) - var(--edge)); }
 /* a quiet scroll bar that stays clear of the round corners */
 .inside::-webkit-scrollbar { width: 8px; }

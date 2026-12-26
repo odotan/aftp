@@ -85,44 +85,30 @@ const TABS = (() => {
   }
   const body = (l, left, right, seen) => paint(l.front ? l.front.color : 'paper', `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, seen);
   const idOf = l => l.front ? l.front.id : 'platform';
-  // the thin edges of the cards: every S between two tabs, and the front card's own top edge on both sides of its tab
-  const line = (d, seen) => `<path class="line" opacity="${seen}" d="${d}"/>`;
-  const curves = (list, corner, seen) => line([...list.slice(1).map(([, i]) => i), corner].map(i => 'M' + curve(i)).join(''), seen);
-  function shoulders(l, list, corner, left, right, seen) {
-    const k = l.front ? list.findIndex(([p]) => p === l.front) : list.length, from = foothold(list[k]?.[1] || corner);
-    return line((from > E + 1 && left > 1 ? `M${E} ${T + left}${arc(left, E + left, T)}H${Math.max(from, E + left)}` : '') + (l.front ? `M${foothold(list[k + 1]?.[1] || corner)} ${T}H${W - E - right}${arc(right, W - E, T + right)}` : ''), seen);
-  }
-  const outline = () => `<rect class="line" x="${E + .75}" y="${E + .75}" width="${W - 2 * E - 1.5}" height="${H - 2 * E - 1.5}" rx="${R - .75}"/>`;
+  const elOf = l => l.front ? l.front.el : platform;
 
-  // the desk: its color fills the window and the phone's browser bar. The style sheet works the color out from the front card's own.
-  const desks = [...document.querySelectorAll('.desk')], browserBar = document.querySelector('meta[name=theme-color]'), known = {};
+  // the desk: the inverse of the front card's own color. It fills the window and the phone's browser bar.
+  const browserBar = document.querySelector('meta[name=theme-color]'), known = new Map();
   const brush = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  function deskOf(l, layer) {
-    const name = l.front ? 'project ' + l.front.color : 'platform';
-    layer.className = 'desk ' + name;
-    if (!known[name]) { brush.fillStyle = getComputedStyle(layer).color; brush.fillRect(0, 0, 1, 1); known[name] = [...brush.getImageData(0, 0, 1, 1).data].slice(0, 3); }
-    return known[name];
+  function inverse(l) {
+    const el = elOf(l);
+    if (!known.has(el)) { brush.fillStyle = getComputedStyle(el).getPropertyValue('--sheet').trim(); brush.fillRect(0, 0, 1, 1); known.set(el, [...brush.getImageData(0, 0, 1, 1).data].slice(0, 3).map(v => 255 - v)); }
+    return known.get(el);
   }
   const rgb = c => `rgb(${c.map(Math.round)})`;
-  function light(a, b, g) {
-    const from = deskOf(a, desks[0]), to = deskOf(b, desks[1]), near = rgb(g < .5 ? from : to);
-    desks[0].style.opacity = a === b ? 0 : 1 - g; desks[1].style.opacity = g;
+  function desk(a, b, g) {
+    const from = inverse(a), to = inverse(b), near = rgb(g < .5 ? from : to);
     document.documentElement.style.backgroundColor = rgb(from.map((v, i) => mix(v, to[i], g)));
     if (browserBar.content !== near) browserBar.content = near;
   }
-
-  const elOf = l => l.front ? l.front.el : platform;
 
   // one moment of a change from layout a to layout b. g: how far along it is, from 0 to 1.
   function show({ a, b, all }, g) {
     const still = calm.matches && a !== b, at = still ? Math.round(g) : g;
     const list = k => all.map(p => [p, between(placeOf(a, p), placeOf(b, p), k)]), tops = k => strips(list(k), between(a.corner, b.corner, k));
     const left = mix(a.cutLeft, b.cutLeft, at), right = mix(a.cutRight, b.cutRight, at);
-    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + body(a, left, right, 1) + (a === b ? '' : body(b, left, right, g))
-      + '<linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + E + '" y2="' + (H - E) + '"><stop/><stop offset="1"/></linearGradient>'
-      + (still ? curves(list(0), a.corner, 1 - g) + curves(list(1), b.corner, g) : curves(list(g), between(a.corner, b.corner, g), 1))
-      + (a === b ? '' : shoulders(a, list(at), between(a.corner, b.corner, at), left, right, 1 - g)) + shoulders(b, list(at), between(a.corner, b.corner, at), left, right, g) + outline();
-    light(a, b, g);
+    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + body(a, left, right, 1) + (a === b ? '' : body(b, left, right, g));
+    desk(a, b, g);
     const places = list(at), end = between(a.corner, b.corner, at);
     places.forEach(([p, i], k) => {
       const el = tabOf(p), [mark, words] = el.children, s = el.style, was = p === a.p, is = p === b.p;

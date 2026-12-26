@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.11 (2026-12-26)
+
+- The background behind the cards is now the exact inverse of the color of the card in front, and still changes with it.
+- The thin edges round the cards and tabs are gone, and so is the glow behind the deck.
+
 ## 0.1.10 (2026-12-26)
 
 - No blue ring stays round a tab after you tap it and then use the arrow keys.
