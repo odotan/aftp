@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.21 (2026-12-26)
+
+- A small page, `/open/`, passes a tap from the People and Apps widget to Mail or Phone. The number or address stays in the link and is never sent or saved. Nothing on the site links to it, and the rest of the site is unchanged.
+
 ## 0.1.20 (2026-12-26)
 
 - The wallet is named Jonemo now: on its tab, in the list of projects, in its link and in the words about its coins. The eyes stay beside the name. "The puck" is still the little round device.

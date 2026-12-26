@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mail or Phone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- What to open stands after the # of the link, which a browser never sends. This page keeps nothing, and may load only the site's own files. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/tabs.css">
+<link rel="stylesheet" href="open.css">
+<script src="../js/font.js"></script>
+</head>
+<body>
+<main class="platform">
+  <h1 id="title">Nothing to open</h1>
+  <p id="more">The People and Apps widget opens this page when you tap Email or Phone.</p>
+  <div id="ways"></div>
+  <p class="small" id="note" hidden>This came with the link you tapped. It isn't saved here or sent anywhere.</p>
+</main>
+<script src="open.js"></script>
+</body>
+</html>

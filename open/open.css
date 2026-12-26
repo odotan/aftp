@@ -1,0 +1,11 @@
+/* One card on the desk. Colors, corners and type come from css/tabs.css and css/fonts.css. */
+body { display: grid; place-items: center; padding: var(--edge); background: #070707; overflow: auto; }
+main { width: 100%; max-width: 460px; padding: 40px 28px 32px; border-radius: var(--round); background: var(--sheet); color: var(--ink); text-align: center; }
+h1 { font-size: clamp(28px, 8vw, 38px); line-height: 1.12; font-weight: 700; overflow-wrap: anywhere; }
+#more { margin-top: 10px; color: var(--soft); overflow-wrap: anywhere; }
+#ways { display: grid; gap: 12px; margin-top: 28px; }
+#ways:empty { display: none; }
+#ways a { padding: 17px 20px; border-radius: 999px; font-size: 20px; font-weight: 700; line-height: 1.2; }
+#ways a:first-child { background: var(--ink); color: var(--sheet); }
+#ways a + a { box-shadow: inset 0 0 0 2px var(--ink); }
+.small { margin-top: 24px; font-size: 15px; color: var(--soft); }
