@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.15 (2026-12-26)
+
+- Everything is set in Nunito now. A box at the foot of the first page changes the font of every card, and the browser keeps the choice.
+- Each project's card and the background around it are now a pair from a well-known color dictionary: violet on pink, blue on light blue, green on ivory, orange on plum. The first page stays white on black. No background looks like any of the tabs, and ANY network's tab is green, so it stands out on the first page.
+- Color comes first: on a phone the drawing stands at the top of every card, above the headline. On a low computer window it stays in view while the words scroll.
+- The form on Your idea has a colored sign beside each question, and stands straight.
+- Sending the link now shows a picture: the headline, the tabs and two of the projects.
+
 ## 0.1.14 (2026-12-26)
 
 - The plus has a wider tab. It stands in the card's round corner, so it used to look narrower than the other small tabs.

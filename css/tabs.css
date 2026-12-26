@@ -1,13 +1,14 @@
 /* Colors, type, the two tabs and the deck of cards. Every card (the platform and each project) is the same size, with the same round corners,
    whether it is in front or at the back. The platform is near-white with near-black ink, and every project has a color of its own.
-   What shows around the deck is the desk: the exact inverse of the color of the card in front. js/tabs.js works it out, for new projects too. */
-@font-face { font-family: "Familjen Grotesk"; src: url("../fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+   What shows around the deck is the desk. Each card has its own, and the two are a pair from a color dictionary (see README.md). */
 :root {
   /* from the old design's own swatches */
   --night: #110D1C; --white: #FFFFFF;
   --paper: #F8F8F8; --field: #F0F0F0; --field-edge: #D9D9DD;
-  --sky: #26B9FC;   --green: #1CC580; --amber: #F8BF4C; --coral: #FF6162; --violet: #6E4CD4; --deep: #184667;
+  --sky: #26B9FC;   --green: #1CC580; --amber: #F8BF4C; --coral: #FF6162;
   --aqua: #00F6FF;  --pink: #FF64FE;
+  /* the projects' cards */
+  --violet: #6450A1; --blue: #006EB8; --forest: #004F46; --orange: #F99D1B;
   --edge: 14px;       /* how much of the desk shows around the deck */
   --round: 30px;      /* the corners of every card */
   --tab-h: 90px;
@@ -22,25 +23,21 @@
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { background: #070707; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; position: fixed; inset: 0; overflow: hidden; color: var(--night); font: 400 17px/1.5 "Familjen Grotesk", "Avenir Next", "Segoe UI", sans-serif; }
+body { margin: 0; position: fixed; inset: 0; overflow: hidden; color: var(--night); font: 400 17px/1.5 var(--font), "Avenir Next", "Segoe UI", sans-serif; }
 h1, h2, h3, p, dl, dd, dt, ul { margin: 0; padding: 0; }
 li { list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 10px; }
 
-/* sheet: the card's own color. soft: smaller text. rule: thin lines. bright: marks and arrows */
-.platform { --sheet: var(--paper); --ink: var(--night); --soft: #4A4753; --rule: var(--field-edge); --bright: var(--sky); }
-/* every project has its own color. Next-door projects should get colors that are easy to tell apart. */
+/* sheet: the card's own color. desk: what shows around the deck when it's in front. soft: smaller text. rule: thin lines. bright: marks and arrows */
+.platform { --sheet: var(--paper); --desk: #070707; --ink: var(--night); --soft: #4A4753; --rule: var(--field-edge); --bright: var(--sky); }
+/* every project has its own color. A desk never looks like any of the tabs: README.md says how to add a pair. */
 .project { --ink: var(--white); }
-.project.night { --sheet: var(--night); --soft: #C3C1C9; --rule: #3B3747; --bright: var(--green); }
-.project.deep { --sheet: var(--deep); --soft: #D8E6F0; --rule: #44708F; --bright: var(--aqua); }
-.project.violet { --sheet: var(--violet); --soft: #F1EDFF; --rule: #9A83E3; --bright: #FFE9B8; }
-.project.green, .project.amber, .project.coral, .project.sky { --ink: var(--night); --soft: #241E33; --rule: rgb(17 13 28 / .3); --bright: var(--night); }
-.project.green { --sheet: var(--green); }
-.project.amber { --sheet: var(--amber); }
-.project.coral { --sheet: var(--coral); }
-.project.sky { --sheet: var(--sky); }
+.project.violet { --sheet: var(--violet); --desk: #E0B3B6; --soft: #F1EDFF; --rule: #8E7DC4; --bright: #FFE9B8; }
+.project.blue { --sheet: var(--blue); --desk: #A7D4E4; --soft: #EDF6FC; --rule: #4C9BD3; --bright: #C9F6FF; }
+.project.forest { --sheet: var(--forest); --desk: #EBD3A2; --soft: #D3E5E0; --rule: #3A7A72; --bright: #6BE3AA; }
+.project.orange { --sheet: var(--orange); --desk: #4E1D4C; --ink: var(--night); --soft: #2E1A2E; --rule: rgb(78 29 76 / .35); --bright: #4E1D4C; }
 
 /* the tabs. js/tabs.js says where each one stands: the open project shows its name, the others only their mark. */
 .tabs { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 0; }
@@ -82,8 +79,8 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 @media (max-width: 700px) {
   :root { --edge: 10px; --round: 26px; --tab-h: 68px; --side: 24px; --bar: 58px; --strip: 36px; --curve: 42px; --gap: 9px;
     --mark: 26px; --mark-small: 18px; --space: 7px; }
-  .tab { font-size: 16px; }
-  .tab.platform { font-size: 14px; }
+  .tab { font-size: 15px; }
+  .tab.platform { font-size: 13px; }
   .near button { font-size: 16px; }
 }
 @media (max-height: 520px) { :root { --round: 24px; --tab-h: 60px; --bar: 48px; } }

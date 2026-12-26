@@ -11,12 +11,27 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build, and nothing
 - `index.html`: every page. They're cards in one deck, all the same size.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
 - `js/tabs.js`: opening, swiping and the arrow keys. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
-- `fonts/`: [Familjen Grotesk](https://github.com/googlefonts/Familjen-Grotesk), at commit `de7dfe09f6014e43bfad3724ac4a07b95972763c`, packed as woff2. Its license is in `fonts/OFL.txt`.
+- `css/fonts.css` and `js/font.js`: the fonts, and the box that changes them.
+- `fonts/`: Nunito, Familjen Grotesk, Inter, Outfit, Space Grotesk and Fraunces, from [google/fonts](https://github.com/google/fonts) at commit `d50d12f162efc7bde4ce60f64b03949c56c9f317`, cut down to Latin letters and packed as woff2. Each one's license, the SIL Open Font License, is beside it.
+- `link-preview.png`: the picture that shows when someone sends the link. When it changes, change the version after it in `index.html` too, so that apps fetch the new one.
 - `CNAME`: the domain that GitHub Pages serves the site on.
 
 ## Adding a project
 
-Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`, after the ones that are there. It can then be found, swiped to and opened. `COLOR` is the page's own background: deep, night, violet, green, amber, coral or sky. Projects next to each other should get different ones. The other projects show as S-shaped edges on the bar, before and after the open one, as many as fit. Your idea, the plus, is the first section: its tab always stands at the left end, and in the list it comes last.
+Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`, after the ones that are there. It can then be found, swiped to and opened. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. The other projects show as S-shaped edges on the bar, before and after the open one, as many as fit. Your idea, the plus, is the first section: its tab always stands at the left end, and in the list it comes last.
+
+## Colors
+
+Each project's card (`--sheet`) and the background around the deck when it's in front (`--desk`) are a pair from Sanzo Wada's *A Dictionary of Color Combinations* (Japan, 1933-34). The values are from Matt DesLauriers' and Dain M. Blodorn Kim's [open data](https://github.com/mattdesl/dictionary-of-colour-combinations), version 1.0.2.
+
+| Card | Color | Background | Combination |
+| --- | --- | --- | --- |
+| Your idea (`violet`) | Blue Violet `#6450A1` | Cameo Pink `#E0B3B6` | 116 |
+| Puck wallet (`blue`) | Blue `#006EB8` | Pale King's Blue `#A7D4E4` | 49 |
+| ANY network (`forest`) | Dusky Green `#004F46` | Ivory Buff `#EBD3A2` | 94 |
+| hiu.sh (`orange`) | Yellow Orange `#F99D1B` | Dusky Madder Violet `#4E1D4C` | 53 |
+
+The first page is white on black. To add a pair, put the card's color and its background in `css/tabs.css`, beside the others. A background shouldn't look like any card's color, because every card can show as a tab in front of it, and no card should be close to black, the first page's background.
 
 ## Versions
 

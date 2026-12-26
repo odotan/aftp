@@ -5,7 +5,7 @@ const TABS = (() => {
   const $ = id => document.getElementById(id);
   const box = $('sheets'), bar = document.querySelector('.tabs'), right = $('tab-platform'), platform = $('platform');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const projects = [...document.querySelectorAll('.sheet.project')].map((el, i) => ({ el, i, id: el.id, name: el.dataset.name, mark: el.dataset.mark, line: el.dataset.line || '', color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') || 'night' }));
+  const projects = [...document.querySelectorAll('.sheet.project')].map((el, i) => ({ el, i, id: el.id, name: el.dataset.name, mark: el.dataset.mark, line: el.dataset.line || '', color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') || 'violet' }));
   const byId = new Map(projects.map(p => [p.id, p]));
   // The first one is the plus: it always stands at the left end of the bar, so every real project has a tab with an S on both sides.
   const [plus, ...real] = projects;
@@ -27,7 +27,7 @@ const TABS = (() => {
   // The project in front shows its name. Every other one shows only a small tab with its mark: the ones before it on the left,
   // the ones after it on the right, as many as there is room for. The plus keeps the left end, and the platform's name the right corner.
   // When the platform is in front, no project is open, so all of them are small.
-  const MOST = 6, NARROWEST = 24, NEVER_CUT = 132;
+  const MOST = 6, NARROWEST = 20, NEVER_CUT = 132;
   const PLUS = 1.4;                          // the plus stands in the card's round corner, so its tab is this much wider than the other small ones
   const px = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
   let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0, BIG = 0, SMALL = 0, SPACE = 0;
@@ -99,17 +99,17 @@ const TABS = (() => {
   const idOf = l => l.p ? l.p.id : 'platform';
   const elOf = l => l.p ? l.p.el : platform;
 
-  // the desk: the inverse of the front card's own color. It fills the window and the phone's browser bar.
+  // the desk: every card names the color that goes with its own. It fills the window and the phone's browser bar.
   const browserBar = document.querySelector('meta[name=theme-color]'), known = new Map();
   const brush = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  function inverse(l) {
+  function around(l) {
     const el = elOf(l);
-    if (!known.has(el)) { brush.fillStyle = getComputedStyle(el).getPropertyValue('--sheet').trim(); brush.fillRect(0, 0, 1, 1); known.set(el, [...brush.getImageData(0, 0, 1, 1).data].slice(0, 3).map(v => 255 - v)); }
+    if (!known.has(el)) { brush.fillStyle = getComputedStyle(el).getPropertyValue('--desk').trim(); brush.fillRect(0, 0, 1, 1); known.set(el, [...brush.getImageData(0, 0, 1, 1).data].slice(0, 3)); }
     return known.get(el);
   }
   const rgb = c => `rgb(${c.map(Math.round)})`;
   function desk(a, b, g) {
-    const from = inverse(a), to = inverse(b), near = rgb(g < .5 ? from : to);
+    const from = around(a), to = around(b), near = rgb(g < .5 ? from : to);
     document.documentElement.style.backgroundColor = rgb(from.map((v, i) => mix(v, to[i], g)));
     if (browserBar.content !== near) browserBar.content = near;
   }

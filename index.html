@@ -10,10 +10,20 @@
 <meta property="og:title" content="Automatic for the People">
 <meta property="og:description" content="Have an idea? Collaborate with talented people and AI to make it a reality.">
 <meta property="og:url" content="https://aftpeople.net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Automatic for the People">
+<meta property="og:image" content="https://aftpeople.net/link-preview.png?v=0.1.15">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A deck of cards with colored tabs. The front one says: Have an idea? Collaborate with talented people and AI to make it a reality.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tabs.css?v=0.1.14">
-<link rel="stylesheet" href="css/inside.css?v=0.1.14">
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.15">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.15">
+<link rel="stylesheet" href="css/inside.css?v=0.1.15">
+<script src="js/font.js?v=0.1.15"></script>
 </head>
 <body>
 
@@ -49,7 +59,10 @@
         <div><dt>Spend them on the real thing</dt><dd>Use puck coins to pay for a puck wallet, or to take something off its price.</dd></div>
         <div><dt>Still being worked out</dt><dd>Who gets how many coins from each sale isn’t settled yet.</dd></div>
       </dl>
-      <p class="note foot">First draft. Nothing here takes money, makes coins, signs you up or sends anything. Version 0.1.14</p>
+      <div class="note foot">
+        <p>First draft. Nothing here takes money, makes coins, signs you up or sends anything. Version 0.1.15</p>
+        <label>Font <select id="font"></select></label>
+      </div>
     </div>
   </section>
 
@@ -62,17 +75,17 @@
         <p class="lead">Already made something? It gets a page too.</p>
         <p class="state">Posting isn’t open yet, so the form is only a drawing.</p>
       </div>
-      <div class="picture"><div class="form" role="img" aria-label="A drawing of a form with four questions and empty lines">
-        <p>What should exist?</p><i></i><i></i>
-        <p>What can you do yourself?</p><i></i>
-        <p>Who are you looking for?</p><i></i>
-        <p>What would people pay for?</p><i></i>
-      </div></div>
+      <div class="picture"><ul class="form" role="img" aria-label="A drawing of a form with four questions and empty lines">
+        <li><span class="sign" data-icon="bulb" style="--c:var(--sky)"></span><p>What should exist?</p></li>
+        <li><span class="sign" data-icon="hand" style="--c:var(--green)"></span><p>What can you do yourself?</p></li>
+        <li><span class="sign" data-icon="people" style="--c:var(--amber)"></span><p>Who are you looking for?</p></li>
+        <li><span class="sign" data-icon="heart" style="--c:var(--coral)"></span><p>What would people pay for?</p></li>
+      </ul></div>
     </div></div>
   </section>
 
   <!-- A project is a section with a name, a mark, one line and a color. Add one here and it can be found, swiped to and opened. -->
-  <section class="sheet project deep" id="puck-wallet" data-name="Puck wallet" data-mark="puck" data-line="A little round wallet that never goes online">
+  <section class="sheet project blue" id="puck-wallet" data-name="Puck wallet" data-mark="puck" data-line="A little round wallet that never goes online">
     <div class="inside"><div class="first">
       <div class="say">
         <h2 class="big">A little round wallet that never goes online</h2>
@@ -88,7 +101,7 @@
     </div></div>
   </section>
 
-  <section class="sheet project night" id="any-network" data-name="ANY network" data-mark="any" data-line="Find a person once, reach them anywhere">
+  <section class="sheet project forest" id="any-network" data-name="ANY network" data-mark="any" data-line="Find a person once, reach them anywhere">
     <div class="inside"><div class="first">
       <div class="say">
         <h2 class="big">First the person, then the network</h2>
@@ -107,7 +120,7 @@
     </div></div>
   </section>
 
-  <section class="sheet project amber" id="hiu-sh" data-name="hiu.sh" data-mark="hi" data-line="A game of saying hi">
+  <section class="sheet project orange" id="hiu-sh" data-name="hiu.sh" data-mark="hi" data-line="A game of saying hi">
     <div class="inside"><div class="first">
       <div class="say">
         <h2 class="big">The last one to say hi is winning</h2>
@@ -127,8 +140,8 @@
   </section>
 </main>
 
-<script src="js/drawings.js?v=0.1.14"></script>
-<script src="js/tabs.js?v=0.1.14"></script>
-<script src="js/inside.js?v=0.1.14"></script>
+<script src="js/drawings.js?v=0.1.15"></script>
+<script src="js/tabs.js?v=0.1.15"></script>
+<script src="js/inside.js?v=0.1.15"></script>
 </body>
 </html>

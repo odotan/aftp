@@ -3,6 +3,9 @@
   const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-mark]').forEach(el => { if (!el.matches('.sheet')) el.innerHTML = DRAW.mark[el.dataset.mark]; });
 
+  document.querySelectorAll('.sign').forEach(el => { el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[el.dataset.icon]}</svg>`; });
+  FONT.box($('font'));
+
   // ---- find a project: names that start with it, then words that do, then anything that has it ----
   const MOST = 4, plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const all = TABS.projects.map(p => ({ p, name: plain(p.name), more: plain(p.name + ' ' + p.line) }));
@@ -46,11 +49,11 @@
     ['chat', 'Chat', '#1CC580', 'Chat: the chat app Maya likes best opens, on your conversation.'],
     ['meet', 'Meet', '#FF6162', 'Meet: Maya shares a place on the map with friends only, and you’re one.'],
     ['photos', 'Photos', '#FF64FE', 'Photos: Maya’s page opens in the photo app you both use.'],
-    ['video', 'Video', '#6E4CD4', 'Video: a video call starts in the app you both have.']];
+    ['video', 'Video', '#A48BFF', 'Video: a video call starts in the app you both have.']];
   const at = [[34.5, 31.3], [18, 2.4], [51, 2.4], [67.5, 31.3], [51, 60.3], [18, 60.3], [1.5, 31.3]];
   const comb = $('comb'), place = ([x, y]) => `left:${x}%;top:${y}%`;
   comb.innerHTML = `<div class="cell person" style="${place(at[0])};--c:var(--white)">${DRAW.hex}<span>Maya</span></div>`
-    + ways.map(([k, name, c], i) => `<button type="button" class="cell${k === 'video' ? ' on-dark' : ''}" aria-pressed="false" style="${place(at[i + 1])};--c:${c}">${DRAW.hex}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg><span>${name}</span></button>`).join('');
+    + ways.map(([k, name, c], i) => `<button type="button" class="cell" aria-pressed="false" style="${place(at[i + 1])};--c:${c}">${DRAW.hex}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg><span>${name}</span></button>`).join('');
   comb.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const every = [...comb.querySelectorAll('button')];
