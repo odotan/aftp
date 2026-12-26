@@ -9,7 +9,7 @@
   const rank = (a, q) => a.name.startsWith(q) ? 0 : (' ' + a.name).includes(' ' + q) ? 1 : a.name.includes(q) ? 2 : a.more.includes(q) ? 3 : 9;
   function search() {
     const q = plain($('ask').value);
-    const hits = q ? all.map(a => [rank(a, q), a.p]).filter(h => h[0] < 9).sort((a, b) => a[0] - b[0] || a[1].i - b[1].i).map(h => h[1]) : all.map(a => a.p);
+    const hits = q ? all.map(a => [rank(a, q), a.p]).filter(h => h[0] < 9).sort((a, b) => a[0] - b[0]).map(h => h[1]) : all.map(a => a.p);
     $('found').replaceChildren(...hits.slice(0, MOST).map(p => {
       const li = document.createElement('li');
       li.innerHTML = `<a><span class="mark project ${p.color}">${DRAW.mark[p.mark] || ''}</span><span class="words"><b></b><span></span></span></a>`;
@@ -57,5 +57,22 @@
     every.forEach(o => o.setAttribute('aria-pressed', o === b));
     $('reach').textContent = ways[every.indexOf(b)][3];
     $('reach').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+  });
+
+  // ---- saying hi to Maya, as on hiu.sh: your count runs until she presses back. Here she always does, after a few seconds. ----
+  const hi = $('hi'), says = $('hi-says');
+  hi.innerHTML = DRAW.hex + '<span class="who">Maya</span><span class="count" aria-hidden="true"></span>';
+  let score = 0;
+  hi.addEventListener('click', () => {
+    if (hi.getAttribute('aria-pressed') === 'true') { says.textContent = 'You said hi already. Now it’s Maya’s turn.'; return; }
+    const count = hi.querySelector('.count'), until = 8 + Math.floor(Math.random() * 8);
+    let n = 0;
+    hi.setAttribute('aria-pressed', 'true'); count.textContent = '+0'; says.textContent = 'You said hi. Every block is a point for you, until Maya says hi back.';
+    const blocks = setInterval(() => {                // Solana makes about 2.5 blocks a second
+      if (n < until) { count.textContent = '+' + ++n; return; }
+      clearInterval(blocks); score += n;
+      hi.setAttribute('aria-pressed', 'false'); count.textContent = '';
+      says.textContent = `Maya said hi back. You have ${score} points, and now the count runs for Maya. Press again!`;
+    }, 400);
   });
 }

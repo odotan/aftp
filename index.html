@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Automatic for the People</title>
-<meta name="description" content="A place to make things together and sell them. Have an idea? Find the people who can make it.">
+<meta name="description" content="A place to bring ideas to life together. Have an idea? Find the people who can make it.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070707">
 <link rel="canonical" href="https://aftpeople.net/">
@@ -12,8 +12,8 @@
 <meta property="og:url" content="https://aftpeople.net/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/tabs.css?v=0.1.11">
-<link rel="stylesheet" href="css/inside.css?v=0.1.11">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.12">
+<link rel="stylesheet" href="css/inside.css?v=0.1.12">
 </head>
 <body>
 
@@ -28,7 +28,7 @@
       <div class="first">
         <div class="say">
           <h1>Have an idea? Find the people who can make it.</h1>
-          <p class="lead">Automatic for the People is a place to make things together and sell them. Every project has its own page here.</p>
+          <p class="lead">Automatic for the People is a place to bring ideas to life together. Every project has its own page here.</p>
           <form class="find" id="find" role="search">
             <label for="ask">Find a project</label>
             <input id="ask" type="search" placeholder="Type a name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
@@ -49,8 +49,26 @@
         <div><dt>Spend them on the real thing</dt><dd>Use puck coins to pay for a puck wallet, or to take something off its price.</dd></div>
         <div><dt>Still being worked out</dt><dd>Who gets how many coins from each sale isn’t settled yet.</dd></div>
       </dl>
-      <p class="note foot">First draft. Nothing here takes money, makes coins, signs you up or sends anything. Version 0.1.11</p>
+      <p class="note foot">First draft. Nothing here takes money, makes coins, signs you up or sends anything. Version 0.1.12</p>
     </div>
+  </section>
+
+  <!-- The plus. It comes first here because its tab always stands at the left end. In the list it comes last. -->
+  <section class="sheet project violet" id="your-idea" data-name="Your idea" data-mark="idea" data-line="An empty page, waiting for yours">
+    <div class="inside"><div class="first">
+      <div class="say">
+        <h2 class="big">This one is empty. It could be yours.</h2>
+        <p class="lead">Put in what you wish existed, and what you can and can’t do yourself. People who like it can join and make it with you.</p>
+        <p class="lead">Already made something? It gets a page too.</p>
+        <p class="state">Posting isn’t open yet, so the form is only a drawing.</p>
+      </div>
+      <div class="picture"><div class="form" role="img" aria-label="A drawing of a form with four questions and empty lines">
+        <p>What should exist?</p><i></i><i></i>
+        <p>What can you do yourself?</p><i></i>
+        <p>Who are you looking for?</p><i></i>
+        <p>What would people pay for?</p><i></i>
+      </div></div>
+    </div></div>
   </section>
 
   <!-- A project is a section with a name, a mark, one line and a color. Add one here and it can be found, swiped to and opened. -->
@@ -89,26 +107,28 @@
     </div></div>
   </section>
 
-  <section class="sheet project violet" id="your-idea" data-name="Your idea" data-mark="idea" data-line="An empty page, waiting for yours">
+  <section class="sheet project amber" id="hiu-sh" data-name="hiu.sh" data-mark="hi" data-line="A game of saying hi">
     <div class="inside"><div class="first">
       <div class="say">
-        <h2 class="big">This one is empty. It could be yours.</h2>
-        <p class="lead">Put in what you wish existed, and what you can and can’t do yourself. People who like it can join and make it with you.</p>
-        <p class="lead">Already made something? It gets a page too.</p>
-        <p class="state">Posting isn’t open yet, so the form is only a drawing.</p>
+        <h2 class="big">The last one to say hi is winning</h2>
+        <p class="lead">hiu.sh is a game you play with people you know. Press a person’s hexagon to say hi. It goes down, lights up and starts counting points for you.</p>
+        <dl class="ways">
+          <div><dt>One hi at a time</dt><dd>You can’t press again until they say hi back.</dd></div>
+          <div><dt>Their hi stops your count</dt><dd>You keep the points, and now the count runs for them.</dd></div>
+          <div><dt>It counts in blocks</dt><dd>Fast at first, with Solana’s blocks, then with Ethereum’s, then with Bitcoin’s, up to 150.</dd></div>
+        </dl>
+        <p class="state"><a href="https://hiu.sh" target="_blank" rel="noopener">Play it at hiu.sh</a>, right in your browser.</p>
       </div>
-      <div class="picture"><div class="form" role="img" aria-label="A drawing of a form with four questions and empty lines">
-        <p>What should exist?</p><i></i><i></i>
-        <p>What can you do yourself?</p><i></i>
-        <p>Who are you looking for?</p><i></i>
-        <p>What would people pay for?</p><i></i>
-      </div></div>
+      <div class="picture">
+        <button type="button" class="press" id="hi" aria-pressed="false"></button>
+        <p class="note" id="hi-says" aria-live="polite">Maya is only an example. Press to say hi.</p>
+      </div>
     </div></div>
   </section>
 </main>
 
-<script src="js/drawings.js?v=0.1.11"></script>
-<script src="js/tabs.js?v=0.1.11"></script>
-<script src="js/inside.js?v=0.1.11"></script>
+<script src="js/drawings.js?v=0.1.12"></script>
+<script src="js/tabs.js?v=0.1.12"></script>
+<script src="js/inside.js?v=0.1.12"></script>
 </body>
 </html>

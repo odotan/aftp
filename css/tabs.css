@@ -80,7 +80,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .near svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--bright); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 700px) {
-  :root { --edge: 10px; --round: 26px; --tab-h: 68px; --side: 24px; --bar: 58px; --strip: 36px; --curve: 42px; --gap: 12px;
+  :root { --edge: 10px; --round: 26px; --tab-h: 68px; --side: 24px; --bar: 58px; --strip: 36px; --curve: 42px; --gap: 9px;
     --mark: 28px; --mark-small: 18px; --space: 8px; }
   .tab { font-size: 16px; }
   .tab.platform { font-size: 14px; }

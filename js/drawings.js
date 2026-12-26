@@ -16,6 +16,7 @@ const DRAW = (() => {
     platform: svg('0 0 32 32', rings(16, 16, 1.12, 'currentColor')),
     puck: svg('0 0 32 32', `<circle cx="16" cy="16" r="15.5" fill="none"/>` + eyes(16, 16, 7, ink.white, ink.night)),
     any: svg('-7 -3 107 113', `<path d="${hexPath}" fill="none" stroke="currentColor" stroke-width="9"/>`),
+    hi: svg('-7 -3 107 113', `<path fill="currentColor" fill-rule="evenodd" d="${hexPath}M22 28H32V47C35 44 38 43 42 43C53 43 58 49 58 59V79H48V60C48 54 45 51.500 40.500 51.500C35 51.500 32 55 32 61V79H22ZM66 44H76V79H66ZM71 25.500A6 6 0 1 0 71 37.500A6 6 0 1 0 71 25.500Z"/>`),
     idea: svg('0 0 32 32', '<path d="M16 5V27M5 16H27" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'),
   };
 

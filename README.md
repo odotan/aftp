@@ -1,6 +1,6 @@
 # Automatic for the People
 
-The website of Automatic for the People, a place to make things together and sell them: https://aftpeople.net
+The website of Automatic for the People, a place to bring ideas to life together: https://aftpeople.net
 
 It's a first draft. Nothing on it takes money, makes coins, signs anyone up or sends anything.
 
@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build, and nothing
 
 ## Adding a project
 
-Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`. It can then be found, swiped to and opened. `COLOR` is the page's own background: deep, night, violet, green, amber, coral or sky. Projects next to each other should get different ones. The other projects show as S-shaped edges on the bar, before and after the open one, as many as fit.
+Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`, after the ones that are there. It can then be found, swiped to and opened. `COLOR` is the page's own background: deep, night, violet, green, amber, coral or sky. Projects next to each other should get different ones. The other projects show as S-shaped edges on the bar, before and after the open one, as many as fit. Your idea, the plus, is the first section: its tab always stands at the left end, and in the list it comes last.
 
 ## Versions
 

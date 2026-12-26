@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.12 (2026-12-26)
+
+- The plus (Your idea) now stands at the left end of the tabs, before Puck wallet, and stays there however many projects there are. So every project has the same tab, with a curve on both sides.
+- hiu.sh, the game of saying hi, has a card and a tab of its own, after ANY network. There's a hexagon on it to try, and a link to the real game.
+- The first sentence is now "Automatic for the People is a place to bring ideas to life together." It no longer talks about selling.
+- On a phone the tabs stand a little closer together, so there's room for all four projects.
+- Swiping and the arrows follow the new order. Puck wallet is still the first one to open and the first in the list.
+
 ## 0.1.11 (2026-12-26)
 
 - The background behind the cards is now the exact inverse of the color of the card in front, and still changes with it.

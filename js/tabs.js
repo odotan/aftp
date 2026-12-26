@@ -7,7 +7,9 @@ const TABS = (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const projects = [...document.querySelectorAll('.sheet.project')].map((el, i) => ({ el, i, id: el.id, name: el.dataset.name, mark: el.dataset.mark, line: el.dataset.line || '', color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') || 'night' }));
   const byId = new Map(projects.map(p => [p.id, p]));
-  let now = projects[0], home = true;       // the project whose name is on the bar, and whether the platform is the front card
+  // The first one is the plus: it always stands at the left end of the bar, so every real project has a tab with an S on both sides.
+  const [plus, ...real] = projects;
+  let now = real[0] || plus, home = true;       // the project whose name is on the bar, and whether the platform is the front card
 
   // ---- the tabs themselves ----
   const tabs = new Map();                    // the ones on the bar now, by project
@@ -23,8 +25,8 @@ const TABS = (() => {
 
   // ---- where everything on the bar goes ----
   // The open project shows its name. Every other project shows only an edge of its tab: the ones before it on the left,
-  // the ones after it on the right, as many as there is room for. The platform's name stands in the right corner.
-  const MOST = 6, NARROWEST = 28, NEVER_CUT = 132;
+  // the ones after it on the right, as many as there is room for. The plus keeps the left end, and the platform's name the right corner.
+  const MOST = 6, NARROWEST = 24, NEVER_CUT = 132;
   const px = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
   let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0, BIG = 0, SMALL = 0, SPACE = 0;
   function measure() {
@@ -36,15 +38,16 @@ const TABS = (() => {
   // x and wide, where to tap it; mark and size, its drawing; name, how wide its name may be (0: no name); seen, 0 or 1.
   function layout(p, front) {                // front: p, or null when the platform is in front
     const words = tabOf(p).lastChild; words.style.maxWidth = 'none';
-    const full = BIG + SPACE + Math.ceil(words.getBoundingClientRect().width), corner = W - right.offsetWidth - G, others = Math.min(MOST, projects.length - 1);
+    const full = BIG + SPACE + Math.ceil(words.getBoundingClientRect().width), corner = W - right.offsetWidth - G, others = Math.min(MOST, projects.length - 1), pin = p === plus ? 0 : 1;
     const start = before => before ? E + G : SIDE, most = Math.min(full, Math.max(NEVER_CUT, corner - G - SIDE - Math.min(2, others) * NARROWEST));
     let before = [], after = [], step = 0;
     for (let n = others; n > 0; n--) {
       before = []; after = [];
-      for (let d = 1; before.length + after.length < n; d++) {
+      for (let d = 1; before.length + after.length < n - pin; d++) {
         if (projects[p.i + d]) after.push(projects[p.i + d]);
-        if (projects[p.i - d] && before.length + after.length < n) before.unshift(projects[p.i - d]);
+        if (p.i - d > 0 && before.length + after.length < n - pin) before.unshift(projects[p.i - d]);
       }
+      if (pin) before.unshift(plus);
       step = Math.min(STRIP, (corner - G - most - start(before.length)) / n);
       if (step >= NARROWEST) break;
       before = []; after = [];
@@ -55,14 +58,15 @@ const TABS = (() => {
     before.forEach((q, k) => strip(q, E + k * step, k ? E + k * step : off, -lean));
     items.set(p, { at: m ? E + m * step : off, lean: -lean, x, wide, mark: x, size: BIG, name: wide - BIG - SPACE, seen: 1 });
     after.forEach((q, k) => strip(q, first + k * step, first + k * step, lean));
-    return { p, front, items, ends: [(before[0] || p).i, (after[n - 1] || p).i], corner: { at: first + n * step, lean },
+    return { p, front, items, ends: [(before[1] || p).i, (after[n - 1] || p).i], corner: { at: first + n * step, lean },
       cutLeft: front ? (m ? Math.max(0, Math.min(R, m * step - S / 2)) : 0) : R, cutRight: front ? R : 0 };
   }
-  // a tab that isn't on the bar in this layout waits, closed, at the end where it will come in
+  // a tab that isn't on the bar in this layout waits, closed, where it will come in: right after the plus, or at the platform's corner
   function placeOf(l, p) {
     const i = l.items.get(p); if (i) return i;
-    const early = p.i < l.ends[0], c = l.corner, x = early ? E - SMALL : c.at - SMALL / 2;
-    return { at: early ? -S : c.at, lean: early ? (l.front ? -1 : 1) : c.lean, x, wide: 0, mark: x, size: SMALL, name: 0, seen: 0 };
+    if (p === plus) return { at: -S, lean: l.front ? -1 : 1, x: E - SMALL, wide: 0, mark: E - SMALL, size: SMALL, name: 0, seen: 0 };
+    const { at, lean } = p.i < l.ends[0] ? l.items.get(projects[l.ends[0]]) : l.corner, x = at - SMALL / 2;
+    return { at, lean, x, wide: 0, mark: x, size: SMALL, name: 0, seen: 0 };
   }
 
   // ---- drawing the deck ----
@@ -240,5 +244,5 @@ const TABS = (() => {
   platform.inert = true; projects.forEach(p => { p.el.inert = true; });
   history.replaceState(null, '', '#' + (home ? 'platform' : now.id));
   fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
-  return { projects, open, step, get home() { return home; }, get now() { return now.id; } };
+  return { projects: [...real, plus], open, step, get home() { return home; }, get now() { return now.id; } };
 })();
