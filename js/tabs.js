@@ -5,7 +5,7 @@ const TABS = (() => {
   const $ = id => document.getElementById(id);
   const box = $('sheets'), bar = document.querySelector('.tabs'), right = $('tab-platform'), platform = $('platform');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const projects = [...document.querySelectorAll('.sheet.project')].map((el, i) => ({ el, i, id: el.id, name: el.dataset.name, mark: el.dataset.mark, line: el.dataset.line || '', color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') || 'violet' }));
+  const projects = [...document.querySelectorAll('.sheet.project')].map((el, i) => ({ el, i, id: el.id, name: el.dataset.name, was: el.dataset.was || '', mark: el.dataset.mark, line: el.dataset.line || '', color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') || 'violet' }));
   const byId = new Map(projects.map(p => [p.id, p]));
   // The first one is the plus: it always stands at the left end of the bar, so every real project has a tab with an S on both sides.
   const [plus, ...real] = projects;
@@ -250,7 +250,9 @@ const TABS = (() => {
     e.preventDefault(); if (e.detail) a.blur();      // a tap leaves no ring behind
     open(a.getAttribute('href').slice(1));
   });
-  const fromAddress = () => { const id = location.hash.slice(1); return byId.has(id) ? id : 'platform'; };
+  const fromAddress = () => { const id = location.hash.slice(1); const p = byId.get(id) || projects.find(p => id && p.was === id);
+    if (p && p.id !== id) history.replaceState(null, '', '#' + p.id);      // a link from before the project was renamed
+    return p ? p.id : 'platform'; };
   addEventListener('popstate', () => open(fromAddress())); addEventListener('hashchange', () => open(fromAddress()));
 
   // ---- start, and fit again whenever the window changes ----

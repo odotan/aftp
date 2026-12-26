@@ -8,7 +8,7 @@
 
   // ---- find a project: names that start with it, then words that do, then anything that has it ----
   const MOST = 4, plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-  const all = TABS.projects.map(p => ({ p, name: plain(p.name), more: plain(p.name + ' ' + p.line) }));
+  const all = TABS.projects.map(p => ({ p, name: plain(p.name), more: plain(`${p.name} ${p.line} ${p.was}`) }));
   const rank = (a, q) => a.name.startsWith(q) ? 0 : (' ' + a.name).includes(' ' + q) ? 1 : a.name.includes(q) ? 2 : a.more.includes(q) ? 3 : 9;
   function search() {
     const shine = SHADE.css(SHADE.on('card', [0, 0, 0]));      // the marks are small tabs, so they get the same shading
@@ -33,7 +33,7 @@
   const pic = $('puck-picture');
   pic.innerHTML = DRAW.puck();
   if (!calm.matches) {
-    const pupils = pic.querySelectorAll('.pupil'), eyes = pic.querySelectorAll('.eye'), here = () => TABS.now === 'puck-wallet' && !document.hidden;
+    const pupils = pic.querySelectorAll('.pupil'), eyes = pic.querySelectorAll('.eye'), here = () => TABS.now === 'jonemo' && !document.hidden;
     const look = (x, y) => pupils.forEach(p => { p.style.transition = 'transform .25s'; p.style.transform = `translate(${x}px, ${y}px)`; });
     let seen = 0;
     addEventListener('pointermove', e => { if (!here()) return; const r = pic.getBoundingClientRect();

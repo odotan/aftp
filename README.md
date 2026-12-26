@@ -19,7 +19,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build, and nothing
 
 ## Adding a project
 
-Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`, after the ones that are there. It can then be found, swiped to and opened. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. The other projects show as S-shaped edges on the bar, before and after the open one, as many as fit. Your idea, the plus, is the first section: its tab always stands at the left end, and in the list it comes last.
+Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`, after the ones that are there. It can then be found, swiped to and opened. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. The other projects show as S-shaped edges on the bar, before and after the open one, as many as fit. Your idea, the plus, is the first section: its tab always stands at the left end, and in the list it comes last. A project that gets a new name can keep its old `id` in `data-was`, so that old links still open it and a search still finds it.
 
 ## Colors
 
@@ -28,7 +28,7 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Card | Color | Background | Combination |
 | --- | --- | --- | --- |
 | Your idea (`violet`) | Blue Violet `#6450A1` | Cameo Pink `#E0B3B6` | 116 |
-| Puck wallet (`blue`) | Blue `#006EB8` | Pale King's Blue `#A7D4E4` | 49 |
+| Jonemo (`blue`) | Blue `#006EB8` | Pale King's Blue `#A7D4E4` | 49 |
 | ANY network (`forest`) | Dusky Green `#004F46` | Ivory Buff `#EBD3A2` | 94 |
 | hiu.sh (`raspberry`) | Pomegranate Purple `#B71F57` | Cobalt Green `#96D1AA` | 271 |
 

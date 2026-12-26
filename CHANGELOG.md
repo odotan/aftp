@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.20 (2026-12-26)
+
+- The wallet is named Jonemo now: on its tab, in the list of projects, in its link and in the words about its coins. The eyes stay beside the name. "The puck" is still the little round device.
+- Its address on the site is https://aftpeople.net/#jonemo. The old link still opens it, and typing "puck" in the search still finds it.
+
 ## 0.1.19 (2026-12-26)
 
 - The wallet has its own address now: its card links to https://jonemo.com, where it opens right in the browser.
