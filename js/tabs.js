@@ -90,7 +90,7 @@ const TABS = (() => {
   const curves = (list, corner, seen) => line([...list.slice(1).map(([, i]) => i), corner].map(i => 'M' + curve(i)).join(''), seen);
   function shoulders(l, list, corner, left, right, seen) {
     const k = l.front ? list.findIndex(([p]) => p === l.front) : list.length, from = foothold(list[k]?.[1] || corner);
-    return line((from > E + left ? `M${E} ${T + left}${arc(left, E + left, T)}H${from}` : '') + (l.front ? `M${foothold(list[k + 1]?.[1] || corner)} ${T}H${W - E - right}${arc(right, W - E, T + right)}` : ''), seen);
+    return line((from > E + 1 && left > 1 ? `M${E} ${T + left}${arc(left, E + left, T)}H${Math.max(from, E + left)}` : '') + (l.front ? `M${foothold(list[k + 1]?.[1] || corner)} ${T}H${W - E - right}${arc(right, W - E, T + right)}` : ''), seen);
   }
   const outline = () => `<rect class="line" x="${E + .75}" y="${E + .75}" width="${W - 2 * E - 1.5}" height="${H - 2 * E - 1.5}" rx="${R - .75}"/>`;
 
@@ -166,10 +166,11 @@ const TABS = (() => {
     const l = layout(now, home ? null : now), top = elOf(l);
     for (const el of box.querySelectorAll('.sheet.on')) { el.style.opacity = ''; if (el !== top) { el.classList.remove('on'); el.inert = true; } }
     top.classList.add('on'); top.inert = false;
-    for (const [p, a] of tabs) if (!l.items.has(p)) { if (a === document.activeElement) tabOf(now).focus(); a.remove(); tabs.delete(p); }
+    for (const [p, a] of tabs) if (!l.items.has(p)) { if (a === document.activeElement) tabOf(now).focus({ preventScroll: true }); a.remove(); tabs.delete(p); }
     show({ a: l, b: l, all: [...l.items.keys()] }, 1);
     right.setAttribute('aria-current', home ? 'page' : 'false');
     for (const [p, a] of tabs) { a.setAttribute('aria-current', !home && p === now ? 'page' : 'false'); a.classList.toggle('open', p === now); }
+    if (bar.contains(document.activeElement)) (home ? right : tabOf(now)).focus({ preventScroll: true });      // the keyboard stays with the front card
   }
 
   // ---- changing the front card ----
@@ -240,7 +241,8 @@ const TABS = (() => {
   });
   document.addEventListener('click', e => {
     const a = e.target.closest?.('a[href^="#"]'); if (!a) return;
-    e.preventDefault(); open(a.getAttribute('href').slice(1));
+    e.preventDefault(); if (e.detail) a.blur();      // a tap leaves no ring behind
+    open(a.getAttribute('href').slice(1));
   });
   const fromAddress = () => { const id = location.hash.slice(1); return byId.has(id) ? id : 'platform'; };
   addEventListener('popstate', () => open(fromAddress())); addEventListener('hashchange', () => open(fromAddress()));

@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.10 (2026-12-26)
+
+- No blue ring stays round a tab after you tap it and then use the arrow keys.
+- The thin edge now follows the small round corner under the first tab too.
+
 ## 0.1.9 (2026-12-26)
 
 - The gray behind the deck is gone. What shows there now is dark and glows a little, and it changes with the card in front: always a color opposite to that card, so the two never look alike. It fades over together with the card, and follows your finger when you swipe.
