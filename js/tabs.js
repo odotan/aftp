@@ -5,32 +5,79 @@ const TABS = (() => {
   const box = $('sheets'), bar = document.querySelector('.tabs'), left = $('tab-project'), right = $('tab-platform'), platform = $('platform');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const label = (el, p) => { el.innerHTML = '<span class="mark"></span><span class="words"></span>'; el.firstChild.innerHTML = DRAW.mark[p.mark] || ''; el.lastChild.textContent = p.name; };
-  const projects = [...document.querySelectorAll('.sheet.project')].map((el, i) => ({ el, i, id: el.id, name: el.dataset.name, mark: el.dataset.mark, line: el.dataset.line || '', color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') || 'sky' }));
+  const projects = [...document.querySelectorAll('.sheet.project')].map((el, i) => ({ el, i, id: el.id, name: el.dataset.name, mark: el.dataset.mark, line: el.dataset.line || '', color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') || 'night' }));
   const byId = new Map(projects.map(p => [p.id, p]));
   let now = projects[0], home = true;       // the project on the left tab, and whether the platform is the sheet on top
 
-  // ---- the shape of a sheet: round corners, and the other sheet's tab cut out of one of them ----
+  // ---- where everything on the bar goes ----
+  // The open project's name stands on the left, the platform's on the right. Every other project shows only its edge:
+  // the ones before it on the left of its name, the ones after it on the right, as many as there is room for.
+  const MOST = 6, NARROWEST = 28, NEVER_CUT = 132;
   const px = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
-  let W = 0, H = 0, E = 0, T = 0;
-  const measure = () => { W = box.clientWidth; H = box.clientHeight; E = px('--edge'); T = px('--tab-h'); bar.style.setProperty('--room', `${W - right.offsetWidth - curve() * .7}px`); };
-  const curve = () => Math.min(76, T);      // how wide the slanted edge of a tab is
-  function shape(tabWidth, mirrored) {
-    const r = Math.min(30, T * .4), s = curve(), a = W - tabWidth - s, X = W - E, Y = H - E;
-    const d = `M${E + r} ${E}H${a}C${a + s * .55} ${E} ${a + s * .45} ${T} ${a + s} ${T}H${X - r}A${r} ${r} 0 0 1 ${X} ${T + r}V${Y - r}A${r} ${r} 0 0 1 ${X - r} ${Y}H${E + r}A${r} ${r} 0 0 1 ${E} ${Y - r}V${E + r}A${r} ${r} 0 0 1 ${E + r} ${E}Z`;
-    return `<path d="${d}"${mirrored ? ` transform="translate(${W} 0) scale(-1 1)"` : ''}/>`;
+  let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0;
+  function measure() {
+    W = box.clientWidth; H = box.clientHeight; E = px('--edge'); T = px('--tab-h'); G = px('--gap'); S = px('--curve'); STRIP = px('--strip');
+    R = Math.min(30, T * .4); SIDE = E + parseFloat(getComputedStyle(platform.querySelector('.inside')).paddingLeft);
+  }
+  function plan(p, name) {                   // name: the element with this project's name on it
+    const corner = W - right.offsetWidth - G, others = Math.min(MOST, projects.length - 1);
+    name.style.maxWidth = 'none';
+    const full = Math.ceil(name.getBoundingClientRect().width), start = before => before ? E + G : SIDE;
+    const wide = Math.min(full, Math.max(NEVER_CUT, corner - G - SIDE - Math.min(2, others) * NARROWEST));
+    let before = [], after = [], step = 0;
+    for (let n = others; n > 0; n--) {
+      before = []; after = [];
+      for (let d = 1; before.length + after.length < n; d++) {
+        if (projects[p.i + d]) after.push(projects[p.i + d]);
+        if (projects[p.i - d] && before.length + after.length < n) before.push(projects[p.i - d]);
+      }
+      step = Math.min(STRIP, (corner - G - wide - start(before.length)) / n);
+      if (step >= NARROWEST) break;
+      before = []; after = [];
+    }
+    const x = before.length ? E + before.length * step + G : SIDE, width = Math.min(wide, corner - G - after.length * step - x);
+    name.style.maxWidth = width + 'px'; name.style.left = x + 'px';
+    return { p, before, after, step, x, corner, near: x + width + G, far: corner - after.length * step, middle: x + width / 2 };
+  }
+
+  // ---- the S curve, and the sheets and edges that it cuts out ----
+  // c: the middle of the curve. lean 1: it runs to the right on its way down. lean -1: to the left.
+  const down = (c, lean) => { const a = c - lean * S / 2, b = c + lean * S / 2; return `${a} ${E}C${a + (b - a) * .55} ${E} ${a + (b - a) * .45} ${T} ${b} ${T}`; };
+  const up = (c, lean) => { const a = c - lean * S / 2, b = c + lean * S / 2; return `${b} ${T}C${a + (b - a) * .45} ${T} ${a + (b - a) * .55} ${E} ${a} ${E}`; };
+  const arc = (x, y, sweep = 0, r = R) => `A${r} ${r} 0 0 ${sweep} ${x} ${y}`;
+  const paint = (color, d) => `<path style="fill:var(--${color})" d="${d}Z"/>`;
+  function sheets(l, onTop) {                // onTop: the project is the open sheet. If not, the platform is, and the projects hang from the edge.
+    const X = W - E, Y = H - E, lean = onTop ? 1 : -1, first = onTop ? l.far : l.near, m = l.before.length;
+    let out = onTop ? '' : `<path class="own" d="M${E + R} ${E}H${X - R}${arc(X, E + R, 1)}V${Y - R}${arc(X - R, Y, 1)}H${E + R}${arc(E, Y - R, 1)}V${E + R}${arc(E + R, E, 1)}Z"/>`;
+    for (let k = l.after.length; k > 0; k--) out += paint(l.after[k - 1].color, `M${l.middle} ${E}L${down(first + k * l.step, lean)}H${l.middle}`);
+    for (let k = m; k > 0; k--) out += paint(l.before[k - 1].color, k === m
+      ? `M${l.middle} ${E}H${E + R}${arc(E, E + R)}V${T + R}` + (onTop ? `H${E + R}V${T}` : arc(E + R, T, 1)) + `H${l.middle}`
+      : `M${l.middle} ${E}L${down(E + (m - k) * l.step, -lean)}H${l.middle}`);
+    const c = E + m * l.step;
+    if (!onTop) return out + paint(l.p.color, m ? `M${down(c, 1)}L${up(first, -1)}` : `M0 ${E}L${down(first, -1)}H${E + R}${arc(E, T + R)}H0`);
+    const r = m ? Math.max(0, Math.min(R, m * l.step - S / 2)) : R;
+    return out + `<path class="own" d="M${m ? c + S / 2 : E + R} ${E}L${down(first, 1)}H${X - R}${arc(X, T + R, 1)}V${Y - R}${arc(X - R, Y, 1)}H${E + R}${arc(E, Y - R, 1)}`
+      + (m ? `V${T + r}${arc(E + r, T, 1, r)}L${up(c, -1)}` : `V${E + R}${arc(E + R, E, 1)}`) + 'Z"/>';
   }
   const cap = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   cap.setAttribute('class', 'cap'); cap.setAttribute('aria-hidden', 'true'); bar.append(cap);
-  function draw(el) {
-    let s = el.querySelector('.shape');
-    if (!s) { s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'shape'); s.setAttribute('aria-hidden', 'true'); el.prepend(s); }
+  function draw(el, l) {
+    let s = el.querySelector('.shape'), edges = el.querySelector('.edges');
+    if (!s) {
+      s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'shape'); s.setAttribute('aria-hidden', 'true');
+      edges = document.createElement('nav'); edges.className = 'edges'; edges.setAttribute('aria-label', 'More projects'); el.prepend(s, edges);
+    }
+    const onTop = el !== platform, first = onTop ? l.far : l.near, m = l.before.length;
     s.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    s.innerHTML = el === platform ? shape(left.offsetWidth, true) : shape(right.offsetWidth, false);
+    s.innerHTML = sheets(l, onTop);
+    const edge = (p, x) => { const a = document.createElement('a'); a.href = '#' + p.id; a.title = p.name; a.setAttribute('aria-label', p.name); a.className = 'edge project ' + p.color;
+      a.style.left = x + 'px'; a.style.width = l.step + 'px'; a.innerHTML = `<span class="mark">${DRAW.mark[p.mark] || ''}</span>`; return a; };
+    edges.replaceChildren(...l.before.map((p, k) => edge(p, E + (m - 1 - k) * l.step)).reverse(), ...l.after.map((p, k) => edge(p, first + k * l.step)));
   }
-  function drawCap() {
-    const s = curve(), w = right.offsetWidth + s;
-    cap.setAttribute('width', w); cap.setAttribute('height', T); cap.setAttribute('viewBox', `0 0 ${w} ${T}`);
-    cap.innerHTML = `<path d="M0 0V${E}C${s * .55} ${E} ${s * .45} ${T} ${s} ${T}H${w}V0Z"/>`;
+  function drawCap(l) {
+    const c = l.corner, x = c - S / 2;
+    cap.setAttribute('width', W - x); cap.setAttribute('height', T); cap.setAttribute('viewBox', `${x} 0 ${W - x} ${T}`);
+    cap.innerHTML = `<path d="M${x} 0V${E}L${down(c, 1)}H${W}V0Z"/>`;
   }
 
   // ---- previous and next, at the foot of a project ----
@@ -62,16 +109,15 @@ const TABS = (() => {
   function rest() {
     const top = home ? platform : now.el;
     for (const el of box.querySelectorAll('.sheet.on')) { el.style.cssText = ''; if (el !== top) { el.classList.remove('on'); el.inert = true; } }
-    top.classList.add('on'); top.inert = false; left.style.transform = '';
+    top.classList.add('on'); top.inert = false; platform.style.setProperty('--back', `var(--${now.color})`); left.style.transform = '';
     bar.classList.remove('sliding'); bar.querySelector('.guest')?.remove();
     right.setAttribute('aria-current', home ? 'page' : 'false'); left.setAttribute('aria-current', home ? 'false' : 'page');
     document.querySelector('meta[name=theme-color]').content = getComputedStyle(home ? now.el : platform).getPropertyValue('--sheet').trim() || '#110D1C';
     history.replaceState(null, '', '#' + (home ? 'platform' : now.id));
   }
-  function dress(p) {                        // put a project's name on the left tab
+  function dress(p) {                        // put a project's name on the left tab, and its color round the platform
     label(left, p); left.className = 'tab project ' + p.color; left.href = '#' + p.id;
   }
-  const ready = p => { measure(); foot(p); p.el.inert = true; draw(p.el); p.el.classList.add('on'); };
 
   // ---- from one sheet to the other: it unfolds out of its own corner ----
   function open(id) {
@@ -81,9 +127,10 @@ const TABS = (() => {
     if (p && !home) return slideTo(p, Math.sign(p.i - now.i));
     if (p && p !== now) { now = p; dress(p); }
     measure();
-    const from = toHome ? now.el : platform, to = toHome ? platform : now.el, w = (toHome ? right : left).offsetWidth;
+    const from = toHome ? now.el : platform, to = toHome ? platform : now.el, l = plan(now, left), w = toHome ? W - l.corner + S / 2 : l.near + S / 2;
     if (!toHome) foot(now);
-    draw(platform); draw(to); to.classList.add('on'); to.querySelector('.inside').scrollTop = 0;
+    platform.style.setProperty('--back', `var(--${now.color})`);
+    draw(platform, l); draw(now.el, l); to.classList.add('on'); to.querySelector('.inside').scrollTop = 0;
     from.style.zIndex = 1; to.style.zIndex = 2; home = toHome;
     move(560, t => {
       const x = (W - w) * (1 - t), y = (H - T) * (1 - t), r = 30 * Math.min(1, 6 * (1 - t));
@@ -94,9 +141,9 @@ const TABS = (() => {
   // ---- from one project to the next: both slide, and so do their names ----
   let drag = null;                           // the pair of projects being slid
   function pair(p, dir) {
-    drawCap(); if (p) ready(p);
     const guest = document.createElement('span');
-    if (p) { label(guest, p); guest.className = 'tab project guest ' + p.color; bar.prepend(guest); }
+    drawCap(plan(now, left));
+    if (p) { label(guest, p); guest.className = 'tab project guest ' + p.color; bar.prepend(guest); foot(p); p.el.inert = true; draw(p.el, plan(p, guest)); p.el.classList.add('on'); }
     bar.classList.add('sliding');
     return { from: now, to: p, dir, guest, x: 0 };
   }
@@ -109,7 +156,7 @@ const TABS = (() => {
   function finish(d, go) {
     const a = d.x, b = go ? -d.dir * W : 0;
     move(go ? 200 + 260 * Math.abs(b - a) / W : 260, t => place(d, a + (b - a) * t), () => {
-      if (go) { now = d.to; dress(now); now.el.querySelector('.inside').scrollTop = 0; }
+      if (go) { now = d.to; dress(now); plan(now, left); now.el.querySelector('.inside').scrollTop = 0; }
       rest();
     }, out);
   }
@@ -166,11 +213,11 @@ const TABS = (() => {
   addEventListener('hashchange', () => open(fromAddress()));
 
   // ---- start, and fit again whenever the window changes ----
-  const fit = () => { settle(); measure(); draw(platform); if (!home) { foot(now); draw(now.el); } };
+  const fit = () => { settle(); measure(); const l = plan(now, left); draw(platform, l); if (!home) { foot(now); draw(now.el, l); } };
   const first = byId.get(fromAddress());
   if (first) { now = first; home = false; }
   platform.inert = true;
-  dress(now); projects.forEach(p => { p.el.inert = true; }); fit(); rest();
+  dress(now); projects.forEach(p => { p.el.inert = true; }); rest(); fit();
   addEventListener('resize', fit);
   document.fonts?.ready.then(fit);
   return { projects, open, step, get home() { return home; }, get now() { return now.id; } };

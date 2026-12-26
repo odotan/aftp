@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.5 (2026-12-26)
+
+- You can see that there are more than two tabs: every other project shows its own S-shaped edge beside the open one, in its own color. Tap an edge to open that project. The projects that come before stand on the left and the ones after on the right, the same way you swipe.
+- With many projects, only the nearest edges show, and the bar stays as thin as it was.
+- Every project has its own background: deep blue for the puck wallet, near-black for ANY network and violet for Your idea.
+- On the Your idea page, the last question is now "What would people pay for?" It used to be "What would it sell?"
+
 ## 0.1.4 (2026-12-26)
 
 - On a computer, the scroll bar of a project no longer sticks out over the round corner under the tab.

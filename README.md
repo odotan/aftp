@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build, and nothing
 
 ## Adding a project
 
-Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`. It can then be found, swiped to and opened. `COLOR` is one of sky, green, amber, coral or pink.
+Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`. It can then be found, swiped to and opened. `COLOR` is the page's own background: deep, night, violet, green, amber, coral or sky. Projects next to each other should get different ones. The other projects show as S-shaped edges on the bar, before and after the open one, as many as fit.
 
 ## Versions
 

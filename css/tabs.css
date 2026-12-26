@@ -5,10 +5,14 @@
   /* from the old design's own swatches */
   --night: #110D1C; --white: #FFFFFF;
   --paper: #F8F8F8; --field: #F0F0F0; --field-edge: #D9D9DD;
-  --sky: #26B9FC;   --green: #1CC580; --amber: #F8BF4C; --coral: #FF6162; --pink: #FF64FE;
+  --sky: #26B9FC;   --green: #1CC580; --amber: #F8BF4C; --coral: #FF6162; --violet: #6E4CD4; --deep: #184667;
+  --aqua: #00F6FF;
   --edge: 12px;       /* how much of the other sheet shows around this one */
   --tab-h: 88px;
   --side: clamp(28px, 5vw, 84px);
+  --strip: 46px;      /* how much of each other project's tab shows */
+  --curve: 60px;      /* how wide the S at the end of a tab is */
+  --gap: 28px;        /* between a name and the middle of the nearest S */
   --bar: 64px;        /* previous and next project */
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -22,31 +26,40 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 /* sheet: the sheet's own color. back: the other sheet's. soft: smaller text. rule: thin lines. bright: marks and arrows */
 .platform { --sheet: var(--paper); --back: var(--night); --ink: var(--night); --soft: #4A4753; --rule: var(--field-edge); --bright: var(--sky); }
-.project { --sheet: var(--night); --back: var(--paper); --ink: var(--white); --soft: #C3C1C9; --rule: #3B3747; --bright: var(--sky); }
-.project.green { --bright: var(--green); }
-.project.amber { --bright: var(--amber); }
-.project.coral { --bright: var(--coral); }
-.project.pink { --bright: var(--pink); }
+/* every project has its own color. Next-door projects should get colors that are easy to tell apart. */
+.project { --back: var(--paper); --ink: var(--white); }
+.project.night { --sheet: var(--night); --soft: #C3C1C9; --rule: #3B3747; --bright: var(--green); }
+.project.deep { --sheet: var(--deep); --soft: #D8E6F0; --rule: #44708F; --bright: var(--aqua); }
+.project.violet { --sheet: var(--violet); --soft: #F1EDFF; --rule: #9A83E3; --bright: #FFE9B8; }
+.project.green, .project.amber, .project.coral, .project.sky { --ink: var(--night); --soft: #241E33; --rule: rgb(17 13 28 / .3); --bright: var(--night); }
+.project.green { --sheet: var(--green); }
+.project.amber { --sheet: var(--amber); }
+.project.coral { --sheet: var(--coral); }
+.project.sky { --sheet: var(--sky); }
 
 /* the two tabs. Their words never move: only the sheet under them changes. */
 .tabs { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 0; }
 .tab { position: absolute; top: 0; height: var(--tab-h); display: flex; align-items: center; color: var(--ink); font-weight: 700; font-size: 20px; line-height: 1.1; white-space: nowrap; }
-.tab.project { left: 0; z-index: 1; padding: 0 22px 0 var(--side); max-width: var(--room, 52vw); }
-.tab.platform { right: 0; z-index: 2; padding: 0 var(--side) 0 22px; }
+.tab.project { left: var(--side); z-index: 1; }        /* js/tabs.js places it and says how wide it may be */
+.tab.platform { right: 0; z-index: 2; padding-right: var(--side); }
 .tab .words { overflow: hidden; text-overflow: ellipsis; margin-left: 12px; padding: .1em 0; }
 .tab .mark { flex: none; width: 38px; height: 38px; color: var(--bright); }
 .mark svg { display: block; width: 100%; height: 100%; }
 .tab:focus-visible { outline-offset: -8px; border-radius: 20px; }
-/* while one project slides past the other, the platform's corner stays put */
+/* while one project slides past another, the platform's corner stays put */
 .cap { position: absolute; z-index: 1; top: 0; right: 0; fill: var(--paper); visibility: hidden; }
 .sliding .cap { visibility: visible; }
 .sliding + #sheets { background: var(--paper); }
 
 #sheets { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }      /* js/tabs.js measures this to draw the sheets */
 .sheet { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: var(--back); color: var(--ink); visibility: hidden; }
+.edge { position: absolute; z-index: 1; top: 0; height: var(--tab-h); display: flex; align-items: center; justify-content: center; }
+.edge .mark { width: 22px; height: 22px; color: var(--bright); }
+.edge:focus-visible { outline-offset: -4px; }
 .sheet.on { visibility: visible; }
 .sheet.project { touch-action: pan-y pinch-zoom; }
-.shape { position: absolute; top: 0; left: 0; width: 100%; height: 100%; fill: var(--sheet); }
+.shape { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.shape .own { fill: var(--sheet); }
 .inside { position: absolute; top: var(--tab-h); left: var(--edge); right: var(--edge); bottom: var(--edge); overflow: hidden auto; overscroll-behavior: contain; border-radius: 0 0 26px 26px; padding: 0 calc(var(--side) - var(--edge)); }
 /* a quiet scroll bar that stays clear of the round corners */
 .inside::-webkit-scrollbar { width: 8px; }
@@ -65,11 +78,11 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .near svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--bright); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 @media (max-width: 700px) {
-  :root { --edge: 8px; --tab-h: 66px; --side: 24px; --bar: 58px; }
+  :root { --edge: 8px; --tab-h: 66px; --side: 24px; --bar: 58px; --strip: 36px; --curve: 42px; --gap: 12px; }
   .tab { font-size: 16px; }
   .tab .words { margin-left: 8px; }
-  .tab.project { padding-right: 12px; }
-  .tab.platform { padding-left: 10px; font-size: 14px; }
+  .tab.platform { font-size: 14px; }
+  .edge .mark { width: 18px; height: 18px; }
   .tab .mark { width: 28px; height: 28px; }
   .near button { font-size: 16px; }
 }

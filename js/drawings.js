@@ -1,7 +1,9 @@
 // Every drawing on the page: the marks on the tabs, the globe of cells, the puck, the hexagons.
 const DRAW = (() => {
   const svg = (box, inner) => `<svg viewBox="${box}" aria-hidden="true">${inner}</svg>`;
-  const ink = { night: '#110D1C', white: '#FFFFFF', sky: '#26B9FC', aqua: '#00F6FF', green: '#1CC580', amber: '#F8BF4C', coral: '#FF6162', pink: '#FF64FE', violet: '#6E4CD4' };   // the same as in css/tabs.css
+  const ink = { night: '#110D1C', white: '#FFFFFF', sky: '#26B9FC', aqua: '#00F6FF', green: '#1CC580', amber: '#F8BF4C', coral: '#FF6162', pink: '#FF64FE', violet: '#6E4CD4', deep: '#184667' };   // the same as in css/tabs.css
+
+  const bright = { night: ink.green, deep: ink.aqua, violet: '#FFE9B8' };   // each project color's marks
 
   // the puck's two eyes. "pupil" moves when the pointer does.
   const eyes = (x, y, r, light, dark) => [-1, 1].map(s => `<g transform="translate(${x + s * 1.18 * r} ${y}) scale(${r})"><g class="eye"><circle r="1" fill="${light}"/><g class="pupil"><circle cx=".12" cy="-.06" r=".52" fill="${dark}"/><circle cx=".31" cy="-.27" r=".14" fill="${light}"/></g></g></g>`).join('');
@@ -50,7 +52,7 @@ const DRAW = (() => {
       const n = spots.findIndex(s => s[0] === q && s[1] === r), p = projects[n], shape = path(cell(x, y, .55));
       if (!p) { out.push(`<path d="${shape}" fill="none" stroke="url(#cells)" stroke-width="4.5" stroke-linejoin="round"/>`); continue; }
       const [cx, cy] = put(x, y), s = 60;
-      out.push(`<a href="#${p.id}" tabindex="-1"><path d="${shape}" fill="${ink.night}" stroke="${ink.night}" stroke-width="10" stroke-linejoin="round"/><g transform="translate(${(cx + R + 6 - s / 2).toFixed(1)} ${(cy + R + 6 - s / 2).toFixed(1)})" color="${ink[p.color]}">${mark[p.mark].replace('<svg', `<svg width="${s}" height="${s}"`)}</g></a>`);
+      out.push(`<a href="#${p.id}" tabindex="-1"><path d="${shape}" fill="${ink[p.color]}" stroke="${ink[p.color]}" stroke-width="10" stroke-linejoin="round"/><g transform="translate(${(cx + R + 6 - s / 2).toFixed(1)} ${(cy + R + 6 - s / 2).toFixed(1)})" color="${bright[p.color] || ink.night}">${mark[p.mark].replace('<svg', `<svg width="${s}" height="${s}"`)}</g></a>`);
     }
     return svg(`0 0 ${2 * R + 12} ${2 * R + 12}`, blend('cells', 2 * R) + out.join(''));
   }
