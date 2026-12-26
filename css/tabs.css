@@ -50,7 +50,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .inside { position: absolute; top: var(--tab-h); left: var(--edge); right: var(--edge); bottom: var(--edge); overflow: hidden auto; overscroll-behavior: contain; border-radius: 0 0 26px 26px; padding: 0 calc(var(--side) - var(--edge)); }
 /* a quiet scroll bar that stays clear of the round corners */
 .inside::-webkit-scrollbar { width: 8px; }
-.inside::-webkit-scrollbar-track { margin: 4px 0 26px; }
+.inside::-webkit-scrollbar-track { margin: 30px 0; }
 .inside::-webkit-scrollbar-thumb { border-radius: 4px; background: var(--rule); }
 @supports not selector(::-webkit-scrollbar) { .inside { scrollbar-width: thin; scrollbar-color: var(--rule) transparent; } }
 .project .inside { bottom: calc(var(--edge) + var(--bar)); border-radius: 0; }

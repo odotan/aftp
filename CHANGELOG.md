@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.4 (2026-12-26)
+
+- On a computer, the scroll bar of a project no longer sticks out over the round corner under the tab.
+- On a phone, tapping one of Maya's hexagons brings what it does into view.
+
 ## 0.1.3 (2026-12-26)
 
 - The name Automatic for the People stays in its corner while you slide from one project to the next. It used to disappear for a moment.

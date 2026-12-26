@@ -56,5 +56,6 @@
     const every = [...comb.querySelectorAll('button')];
     every.forEach(o => o.setAttribute('aria-pressed', o === b));
     $('reach').textContent = ways[every.indexOf(b)][3];
+    $('reach').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
   });
 }
