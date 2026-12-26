@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.14 (2026-12-26)
+
+- The plus has a wider tab. It stands in the card's round corner, so it used to look narrower than the other small tabs.
+
 ## 0.1.13 (2026-12-26)
 
 - The headline is now "Have an idea? Collaborate with talented people and AI to make it a reality."

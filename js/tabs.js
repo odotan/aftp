@@ -28,6 +28,7 @@ const TABS = (() => {
   // the ones after it on the right, as many as there is room for. The plus keeps the left end, and the platform's name the right corner.
   // When the platform is in front, no project is open, so all of them are small.
   const MOST = 6, NARROWEST = 24, NEVER_CUT = 132;
+  const PLUS = 1.4;                          // the plus stands in the card's round corner, so its tab is this much wider than the other small ones
   const px = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
   let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0, BIG = 0, SMALL = 0, SPACE = 0;
   function measure() {
@@ -40,10 +41,11 @@ const TABS = (() => {
   function layout(p) {                       // p: the project in front, or null for the platform
     const corner = W - right.offsetWidth - G, off = -S, items = new Map();
     const strip = (q, x, at, lean, wide) => items.set(q, { at, lean, x, wide, mark: x + (wide - SMALL) / 2, size: SMALL, name: 0, seen: 1 });
+    const edge = (k, step) => E + (k ? k - 1 + PLUS : 0) * step, fromLeft = (list, step) => list.forEach((q, k) => strip(q, edge(k, step), k ? edge(k, step) : off, -1, k ? step : PLUS * step));
     if (!p) {
-      const n = Math.min(MOST + 1, projects.length, Math.floor((corner - E) / NARROWEST)), step = Math.min(STRIP, (corner - E) / n);
-      projects.slice(0, n).forEach((q, k) => strip(q, E + k * step, k ? E + k * step : off, -1, step));
-      return { p, items, ends: [Math.min(1, n - 1), n - 1], corner: { at: E + n * step, lean: -1 }, cutLeft: R, cutRight: 0 };
+      const n = Math.min(MOST + 1, projects.length, Math.floor((corner - E) / NARROWEST - PLUS + 1)), step = Math.min(STRIP, (corner - E) / (n - 1 + PLUS));
+      fromLeft(projects.slice(0, n), step);
+      return { p, items, ends: [Math.min(1, n - 1), n - 1], corner: { at: edge(n, step), lean: -1 }, cutLeft: R, cutRight: 0 };
     }
     const words = tabOf(p).lastChild; words.style.maxWidth = 'none';
     const full = BIG + SPACE + Math.ceil(words.getBoundingClientRect().width), others = Math.min(MOST, projects.length - 1), pin = p === plus ? 0 : 1;
@@ -56,16 +58,16 @@ const TABS = (() => {
         if (p.i - d > 0 && before.length + after.length < n - pin) before.unshift(projects[p.i - d]);
       }
       if (pin) before.unshift(plus);
-      step = Math.min(STRIP, (corner - G - most - start(before.length)) / n);
+      step = Math.min(STRIP, (corner - G - most - start(before.length)) / (n + (PLUS - 1) * pin));
       if (step >= NARROWEST) break;
       before = []; after = [];
     }
-    const m = before.length, n = after.length, x = m ? E + m * step + G : SIDE, wide = Math.min(most, corner - G - n * step - x), first = corner - n * step;
-    before.forEach((q, k) => strip(q, E + k * step, k ? E + k * step : off, -1, step));
-    items.set(p, { at: m ? E + m * step : off, lean: -1, x, wide, mark: x, size: BIG, name: wide - BIG - SPACE, seen: 1 });
+    const m = before.length, n = after.length, x = m ? edge(m, step) + G : SIDE, wide = Math.min(most, corner - G - n * step - x), first = corner - n * step;
+    fromLeft(before, step);
+    items.set(p, { at: m ? edge(m, step) : off, lean: -1, x, wide, mark: x, size: BIG, name: wide - BIG - SPACE, seen: 1 });
     after.forEach((q, k) => strip(q, first + k * step, first + k * step, 1, step));
     return { p, items, ends: [(before[1] || p).i, (after[n - 1] || p).i], corner: { at: corner, lean: 1 },
-      cutLeft: m ? Math.max(0, Math.min(R, m * step - S / 2)) : 0, cutRight: R };
+      cutLeft: m ? Math.max(0, Math.min(R, edge(m, step) - E - S / 2)) : 0, cutRight: R };
   }
   // a tab that isn't on the bar in this layout waits, closed, where it will come in: right after the plus, or at the platform's corner
   function placeOf(l, p) {
