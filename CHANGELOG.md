@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.22 (2026-12-26)
+
+- hiu.sh's card has a flower of seven hexagons in place of one: Maya in the middle and six people around her. Each one can be pressed, and each keeps its own count until that person says hi back.
+
 ## 0.1.21 (2026-12-26)
 
 - A small page, `/open/`, passes a tap from the People and Apps widget to Mail or Phone. The number or address stays in the link and is never sent or saved. Nothing on the site links to it, and the rest of the site is unchanged.

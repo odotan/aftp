@@ -43,6 +43,10 @@
     setInterval(() => { if (here()) eyes.forEach(e => e.animate?.([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.06)' }, { transform: 'scaleY(1)' }], { duration: 190 })); }, 4300);
   }
 
+  // ---- a flower: one hexagon in the middle and six around it. This is where each one stands, the middle first. ----
+  const at = [[34.5, 31.3], [18, 2.4], [51, 2.4], [67.5, 31.3], [51, 60.3], [18, 60.3], [1.5, 31.3]];
+  const place = i => `left:${at[i][0]}%;top:${at[i][1]}%`;
+
   // ---- ways to reach Maya ----
   const ways = [
     ['call', 'Call', '#26B9FC', 'Call: your phone rings Maya’s. You never had to look up the number.'],
@@ -51,10 +55,9 @@
     ['meet', 'Meet', '#FF6162', 'Meet: Maya shares a place on the map with friends only, and you’re one.'],
     ['photos', 'Photos', '#FF64FE', 'Photos: Maya’s page opens in the photo app you both use.'],
     ['video', 'Video', '#A48BFF', 'Video: a video call starts in the app you both have.']];
-  const at = [[34.5, 31.3], [18, 2.4], [51, 2.4], [67.5, 31.3], [51, 60.3], [18, 60.3], [1.5, 31.3]];
-  const comb = $('comb'), place = ([x, y]) => `left:${x}%;top:${y}%`;
-  comb.innerHTML = `<div class="cell person" style="${place(at[0])};--c:var(--white)">${DRAW.hex}<span>Maya</span></div>`
-    + ways.map(([k, name, c], i) => `<button type="button" class="cell" aria-pressed="false" style="${place(at[i + 1])};--c:${c}">${DRAW.hex}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg><span>${name}</span></button>`).join('');
+  const comb = $('comb');
+  comb.innerHTML = `<div class="cell person" style="${place(0)};--c:var(--white)">${DRAW.hex}<span>Maya</span></div>`
+    + ways.map(([k, name, c], i) => `<button type="button" class="cell way" aria-pressed="false" style="${place(i + 1)};--c:${c}">${DRAW.hex}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg><span>${name}</span></button>`).join('');
   comb.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const every = [...comb.querySelectorAll('button')];
@@ -63,20 +66,21 @@
     $('reach').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
   });
 
-  // ---- saying hi to Maya, as on hiu.sh: your count runs until she presses back. Here she always does, after a few seconds. ----
-  const hi = $('hi'), says = $('hi-says');
-  hi.innerHTML = DRAW.hex + '<span class="who">Maya</span><span class="count" aria-hidden="true"></span>';
+  // ---- saying hi, as on hiu.sh: your count with someone runs until they press back. Here they always do, after a few seconds. ----
+  const people = ['Maya', 'Noa', 'Leo', 'Ella', 'Sam', 'Ivy', 'Max'], hi = $('hi'), says = $('hi-says');
+  hi.innerHTML = people.map((name, i) => `<button type="button" class="cell press" aria-pressed="false" style="${place(i)}">${DRAW.hex}<span>${name}</span><span class="count" aria-hidden="true"></span></button>`).join('');
   let score = 0;
-  hi.addEventListener('click', () => {
-    if (hi.getAttribute('aria-pressed') === 'true') { says.textContent = 'You said hi already. Now it’s Maya’s turn.'; return; }
-    const count = hi.querySelector('.count'), until = 8 + Math.floor(Math.random() * 8);
+  hi.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const name = people[[...hi.children].indexOf(b)], count = b.querySelector('.count'), until = 8 + Math.floor(Math.random() * 8);
+    if (b.getAttribute('aria-pressed') === 'true') { says.textContent = `You said hi already. Now it’s ${name}’s turn.`; return; }
     let n = 0;
-    hi.setAttribute('aria-pressed', 'true'); count.textContent = '+0'; says.textContent = 'You said hi. Every block is a point for you, until Maya says hi back.';
+    b.setAttribute('aria-pressed', 'true'); count.textContent = '+0'; says.textContent = `You said hi. Every block is a point for you, until ${name} says hi back.`;
     const blocks = setInterval(() => {                // Solana makes about 2.5 blocks a second
       if (n < until) { count.textContent = '+' + ++n; return; }
       clearInterval(blocks); score += n;
-      hi.setAttribute('aria-pressed', 'false'); count.textContent = '';
-      says.textContent = `Maya said hi back. You have ${score} points, and now the count runs for Maya. Press again!`;
+      b.setAttribute('aria-pressed', 'false'); count.textContent = '';
+      says.textContent = `${name} said hi back. You have ${score} points, and now the count runs for ${name}.`;
     }, 400);
   });
 }
