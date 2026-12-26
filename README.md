@@ -20,7 +20,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build, and nothing
 
 ## Adding a project
 
-Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`, after the ones that are there. It can then be found, swiped to and opened. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. The other projects show as S-shaped edges on the bar, before and after the open one, as many as fit. Your idea, the plus, is the first section: its tab always stands at the left end, and in the list it comes last. A project that gets a new name can keep its old `id` in `data-was`, so that old links still open it and a search still finds it.
+Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`, after the ones that are there. It can then be found, swiped to and opened. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. The other projects show as S-shaped edges on the bar, before and after the open one, as many as fit, and every S runs the same way. On a phone the platform's own tab folds to its mark too, while a project is open (`--corner-name` in `css/tabs.css`). Your idea, the plus, is the first section: its tab always stands at the left end, and in the list it comes last. A project that gets a new name can keep its old `id` in `data-was`, so that old links still open it and a search still finds it.
 
 ## Colors
 

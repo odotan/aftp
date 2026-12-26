@@ -25,31 +25,33 @@ const TABS = (() => {
 
   // ---- where everything on the bar goes ----
   // The project in front shows its name. Every other one shows only a small tab with its mark: the ones before it on the left,
-  // the ones after it on the right, as many as there is room for. The plus keeps the left end, and the platform's name the right corner.
+  // the ones after it on the right, as many as there is room for. The plus keeps the left end, and the platform the right corner:
+  // with its name when it's in front, and where there's room for it (--corner-name). Otherwise it's small, like the others.
   // When the platform is in front, no project is open, so all of them are small.
   const MOST = 6, NARROWEST = 20, NEVER_CUT = 132;
-  const PLUS = 1.4;                          // the plus stands in the card's round corner, so its tab is this much wider than the other small ones
+  const WIDER = 1.4;                         // a small tab in the card's round corner, the plus or the platform, is this much wider than the others
   const px = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
-  let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0, BIG = 0, SMALL = 0, SPACE = 0;
+  let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0, BIG = 0, SMALL = 0, SPACE = 0, NAMED = 1;
   function measure() {
     W = box.clientWidth; H = box.clientHeight; E = px('--edge'); T = px('--tab-h'); R = px('--round'); G = px('--gap'); S = px('--curve'); STRIP = px('--strip');
-    BIG = px('--mark'); SMALL = px('--mark-small'); SPACE = px('--space');
+    BIG = px('--mark'); SMALL = px('--mark-small'); SPACE = px('--space'); NAMED = px('--corner-name');
     SIDE = E + parseFloat(getComputedStyle(platform.querySelector('.inside')).paddingLeft);
   }
-  // Each tab gets: at, the middle of the S on its left side; lean, which way that S runs (1: to the right on its way down, -1: to the left);
-  // x and wide, where to tap it; mark and size, its drawing; name, how wide its name may be (0: no name); seen, 0 or 1; l, t, r and b, the box of its shading.
+  // Each tab gets: at, the middle of the S on its left side (every S runs the same way, to the left on its way down); x and wide, where to tap it; mark and size, its drawing; name, how wide its name may be (0: no name); seen, 0 or 1; l, t, r and b, the box of its shading.
   const small = (x, wide) => ({ l: x - S / 2, t: E, r: x + wide + S / 2, b: T });      // a tab on its own, with half of the S on each side
+  const fold = (x, wide, at = x) => ({ at, x, wide, mark: x + (wide - SMALL) / 2, size: SMALL, name: 0, seen: 1, ...small(x, wide) });
+  const nameOf = el => { el.lastElementChild.style.maxWidth = 'none'; return Math.ceil(el.lastElementChild.getBoundingClientRect().width); };
   function layout(p) {                       // p: the project in front, or null for the platform
-    const corner = W - right.offsetWidth - G, off = -S, items = new Map(), whole = { l: E, t: E, r: W - E, b: H - E };
-    const strip = (q, x, at, lean, wide) => items.set(q, { at, lean, x, wide, mark: x + (wide - SMALL) / 2, size: SMALL, name: 0, seen: 1, ...small(x, wide) });
-    const edge = (k, step) => E + (k ? k - 1 + PLUS : 0) * step, fromLeft = (list, step) => list.forEach((q, k) => strip(q, edge(k, step), k ? edge(k, step) : off, -1, k ? step : PLUS * step));
+    const off = -S, items = new Map(), whole = { l: E, t: E, r: W - E, b: H - E };
+    const name = nameOf(right), mark = W - SIDE - name - SPACE - BIG, corner = !p || NAMED ? mark - G : W - E - WIDER * STRIP;      // where the platform's tab begins
+    const end = !p || NAMED ? { ...fold(corner, W - E - corner), mark, size: BIG, name } : fold(corner, W - E - corner);
+    const edge = (k, step) => E + (k ? k - 1 + WIDER : 0) * step, fromLeft = (list, step) => list.forEach((q, k) => items.set(q, k ? fold(edge(k, step), step) : fold(E, WIDER * step, off)));
     if (!p) {
-      const n = Math.min(MOST + 1, projects.length, Math.floor((corner - E) / NARROWEST - PLUS + 1)), step = Math.min(STRIP, (corner - E) / (n - 1 + PLUS));
+      const n = Math.min(MOST + 1, projects.length, Math.floor((corner - E) / NARROWEST - WIDER + 1)), step = Math.min(STRIP, (corner - E) / (n - 1 + WIDER));
       fromLeft(projects.slice(0, n), step);
-      return { p, items, ends: [Math.min(1, n - 1), n - 1], corner: { at: edge(n, step), lean: -1, ...whole }, cutLeft: R, cutRight: 0 };
+      return { p, items, ends: [Math.min(1, n - 1), n - 1], corner: { ...end, at: edge(n, step), ...whole }, cutLeft: R, cutRight: 0 };
     }
-    const words = tabOf(p).lastChild; words.style.maxWidth = 'none';
-    const full = BIG + SPACE + Math.ceil(words.getBoundingClientRect().width), others = Math.min(MOST, projects.length - 1), pin = p === plus ? 0 : 1;
+    const full = BIG + SPACE + nameOf(tabOf(p)), others = Math.min(MOST, projects.length - 1), pin = p === plus ? 0 : 1;
     const start = before => before ? E + G : SIDE, most = Math.min(full, Math.max(NEVER_CUT, corner - G - SIDE - Math.min(2, others) * NARROWEST));
     let before = [], after = [], step = 0;
     for (let n = others; n > 0; n--) {
@@ -59,23 +61,23 @@ const TABS = (() => {
         if (p.i - d > 0 && before.length + after.length < n - pin) before.unshift(projects[p.i - d]);
       }
       if (pin) before.unshift(plus);
-      step = Math.min(STRIP, (corner - G - most - start(before.length)) / (n + (PLUS - 1) * pin));
+      step = Math.min(STRIP, (corner - G - most - start(before.length)) / (n + (WIDER - 1) * pin));
       if (step >= NARROWEST) break;
       before = []; after = [];
     }
     const m = before.length, n = after.length, x = m ? edge(m, step) + G : SIDE, wide = Math.min(most, corner - G - n * step - x), first = corner - n * step;
     fromLeft(before, step);
-    items.set(p, { at: m ? edge(m, step) : off, lean: -1, x, wide, mark: x, size: BIG, name: wide - BIG - SPACE, seen: 1, ...whole });
-    after.forEach((q, k) => strip(q, first + k * step, first + k * step, 1, step));
-    return { p, items, ends: [(before[1] || p).i, (after[n - 1] || p).i], corner: { at: corner, lean: 1, ...small(corner, W - E - corner) },
+    items.set(p, { at: m ? edge(m, step) : off, x, wide, mark: x, size: BIG, name: wide - BIG - SPACE, seen: 1, ...whole });
+    after.forEach((q, k) => items.set(q, fold(first + k * step, step)));
+    return { p, items, ends: [(before[1] || p).i, (after[n - 1] || p).i], corner: end,
       cutLeft: m ? Math.max(0, Math.min(R, edge(m, step) - E - S / 2)) : 0, cutRight: R };
   }
   // a tab that isn't on the bar in this layout waits, closed, where it will come in: right after the plus, or at the platform's corner
   function placeOf(l, p) {
     const i = l.items.get(p); if (i) return i;
-    if (p === plus) return { at: -S, lean: -1, x: E - SMALL, wide: 0, mark: E - SMALL, size: SMALL, name: 0, seen: 0, ...small(E - SMALL, SMALL) };
-    const { at, lean } = p.i < l.ends[0] ? l.items.get(projects[l.ends[0]]) : l.corner, x = at - SMALL / 2;
-    return { at, lean, x, wide: 0, mark: x, size: SMALL, name: 0, seen: 0, ...small(x, SMALL) };
+    if (p === plus) return { at: -S, x: E - SMALL, wide: 0, mark: E - SMALL, size: SMALL, name: 0, seen: 0, ...small(E - SMALL, SMALL) };
+    const { at } = p.i < l.ends[0] ? l.items.get(projects[l.ends[0]]) : l.corner, x = at - SMALL / 2;
+    return { at, x, wide: 0, mark: x, size: SMALL, name: 0, seen: 0, ...small(x, SMALL) };
   }
 
   // ---- drawing the deck ----
@@ -99,12 +101,11 @@ const TABS = (() => {
     const much = SHADE.on('card', colorOf(p ? p.el : platform, '--sheet')), id = 'shade-' + shades++, path = fill => `<path style="fill:${fill}" d="${d}Z"/>`;
     return `<g opacity="${seen}">${path(`var(--${p ? p.color : 'paper'})`)}${much.some(Boolean) ? SHADE.svg(id, much, place) + path(`url(#${id})`) : ''}</g>`;
   }
-  const foothold = i => i.at + i.lean * S / 2;  // where an S meets the front card
-  const curve = i => { const a = i.at - i.lean * S / 2, b = foothold(i), w = b - a; return `${a} ${E}C${a + w * .55} ${E} ${a + w * .45} ${T} ${b} ${T}`; };
+  const curve = ({ at }) => { const a = at + S / 2, b = at - S / 2; return `${a} ${E}C${a - S * .55} ${E} ${a - S * .45} ${T} ${b} ${T}`; };      // an S, down to where it meets the front card
   function strips(list, corner) {            // from left to right, each one a little under the next, so no color shows at a corner that isn't its own
     let out = '';
     const end = k => (list[k + 1]?.[1] || corner).at + S / 2 + 1;
-    const from = (p, i, low, to) => out += paint(p, `M${i.at - i.lean * S / 2} 0L${curve(i)}V${low}H${Math.max(foothold(i), to)}V0`, i);
+    const from = (p, i, low, to) => out += paint(p, `M${i.at + S / 2} 0L${curve(i)}V${low}H${to}V0`, i);
     list.forEach(([p, i], k) => k ? from(p, i, i.at + S / 2 <= E ? T + R : T + .5, end(k)) : out += paint(p, `M0 0H${end(0)}V${T + R}H0`, i));
     from(null, corner, T + R, W);
     return out;
@@ -128,17 +129,17 @@ const TABS = (() => {
     const still = calm.matches && a !== b, at = still ? Math.round(g) : g;
     const list = k => all.map(p => [p, between(placeOf(a, p), placeOf(b, p), k)]), tops = k => strips(list(k), between(a.corner, b.corner, k));
     shades = 0;
-    const left = mix(a.cutLeft, b.cutLeft, at), right = mix(a.cutRight, b.cutRight, at);
-    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + body(a, left, right, 1) + (a === b ? '' : body(b, left, right, g));
+    const cutLeft = mix(a.cutLeft, b.cutLeft, at), cutRight = mix(a.cutRight, b.cutRight, at);
+    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + body(a, cutLeft, cutRight, 1) + (a === b ? '' : body(b, cutLeft, cutRight, g));
     desk(a, b, g);
-    const places = list(at), end = between(a.corner, b.corner, at);
-    places.forEach(([p, i], k) => {
-      const el = tabOf(p), [mark, words] = el.children, s = el.style, was = p === a.p, is = p === b.p;
+    const places = [...list(at).map(([p, i]) => [tabOf(p), i, placeOf(a, p).name, placeOf(b, p).name]), [right, between(a.corner, b.corner, at), a.corner.name, b.corner.name]];
+    places.forEach(([el, i, was, is], k) => {      // was, is: how wide its name was before the change, and how wide it is after it
+      const [mark, words] = el.children, s = el.style, name = is || was;
       s.width = i.wide + 'px'; s.transform = `translateX(${i.x}px)`; s.opacity = still ? i.seen * Math.abs(2 * g - 1) : i.seen;
       mark.style.transform = `translateX(${i.mark - i.x}px) scale(${i.size / BIG})`;
-      words.style.transform = `translateX(${i.mark - i.x}px)`; words.style.maxWidth = placeOf(is ? b : a, p).name + 'px';
+      words.style.transform = `translateX(${i.mark - i.x}px)`; words.style.maxWidth = name + 'px';
       words.style.opacity = was && is ? 1 : was ? 1 - part(g, 0, .3) : is ? part(g, .6, 1) : 0;
-      const over = i.mark + BIG + SPACE + placeOf(is ? b : a, p).name - ((places[k + 1]?.[1] || end).at - 4);      // the next tab covers a name that is in its way
+      const over = i.mark + BIG + SPACE + name - (places[k + 1] ? places[k + 1][1].at - 4 : W - E);      // the next tab covers a name that is in its way
       words.style.clipPath = over > 0 ? `inset(0 ${over}px 0 0)` : '';
     });
     if (a !== b) { elOf(a).style.opacity = 1 - part(g, 0, .45); elOf(b).style.opacity = part(g, .5, 1); }      // never two texts at once

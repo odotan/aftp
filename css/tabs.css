@@ -26,6 +26,7 @@
   --mark-small: 22px; /* and on its own */
   --space: 12px;      /* between the drawing and the name */
   --bar: 64px;        /* previous and next project */
+  --corner-name: 1;   /* whether the platform's tab keeps its name while a project is open: 1 or 0 */
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { background: #070707; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -47,15 +48,11 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 /* the tabs. js/tabs.js says where each one stands: the open project shows its name, the others only their mark. */
 .tabs { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 0; }
-.tab { position: absolute; top: 0; height: var(--tab-h); color: var(--ink); font-weight: 700; font-size: 20px; line-height: 1.1; white-space: nowrap; }
-.tab.platform { right: 0; display: flex; align-items: center; padding-right: var(--side); }
-.tab .words { overflow: hidden; text-overflow: ellipsis; padding: .1em 0; }
-.tab .mark { flex: none; width: var(--mark); height: var(--mark); color: var(--bright); }
-.tab.platform .words { margin-left: var(--space); }
-.tab.project { left: 0; }
-.tab.project .mark, .tab.project .words { position: absolute; left: 0; transform-origin: 0 50%; }
-.tab.project .mark { top: calc((var(--tab-h) - var(--mark)) / 2); }
-.tab.project .words { left: calc(var(--mark) + var(--space)); top: calc(var(--tab-h) / 2 - .65em); pointer-events: none; }
+.tab { position: absolute; top: 0; left: 0; height: var(--tab-h); color: var(--ink); font-weight: 700; font-size: 20px; line-height: 1.1; white-space: nowrap; }
+.tab .mark, .tab .words { position: absolute; transform-origin: 0 50%; }
+.tab .mark { left: 0; top: calc((var(--tab-h) - var(--mark)) / 2); width: var(--mark); height: var(--mark); color: var(--bright); }
+.tab .words { left: calc(var(--mark) + var(--space)); top: calc(var(--tab-h) / 2 - .65em); padding: .1em 0; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.tab.platform .words { top: calc(var(--tab-h) / 2 - 1.2em); }      /* two lines */
 .mark svg { display: block; width: 100%; height: 100%; }
 .tab:focus-visible { outline-offset: -6px; border-radius: 16px; }
 
@@ -84,7 +81,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 @media (max-width: 700px) {
   :root { --edge: 10px; --round: 26px; --tab-h: 68px; --side: 24px; --bar: 58px; --strip: 36px; --curve: 42px; --gap: 9px;
-    --mark: 26px; --mark-small: 18px; --space: 7px; }
+    --mark: 26px; --mark-small: 18px; --space: 7px; --corner-name: 0; }
   .tab { font-size: 15px; }
   .tab.platform { font-size: 13px; }
   .near button { font-size: 16px; }

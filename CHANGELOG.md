@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.23 (2026-12-26)
+
+- On a phone, only the open tab shows its name. While a project is open, Automatic for the People's own tab folds to its icon and slides to the right, so the open tab has more room.
+- The slanted edges between the tabs all run the same way. The ones to the right of the open tab used to lean the other way.
+
 ## 0.1.22 (2026-12-26)
 
 - hiu.sh's card has a flower of seven hexagons in place of one: Maya in the middle and six people around her. Each one can be pressed, and each keeps its own count until that person says hi back.
