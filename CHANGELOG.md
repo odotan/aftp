@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.1 (2026-12-26)
+
+- Every page has its background back: near-white for Automatic for the People, near-black for the projects. They were missing, so dark writing stood on black and white writing on near-white.
+- A page unfolds from its own corner again when you open it.
+- On an iPhone, nothing sits under the bar at the bottom of the screen.
+
 ## 0.1.0 (2026-12-26)
 
 The first version.
