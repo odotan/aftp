@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.9 (2026-12-26)
+
+- The gray behind the deck is gone. What shows there now is dark and glows a little, and it changes with the card in front: always a color opposite to that card, so the two never look alike. It fades over together with the card, and follows your finger when you swipe.
+- A thin edge, lit from above, runs round every card and every tab.
+- The phone's browser bar takes the same dark color.
+
 ## 0.1.8 (2026-12-26)
 
 - The top right corner of the light card no longer has a thin violet line round it.

@@ -71,19 +71,46 @@ const TABS = (() => {
   deck.setAttribute('class', 'deck'); deck.setAttribute('aria-hidden', 'true'); box.prepend(deck);
   const mix = (a, b, g) => a + (b - a) * g, part = (g, from, to) => Math.max(0, Math.min(1, (g - from) / (to - from)));
   const between = (a, b, g) => { const o = {}; for (const k in a) o[k] = mix(a[k], b[k], g); return o; };
-  const arc = (r, x, y) => `A${r} ${r} 0 0 1 ${x} ${y}`;
+  const arc = (r, x, y) => r > .01 ? `A${r} ${r} 0 0 1 ${x} ${y}` : `L${x} ${y}`;
   const paint = (color, d, seen = 1) => `<path style="fill:var(--${color})" opacity="${seen}" d="${d}Z"/>`;
+  const foothold = i => i.at + i.lean * S / 2;  // where an S meets the front card
+  const curve = i => { const a = i.at - i.lean * S / 2, b = foothold(i), w = b - a; return `${a} ${E}C${a + w * .55} ${E} ${a + w * .45} ${T} ${b} ${T}`; };
   function strips(list, corner) {            // from left to right, each one a little under the next, so no color shows at a corner that isn't its own
     let out = '';
     const end = k => (list[k + 1]?.[1] || corner).at + S / 2 + 1;
-    const from = (color, { at, lean }, low, to) => { const a = at - lean * S / 2, b = at + lean * S / 2, w = b - a;
-      out += paint(color, `M${a} 0V${E}C${a + w * .55} ${E} ${a + w * .45} ${T} ${b} ${T}V${low}H${Math.max(b, to)}V0`); };
+    const from = (color, i, low, to) => out += paint(color, `M${i.at - i.lean * S / 2} 0L${curve(i)}V${low}H${Math.max(foothold(i), to)}V0`);
     list.forEach(([p, i], k) => k ? from(p.color, i, i.at + S / 2 <= E ? T + R : T + .5, end(k)) : out += paint(p.color, `M0 0H${end(0)}V${T + R}H0`));
     from('paper', corner, T + R, W);
     return out;
   }
   const body = (l, left, right, seen) => paint(l.front ? l.front.color : 'paper', `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, seen);
   const idOf = l => l.front ? l.front.id : 'platform';
+  // the thin edges of the cards: every S between two tabs, and the front card's own top edge on both sides of its tab
+  const line = (d, seen) => `<path class="line" opacity="${seen}" d="${d}"/>`;
+  const curves = (list, corner, seen) => line([...list.slice(1).map(([, i]) => i), corner].map(i => 'M' + curve(i)).join(''), seen);
+  function shoulders(l, list, corner, left, right, seen) {
+    const k = l.front ? list.findIndex(([p]) => p === l.front) : list.length, from = foothold(list[k]?.[1] || corner);
+    return line((from > E + left ? `M${E} ${T + left}${arc(left, E + left, T)}H${from}` : '') + (l.front ? `M${foothold(list[k + 1]?.[1] || corner)} ${T}H${W - E - right}${arc(right, W - E, T + right)}` : ''), seen);
+  }
+  const outline = () => `<rect class="line" x="${E + .75}" y="${E + .75}" width="${W - 2 * E - 1.5}" height="${H - 2 * E - 1.5}" rx="${R - .75}"/>`;
+
+  // the desk: its color fills the window and the phone's browser bar. The style sheet works the color out from the front card's own.
+  const desks = [...document.querySelectorAll('.desk')], browserBar = document.querySelector('meta[name=theme-color]'), known = {};
+  const brush = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  function deskOf(l, layer) {
+    const name = l.front ? 'project ' + l.front.color : 'platform';
+    layer.className = 'desk ' + name;
+    if (!known[name]) { brush.fillStyle = getComputedStyle(layer).color; brush.fillRect(0, 0, 1, 1); known[name] = [...brush.getImageData(0, 0, 1, 1).data].slice(0, 3); }
+    return known[name];
+  }
+  const rgb = c => `rgb(${c.map(Math.round)})`;
+  function light(a, b, g) {
+    const from = deskOf(a, desks[0]), to = deskOf(b, desks[1]), near = rgb(g < .5 ? from : to);
+    desks[0].style.opacity = a === b ? 0 : 1 - g; desks[1].style.opacity = g;
+    document.documentElement.style.backgroundColor = rgb(from.map((v, i) => mix(v, to[i], g)));
+    if (browserBar.content !== near) browserBar.content = near;
+  }
+
   const elOf = l => l.front ? l.front.el : platform;
 
   // one moment of a change from layout a to layout b. g: how far along it is, from 0 to 1.
@@ -91,7 +118,11 @@ const TABS = (() => {
     const still = calm.matches && a !== b, at = still ? Math.round(g) : g;
     const list = k => all.map(p => [p, between(placeOf(a, p), placeOf(b, p), k)]), tops = k => strips(list(k), between(a.corner, b.corner, k));
     const left = mix(a.cutLeft, b.cutLeft, at), right = mix(a.cutRight, b.cutRight, at);
-    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + body(a, left, right, 1) + (a === b ? '' : body(b, left, right, g));
+    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + body(a, left, right, 1) + (a === b ? '' : body(b, left, right, g))
+      + '<linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + E + '" y2="' + (H - E) + '"><stop/><stop offset="1"/></linearGradient>'
+      + (still ? curves(list(0), a.corner, 1 - g) + curves(list(1), b.corner, g) : curves(list(g), between(a.corner, b.corner, g), 1))
+      + (a === b ? '' : shoulders(a, list(at), between(a.corner, b.corner, at), left, right, 1 - g)) + shoulders(b, list(at), between(a.corner, b.corner, at), left, right, g) + outline();
+    light(a, b, g);
     const places = list(at), end = between(a.corner, b.corner, at);
     places.forEach(([p, i], k) => {
       const el = tabOf(p), [mark, words] = el.children, s = el.style, was = p === a.p, is = p === b.p;
