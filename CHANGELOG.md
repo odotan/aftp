@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.18 (2026-12-26)
+
+- The cards, the tabs and the background can have a soft shading, lighter at the top left and darker at the bottom right. A Shading box beside the Font box says where it shows: off, the background, the cards and tabs, or both. A slider sets how strong it is, from 1× to 5×. It starts on both at 5×, and the browser keeps the choice.
+- The picture that shows with the link has the shading too.
+- Small text stays easy to read, no two tabs look alike and no background looks like a tab at the strongest shading too. `tools/colors.mjs` checks all of that.
+
 ## 0.1.17 (2026-12-26)
 
 - A rocket takes the place of the globe on the first page: three people and an AI build it together, each with a piece. It's in the picture that shows with the link too.

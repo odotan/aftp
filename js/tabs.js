@@ -37,15 +37,16 @@ const TABS = (() => {
     SIDE = E + parseFloat(getComputedStyle(platform.querySelector('.inside')).paddingLeft);
   }
   // Each tab gets: at, the middle of the S on its left side; lean, which way that S runs (1: to the right on its way down, -1: to the left);
-  // x and wide, where to tap it; mark and size, its drawing; name, how wide its name may be (0: no name); seen, 0 or 1.
+  // x and wide, where to tap it; mark and size, its drawing; name, how wide its name may be (0: no name); seen, 0 or 1; l, t, r and b, the box of its shading.
+  const small = (x, wide) => ({ l: x - S / 2, t: E, r: x + wide + S / 2, b: T });      // a tab on its own, with half of the S on each side
   function layout(p) {                       // p: the project in front, or null for the platform
-    const corner = W - right.offsetWidth - G, off = -S, items = new Map();
-    const strip = (q, x, at, lean, wide) => items.set(q, { at, lean, x, wide, mark: x + (wide - SMALL) / 2, size: SMALL, name: 0, seen: 1 });
+    const corner = W - right.offsetWidth - G, off = -S, items = new Map(), whole = { l: E, t: E, r: W - E, b: H - E };
+    const strip = (q, x, at, lean, wide) => items.set(q, { at, lean, x, wide, mark: x + (wide - SMALL) / 2, size: SMALL, name: 0, seen: 1, ...small(x, wide) });
     const edge = (k, step) => E + (k ? k - 1 + PLUS : 0) * step, fromLeft = (list, step) => list.forEach((q, k) => strip(q, edge(k, step), k ? edge(k, step) : off, -1, k ? step : PLUS * step));
     if (!p) {
       const n = Math.min(MOST + 1, projects.length, Math.floor((corner - E) / NARROWEST - PLUS + 1)), step = Math.min(STRIP, (corner - E) / (n - 1 + PLUS));
       fromLeft(projects.slice(0, n), step);
-      return { p, items, ends: [Math.min(1, n - 1), n - 1], corner: { at: edge(n, step), lean: -1 }, cutLeft: R, cutRight: 0 };
+      return { p, items, ends: [Math.min(1, n - 1), n - 1], corner: { at: edge(n, step), lean: -1, ...whole }, cutLeft: R, cutRight: 0 };
     }
     const words = tabOf(p).lastChild; words.style.maxWidth = 'none';
     const full = BIG + SPACE + Math.ceil(words.getBoundingClientRect().width), others = Math.min(MOST, projects.length - 1), pin = p === plus ? 0 : 1;
@@ -64,17 +65,17 @@ const TABS = (() => {
     }
     const m = before.length, n = after.length, x = m ? edge(m, step) + G : SIDE, wide = Math.min(most, corner - G - n * step - x), first = corner - n * step;
     fromLeft(before, step);
-    items.set(p, { at: m ? edge(m, step) : off, lean: -1, x, wide, mark: x, size: BIG, name: wide - BIG - SPACE, seen: 1 });
+    items.set(p, { at: m ? edge(m, step) : off, lean: -1, x, wide, mark: x, size: BIG, name: wide - BIG - SPACE, seen: 1, ...whole });
     after.forEach((q, k) => strip(q, first + k * step, first + k * step, 1, step));
-    return { p, items, ends: [(before[1] || p).i, (after[n - 1] || p).i], corner: { at: corner, lean: 1 },
+    return { p, items, ends: [(before[1] || p).i, (after[n - 1] || p).i], corner: { at: corner, lean: 1, ...small(corner, W - E - corner) },
       cutLeft: m ? Math.max(0, Math.min(R, edge(m, step) - E - S / 2)) : 0, cutRight: R };
   }
   // a tab that isn't on the bar in this layout waits, closed, where it will come in: right after the plus, or at the platform's corner
   function placeOf(l, p) {
     const i = l.items.get(p); if (i) return i;
-    if (p === plus) return { at: -S, lean: -1, x: E - SMALL, wide: 0, mark: E - SMALL, size: SMALL, name: 0, seen: 0 };
+    if (p === plus) return { at: -S, lean: -1, x: E - SMALL, wide: 0, mark: E - SMALL, size: SMALL, name: 0, seen: 0, ...small(E - SMALL, SMALL) };
     const { at, lean } = p.i < l.ends[0] ? l.items.get(projects[l.ends[0]]) : l.corner, x = at - SMALL / 2;
-    return { at, lean, x, wide: 0, mark: x, size: SMALL, name: 0, seen: 0 };
+    return { at, lean, x, wide: 0, mark: x, size: SMALL, name: 0, seen: 0, ...small(x, SMALL) };
   }
 
   // ---- drawing the deck ----
@@ -84,32 +85,40 @@ const TABS = (() => {
   const mix = (a, b, g) => a + (b - a) * g, part = (g, from, to) => Math.max(0, Math.min(1, (g - from) / (to - from)));
   const between = (a, b, g) => { const o = {}; for (const k in a) o[k] = mix(a[k], b[k], g); return o; };
   const arc = (r, x, y) => r > .01 ? `A${r} ${r} 0 0 1 ${x} ${y}` : `L${x} ${y}`;
-  const paint = (color, d, seen = 1) => `<path style="fill:var(--${color})" opacity="${seen}" d="${d}Z"/>`;
+  // a card's or a tab's color, as red, green and blue. known: the ones that were read before
+  const brush = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), known = new Map();
+  function colorOf(el, name) {
+    const key = el.id + name;
+    if (!known.has(key)) { brush.fillStyle = getComputedStyle(el).getPropertyValue(name).trim(); brush.fillRect(0, 0, 1, 1); known.set(key, [...brush.getImageData(0, 0, 1, 1).data].slice(0, 3)); }
+    return known.get(key);
+  }
+  // One shape in the color of a card (p, or null for the platform), and its shading from corner to corner of the box l, t, r, b.
+  // A card and its own tab share one box, so the shading runs through both of them. Every other tab has its own.
+  let shades = 0;
+  function paint(p, d, place, seen = 1) {
+    const much = SHADE.on('card', colorOf(p ? p.el : platform, '--sheet')), id = 'shade-' + shades++, path = fill => `<path style="fill:${fill}" d="${d}Z"/>`;
+    return `<g opacity="${seen}">${path(`var(--${p ? p.color : 'paper'})`)}${much.some(Boolean) ? SHADE.svg(id, much, place) + path(`url(#${id})`) : ''}</g>`;
+  }
   const foothold = i => i.at + i.lean * S / 2;  // where an S meets the front card
   const curve = i => { const a = i.at - i.lean * S / 2, b = foothold(i), w = b - a; return `${a} ${E}C${a + w * .55} ${E} ${a + w * .45} ${T} ${b} ${T}`; };
   function strips(list, corner) {            // from left to right, each one a little under the next, so no color shows at a corner that isn't its own
     let out = '';
     const end = k => (list[k + 1]?.[1] || corner).at + S / 2 + 1;
-    const from = (color, i, low, to) => out += paint(color, `M${i.at - i.lean * S / 2} 0L${curve(i)}V${low}H${Math.max(foothold(i), to)}V0`);
-    list.forEach(([p, i], k) => k ? from(p.color, i, i.at + S / 2 <= E ? T + R : T + .5, end(k)) : out += paint(p.color, `M0 0H${end(0)}V${T + R}H0`));
-    from('paper', corner, T + R, W);
+    const from = (p, i, low, to) => out += paint(p, `M${i.at - i.lean * S / 2} 0L${curve(i)}V${low}H${Math.max(foothold(i), to)}V0`, i);
+    list.forEach(([p, i], k) => k ? from(p, i, i.at + S / 2 <= E ? T + R : T + .5, end(k)) : out += paint(p, `M0 0H${end(0)}V${T + R}H0`, i));
+    from(null, corner, T + R, W);
     return out;
   }
-  const body = (l, left, right, seen) => paint(l.p ? l.p.color : 'paper', `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, seen);
+  const body = (l, left, right, seen) => paint(l.p, `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, l.p ? l.items.get(l.p) : l.corner, seen);
   const idOf = l => l.p ? l.p.id : 'platform';
   const elOf = l => l.p ? l.p.el : platform;
 
   // the desk: every card names the color that goes with its own. It fills the window and the phone's browser bar.
-  const browserBar = document.querySelector('meta[name=theme-color]'), known = new Map();
-  const brush = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  function around(l) {
-    const el = elOf(l);
-    if (!known.has(el)) { brush.fillStyle = getComputedStyle(el).getPropertyValue('--desk').trim(); brush.fillRect(0, 0, 1, 1); known.set(el, [...brush.getImageData(0, 0, 1, 1).data].slice(0, 3)); }
-    return known.get(el);
-  }
+  const browserBar = document.querySelector('meta[name=theme-color]');
   const rgb = c => `rgb(${c.map(Math.round)})`;
   function desk(a, b, g) {
-    const from = around(a), to = around(b), near = rgb(g < .5 ? from : to);
+    const from = colorOf(elOf(a), '--desk'), to = colorOf(elOf(b), '--desk'), near = rgb(g < .5 ? from : to), before = SHADE.on('desk', from), after = SHADE.on('desk', to);
+    document.body.style.backgroundImage = SHADE.css(before.map((v, i) => mix(v, after[i], g)));
     document.documentElement.style.backgroundColor = rgb(from.map((v, i) => mix(v, to[i], g)));
     if (browserBar.content !== near) browserBar.content = near;
   }
@@ -118,6 +127,7 @@ const TABS = (() => {
   function show({ a, b, all }, g) {
     const still = calm.matches && a !== b, at = still ? Math.round(g) : g;
     const list = k => all.map(p => [p, between(placeOf(a, p), placeOf(b, p), k)]), tops = k => strips(list(k), between(a.corner, b.corner, k));
+    shades = 0;
     const left = mix(a.cutLeft, b.cutLeft, at), right = mix(a.cutRight, b.cutRight, at);
     deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + body(a, left, right, 1) + (a === b ? '' : body(b, left, right, g));
     desk(a, b, g);
@@ -248,6 +258,6 @@ const TABS = (() => {
   front = byId.get(fromAddress()) || null;
   platform.inert = true; projects.forEach(p => { p.el.inert = true; });
   history.replaceState(null, '', '#' + (front ? front.id : 'platform'));
-  fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
+  fit(); addEventListener('resize', fit); addEventListener('shade', fit); document.fonts?.ready.then(fit);
   return { projects: [...real, plus], open, step, get now() { return front ? front.id : 'platform'; } };
 })();

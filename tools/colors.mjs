@@ -7,7 +7,7 @@ const LEAST = 16;
 const css = readFileSync(new URL('../css/tabs.css', import.meta.url), 'utf8');
 const named = Object.fromEntries([...css.matchAll(/--([\w-]+): (#[0-9a-f]{6});/gi)].map(m => [m[1], m[2]]));
 const hex = v => v.startsWith('#') ? v : named[v.match(/var\(--([\w-]+)\)/)[1]];
-const cards = [...css.matchAll(/^\.(?:project\.)?(\w+) \{ --sheet: ([^;]+); --desk: ([^;]+);/gm)].map(m => ({ name: m[1], tab: hex(m[2]), background: hex(m[3]) }));
+const cards = [...css.matchAll(/^\.(?:project\.)?(\w+) \{ --sheet: ([^;]+); --desk: ([^;]+);.*?--soft: ([^;]+);/gm)].map(m => ({ name: m[1], tab: hex(m[2]), background: hex(m[3]), small: hex(m[4]) }));
 const lab = h => {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
   const f = t => t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116;
@@ -27,5 +27,24 @@ let bad = 0;
 const check = (what, a, b) => { const d = apart(a, b), ok = d >= LEAST; if (!ok) bad++; console.log(`${ok ? 'ok ' : 'BAD'} ${d.toFixed(0).padStart(3)}  ${what}`); };
 cards.forEach((a, i) => cards.slice(i + 1).forEach(b => check(`${a.name} tab, ${b.name} tab`, a.tab, b.tab)));
 cards.forEach(a => cards.forEach(b => check(`${a.name} background, ${b.name} tab`, a.background, b.tab)));
+
+// The same with the shading at its strongest (5x): each tab against the others at the same spot, and each background, from its light corner
+// to its dark one, against the middle of each tab. The white tab always stands at the right, so it never meets a background's lightest corner.
+// Small text has to stay easy to read too: 4.5 is the least contrast that the web's own rules ask for.
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), hexOf = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const strongest = (place, h, at) => {
+  const [r, g, b] = rgb(h), kind = .3 * r + .59 * g + .11 * b > 128 ? 'light' : 'dark';
+  const [, , lit, dim] = css.match(new RegExp(`--shade-${kind}-${place}: ([^;]+);`))[1].match(/[\d.]+/g).map(Number);
+  return hexOf([r, g, b].map(v => at < .55 ? v + (255 - v) * lit * (1 - at / .55) : v * (1 - dim * (at - .55) / .45)));
+};
+const spots = { light: 0, middle: .55, dark: 1 }, bright = h => { const [r, g, b] = rgb(h).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+for (const [spot, at] of Object.entries(spots)) {
+  cards.forEach((a, i) => cards.slice(i + 1).forEach(b => check(`shaded, ${spot}: ${a.name} tab, ${b.name} tab`, strongest('card', a.tab, at), strongest('card', b.tab, at))));
+  cards.forEach(a => cards.forEach(b => check(`shaded, ${spot}: ${a.name} background, ${b.name} tab`, strongest('desk', a.background, b.name === 'platform' && !at ? .3 : at), strongest('card', b.tab, .55))));
+  cards.forEach(a => {
+    const x = bright(a.small), y = bright(strongest('card', a.tab, at)), d = (Math.max(x, y) + .05) / (Math.min(x, y) + .05), ok = d >= 4.5;
+    if (!ok) bad++; console.log(`${ok ? 'ok ' : 'BAD'} ${d.toFixed(1)}  shaded, ${spot}: small text on ${a.name}`);
+  });
+}
 console.log(cards.length < 2 ? 'BAD no cards found' : bad ? `${bad} too close` : `all good: ${cards.length} cards`);
 process.exit(bad || cards.length < 2 ? 1 : 0);

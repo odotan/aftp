@@ -33,8 +33,16 @@ dd, .note, .find li span { color: var(--soft); }
 .three div { padding: 14px 0 6px; border-top: 2px solid var(--rule); }
 .three dd { margin-top: 4px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 40px; padding: 40px 0 30px; }
-.foot label { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 17px; }
-.foot select { height: 44px; padding: 0 38px 0 16px; border: 2px solid var(--rule); border-radius: 14px; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23110D1C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5L12 15.5L18 9.5'/%3E%3C/svg%3E") right 12px center / 18px no-repeat; color: var(--ink); font: inherit; -webkit-appearance: none; appearance: none; cursor: pointer; }
+/* the boxes that change how the cards look */
+.looks { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.looks label { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 17px; }
+.looks output { width: 2.2em; font-variant-numeric: tabular-nums; }
+.looks input { --far: 0; width: 150px; height: 44px; margin: 0; background: linear-gradient(var(--ink) 0 0) 0 50% / calc(13px + (100% - 26px) * var(--far)) 4px no-repeat, linear-gradient(var(--rule) 0 0) 0 50% / 100% 4px no-repeat; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.looks input::-webkit-slider-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--night); -webkit-appearance: none; }
+.looks input::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--night); }
+.looks input::-moz-range-track { background: none; }
+.looks label:has(:disabled) { opacity: .4; }
+.looks select { height: 44px; padding: 0 38px 0 16px; border: 2px solid var(--rule); border-radius: 14px; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23110D1C' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5L12 15.5L18 9.5'/%3E%3C/svg%3E") right 12px center / 18px no-repeat; color: var(--ink); font: inherit; -webkit-appearance: none; appearance: none; cursor: pointer; }
 
 .picture { width: 100%; max-width: min(500px, calc(100vh - 260px)); margin: 0 auto; text-align: center; }
 .picture svg { display: block; width: 100%; height: auto; }

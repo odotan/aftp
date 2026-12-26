@@ -4,25 +4,26 @@
   document.querySelectorAll('[data-mark]').forEach(el => { if (!el.matches('.sheet')) el.innerHTML = DRAW.mark[el.dataset.mark]; });
 
   document.querySelectorAll('.sign').forEach(el => { el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[el.dataset.icon]}</svg>`; });
-  FONT.box($('font'));
+  FONT.box($('font')); SHADE.box($('shade'), $('strength'), $('times'));
 
   // ---- find a project: names that start with it, then words that do, then anything that has it ----
   const MOST = 4, plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const all = TABS.projects.map(p => ({ p, name: plain(p.name), more: plain(p.name + ' ' + p.line) }));
   const rank = (a, q) => a.name.startsWith(q) ? 0 : (' ' + a.name).includes(' ' + q) ? 1 : a.name.includes(q) ? 2 : a.more.includes(q) ? 3 : 9;
   function search() {
+    const shine = SHADE.css(SHADE.on('card', [0, 0, 0]));      // the marks are small tabs, so they get the same shading
     const q = plain($('ask').value);
     const hits = q ? all.map(a => [rank(a, q), a.p]).filter(h => h[0] < 9).sort((a, b) => a[0] - b[0]).map(h => h[1]) : all.map(a => a.p);
     $('found').replaceChildren(...hits.slice(0, MOST).map(p => {
       const li = document.createElement('li');
       li.innerHTML = `<a><span class="mark project ${p.color}">${DRAW.mark[p.mark] || ''}</span><span class="words"><b></b><span></span></span></a>`;
-      li.firstChild.href = '#' + p.id; li.querySelector('b').textContent = p.name; li.querySelector('.words span').textContent = p.line;
+      li.firstChild.href = '#' + p.id; li.querySelector('.mark').style.backgroundImage = shine; li.querySelector('b').textContent = p.name; li.querySelector('.words span').textContent = p.line;
       return li; }));
     const n = hits.length.toLocaleString('en-US');
     $('count').textContent = !hits.length ? 'No project by that name yet.' : hits.length > MOST ? `Showing ${MOST} of ${n}. Type to narrow it down.` : '';
     return hits;
   }
-  $('ask').addEventListener('input', search);
+  $('ask').addEventListener('input', search); addEventListener('shade', search);
   $('find').addEventListener('submit', e => { e.preventDefault(); const h = search(); if ($('ask').value.trim() && h[0]) { $('ask').blur(); TABS.open(h[0].id); } });
   search();
 

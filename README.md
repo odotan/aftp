@@ -12,6 +12,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build, and nothing
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
 - `js/tabs.js`: opening, swiping and the arrow keys. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
 - `css/fonts.css` and `js/font.js`: the fonts, and the box that changes them.
+- `js/shade.js`: the shading of the cards, the tabs and the background, and the box that changes it.
 - `fonts/`: Nunito, Familjen Grotesk, Inter, Outfit, Space Grotesk and Fraunces, from [google/fonts](https://github.com/google/fonts) at commit `d50d12f162efc7bde4ce60f64b03949c56c9f317`, cut down to Latin letters and packed as woff2. Each one's license, the SIL Open Font License, is beside it.
 - `link-preview.png`: the picture that shows when someone sends the link. When it changes, change the version after it in `index.html` too, so that apps fetch the new one.
 - `CNAME`: the domain that GitHub Pages serves the site on.
@@ -34,6 +35,10 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 The first page is white on black. The rule for every card: no two tabs look alike, and no background looks like any tab, because every tab can show in front of every background.
 
 To add a pair, put the card's color and its background in `css/tabs.css`, beside the others, and run `node tools/colors.mjs`. It measures every tab and every background against all the tabs, and says which ones are too close.
+
+### Shading
+
+Every card, tab and background is lighter at its top left and darker at its bottom right. The `--shade-` lines in `css/tabs.css` say how much, at 1× and at 5×, and `js/shade.js` works out what's between. Light and dark colors have their own numbers, so a new pair of colors gets its shading by itself. `node tools/colors.mjs` checks it at 5×.
 
 ## Versions
 
