@@ -83,4 +83,21 @@
       says.textContent = `${name} said hi back. You have ${score} points, and now the count runs for ${name}.`;
     }, 400);
   });
+
+  // ---- the real game, from hiu.sh itself, in a frame that loads when its card is opened for the first time ----
+  // hiu.sh says which of its two screens is showing. "door": only its button, which asks at hiu.sh who you are. "play": your own game,
+  // and then it takes the place of the example. It never says who you are, and this page can't look inside the frame.
+  const real = $('hi-real'), from = real.dataset.from;
+  async function load(e) {
+    if (e.detail !== 'hiu-sh') return;
+    removeEventListener('front', load);
+    try { if (!(await fetch(from + '/js/doors.js', { method: 'HEAD' })).ok) return; } catch { return; }      // no game to show there: the example stays
+    const frame = Object.assign(document.createElement('iframe'), { src: from + '/?in', title: 'The hiu.sh game', allow: 'camera; clipboard-write' });
+    addEventListener('message', m => {
+      if (m.origin !== from || m.source !== frame.contentWindow || !/^(door|play)$/.test(m.data?.hiush)) return;
+      real.className = m.data.hiush; real.parentElement.classList.toggle('playing', m.data.hiush === 'play');
+    });
+    real.append(frame);
+  }
+  addEventListener('front', load); load({ detail: TABS.now });
 }

@@ -174,7 +174,7 @@ const TABS = (() => {
   function rest() {
     const l = layout(front), top = elOf(l);
     for (const el of box.querySelectorAll('.sheet.on')) { el.style.opacity = ''; if (el !== top) { el.classList.remove('on'); el.inert = true; } }
-    top.classList.add('on'); top.inert = false;
+    top.classList.add('on'); top.inert = false; dispatchEvent(new CustomEvent('front', { detail: top.id }));
     for (const [p, a] of tabs) if (!l.items.has(p)) { if (a === document.activeElement) (front ? tabOf(front) : right).focus({ preventScroll: true }); a.remove(); tabs.delete(p); }
     show({ a: l, b: l, all: [...l.items.keys()] }, 1);
     for (const a of [right, ...tabs.values()]) a.setAttribute('aria-current', a === (front ? tabOf(front) : right) ? 'page' : 'false');

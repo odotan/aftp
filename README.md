@@ -6,7 +6,7 @@ It's a first draft. Nothing on it takes money, makes coins, signs anyone up or s
 
 ## How it's put together
 
-Plain HTML, CSS and JavaScript. There's nothing to install or build, and nothing is loaded from other sites: open `index.html`, or let GitHub Pages serve this folder as it is.
+Plain HTML, CSS and JavaScript. There's nothing to install or build. The only thing loaded from another site is the hiu.sh game, from hiu.sh itself, when its card is opened: open `index.html`, or let GitHub Pages serve this folder as it is.
 
 - `index.html`: every page. They're cards in one deck, all the same size.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.

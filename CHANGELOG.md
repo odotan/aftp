@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.24 (2026-12-26)
+
+- hiu.sh's card can show the real game, from hiu.sh itself, so there is one game and not a copy. It appears by itself as soon as hiu.sh has its side of it online; until then the example stays as it was.
+- Under the example people there's a button, Play for real, right here. It opens hiu.sh, which asks if you want to play here too. After a yes, your own people, games and points are in the card, and a hi sent from either place shows in both.
+- This page never sees who you are in the game. Your key goes from hiu.sh to hiu.sh's own frame, and the page around it can't look inside.
+
 ## 0.1.23 (2026-12-26)
 
 - On a phone, only the open tab shows its name. While a project is open, Automatic for the People's own tab folds to its icon and slides to the right, so the open tab has more room.
