@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.2 (2026-12-26)
+
+- A new version shows up right away. Before, a browser that had been here could go on using the old style sheets for a while.
+
 ## 0.1.1 (2026-12-26)
 
 - Every page has its background back: near-white for Automatic for the People, near-black for the projects. They were missing, so dark writing stood on black and white writing on near-white.

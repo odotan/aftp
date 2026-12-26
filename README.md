@@ -20,4 +20,4 @@ Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="
 
 ## Versions
 
-Every change gets a new version, shown at the foot of the first page, and an entry in `CHANGELOG.md`.
+Every change gets a new version, shown at the foot of the first page, and an entry in `CHANGELOG.md`. The same number goes after `?v=` on the style sheets and scripts in `index.html`, so that browsers fetch the new ones.
