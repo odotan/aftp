@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.26 (2026-12-26)
+
+- The ANY network card links to its own site, any.network, and the ANY OS card to os.any.network, where both of its desktops can be tried whole.
+
 ## 0.1.25 (2026-12-26)
 
 - ANY OS has a card and a tab, after hiu.sh. It opens Mac, Windows or Linux in a window on the computer you have, and has a desktop of its own in two styles: one works like a Mac, the other like Windows.
