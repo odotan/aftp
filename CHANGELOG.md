@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.8 (2026-12-26)
+
+- The top right corner of the light card no longer has a thin violet line round it.
+
 ## 0.1.7 (2026-12-26)
 
 - The browser's back and forward buttons now go from card to card. Back used to leave the site.

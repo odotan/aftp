@@ -73,12 +73,13 @@ const TABS = (() => {
   const between = (a, b, g) => { const o = {}; for (const k in a) o[k] = mix(a[k], b[k], g); return o; };
   const arc = (r, x, y) => `A${r} ${r} 0 0 1 ${x} ${y}`;
   const paint = (color, d, seen = 1) => `<path style="fill:var(--${color})" opacity="${seen}" d="${d}Z"/>`;
-  function strips(list, corner) {            // from left to right, each one painted over the one before it
+  function strips(list, corner) {            // from left to right, each one a little under the next, so no color shows at a corner that isn't its own
     let out = '';
-    const from = (color, { at, lean }, low) => { const a = at - lean * S / 2, b = at + lean * S / 2, w = b - a;
-      out += paint(color, `M${a} 0V${E}C${a + w * .55} ${E} ${a + w * .45} ${T} ${b} ${T}V${low}H${W}V0`); };
-    list.forEach(([p, i], k) => k ? from(p.color, i, i.at + S / 2 <= E ? T + R : T + .5) : out += paint(p.color, `M0 0H${W}V${T + R}H0`));
-    from('paper', corner, T + R);
+    const end = k => (list[k + 1]?.[1] || corner).at + S / 2 + 1;
+    const from = (color, { at, lean }, low, to) => { const a = at - lean * S / 2, b = at + lean * S / 2, w = b - a;
+      out += paint(color, `M${a} 0V${E}C${a + w * .55} ${E} ${a + w * .45} ${T} ${b} ${T}V${low}H${Math.max(b, to)}V0`); };
+    list.forEach(([p, i], k) => k ? from(p.color, i, i.at + S / 2 <= E ? T + R : T + .5, end(k)) : out += paint(p.color, `M0 0H${end(0)}V${T + R}H0`));
+    from('paper', corner, T + R, W);
     return out;
   }
   const body = (l, left, right, seen) => paint(l.front ? l.front.color : 'paper', `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, seen);
