@@ -29,9 +29,11 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Your idea (`violet`) | Blue Violet `#6450A1` | Cameo Pink `#E0B3B6` | 116 |
 | Puck wallet (`blue`) | Blue `#006EB8` | Pale King's Blue `#A7D4E4` | 49 |
 | ANY network (`forest`) | Dusky Green `#004F46` | Ivory Buff `#EBD3A2` | 94 |
-| hiu.sh (`orange`) | Yellow Orange `#F99D1B` | Dusky Madder Violet `#4E1D4C` | 53 |
+| hiu.sh (`raspberry`) | Pomegranate Purple `#B71F57` | Cobalt Green `#96D1AA` | 271 |
 
-The first page is white on black. To add a pair, put the card's color and its background in `css/tabs.css`, beside the others. A background shouldn't look like any card's color, because every card can show as a tab in front of it, and no card should be close to black, the first page's background.
+The first page is white on black. The rule for every card: no two tabs look alike, and no background looks like any tab, because every tab can show in front of every background.
+
+To add a pair, put the card's color and its background in `css/tabs.css`, beside the others, and run `node tools/colors.mjs`. It measures every tab and every background against all the tabs, and says which ones are too close.
 
 ## Versions
 

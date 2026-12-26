@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.17 (2026-12-26)
+
+- A rocket takes the place of the globe on the first page: three people and an AI build it together, each with a piece. It's in the picture that shows with the link too.
+- hiu.sh has a new pair of colors with no yellow in it: a raspberry red card on mint green, from the same color dictionary. Its tab and its marks match.
+- A small check, `tools/colors.mjs`, makes sure that no two tabs look alike and that no background looks like any tab.
+
 ## 0.1.16 (2026-12-26)
 
 - On a phone the form on Your idea stands in the middle, close to its headline.

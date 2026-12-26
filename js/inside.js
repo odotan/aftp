@@ -1,4 +1,4 @@
-// Finding a project, the round thing full of cells, the puck that looks at you, and the ways to reach someone.
+// Finding a project, the rocket, the puck that looks at you, and the ways to reach someone.
 {
   const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-mark]').forEach(el => { if (!el.matches('.sheet')) el.innerHTML = DRAW.mark[el.dataset.mark]; });
@@ -26,7 +26,7 @@
   $('find').addEventListener('submit', e => { e.preventDefault(); const h = search(); if ($('ask').value.trim() && h[0]) { $('ask').blur(); TABS.open(h[0].id); } });
   search();
 
-  $('globe').innerHTML = DRAW.globe(TABS.projects.slice(0, 5));
+  $('rocket').innerHTML = DRAW.rocket();
 
   // ---- the puck looks around, and at your finger or mouse ----
   const pic = $('puck-picture');

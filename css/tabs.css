@@ -8,7 +8,7 @@
   --sky: #26B9FC;   --green: #1CC580; --amber: #F8BF4C; --coral: #FF6162;
   --aqua: #00F6FF;  --pink: #FF64FE;
   /* the projects' cards */
-  --violet: #6450A1; --blue: #006EB8; --forest: #004F46; --orange: #F99D1B;
+  --violet: #6450A1; --blue: #006EB8; --forest: #004F46; --raspberry: #B71F57;
   --edge: 14px;       /* how much of the desk shows around the deck */
   --round: 30px;      /* the corners of every card */
   --tab-h: 90px;
@@ -37,7 +37,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .project.violet { --sheet: var(--violet); --desk: #E0B3B6; --soft: #F1EDFF; --rule: #8E7DC4; --bright: #FFE9B8; }
 .project.blue { --sheet: var(--blue); --desk: #A7D4E4; --soft: #EDF6FC; --rule: #4C9BD3; --bright: #C9F6FF; }
 .project.forest { --sheet: var(--forest); --desk: #EBD3A2; --soft: #D3E5E0; --rule: #3A7A72; --bright: #6BE3AA; }
-.project.orange { --sheet: var(--orange); --desk: #4E1D4C; --ink: var(--night); --soft: #2E1A2E; --rule: rgb(78 29 76 / .35); --bright: #4E1D4C; }
+.project.raspberry { --sheet: var(--raspberry); --desk: #96D1AA; --soft: #FCE8EF; --rule: #DB7499; --bright: #C4F0D3; }
 
 /* the tabs. js/tabs.js says where each one stands: the open project shows its name, the others only their mark. */
 .tabs { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 0; }

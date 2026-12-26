@@ -178,7 +178,7 @@ const TABS = (() => {
     to.style.opacity = 0; to.inert = true; to.classList.add('on'); to.querySelector('.inside').scrollTop = 0;
     return { a, b, g: 0, all: [...new Set([...a.items.keys(), ...b.items.keys()])].sort((x, y) => x.i - y.i) };
   }
-  // every change goes through here: tabs, edges, arrows, keys, swipes, the list, the globe and the browser's back button
+  // every change goes through here: tabs, edges, arrows, keys, swipes, the list and the browser's back button
   let going = null;                          // the page that a running change ends on
   function finish(c, go, ms, curveOf) {
     const from = c.g, to = go ? 1 : 0;

@@ -1,7 +1,7 @@
-// Every drawing on the page: the marks on the tabs, the globe of cells, the puck, the hexagons.
+// Every drawing on the page: the marks on the tabs, the rocket, the puck, the hexagons.
 const DRAW = (() => {
   const svg = (box, inner) => `<svg viewBox="${box}" aria-hidden="true">${inner}</svg>`;
-  const ink = { night: '#110D1C', white: '#FFFFFF', sky: '#26B9FC', aqua: '#00F6FF', green: '#1CC580', amber: '#F8BF4C', coral: '#FF6162', pink: '#FF64FE', violet: '#6E4CD4' };
+  const ink = { night: '#110D1C', white: '#FFFFFF', sky: '#26B9FC', aqua: '#00F6FF', green: '#1CC580', amber: '#F8BF4C', coral: '#FF6162', pink: '#FF64FE', violet: '#6E4CD4', deep: '#184667' };
 
   // the puck's two eyes. "pupil" moves when the pointer does.
   const eyes = (x, y, r, light, dark) => [-1, 1].map(s => `<g transform="translate(${x + s * 1.18 * r} ${y}) scale(${r})"><g class="eye"><circle r="1" fill="${light}"/><g class="pupil"><circle cx=".12" cy="-.06" r=".52" fill="${dark}"/><circle cx=".31" cy="-.27" r=".14" fill="${light}"/></g></g></g>`).join('');
@@ -43,21 +43,31 @@ const DRAW = (() => {
     meet: '<path d="M12 21.500s7-6.2 7-11.500a7 7 0 0 0-14 0c0 5.3 7 11.5 7 11.500Z"/><circle cx="12" cy="10" r="2.5"/>',
   };
 
-  // a round thing made of cells. The first few cells belong to projects, the others are still empty.
-  function globe(projects) {
-    const R = 500, k = .2, spots = [[-3, 1], [-2, -1], [-4, 3], [-1, -3], [-3, 4]], out = [];
-    const put = (x, y) => { const d = Math.hypot(x, y), t = Math.min(Math.PI / 2, d * k), f = d ? R * Math.sin(t) / d : 0; return [x * f, y * f]; };
-    const cell = (x, y, size) => [...Array(6)].map((_, i) => { const a = Math.PI / 3 * i + Math.PI / 6; return put(x + size * Math.cos(a), y + size * Math.sin(a)); });
-    const path = c => 'M' + c.map(q => q.map(n => (n + R + 6).toFixed(1)).join(' ')).join('L') + 'Z';
-    for (let r = -6; r <= 6; r++) for (let q = -8; q <= 8; q++) {
-      const x = Math.sqrt(3) * (q + r / 2) * .62, y = 1.5 * r * .62, d = Math.hypot(x, y) * k;
-      if (d > 1.5) continue;
-      const n = spots.findIndex(s => s[0] === q && s[1] === r), p = projects[n], shape = path(cell(x, y, .55));
-      if (!p) { out.push(`<path d="${shape}" fill="none" stroke="url(#cells)" stroke-width="4.5" stroke-linejoin="round"/>`); continue; }
-      const [cx, cy] = put(x, y), s = 60;
-      out.push(`<a href="#${p.id}" tabindex="-1"><path d="${shape}" style="fill:var(--${p.color});stroke:var(--${p.color})" stroke-width="10" stroke-linejoin="round"/><g class="project ${p.color}" style="color:var(--bright)" transform="translate(${(cx + R + 6 - s / 2).toFixed(1)} ${(cy + R + 6 - s / 2).toFixed(1)})">${mark[p.mark].replace('<svg', `<svg width="${s}" height="${s}"`)}</g></a>`);
-    }
-    return svg(`0 0 ${2 * R + 12} ${2 * R + 12}`, blend('cells', 2 * R) + out.join(''));
-  }
-  return { mark, puck, hex, icon, globe };
+  // ---- people and an AI who make something together, each one adding a piece ----
+  const limb = (d, k, w = 19) => `<path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const hairs = {
+    bun: '<path d="M-29 4A29 29 0 0 1 29 4C16 -12 -8 -14 -29 4Z"/><circle cx="0" cy="-33" r="12"/>',
+    curls: '<circle cx="-21" cy="-13" r="13"/><circle cx="-7" cy="-24" r="14"/><circle cx="10" cy="-24" r="14"/><circle cx="23" cy="-12" r="12"/>',
+    cap: '<path d="M-29 -3A29 29 0 0 1 29 -3Z"/><rect x="6" y="-11" width="40" height="9" rx="4.5"/>',
+    long: '<path d="M-29 34V-2A29 29 0 0 1 29 -2C10 -4 -4 -12 -10 -18C-10 -4 -16 6 -20 34Z"/>',
+  };
+  // x, y: where the feet stand. look: 1 to the right, -1 to the left. arms and legs: paths from the shoulders and hips, in the same measure as the picture.
+  const person = ({ x, y, look, skin, hair, top, bottom, style, legs, back, front }) => {
+    const face = `<g transform="translate(${x} ${y - 172}) scale(${look} 1)"><circle r="28" fill="${skin}"/><g fill="${hair}">${hairs[style]}</g><circle cx="7" cy="1" r="3.6" fill="${ink.night}"/><circle cx="20" cy="1" r="3.6" fill="${ink.night}"/><path d="M6 11Q14 19 21 10" fill="none" stroke="${ink.night}" stroke-width="3.4" stroke-linecap="round"/></g>`;
+    return (back ? limb(back, skin, 17) : '') + limb(legs || `M${x - 12} ${y - 70}V${y - 8}M${x + 12} ${y - 70}V${y - 8}`, bottom, 22) + `<rect x="${x - 31}" y="${y - 141}" width="62" height="82" rx="25" fill="${top}"/>` + face + (front ? limb(front, skin, 17) : '');
+  };
+  const robot = (x, y) => `<rect x="${x - 34}" y="${y + 36}" width="68" height="58" rx="20" fill="${ink.night}"/><circle cx="${x}" cy="${y + 64}" r="9" fill="${ink.green}"/><path d="M${x} ${y - 30}V${y - 46}" stroke="${ink.night}" stroke-width="6"/><circle cx="${x}" cy="${y - 50}" r="8" fill="${ink.pink}"/><rect x="${x - 42}" y="${y - 30}" width="84" height="60" rx="22" fill="${ink.night}"/><rect class="blink" x="${x - 24}" y="${y - 12}" width="12" height="20" rx="6" fill="${ink.green}"/><rect class="blink" x="${x + 6}" y="${y - 12}" width="12" height="20" rx="6" fill="${ink.green}"/>`;
+  const skins = ['#F6C29A', '#8D5636', '#D9935F'];
+
+  // the first page's picture, a rocket: one paints it, one brings its window, one brings a fin, and the AI flies up with the tip
+  const rocket = () => svg('0 0 600 600', `<path d="M20 588H580" stroke="${ink.night}" stroke-width="6" stroke-linecap="round"/>`
+    + `<path d="M262 520H338L352 556H248Z" fill="${ink.night}"/><path d="M262 556V586M338 556V586" stroke="${ink.night}" stroke-width="12"/><path d="M238 400C196 424 178 470 180 530L244 500Z" fill="${ink.coral}"/>`
+    + `<path d="M243 190H357C376 250 384 320 380 392Q378 460 356 524H244Q222 460 220 392C216 320 224 250 243 190Z" fill="${ink.sky}"/><path d="M227 448H373Q369 470 364 490H236Q231 470 227 448Z" fill="${ink.violet}"/><path d="M219 366H274A8 8 0 0 1 274 382H262A7 7 0 0 1 262 396H282A8 8 0 0 1 282 412H221Q218 390 219 366Z" fill="${ink.amber}"/>`
+    + `<circle cx="300" cy="288" r="42" fill="${ink.deep}"/>`
+    + `<g class="tip"><path d="M246 172C256 120 276 74 300 44C324 74 344 120 354 172Z" fill="${ink.coral}"/>` + limb('M424 170Q376 176 346 108M430 190Q388 208 356 160', ink.night, 13) + robot(448, 116) + `<path class="puff" d="M432 216L424 244M448 218V252M464 216L472 244" stroke="${ink.amber}" stroke-width="8" stroke-linecap="round"/></g>`
+    + limb('M118 586L196 236M168 586L232 244', ink.deep, 9) + limb('M129 536H177M140 486H186M151 436H195M162 386H204M173 336H213M184 286H222', ink.deep, 8)
+    + person({ x: 150, y: 452, look: 1, skin: skins[1], hair: ink.night, style: 'curls', top: ink.green, bottom: ink.deep, legs: 'M138 380L142 428M162 380L176 402L172 428', back: null, front: 'M168 330Q200 344 236 374' }) + limb('M226 364L262 398', ink.night, 8) + `<rect x="254" y="384" width="34" height="26" rx="6" fill="${ink.white}" stroke="${ink.night}" stroke-width="5" transform="rotate(45 271 397)"/>`
+    + person({ x: 62, y: 584, look: 1, skin: skins[0], hair: ink.coral, style: 'long', top: ink.amber, bottom: ink.violet, front: 'M44 466Q20 420 40 366M82 466Q108 420 88 366' }) + `<circle cx="64" cy="336" r="40" fill="${ink.amber}"/><circle cx="64" cy="336" r="27" fill="#BFF3FF"/><path d="M50 338Q52 322 66 320" fill="none" stroke="${ink.white}" stroke-width="6" stroke-linecap="round"/>`
+    + `<g class="fin">` + person({ x: 508, y: 584, look: -1, skin: skins[2], hair: ink.night, style: 'bun', top: ink.pink, bottom: ink.deep }) + `<path d="M396 400C438 424 456 470 454 530L390 500Z" fill="${ink.coral}"/>` + limb('M490 464Q470 500 440 482M526 466Q520 530 446 512', skins[2], 17) + `</g>`);
+  return { mark, puck, hex, icon, rocket };
 })();
