@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.25 (2026-12-26)
+
+- ANY OS has a card and a tab, after hiu.sh. It opens Mac, Windows or Linux in a window on the computer you have, and has a desktop of its own in two styles: one works like a Mac, the other like Windows.
+- The card has a small desktop to try. Switch between the two styles, and press Welcome, Files, Notes, Calculator or Terminal to open it. The backgrounds and icons are the real desktops' own.
+- The card says what works today, what is still being built, and that real macOS is only allowed on Apple computers.
+- New colors for it: dark brown on light orange, a pair from the same color dictionary. No other tab or background looks like them.
+
 ## 0.1.24 (2026-12-26)
 
 - hiu.sh's card can show the real game, from hiu.sh itself, so there is one game and not a copy. It appears by itself as soon as hiu.sh has its side of it online; until then the example stays as it was.

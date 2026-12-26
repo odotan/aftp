@@ -2,15 +2,16 @@
 
 The website of Automatic for the People, a place to bring ideas to life together: https://aftpeople.net
 
-It's a first draft. Nothing on it takes money, makes coins, signs anyone up or sends anything.
+It's a first draft. Nothing on it takes money, makes coins or signs anyone up. Only the hiu.sh game sends something: a player's own hi, to the person they press.
 
 ## How it's put together
 
-Plain HTML, CSS and JavaScript. There's nothing to install or build. The only thing loaded from another site is the hiu.sh game, from hiu.sh itself, when its card is opened: open `index.html`, or let GitHub Pages serve this folder as it is.
+Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. The only thing loaded from another site is the hiu.sh game, from hiu.sh itself, when its card is opened.
 
 - `index.html`: every page. They're cards in one deck, all the same size.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
 - `js/tabs.js`: opening, swiping and the arrow keys. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
+- `css/any-os.css` and `js/any-os.js`: the small ANY OS desktop on its card, in its two styles. `pictures/` holds its backgrounds and icons, drawn by the real desktops.
 - `css/fonts.css` and `js/font.js`: the fonts, and the box that changes them.
 - `js/shade.js`: the shading of the cards, the tabs and the background, and the box that changes it.
 - `open/`: a small page of its own, for the People and Apps widget on the iPhone, which can only open web links. `/open/#mail=ADDRESS` goes on to Mail and `/open/#tel=NUMBER` to Phone. What stands after the # never leaves the browser, and the page saves nothing.
@@ -32,6 +33,7 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Jonemo (`blue`) | Blue `#006EB8` | Pale King's Blue `#A7D4E4` | 49 |
 | ANY network (`forest`) | Dusky Green `#004F46` | Ivory Buff `#EBD3A2` | 94 |
 | hiu.sh (`raspberry`) | Pomegranate Purple `#B71F57` | Cobalt Green `#96D1AA` | 271 |
+| ANY OS (`madder`) | Madder Brown `#762C19` | Cinnamon Buff `#FDC57E` | 323 |
 
 The first page is white on black. The rule for every card: no two tabs look alike, and no background looks like any tab, because every tab can show in front of every background.
 
