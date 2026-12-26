@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.16 (2026-12-26)
+
+- On a phone the form on Your idea stands in the middle, close to its headline.
+
 ## 0.1.15 (2026-12-26)
 
 - Everything is set in Nunito now. A box at the foot of the first page changes the font of every card, and the browser keeps the choice.

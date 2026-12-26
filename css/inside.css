@@ -79,7 +79,7 @@ dd, .note, .find li span { color: var(--soft); }
 }
 @media (max-width: 860px) {
   :root { --art: clamp(170px, 34vh, 300px); }
-  .first { grid-template-columns: minmax(0, 1fr); row-gap: 26px; }
+  .first { grid-template-columns: minmax(0, 1fr); row-gap: 26px; align-content: center; }
   .three { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
   .lead { font-size: 18px; margin-top: 14px; }
   .find { margin-top: 24px; }
@@ -94,7 +94,8 @@ dd, .note, .find li span { color: var(--soft); }
   .press { width: 72%; }
   .press .who { font-size: 24px; }
   .press .count { font-size: 42px; }
-  .picture .form { width: calc(100% + 2 * (var(--side) - var(--edge))); }
+  .picture.wide { max-width: 400px; }
+  .form { width: 100%; }
   #reach, #hi-says { margin-top: 10px; font-size: 15px; }
   #hi-says { margin-top: 24px; }
 }
