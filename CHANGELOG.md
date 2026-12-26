@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.3 (2026-12-26)
+
+- The name Automatic for the People stays in its corner while you slide from one project to the next. It used to disappear for a moment.
+- No thin line shows between two projects as they slide.
+- The scroll bar on a computer is lighter and stays clear of the round corners.
+
 ## 0.1.2 (2026-12-26)
 
 - A new version shows up right away. Before, a browser that had been here could go on using the old style sheets for a while.
