@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.19 (2026-12-26)
+
+- The wallet has its own address now: its card links to https://jonemo.com, where it opens right in the browser.
+
 ## 0.1.18 (2026-12-26)
 
 - The cards, the tabs and the background can have a soft shading, lighter at the top left and darker at the bottom right. A Shading box beside the Font box says where it shows: off, the background, the cards and tabs, or both. A slider sets how strong it is, from 1× to 5×. It starts on both at 5×, and the browser keeps the choice.

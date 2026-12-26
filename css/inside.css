@@ -13,7 +13,8 @@ dd, .note, .find li span { color: var(--soft); }
 .ways div { padding: 13px 0; border-top: 2px solid var(--rule); }
 .ways dt, .three dt { font-weight: 700; font-size: 20px; line-height: 1.3; }
 .state { margin-top: 18px; font-weight: 700; color: var(--bright); }
-.state a { text-decoration: underline; text-underline-offset: 3px; }
+.lead a { font-weight: 700; color: var(--bright); }
+.lead a, .state a { text-decoration: underline; text-underline-offset: 3px; }
 
 /* find a project: however many there are, only a few show */
 .find { position: relative; max-width: 520px; margin-top: 30px; }
