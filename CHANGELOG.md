@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.13 (2026-12-26)
+
+- The headline is now "Have an idea? Collaborate with talented people and AI to make it a reality."
+- When the platform's page is in front, no project stays open on the tabs: all of them fold to small tabs with only their marks, in the same order. Before, the last project kept its wide tab with its name.
+
 ## 0.1.12 (2026-12-26)
 
 - The plus (Your idea) now stands at the left end of the tabs, before Puck wallet, and stays there however many projects there are. So every project has the same tab, with a curve on both sides.

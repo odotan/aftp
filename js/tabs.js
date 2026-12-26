@@ -9,7 +9,7 @@ const TABS = (() => {
   const byId = new Map(projects.map(p => [p.id, p]));
   // The first one is the plus: it always stands at the left end of the bar, so every real project has a tab with an S on both sides.
   const [plus, ...real] = projects;
-  let now = real[0] || plus, home = true;       // the project whose name is on the bar, and whether the platform is the front card
+  let front = null;                          // the project whose card is in front, or null when it's the platform's
 
   // ---- the tabs themselves ----
   const tabs = new Map();                    // the ones on the bar now, by project
@@ -24,8 +24,9 @@ const TABS = (() => {
   }
 
   // ---- where everything on the bar goes ----
-  // The open project shows its name. Every other project shows only an edge of its tab: the ones before it on the left,
+  // The project in front shows its name. Every other one shows only a small tab with its mark: the ones before it on the left,
   // the ones after it on the right, as many as there is room for. The plus keeps the left end, and the platform's name the right corner.
+  // When the platform is in front, no project is open, so all of them are small.
   const MOST = 6, NARROWEST = 24, NEVER_CUT = 132;
   const px = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
   let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0, BIG = 0, SMALL = 0, SPACE = 0;
@@ -36,9 +37,16 @@ const TABS = (() => {
   }
   // Each tab gets: at, the middle of the S on its left side; lean, which way that S runs (1: to the right on its way down, -1: to the left);
   // x and wide, where to tap it; mark and size, its drawing; name, how wide its name may be (0: no name); seen, 0 or 1.
-  function layout(p, front) {                // front: p, or null when the platform is in front
+  function layout(p) {                       // p: the project in front, or null for the platform
+    const corner = W - right.offsetWidth - G, off = -S, items = new Map();
+    const strip = (q, x, at, lean, wide) => items.set(q, { at, lean, x, wide, mark: x + (wide - SMALL) / 2, size: SMALL, name: 0, seen: 1 });
+    if (!p) {
+      const n = Math.min(MOST + 1, projects.length, Math.floor((corner - E) / NARROWEST)), step = Math.min(STRIP, (corner - E) / n);
+      projects.slice(0, n).forEach((q, k) => strip(q, E + k * step, k ? E + k * step : off, -1, step));
+      return { p, items, ends: [Math.min(1, n - 1), n - 1], corner: { at: E + n * step, lean: -1 }, cutLeft: R, cutRight: 0 };
+    }
     const words = tabOf(p).lastChild; words.style.maxWidth = 'none';
-    const full = BIG + SPACE + Math.ceil(words.getBoundingClientRect().width), corner = W - right.offsetWidth - G, others = Math.min(MOST, projects.length - 1), pin = p === plus ? 0 : 1;
+    const full = BIG + SPACE + Math.ceil(words.getBoundingClientRect().width), others = Math.min(MOST, projects.length - 1), pin = p === plus ? 0 : 1;
     const start = before => before ? E + G : SIDE, most = Math.min(full, Math.max(NEVER_CUT, corner - G - SIDE - Math.min(2, others) * NARROWEST));
     let before = [], after = [], step = 0;
     for (let n = others; n > 0; n--) {
@@ -52,19 +60,17 @@ const TABS = (() => {
       if (step >= NARROWEST) break;
       before = []; after = [];
     }
-    const m = before.length, n = after.length, x = m ? E + m * step + G : SIDE, wide = Math.min(most, corner - G - n * step - x);
-    const first = front ? corner - n * step : x + wide + G, lean = front ? 1 : -1, small = (step - SMALL) / 2, off = -S, items = new Map();
-    const strip = (q, x, at, lean) => items.set(q, { at, lean, x, wide: step, mark: x + small, size: SMALL, name: 0, seen: 1 });
-    before.forEach((q, k) => strip(q, E + k * step, k ? E + k * step : off, -lean));
-    items.set(p, { at: m ? E + m * step : off, lean: -lean, x, wide, mark: x, size: BIG, name: wide - BIG - SPACE, seen: 1 });
-    after.forEach((q, k) => strip(q, first + k * step, first + k * step, lean));
-    return { p, front, items, ends: [(before[1] || p).i, (after[n - 1] || p).i], corner: { at: first + n * step, lean },
-      cutLeft: front ? (m ? Math.max(0, Math.min(R, m * step - S / 2)) : 0) : R, cutRight: front ? R : 0 };
+    const m = before.length, n = after.length, x = m ? E + m * step + G : SIDE, wide = Math.min(most, corner - G - n * step - x), first = corner - n * step;
+    before.forEach((q, k) => strip(q, E + k * step, k ? E + k * step : off, -1, step));
+    items.set(p, { at: m ? E + m * step : off, lean: -1, x, wide, mark: x, size: BIG, name: wide - BIG - SPACE, seen: 1 });
+    after.forEach((q, k) => strip(q, first + k * step, first + k * step, 1, step));
+    return { p, items, ends: [(before[1] || p).i, (after[n - 1] || p).i], corner: { at: corner, lean: 1 },
+      cutLeft: m ? Math.max(0, Math.min(R, m * step - S / 2)) : 0, cutRight: R };
   }
   // a tab that isn't on the bar in this layout waits, closed, where it will come in: right after the plus, or at the platform's corner
   function placeOf(l, p) {
     const i = l.items.get(p); if (i) return i;
-    if (p === plus) return { at: -S, lean: l.front ? -1 : 1, x: E - SMALL, wide: 0, mark: E - SMALL, size: SMALL, name: 0, seen: 0 };
+    if (p === plus) return { at: -S, lean: -1, x: E - SMALL, wide: 0, mark: E - SMALL, size: SMALL, name: 0, seen: 0 };
     const { at, lean } = p.i < l.ends[0] ? l.items.get(projects[l.ends[0]]) : l.corner, x = at - SMALL / 2;
     return { at, lean, x, wide: 0, mark: x, size: SMALL, name: 0, seen: 0 };
   }
@@ -87,9 +93,9 @@ const TABS = (() => {
     from('paper', corner, T + R, W);
     return out;
   }
-  const body = (l, left, right, seen) => paint(l.front ? l.front.color : 'paper', `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, seen);
-  const idOf = l => l.front ? l.front.id : 'platform';
-  const elOf = l => l.front ? l.front.el : platform;
+  const body = (l, left, right, seen) => paint(l.p ? l.p.color : 'paper', `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, seen);
+  const idOf = l => l.p ? l.p.id : 'platform';
+  const elOf = l => l.p ? l.p.el : platform;
 
   // the desk: the inverse of the front card's own color. It fills the window and the phone's browser bar.
   const browserBar = document.querySelector('meta[name=theme-color]'), known = new Map();
@@ -153,21 +159,20 @@ const TABS = (() => {
 
   // ---- the front card, once nothing moves ----
   function rest() {
-    const l = layout(now, home ? null : now), top = elOf(l);
+    const l = layout(front), top = elOf(l);
     for (const el of box.querySelectorAll('.sheet.on')) { el.style.opacity = ''; if (el !== top) { el.classList.remove('on'); el.inert = true; } }
     top.classList.add('on'); top.inert = false;
-    for (const [p, a] of tabs) if (!l.items.has(p)) { if (a === document.activeElement) tabOf(now).focus({ preventScroll: true }); a.remove(); tabs.delete(p); }
+    for (const [p, a] of tabs) if (!l.items.has(p)) { if (a === document.activeElement) (front ? tabOf(front) : right).focus({ preventScroll: true }); a.remove(); tabs.delete(p); }
     show({ a: l, b: l, all: [...l.items.keys()] }, 1);
-    right.setAttribute('aria-current', home ? 'page' : 'false');
-    for (const [p, a] of tabs) { a.setAttribute('aria-current', !home && p === now ? 'page' : 'false'); a.classList.toggle('open', p === now); }
-    if (bar.contains(document.activeElement)) (home ? right : tabOf(now)).focus({ preventScroll: true });      // the keyboard stays with the front card
+    for (const a of [right, ...tabs.values()]) a.setAttribute('aria-current', a === (front ? tabOf(front) : right) ? 'page' : 'false');
+    if (bar.contains(document.activeElement)) (front ? tabOf(front) : right).focus({ preventScroll: true });      // the keyboard stays with the front card
   }
 
   // ---- changing the front card ----
-  function begin(p, toHome) {
+  function begin(p) {                        // p: the project to bring up, or null for the platform
     measure();
-    const a = layout(now, home ? null : now), b = layout(p, toHome ? null : p), to = elOf(b);
-    if (!toHome) foot(p);
+    const a = layout(front), b = layout(p), to = elOf(b);
+    if (p) foot(p);
     to.style.opacity = 0; to.inert = true; to.classList.add('on'); to.querySelector('.inside').scrollTop = 0;
     return { a, b, g: 0, all: [...new Set([...a.items.keys(), ...b.items.keys()])].sort((x, y) => x.i - y.i) };
   }
@@ -177,36 +182,35 @@ const TABS = (() => {
     const from = c.g, to = go ? 1 : 0;
     going = idOf(go ? c.b : c.a);
     if (location.hash !== '#' + going) history.pushState(null, '', '#' + going);
-    move(ms, t => show(c, mix(from, to, t)), () => { if (go) { now = c.b.p; home = !c.b.front; } rest(); }, curveOf);
+    move(ms, t => show(c, mix(from, to, t)), () => { if (go) front = c.b.p; rest(); }, curveOf);
   }
   function open(id) {
-    const p = byId.get(id);
+    const p = byId.get(id) || null;
     if (run && going === (p ? id : 'platform')) return;
     settle();
-    if (p ? !home && p === now : home) return;
-    finish(begin(p || now, !p), true, 440, ease);
+    if (p !== front) finish(begin(p), true, 440, ease);
   }
-  const beside = dir => projects[now.i + dir]?.id || (dir < 0 ? 'platform' : null);      // before the first project comes the platform
+  const beside = dir => projects[front.i + dir]?.id || (dir < 0 ? 'platform' : null);      // before the first project comes the platform
   function step(dir) {
     settle();
-    const id = !home && beside(dir);
+    const id = front && beside(dir);
     if (id) open(id);
   }
 
   // ---- finger, trackpad, keys, links ----
   let hold = null;
-  box.addEventListener('pointerdown', e => { if (home || e.pointerType === 'mouse' || !e.isPrimary) return; hold = { x: e.clientX, y: e.clientY, at: performance.now(), id: e.pointerId }; });
+  box.addEventListener('pointerdown', e => { if (!front || e.pointerType === 'mouse' || !e.isPrimary) return; hold = { x: e.clientX, y: e.clientY, at: performance.now(), id: e.pointerId }; });
   addEventListener('pointermove', e => {
     if (!hold || e.pointerId !== hold.id) return;
     const dx = e.clientX - hold.x, dy = e.clientY - hold.y;
     if (!hold.on) {
       if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { hold = null; return; }
       if (Math.abs(dx) < 10) return;
-      settle(); if (home) { hold = null; return; }
+      settle(); if (!front) { hold = null; return; }
       hold.on = true; hold.x = e.clientX; return;
     }
     const dir = dx < 0 ? 1 : -1, id = beside(dir);
-    if (hold.dir !== dir) { settle(); hold.dir = dir; if (id) drag = begin(byId.get(id) || now, !byId.has(id)); }
+    if (hold.dir !== dir) { settle(); hold.dir = dir; if (id) drag = begin(byId.get(id) || null); }
     if (drag) { drag.g = Math.min(1, Math.abs(dx) / (W * .6)); show(drag, drag.g); }
     hold.v = (e.clientX - (hold.lx ?? hold.x)) / Math.max(1, performance.now() - (hold.lt ?? hold.at)); hold.lx = e.clientX; hold.lt = performance.now();
   });
@@ -220,7 +224,7 @@ const TABS = (() => {
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   let pushed = 0, quiet = 0, spent = false;
   box.addEventListener('wheel', e => {
-    if (home || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    if (!front || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     clearTimeout(quiet); quiet = setTimeout(() => { pushed = 0; spent = false; }, 140);
     pushed += e.deltaX;
     if (!spent && Math.abs(pushed) > 60) { spent = true; step(Math.sign(pushed)); }
@@ -238,11 +242,10 @@ const TABS = (() => {
   addEventListener('popstate', () => open(fromAddress())); addEventListener('hashchange', () => open(fromAddress()));
 
   // ---- start, and fit again whenever the window changes ----
-  const fit = () => { settle(); measure(); deck.setAttribute('viewBox', `0 0 ${W} ${H}`); if (!home) foot(now); rest(); };
-  const first = byId.get(fromAddress());
-  if (first) { now = first; home = false; }
+  const fit = () => { settle(); measure(); deck.setAttribute('viewBox', `0 0 ${W} ${H}`); if (front) foot(front); rest(); };
+  front = byId.get(fromAddress()) || null;
   platform.inert = true; projects.forEach(p => { p.el.inert = true; });
-  history.replaceState(null, '', '#' + (home ? 'platform' : now.id));
+  history.replaceState(null, '', '#' + (front ? front.id : 'platform'));
   fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
-  return { projects: [...real, plus], open, step, get home() { return home; }, get now() { return now.id; } };
+  return { projects: [...real, plus], open, step, get now() { return front ? front.id : 'platform'; } };
 })();

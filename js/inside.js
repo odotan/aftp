@@ -29,7 +29,7 @@
   const pic = $('puck-picture');
   pic.innerHTML = DRAW.puck();
   if (!calm.matches) {
-    const pupils = pic.querySelectorAll('.pupil'), eyes = pic.querySelectorAll('.eye'), here = () => TABS.now === 'puck-wallet' && !TABS.home && !document.hidden;
+    const pupils = pic.querySelectorAll('.pupil'), eyes = pic.querySelectorAll('.eye'), here = () => TABS.now === 'puck-wallet' && !document.hidden;
     const look = (x, y) => pupils.forEach(p => { p.style.transition = 'transform .25s'; p.style.transform = `translate(${x}px, ${y}px)`; });
     let seen = 0;
     addEventListener('pointermove', e => { if (!here()) return; const r = pic.getBoundingClientRect();
