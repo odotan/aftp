@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.6 (2026-12-26)
+
+- Every card in the deck is now the same size, with the same round corners, in front or at the back. The card at the back used to run to the edges of the screen.
+- One quiet gray shows around the deck. It stays the same whichever card is open.
+- The screen no longer slides sideways when you change cards. The deck stays still, the edges of the tabs glide to their new places, and the card you chose fades in through the one in front. A swipe does the same, as far as your finger goes.
+- If your device is set to reduce motion, the cards only fade.
+
 ## 0.1.5 (2026-12-26)
 
 - You can see that there are more than two tabs: every other project shows its own S-shaped edge beside the open one, in its own color. Tap an edge to open that project. The projects that come before stand on the left and the ones after on the right, the same way you swipe.

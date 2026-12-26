@@ -1,83 +1,106 @@
-// Two tabs, two sheets: the platform, and the project that is open. A sheet unfolds out of its own corner over the other one.
-// Projects slide left and right under the left tab. There can be thousands: never more than two sheets are drawn.
+// The tabs and the deck of cards: the platform and every project. All the cards are the same size, and one of them is in front.
+// Changing the front card never moves the page: only the edges of the tabs glide, while the chosen card comes up through the one in front.
+// There can be thousands of projects: only the front card and the few tabs that fit are drawn.
 const TABS = (() => {
   const $ = id => document.getElementById(id);
-  const box = $('sheets'), bar = document.querySelector('.tabs'), left = $('tab-project'), right = $('tab-platform'), platform = $('platform');
+  const box = $('sheets'), bar = document.querySelector('.tabs'), right = $('tab-platform'), platform = $('platform');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const label = (el, p) => { el.innerHTML = '<span class="mark"></span><span class="words"></span>'; el.firstChild.innerHTML = DRAW.mark[p.mark] || ''; el.lastChild.textContent = p.name; };
   const projects = [...document.querySelectorAll('.sheet.project')].map((el, i) => ({ el, i, id: el.id, name: el.dataset.name, mark: el.dataset.mark, line: el.dataset.line || '', color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') || 'night' }));
   const byId = new Map(projects.map(p => [p.id, p]));
-  let now = projects[0], home = true;       // the project on the left tab, and whether the platform is the sheet on top
+  let now = projects[0], home = true;       // the project whose name is on the bar, and whether the platform is the front card
+
+  // ---- the tabs themselves ----
+  const tabs = new Map();                    // the ones on the bar now, by project
+  function tabOf(p) {
+    let a = tabs.get(p);
+    if (a) return a;
+    a = document.createElement('a'); a.className = 'tab project ' + p.color; a.href = '#' + p.id; a.title = p.name;
+    a.innerHTML = `<span class="mark">${DRAW.mark[p.mark] || ''}</span><span class="words"></span>`; a.lastChild.textContent = p.name;
+    const next = [...tabs.keys()].filter(q => q.i > p.i).sort((x, y) => x.i - y.i)[0];
+    bar.insertBefore(a, next ? tabs.get(next) : right); tabs.set(p, a);
+    return a;
+  }
 
   // ---- where everything on the bar goes ----
-  // The open project's name stands on the left, the platform's on the right. Every other project shows only its edge:
-  // the ones before it on the left of its name, the ones after it on the right, as many as there is room for.
+  // The open project shows its name. Every other project shows only an edge of its tab: the ones before it on the left,
+  // the ones after it on the right, as many as there is room for. The platform's name stands in the right corner.
   const MOST = 6, NARROWEST = 28, NEVER_CUT = 132;
   const px = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
-  let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0;
+  let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0, BIG = 0, SMALL = 0, SPACE = 0;
   function measure() {
-    W = box.clientWidth; H = box.clientHeight; E = px('--edge'); T = px('--tab-h'); G = px('--gap'); S = px('--curve'); STRIP = px('--strip');
-    R = Math.min(30, T * .4); SIDE = E + parseFloat(getComputedStyle(platform.querySelector('.inside')).paddingLeft);
+    W = box.clientWidth; H = box.clientHeight; E = px('--edge'); T = px('--tab-h'); R = px('--round'); G = px('--gap'); S = px('--curve'); STRIP = px('--strip');
+    BIG = px('--mark'); SMALL = px('--mark-small'); SPACE = px('--space');
+    SIDE = E + parseFloat(getComputedStyle(platform.querySelector('.inside')).paddingLeft);
   }
-  function plan(p, name) {                   // name: the element with this project's name on it
-    const corner = W - right.offsetWidth - G, others = Math.min(MOST, projects.length - 1);
-    name.style.maxWidth = 'none';
-    const full = Math.ceil(name.getBoundingClientRect().width), start = before => before ? E + G : SIDE;
-    const wide = Math.min(full, Math.max(NEVER_CUT, corner - G - SIDE - Math.min(2, others) * NARROWEST));
+  // Each tab gets: at, the middle of the S on its left side; lean, which way that S runs (1: to the right on its way down, -1: to the left);
+  // x and wide, where to tap it; mark and size, its drawing; name, how wide its name may be (0: no name); seen, 0 or 1.
+  function layout(p, front) {                // front: p, or null when the platform is in front
+    const words = tabOf(p).lastChild; words.style.maxWidth = 'none';
+    const full = BIG + SPACE + Math.ceil(words.getBoundingClientRect().width), corner = W - right.offsetWidth - G, others = Math.min(MOST, projects.length - 1);
+    const start = before => before ? E + G : SIDE, most = Math.min(full, Math.max(NEVER_CUT, corner - G - SIDE - Math.min(2, others) * NARROWEST));
     let before = [], after = [], step = 0;
     for (let n = others; n > 0; n--) {
       before = []; after = [];
       for (let d = 1; before.length + after.length < n; d++) {
         if (projects[p.i + d]) after.push(projects[p.i + d]);
-        if (projects[p.i - d] && before.length + after.length < n) before.push(projects[p.i - d]);
+        if (projects[p.i - d] && before.length + after.length < n) before.unshift(projects[p.i - d]);
       }
-      step = Math.min(STRIP, (corner - G - wide - start(before.length)) / n);
+      step = Math.min(STRIP, (corner - G - most - start(before.length)) / n);
       if (step >= NARROWEST) break;
       before = []; after = [];
     }
-    const x = before.length ? E + before.length * step + G : SIDE, width = Math.min(wide, corner - G - after.length * step - x);
-    name.style.maxWidth = width + 'px'; name.style.left = x + 'px';
-    return { p, before, after, step, x, corner, near: x + width + G, far: corner - after.length * step, middle: x + width / 2 };
+    const m = before.length, n = after.length, x = m ? E + m * step + G : SIDE, wide = Math.min(most, corner - G - n * step - x);
+    const first = front ? corner - n * step : x + wide + G, lean = front ? 1 : -1, small = (step - SMALL) / 2, off = -S, items = new Map();
+    const strip = (q, x, at, lean) => items.set(q, { at, lean, x, wide: step, mark: x + small, size: SMALL, name: 0, seen: 1 });
+    before.forEach((q, k) => strip(q, E + k * step, k ? E + k * step : off, -lean));
+    items.set(p, { at: m ? E + m * step : off, lean: -lean, x, wide, mark: x, size: BIG, name: wide - BIG - SPACE, seen: 1 });
+    after.forEach((q, k) => strip(q, first + k * step, first + k * step, lean));
+    return { p, front, items, ends: [(before[0] || p).i, (after[n - 1] || p).i], corner: { at: first + n * step, lean },
+      cutLeft: front ? (m ? Math.max(0, Math.min(R, m * step - S / 2)) : 0) : R, cutRight: front ? R : 0 };
+  }
+  // a tab that isn't on the bar in this layout waits, closed, at the end where it will come in
+  function placeOf(l, p) {
+    const i = l.items.get(p); if (i) return i;
+    const early = p.i < l.ends[0], c = l.corner, x = early ? E - SMALL : c.at - SMALL / 2;
+    return { at: early ? -S : c.at, lean: early ? (l.front ? -1 : 1) : c.lean, x, wide: 0, mark: x, size: SMALL, name: 0, seen: 0 };
   }
 
-  // ---- the S curve, and the sheets and edges that it cuts out ----
-  // c: the middle of the curve. lean 1: it runs to the right on its way down. lean -1: to the left.
-  const down = (c, lean) => { const a = c - lean * S / 2, b = c + lean * S / 2; return `${a} ${E}C${a + (b - a) * .55} ${E} ${a + (b - a) * .45} ${T} ${b} ${T}`; };
-  const up = (c, lean) => { const a = c - lean * S / 2, b = c + lean * S / 2; return `${b} ${T}C${a + (b - a) * .45} ${T} ${a + (b - a) * .55} ${E} ${a} ${E}`; };
-  const arc = (x, y, sweep = 0, r = R) => `A${r} ${r} 0 0 ${sweep} ${x} ${y}`;
-  const paint = (color, d) => `<path style="fill:var(--${color})" d="${d}Z"/>`;
-  function sheets(l, onTop) {                // onTop: the project is the open sheet. If not, the platform is, and the projects hang from the edge.
-    const X = W - E, Y = H - E, lean = onTop ? 1 : -1, first = onTop ? l.far : l.near, m = l.before.length;
-    let out = onTop ? '' : `<path class="own" d="M${E + R} ${E}H${X - R}${arc(X, E + R, 1)}V${Y - R}${arc(X - R, Y, 1)}H${E + R}${arc(E, Y - R, 1)}V${E + R}${arc(E + R, E, 1)}Z"/>`;
-    for (let k = l.after.length; k > 0; k--) out += paint(l.after[k - 1].color, `M${l.middle} ${E}L${down(first + k * l.step, lean)}H${l.middle}`);
-    for (let k = m; k > 0; k--) out += paint(l.before[k - 1].color, k === m
-      ? `M${l.middle} ${E}H${E + R}${arc(E, E + R)}V${T + R}` + (onTop ? `H${E + R}V${T}` : arc(E + R, T, 1)) + `H${l.middle}`
-      : `M${l.middle} ${E}L${down(E + (m - k) * l.step, -lean)}H${l.middle}`);
-    const c = E + m * l.step;
-    if (!onTop) return out + paint(l.p.color, m ? `M${down(c, 1)}L${up(first, -1)}` : `M0 ${E}L${down(first, -1)}H${E + R}${arc(E, T + R)}H0`);
-    const r = m ? Math.max(0, Math.min(R, m * l.step - S / 2)) : R;
-    return out + `<path class="own" d="M${m ? c + S / 2 : E + R} ${E}L${down(first, 1)}H${X - R}${arc(X, T + R, 1)}V${Y - R}${arc(X - R, Y, 1)}H${E + R}${arc(E, Y - R, 1)}`
-      + (m ? `V${T + r}${arc(E + r, T, 1, r)}L${up(c, -1)}` : `V${E + R}${arc(E + R, E, 1)}`) + 'Z"/>';
+  // ---- drawing the deck ----
+  // Everything is painted past the edges of the cards, and one outline with round corners cuts it, so no card can stick out.
+  const deck = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  deck.setAttribute('class', 'deck'); deck.setAttribute('aria-hidden', 'true'); box.prepend(deck);
+  const mix = (a, b, g) => a + (b - a) * g, part = (g, from, to) => Math.max(0, Math.min(1, (g - from) / (to - from)));
+  const between = (a, b, g) => { const o = {}; for (const k in a) o[k] = mix(a[k], b[k], g); return o; };
+  const arc = (r, x, y) => `A${r} ${r} 0 0 1 ${x} ${y}`;
+  const paint = (color, d, seen = 1) => `<path style="fill:var(--${color})" opacity="${seen}" d="${d}Z"/>`;
+  function strips(list, corner) {            // from left to right, each one painted over the one before it
+    let out = '';
+    const from = (color, { at, lean }, low) => { const a = at - lean * S / 2, b = at + lean * S / 2, w = b - a;
+      out += paint(color, `M${a} 0V${E}C${a + w * .55} ${E} ${a + w * .45} ${T} ${b} ${T}V${low}H${W}V0`); };
+    list.forEach(([p, i], k) => k ? from(p.color, i, i.at + S / 2 <= E ? T + R : T + .5) : out += paint(p.color, `M0 0H${W}V${T + R}H0`));
+    from('paper', corner, T + R);
+    return out;
   }
-  const cap = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  cap.setAttribute('class', 'cap'); cap.setAttribute('aria-hidden', 'true'); bar.append(cap);
-  function draw(el, l) {
-    let s = el.querySelector('.shape'), edges = el.querySelector('.edges');
-    if (!s) {
-      s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'shape'); s.setAttribute('aria-hidden', 'true');
-      edges = document.createElement('nav'); edges.className = 'edges'; edges.setAttribute('aria-label', 'More projects'); el.prepend(s, edges);
-    }
-    const onTop = el !== platform, first = onTop ? l.far : l.near, m = l.before.length;
-    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    s.innerHTML = sheets(l, onTop);
-    const edge = (p, x) => { const a = document.createElement('a'); a.href = '#' + p.id; a.title = p.name; a.setAttribute('aria-label', p.name); a.className = 'edge project ' + p.color;
-      a.style.left = x + 'px'; a.style.width = l.step + 'px'; a.innerHTML = `<span class="mark">${DRAW.mark[p.mark] || ''}</span>`; return a; };
-    edges.replaceChildren(...l.before.map((p, k) => edge(p, E + (m - 1 - k) * l.step)).reverse(), ...l.after.map((p, k) => edge(p, first + k * l.step)));
-  }
-  function drawCap(l) {
-    const c = l.corner, x = c - S / 2;
-    cap.setAttribute('width', W - x); cap.setAttribute('height', T); cap.setAttribute('viewBox', `${x} 0 ${W - x} ${T}`);
-    cap.innerHTML = `<path d="M${x} 0V${E}L${down(c, 1)}H${W}V0Z"/>`;
+  const body = (l, left, right, seen) => paint(l.front ? l.front.color : 'paper', `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, seen);
+  const elOf = l => l.front ? l.front.el : platform;
+
+  // one moment of a change from layout a to layout b. g: how far along it is, from 0 to 1.
+  function show({ a, b, all }, g) {
+    const still = calm.matches && a !== b, at = still ? Math.round(g) : g;
+    const list = k => all.map(p => [p, between(placeOf(a, p), placeOf(b, p), k)]), tops = k => strips(list(k), between(a.corner, b.corner, k));
+    const left = mix(a.cutLeft, b.cutLeft, at), right = mix(a.cutRight, b.cutRight, at);
+    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + body(a, left, right, 1) + (a === b ? '' : body(b, left, right, g));
+    const places = list(at), end = between(a.corner, b.corner, at);
+    places.forEach(([p, i], k) => {
+      const el = tabOf(p), [mark, words] = el.children, s = el.style, was = p === a.p, is = p === b.p;
+      s.width = i.wide + 'px'; s.transform = `translateX(${i.x}px)`; s.opacity = still ? i.seen * Math.abs(2 * g - 1) : i.seen;
+      mark.style.transform = `translateX(${i.mark - i.x}px) scale(${i.size / BIG})`;
+      words.style.transform = `translateX(${i.mark - i.x}px)`; words.style.maxWidth = placeOf(is ? b : a, p).name + 'px';
+      words.style.opacity = was && is ? 1 : was ? 1 - part(g, 0, .3) : is ? part(g, .6, 1) : 0;
+      const over = i.mark + BIG + SPACE + placeOf(is ? b : a, p).name - ((places[k + 1]?.[1] || end).at - 4);      // the next tab covers a name that is in its way
+      words.style.clipPath = over > 0 ? `inset(0 ${over}px 0 0)` : '';
+    });
+    if (a !== b) { elOf(a).style.opacity = 1 - part(g, 0, .45); elOf(b).style.opacity = part(g, .5, 1); }      // never two texts at once
   }
 
   // ---- previous and next, at the foot of a project ----
@@ -94,78 +117,52 @@ const TABS = (() => {
     p.el.append(nav);
   }
 
-  // ---- one clock for everything that moves. A new move first finishes the one before. ----
-  let run = null;
+  // ---- one clock for everything that moves. A new change first finishes the one before. ----
+  let run = null, drag = null;               // drag: the change that a finger is making
   const ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, out = t => 1 - (1 - t) ** 3;
-  function move(ms, frame, end, curveOf = ease) {
+  function move(ms, frame, end, curveOf) {
     const t0 = performance.now(), me = run = { finish() { if (run !== me) return; run = null; cancelAnimationFrame(me.id); frame(1); end(); } };
-    if (calm.matches || document.hidden) return me.finish();
+    if (document.hidden) return me.finish();
     const tick = () => { const t = Math.min(1, (performance.now() - t0) / ms); if (t >= 1) return me.finish(); frame(curveOf(t)); me.id = requestAnimationFrame(tick); };
     frame(0); me.id = requestAnimationFrame(tick);
   }
-  const settle = () => { run?.finish(); if (drag) { rest(); drag = null; } };
+  const settle = () => { run?.finish(); if (drag) { drag = null; rest(); } };
 
-  // ---- what is on top, once nothing moves ----
+  // ---- the front card, once nothing moves ----
   function rest() {
-    const top = home ? platform : now.el;
-    for (const el of box.querySelectorAll('.sheet.on')) { el.style.cssText = ''; if (el !== top) { el.classList.remove('on'); el.inert = true; } }
-    top.classList.add('on'); top.inert = false; platform.style.setProperty('--back', `var(--${now.color})`); left.style.transform = '';
-    bar.classList.remove('sliding'); bar.querySelector('.guest')?.remove();
-    right.setAttribute('aria-current', home ? 'page' : 'false'); left.setAttribute('aria-current', home ? 'false' : 'page');
-    document.querySelector('meta[name=theme-color]').content = getComputedStyle(home ? now.el : platform).getPropertyValue('--sheet').trim() || '#110D1C';
+    const l = layout(now, home ? null : now), top = elOf(l);
+    for (const el of box.querySelectorAll('.sheet.on')) { el.style.opacity = ''; if (el !== top) { el.classList.remove('on'); el.inert = true; } }
+    top.classList.add('on'); top.inert = false;
+    for (const [p, a] of tabs) if (!l.items.has(p)) { if (a === document.activeElement) tabOf(now).focus(); a.remove(); tabs.delete(p); }
+    show({ a: l, b: l, all: [...l.items.keys()] }, 1);
+    right.setAttribute('aria-current', home ? 'page' : 'false');
+    for (const [p, a] of tabs) { a.setAttribute('aria-current', !home && p === now ? 'page' : 'false'); a.classList.toggle('open', p === now); }
     history.replaceState(null, '', '#' + (home ? 'platform' : now.id));
   }
-  function dress(p) {                        // put a project's name on the left tab, and its color round the platform
-    label(left, p); left.className = 'tab project ' + p.color; left.href = '#' + p.id;
-  }
 
-  // ---- from one sheet to the other: it unfolds out of its own corner ----
-  function open(id) {
-    const p = byId.get(id), toHome = !p;
-    settle();
-    if (toHome ? home : !home && p === now) return;
-    if (p && !home) return slideTo(p, Math.sign(p.i - now.i));
-    if (p && p !== now) { now = p; dress(p); }
+  // ---- changing the front card ----
+  function begin(p, toHome) {
     measure();
-    const from = toHome ? now.el : platform, to = toHome ? platform : now.el, l = plan(now, left), w = toHome ? W - l.corner + S / 2 : l.near + S / 2;
-    if (!toHome) foot(now);
-    platform.style.setProperty('--back', `var(--${now.color})`);
-    draw(platform, l); draw(now.el, l); to.classList.add('on'); to.querySelector('.inside').scrollTop = 0;
-    from.style.zIndex = 1; to.style.zIndex = 2; home = toHome;
-    move(560, t => {
-      const x = (W - w) * (1 - t), y = (H - T) * (1 - t), r = 30 * Math.min(1, 6 * (1 - t));
-      to.style.clipPath = toHome ? `inset(0 0 ${y}px ${x}px round 0 0 0 ${r}px)` : `inset(0 ${x}px ${y}px 0 round 0 0 ${r}px 0)`;
-    }, rest);
+    const a = layout(now, home ? null : now), b = layout(p, toHome ? null : p), to = elOf(b);
+    if (!toHome) foot(p);
+    to.style.opacity = 0; to.inert = true; to.classList.add('on'); to.querySelector('.inside').scrollTop = 0;
+    return { a, b, g: 0, all: [...new Set([...a.items.keys(), ...b.items.keys()])].sort((x, y) => x.i - y.i) };
   }
-
-  // ---- from one project to the next: both slide, and so do their names ----
-  let drag = null;                           // the pair of projects being slid
-  function pair(p, dir) {
-    const guest = document.createElement('span');
-    drawCap(plan(now, left));
-    if (p) { label(guest, p); guest.className = 'tab project guest ' + p.color; bar.prepend(guest); foot(p); p.el.inert = true; draw(p.el, plan(p, guest)); p.el.classList.add('on'); }
-    bar.classList.add('sliding');
-    return { from: now, to: p, dir, guest, x: 0 };
+  function finish(c, go, ms, curveOf) {
+    const from = c.g, to = go ? 1 : 0;
+    move(ms, t => show(c, mix(from, to, t)), () => { if (go) { now = c.b.p; home = !c.b.front; } rest(); }, curveOf);
   }
-  function place(d, x) {
-    d.x = x;
-    const far = x + d.dir * W;
-    d.from.el.style.transform = left.style.transform = `translateX(${x}px)`;
-    if (d.to) d.to.el.style.transform = d.guest.style.transform = `translateX(${far}px)`;
+  function open(id) {
+    const p = byId.get(id);
+    settle();
+    if (p ? !home && p === now : home) return;
+    finish(begin(p || now, !p), true, 440, ease);
   }
-  function finish(d, go) {
-    const a = d.x, b = go ? -d.dir * W : 0;
-    move(go ? 200 + 260 * Math.abs(b - a) / W : 260, t => place(d, a + (b - a) * t), () => {
-      if (go) { now = d.to; dress(now); plan(now, left); now.el.querySelector('.inside').scrollTop = 0; }
-      rest();
-    }, out);
-  }
-  function slideTo(p, dir) { measure(); finish(pair(p, dir), true); }
+  const beside = dir => projects[now.i + dir]?.id || (dir < 0 ? 'platform' : null);      // before the first project comes the platform
   function step(dir) {
     settle();
-    if (home) return;
-    const p = projects[now.i + dir];
-    if (p) slideTo(p, dir); else if (dir < 0) open('platform');
+    const id = !home && beside(dir);
+    if (id) open(id);
   }
 
   // ---- finger, trackpad, keys, links ----
@@ -178,20 +175,19 @@ const TABS = (() => {
       if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { hold = null; return; }
       if (Math.abs(dx) < 10) return;
       settle(); if (home) { hold = null; return; }
-      hold.on = true; hold.x = e.clientX; measure(); return;
+      hold.on = true; hold.x = e.clientX; return;
     }
-    const dir = dx < 0 ? 1 : -1;
-    if (!drag || drag.dir !== dir) { if (drag) { drag.from.el.style.cssText = ''; if (drag.to) { drag.to.el.style.cssText = ''; drag.to.el.classList.remove('on'); drag.guest.remove(); } } drag = pair(projects[now.i + dir], dir); }
-    place(drag, drag.to ? dx : dx * .25);
+    const dir = dx < 0 ? 1 : -1, id = beside(dir);
+    if (hold.dir !== dir) { settle(); hold.dir = dir; if (id) drag = begin(byId.get(id) || now, !byId.has(id)); }
+    if (drag) { drag.g = Math.min(1, Math.abs(dx) / (W * .6)); show(drag, drag.g); }
     hold.v = (e.clientX - (hold.lx ?? hold.x)) / Math.max(1, performance.now() - (hold.lt ?? hold.at)); hold.lx = e.clientX; hold.lt = performance.now();
   });
   const drop = e => {
     if (!hold || e.pointerId !== hold.id) return;
-    const h = hold, d = drag; hold = drag = null;
-    if (!d) return;
-    const speed = performance.now() - h.lt < 90 ? h.v : 0, far = Math.abs(d.to ? d.x : d.x * 4);
-    const go = e.type !== 'pointercancel' && (far > W * .3 || -d.dir * speed > .35 && far > 24);
-    if (go && !d.to) { finish(d, false); if (d.dir < 0) open('platform'); } else finish(d, go);
+    const h = hold, c = drag; hold = drag = null;
+    if (!c) return;
+    const speed = performance.now() - h.lt < 90 ? h.v : 0, go = e.type !== 'pointercancel' && (c.g > .5 || -h.dir * speed > .35 && c.g > .1);
+    finish(c, go, 120 + 280 * (go ? 1 - c.g : c.g), out);
   };
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   let pushed = 0, quiet = 0, spent = false;
@@ -213,12 +209,10 @@ const TABS = (() => {
   addEventListener('hashchange', () => open(fromAddress()));
 
   // ---- start, and fit again whenever the window changes ----
-  const fit = () => { settle(); measure(); const l = plan(now, left); draw(platform, l); if (!home) { foot(now); draw(now.el, l); } };
+  const fit = () => { settle(); measure(); deck.setAttribute('viewBox', `0 0 ${W} ${H}`); deck.style.clipPath = `inset(${E}px round ${R}px)`; if (!home) foot(now); rest(); };
   const first = byId.get(fromAddress());
   if (first) { now = first; home = false; }
-  platform.inert = true;
-  dress(now); projects.forEach(p => { p.el.inert = true; }); rest(); fit();
-  addEventListener('resize', fit);
-  document.fonts?.ready.then(fit);
+  platform.inert = true; projects.forEach(p => { p.el.inert = true; });
+  fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
   return { projects, open, step, get home() { return home; }, get now() { return now.id; } };
 })();

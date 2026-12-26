@@ -8,8 +8,8 @@ It's a first draft. Nothing on it takes money, makes coins, signs anyone up or s
 
 Plain HTML, CSS and JavaScript. There's nothing to install or build, and nothing is loaded from other sites: open `index.html`, or let GitHub Pages serve this folder as it is.
 
-- `index.html`: every page. There are always two tabs: the open project in the left corner, the platform in the right one.
-- `css/tabs.css`: colors, type, the tabs and the sheets. `css/inside.css`: what's on the sheets.
+- `index.html`: every page. They're cards in one deck, all the same size.
+- `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
 - `js/tabs.js`: opening, swiping and the arrow keys. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
 - `fonts/`: [Familjen Grotesk](https://github.com/googlefonts/Familjen-Grotesk), at commit `de7dfe09f6014e43bfad3724ac4a07b95972763c`, packed as woff2. Its license is in `fonts/OFL.txt`.
 - `CNAME`: the domain that GitHub Pages serves the site on.
