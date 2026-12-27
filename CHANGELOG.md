@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.27 (2026-12-27)
+
+- The tabs work like a real set of paper dividers. Automatic for the People is the first one, on the left, and each tab behind it reaches one step further to the right. They're all cut the same way, and none of them faces the other side.
+- Automatic for the People is equal to the projects: its tab folds to its mark like the others while another card is open, and you can swipe from it.
+- The plus is the last tab now, at the right end.
+- The picture that shows when someone sends the link has the new tabs. The rocket's tip isn't cut off at the top of its flight any more.
+- ANY network has the flower of seven hexagons as its logo, and ANY OS the single hexagon. They used to be the other way around.
+
 ## 0.1.26 (2026-12-26)
 
 - The ANY network card links to its own site, any.network, and the ANY OS card to os.any.network, where both of its desktops can be tried whole.

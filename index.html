@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://aftpeople.net/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Automatic for the People">
-<meta property="og:image" content="https://aftpeople.net/link-preview.png?v=0.1.18">
+<meta property="og:image" content="https://aftpeople.net/link-preview.png?v=0.1.27">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,21 +20,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.26">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.26">
-<link rel="stylesheet" href="css/inside.css?v=0.1.26">
-<link rel="stylesheet" href="css/any-os.css?v=0.1.26">
-<script src="js/font.js?v=0.1.26"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.27">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.27">
+<link rel="stylesheet" href="css/inside.css?v=0.1.27">
+<link rel="stylesheet" href="css/any-os.css?v=0.1.27">
+<script src="js/font.js?v=0.1.27"></script>
 </head>
 <body>
 
-<!-- The platform's tab stands on the right. js/tabs.js puts the projects' tabs before it. -->
-<nav class="tabs" aria-label="Pages">
-  <a class="tab platform" id="tab-platform" href="#platform" title="Automatic for the People"><span class="mark" data-mark="platform"></span><span class="words">Automatic<br>for the People</span></a>
-</nav>
+<!-- js/tabs.js puts the tabs here, one for each card, in the order of the cards below. -->
+<nav class="tabs" aria-label="Pages"></nav>
 
 <main id="sheets">
-  <section class="sheet platform" id="platform" aria-label="Automatic for the People">
+  <section class="sheet platform" id="platform" data-name="Automatic for the People" data-mark="platform" aria-label="Automatic for the People">
     <div class="inside">
       <div class="first">
         <div class="say">
@@ -61,7 +59,7 @@
         <div><dt>Still being worked out</dt><dd>Who gets how many coins from each sale isn’t settled yet.</dd></div>
       </dl>
       <div class="note foot">
-        <p>First draft. Nothing here takes money, makes coins or signs you up. Only the hiu.sh game sends something: your hi, to the person you press. Version 0.1.26</p>
+        <p>First draft. Nothing here takes money, makes coins or signs you up. Only the hiu.sh game sends something: your hi, to the person you press. Version 0.1.27</p>
         <div class="looks">
           <label>Font <select id="font"></select></label>
           <label>Shading <select id="shade"></select></label>
@@ -69,24 +67,6 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- The plus. It comes first here because its tab always stands at the left end. In the list it comes last. -->
-  <section class="sheet project violet" id="your-idea" data-name="Your idea" data-mark="idea" data-line="An empty page, waiting for yours">
-    <div class="inside"><div class="first">
-      <div class="say">
-        <h2 class="big">This one is empty. It could be yours.</h2>
-        <p class="lead">Put in what you wish existed, and what you can and can’t do yourself. People who like it can join and make it with you.</p>
-        <p class="lead">Already made something? It gets a page too.</p>
-        <p class="state">Posting isn’t open yet, so the form is only a drawing.</p>
-      </div>
-      <div class="picture wide"><ul class="form" role="img" aria-label="A drawing of a form with four questions and empty lines">
-        <li><span class="sign" data-icon="bulb" style="--c:var(--sky)"></span><p>What should exist?</p></li>
-        <li><span class="sign" data-icon="hand" style="--c:var(--green)"></span><p>What can you do yourself?</p></li>
-        <li><span class="sign" data-icon="people" style="--c:var(--amber)"></span><p>Who are you looking for?</p></li>
-        <li><span class="sign" data-icon="heart" style="--c:var(--coral)"></span><p>What would people pay for?</p></li>
-      </ul></div>
-    </div></div>
   </section>
 
   <!-- A project is a section with a name, a mark, one line and a color. Add one here and it can be found, swiped to and opened. -->
@@ -144,6 +124,7 @@
       </div>
     </div></div>
   </section>
+
   <section class="sheet project madder" id="any-os" data-name="ANY OS" data-mark="os" data-line="Any system, on the computer you have">
     <div class="inside"><div class="first">
       <div class="say">
@@ -163,12 +144,30 @@
       </div>
     </div></div>
   </section>
+
+  <!-- The plus. It stays the last one, so its tab always stands at the right end. -->
+  <section class="sheet project violet" id="your-idea" data-name="Your idea" data-mark="idea" data-line="An empty page, waiting for yours">
+    <div class="inside"><div class="first">
+      <div class="say">
+        <h2 class="big">This one is empty. It could be yours.</h2>
+        <p class="lead">Put in what you wish existed, and what you can and can’t do yourself. People who like it can join and make it with you.</p>
+        <p class="lead">Already made something? It gets a page too.</p>
+        <p class="state">Posting isn’t open yet, so the form is only a drawing.</p>
+      </div>
+      <div class="picture wide"><ul class="form" role="img" aria-label="A drawing of a form with four questions and empty lines">
+        <li><span class="sign" data-icon="bulb" style="--c:var(--sky)"></span><p>What should exist?</p></li>
+        <li><span class="sign" data-icon="hand" style="--c:var(--green)"></span><p>What can you do yourself?</p></li>
+        <li><span class="sign" data-icon="people" style="--c:var(--amber)"></span><p>Who are you looking for?</p></li>
+        <li><span class="sign" data-icon="heart" style="--c:var(--coral)"></span><p>What would people pay for?</p></li>
+      </ul></div>
+    </div></div>
+  </section>
 </main>
 
-<script src="js/drawings.js?v=0.1.26"></script>
-<script src="js/shade.js?v=0.1.26"></script>
-<script src="js/tabs.js?v=0.1.26"></script>
-<script src="js/inside.js?v=0.1.26"></script>
-<script src="js/any-os.js?v=0.1.26"></script>
+<script src="js/drawings.js?v=0.1.27"></script>
+<script src="js/shade.js?v=0.1.27"></script>
+<script src="js/tabs.js?v=0.1.27"></script>
+<script src="js/inside.js?v=0.1.27"></script>
+<script src="js/any-os.js?v=0.1.27"></script>
 </body>
 </html>

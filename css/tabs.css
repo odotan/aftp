@@ -1,4 +1,4 @@
-/* Colors, type, the two tabs and the deck of cards. Every card (the platform and each project) is the same size, with the same round corners,
+/* Colors, type, the tabs and the deck of cards. Every card (the platform and each project) is the same size, with the same round corners,
    whether it is in front or at the back. The platform is near-white with near-black ink, and every project has a color of its own.
    What shows around the deck is the desk. Each card has its own, and the two are a pair from a color dictionary (see README.md). */
 :root {
@@ -26,7 +26,6 @@
   --mark-small: 22px; /* and on its own */
   --space: 12px;      /* between the drawing and the name */
   --bar: 64px;        /* previous and next project */
-  --corner-name: 1;   /* whether the platform's tab keeps its name while a project is open: 1 or 0 */
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { background: #070707; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -47,7 +46,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .project.raspberry { --sheet: var(--raspberry); --desk: #96D1AA; --soft: #FCE8EF; --rule: #DB7499; --bright: #C4F0D3; }
 .project.madder { --sheet: var(--madder); --desk: #FDC57E; --soft: #FBEADF; --rule: #A8644F; --bright: #FFD9A6; }
 
-/* the tabs. js/tabs.js says where each one stands: the open project shows its name, the others only their mark. */
+/* the tabs. js/tabs.js says where each one stands: the open card's tab shows its name, the others only their mark. */
 .tabs { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 0; }
 .tab { position: absolute; top: 0; left: 0; height: var(--tab-h); color: var(--ink); font-weight: 700; font-size: 20px; line-height: 1.1; white-space: nowrap; }
 .tab .mark, .tab .words { position: absolute; transform-origin: 0 50%; }
@@ -59,9 +58,8 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 /* js/tabs.js measures this to draw the deck. The clip is the outline that every card shares. */
 #sheets { position: absolute; top: 0; left: 0; width: 100%; height: 100%; clip-path: inset(var(--edge) round var(--round)); }
-.sheet { position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: var(--ink); visibility: hidden; }
+.sheet { position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: var(--ink); visibility: hidden; touch-action: pan-y pinch-zoom; }
 .sheet.on { visibility: visible; }
-.sheet.project { touch-action: pan-y pinch-zoom; }
 .deck { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .inside { position: absolute; top: var(--tab-h); left: var(--edge); right: var(--edge); bottom: var(--edge); overflow: hidden auto; overscroll-behavior: contain; border-radius: 0 0 var(--round) var(--round); padding: 0 calc(var(--side) - var(--edge)); }
 /* a quiet scroll bar that stays clear of the round corners */
@@ -82,7 +80,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 
 @media (max-width: 700px) {
   :root { --edge: 10px; --round: 26px; --tab-h: 68px; --side: 24px; --bar: 58px; --strip: 36px; --curve: 42px; --gap: 9px;
-    --mark: 26px; --mark-small: 18px; --space: 7px; --corner-name: 0; }
+    --mark: 26px; --mark-small: 18px; --space: 7px; }
   .tab { font-size: 15px; }
   .tab.platform { font-size: 13px; }
   .near button { font-size: 16px; }

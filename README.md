@@ -21,7 +21,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 
 ## Adding a project
 
-Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`, after the ones that are there. It can then be found, swiped to and opened. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. The other projects show as S-shaped edges on the bar, before and after the open one, as many as fit, and every S runs the same way. On a phone the platform's own tab folds to its mark too, while a project is open (`--corner-name` in `css/tabs.css`). Your idea, the plus, is the first section: its tab always stands at the left end, and in the list it comes last. A project that gets a new name can keep its old `id` in `data-was`, so that old links still open it and a search still finds it.
+Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`, after the ones that are there and before Your idea. It can then be found, swiped to and opened. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. The cards work like a set of paper dividers: the platform's tab is the first one on the left, and every tab behind it reaches one step further to the right, so they all end in the same S. The open card's tab shows its name, and the others only their mark, as many as fit. Your idea, the plus, is the last section, so its tab always stands at the right end. A project that gets a new name can keep its old `id` in `data-was`, so that old links still open it and a search still finds it.
 
 ## Colors
 
