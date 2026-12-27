@@ -19,13 +19,16 @@
   --round: 30px;      /* the corners of every card */
   --tab-h: 90px;
   --side: clamp(28px, 5vw, 84px);
-  --strip: 46px;      /* how much of each other project's tab shows */
-  --curve: 60px;      /* how wide the S at the end of a tab is */
-  --gap: 28px;        /* between a name and the middle of the nearest S */
+  --strip: 74px;      /* how wide a small tab is */
+  --curve: 60px;      /* how wide the S on each side of a tab is */
+  --gap: 28px;        /* between the middle of an S and the drawing or the name next to it */
   --mark: 38px;       /* a tab's drawing, beside its name */
-  --mark-small: 22px; /* and on its own */
+  --mark-small: 28px; /* and on its own */
   --space: 12px;      /* between the drawing and the name */
   --bar: 64px;        /* previous and next project */
+  /* what a phone needs beyond the edge, for its notch and the line at its foot. The background still fills the whole screen. */
+  --clear-t: env(safe-area-inset-top, 0px); --clear-b: max(0px, env(safe-area-inset-bottom, 0px) - var(--edge));
+  --clear-l: max(0px, env(safe-area-inset-left, 0px) - var(--edge)); --clear-r: max(0px, env(safe-area-inset-right, 0px) - var(--edge));
 }
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { background: #070707; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -46,18 +49,18 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .project.raspberry { --sheet: var(--raspberry); --desk: #96D1AA; --soft: #FCE8EF; --rule: #DB7499; --bright: #C4F0D3; }
 .project.madder { --sheet: var(--madder); --desk: #FDC57E; --soft: #FBEADF; --rule: #A8644F; --bright: #FFD9A6; }
 
-/* the tabs. js/tabs.js says where each one stands: the open card's tab shows its name, the others only their mark. */
-.tabs { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 0; }
+/* the tabs. js/tabs.js says where each one stands: the open card's tab is wide and shows its name, the others are small and show their mark. */
+.tabs { position: absolute; z-index: 3; top: var(--clear-t); left: var(--clear-l); right: var(--clear-r); height: 0; }
 .tab { position: absolute; top: 0; left: 0; height: var(--tab-h); color: var(--ink); font-weight: 700; font-size: 20px; line-height: 1.1; white-space: nowrap; }
 .tab .mark, .tab .words { position: absolute; transform-origin: 0 50%; }
-.tab .mark { left: 0; top: calc((var(--tab-h) - var(--mark)) / 2); width: var(--mark); height: var(--mark); color: var(--bright); }
-.tab .words { left: calc(var(--mark) + var(--space)); top: calc(var(--tab-h) / 2 - .65em); padding: .1em 0; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-.tab.platform .words { top: calc(var(--tab-h) / 2 - 1.2em); }      /* two lines */
+.tab .mark { left: 0; top: calc((var(--edge) + var(--tab-h) - var(--mark)) / 2); width: var(--mark); height: var(--mark); color: var(--bright); }
+.tab .words { left: calc(var(--mark) + var(--space)); top: calc((var(--edge) + var(--tab-h)) / 2 - .65em); padding: .1em 0; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.tab.platform .words { top: calc((var(--edge) + var(--tab-h)) / 2 - 1.2em); }      /* two lines */
 .mark svg { display: block; width: 100%; height: 100%; }
 .tab:focus-visible { outline-offset: -6px; border-radius: 16px; }
 
 /* js/tabs.js measures this to draw the deck. The clip is the outline that every card shares. */
-#sheets { position: absolute; top: 0; left: 0; width: 100%; height: 100%; clip-path: inset(var(--edge) round var(--round)); }
+#sheets { position: absolute; top: var(--clear-t); left: var(--clear-l); right: var(--clear-r); bottom: var(--clear-b); clip-path: inset(var(--edge) round var(--round)); }
 .sheet { position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: var(--ink); visibility: hidden; touch-action: pan-y pinch-zoom; }
 .sheet.on { visibility: visible; }
 .deck { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
@@ -78,11 +81,14 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .near span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .near svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--bright); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-@media (max-width: 700px) {
-  :root { --edge: 10px; --round: 26px; --tab-h: 68px; --side: 24px; --bar: 58px; --strip: 36px; --curve: 42px; --gap: 9px;
-    --mark: 26px; --mark-small: 18px; --space: 7px; }
+/* a phone, upright or on its side */
+@media (max-width: 700px), (max-height: 520px) {
+  :root { --edge: 10px; --round: 26px; --tab-h: 68px; --side: 24px; --bar: 58px; --strip: 36px; --curve: 42px; --gap: 12px;
+    --mark: 26px; --mark-small: 20px; --space: 7px; }
   .tab { font-size: 15px; }
   .tab.platform { font-size: 13px; }
   .near button { font-size: 16px; }
 }
-@media (max-height: 520px) { :root { --round: 24px; --tab-h: 60px; --bar: 48px; } }
+/* on its side there's little height and a lot of width */
+@media (max-height: 520px) { :root { --round: 22px; --tab-h: 56px; --curve: 38px; --bar: 42px; } }
+@media (max-height: 520px) and (min-width: 561px) { :root { --strip: 54px; --gap: 18px; --side: 32px; } }

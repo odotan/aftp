@@ -1,5 +1,16 @@
 # Change log
 
+## 0.1.28 (2026-12-27)
+
+- The open tab is one wide bump: up on its left side and down on its right, with its logo and name on the left. It takes most of the row.
+- The other tabs are small ones with only their logo, on the open tab's left and right, and they all lean toward it.
+- The row always runs from the top left corner to the top right one. The plus fills its corner just as Automatic for the People fills the first.
+- Automatic for the People also keeps its name while another tab is open, when there's room. On a phone held upright it shows only its logo then.
+- A phone on its side has a layout of its own. The page used to keep its computer sizes there, so names stuck out above their tabs and the drawings pushed the words off the screen. Now the tabs are lower, and the words stand beside a smaller drawing.
+- On a phone on its side, the background runs behind the camera notch, and the cards stay clear of it.
+- The cards fit themselves again whenever their own size changes, as when a phone is turned.
+- The picture that shows when someone sends the link has the new tabs.
+
 ## 0.1.27 (2026-12-27)
 
 - The tabs work like a real set of paper dividers. Automatic for the People is the first one, on the left, and each tab behind it reaches one step further to the right. They're all cut the same way, and none of them faces the other side.

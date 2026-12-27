@@ -24,43 +24,48 @@ const TABS = (() => {
   }
 
   // ---- where everything on the bar goes ----
-  // Every card lies a little further back than the one before it, and its tab reaches one step further to the right.
-  // So every tab ends in the same S, on its right side, and what shows of a tab is the step past the one in front of it.
-  // The card in front shows its name. Every other one shows only its mark, as many as there is room for.
-  const MOST = 6, NARROWEST = 20, NEVER_CUT = 132;
-  const WIDER = 1.4;                         // the first tab, in the card's round corner, is this much wider than the others
+  // The card in front has a wide tab: it goes up on its left side and down on its right, and its mark and name are on the left.
+  // The tabs before it are small ones on its left, and those after it are small ones on its right. Each shows only its mark, as many as there is room for.
+  // The row always runs from the card's top left corner to its top right one. The first tab also keeps its name while another one is open, where there's room.
+  const MOST = 6, NARROWEST = 26, NEVER_CUT = 132;
   const px = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
-  let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0, BIG = 0, SMALL = 0, SPACE = 0;
+  let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0, END = 0, BIG = 0, SMALL = 0, SPACE = 0;
   function measure() {
     W = box.clientWidth; H = box.clientHeight; E = px('--edge'); T = px('--tab-h'); R = px('--round'); G = px('--gap'); S = px('--curve'); STRIP = px('--strip');
     BIG = px('--mark'); SMALL = px('--mark-small'); SPACE = px('--space');
     SIDE = E + parseFloat(getComputedStyle(first.el.querySelector('.inside')).paddingLeft);
+    END = Math.max(STRIP, R + S / 2);        // a small tab at either end also holds the card's round corner
   }
-  // Each tab gets: at, the middle of the S on its right side; x and wide, the step that shows, which is where to tap it; mark and size, its drawing; name, how wide its name may be (0: no name); seen, 0 or 1; l, t, r and b, the box of its shading.
+  // Each tab gets: x and wide, where to tap it; at, the middle of the S on its right side, and lean, which way that S goes: 1 down, -1 up;
+  // mark and size, its drawing; name, how wide its name may be (0: no name); seen, 0 or 1; l, t, r and b, the box of its shading.
   const small = (x, wide) => ({ l: x - S / 2, t: E, r: x + wide + S / 2, b: T });      // a tab on its own, with half of the S on each side
-  const fold = (x, wide) => ({ at: x + wide, x, wide, mark: x + (wide - SMALL) / 2, size: SMALL, name: 0, seen: 1, ...small(x, wide) });
-  const nameOf = el => { el.lastElementChild.style.maxWidth = 'none'; return Math.ceil(el.lastElementChild.getBoundingClientRect().width); };
+  const nameOf = p => { const el = tabOf(p).lastElementChild; el.style.maxWidth = 'none'; return Math.ceil(el.getBoundingClientRect().width); };
   function layout(p) {                       // p: the card in front
-    const lead = p === first ? SIDE - E : G, name = nameOf(tabOf(p)), full = lead + BIG + SPACE + name + G, room = W - E - R - S / 2 - E;      // room: up to where the last S meets the card's round corner
-    const list = [...new Set([first, p, last])], most = Math.min(MOST + 1, cards.length), wider = p === first ? 0 : WIDER - 1;
-    const least = Math.min(full, lead + NEVER_CUT + G), step = n => Math.min(STRIP, (room - least) / (n - 1 + wider));
+    const leadOf = q => q === first ? SIDE - E : G, whole = q => leadOf(q) + BIG + SPACE + nameOf(q) + G, room = W - 2 * E;
+    const full = whole(p), least = Math.min(full, leadOf(p) + NEVER_CUT + G), ends = [first, last].filter(q => q !== p).length;
+    const list = [...new Set([first, p, last])], most = Math.min(MOST + 1, cards.length);
+    const units = n => n - 1 - ends + ends * END / STRIP, step = n => Math.min(STRIP, (room - least) / units(n));      // how wide a small tab is, when there are n in all
     for (let d = 1; list.length < most && step(list.length + 1) >= NARROWEST; d++) for (const q of [cards[p.i + d], cards[p.i - d]])
       if (q && !list.includes(q) && list.length < most && step(list.length + 1) >= NARROWEST) list.push(q);
     list.sort((a, b) => a.i - b.i);
-    const items = new Map(), each = step(list.length), wide = Math.min(full, room - each * (list.length - 1 + wider));
-    let x = E;
+    const each = step(list.length), end = each * END / STRIP, rest = room - each * units(list.length);
+    const named = whole(first), says = p !== first && rest - (named - end) >= Math.max(full, named);      // says: the first tab keeps its name, as long as the open one has its own and stays the widest
+    const items = new Map(); let x = E;
     for (const q of list) {
-      const w = q === p ? wide : each * (q === first ? WIDER : 1);
-      items.set(q, q === p ? { at: x + w, x, wide: w, mark: x + lead, size: BIG, name: w - lead - BIG - SPACE - G, seen: 1, l: E, t: E, r: W - E, b: H - E } : fold(x, w));
-      x += w;
+      const lead = leadOf(q), open = q === p, wide = open ? rest - (says ? named - end : 0) : q === first && says ? named : q === first || q === last ? end : each, big = open || q === first && says;
+      items.set(q, { x, wide, at: x + wide, lean: q.i < p.i ? -1 : 1, mark: x + (big ? lead : (wide - SMALL) / 2), size: big ? BIG : SMALL,
+        name: big ? Math.min(nameOf(q), wide - lead - BIG - SPACE - G) : 0, seen: 1, ...(open ? { l: E, t: E, r: W - E, b: H - E } : small(x, wide)) });
+      x += wide;
     }
-    return { p, items, cut: p === first ? 0 : R };      // cut: the front card's top left corner is round where another tab lies behind it
+    // left and right: how round the front card's own top corners are, where another tab lies behind them
+    const mine = items.get(p), round = far => Math.max(0, Math.min(R, far - S / 2));
+    return { p, items, left: p === first ? 0 : round(mine.x - E), right: p === last ? 0 : round(W - E - mine.at) };
   }
   // a tab that isn't on the bar in this layout waits, closed, behind the one before it
   function placeOf(l, p) {
     const i = l.items.get(p); if (i) return i;
-    const { at } = l.items.get([...l.items.keys()].filter(q => q.i < p.i).pop()), x = at - SMALL;
-    return { at, x, wide: 0, mark: x, size: SMALL, name: 0, seen: 0, ...small(x, SMALL) };
+    const { at, lean } = l.items.get([...l.items.keys()].filter(q => q.i < p.i).pop()), x = at - SMALL;
+    return { x, wide: 0, at, lean, mark: x, size: SMALL, name: 0, seen: 0, ...small(x, SMALL) };
   }
 
   // ---- drawing the deck ----
@@ -85,10 +90,18 @@ const TABS = (() => {
     const much = SHADE.on('card', colorOf(p.el, '--sheet')), id = 'shade-' + shades++, path = fill => `<path style="fill:${fill}" d="${d}Z"/>`;
     return `<g opacity="${seen}">${path(rgb(colorOf(p.el, '--sheet')))}${much.some(Boolean) ? SHADE.svg(id, much, place) + path(`url(#${id})`) : ''}</g>`;
   }
-  const curve = ({ at }) => { const a = at - S / 2, b = at + S / 2; return `H${a}C${a + S * .55} ${E} ${a + S * .45} ${T} ${b} ${T}`; };      // along the top, and an S down to the front card
-  // from the last to the first, so each one lies on top of the one behind it. The first reaches down behind the front card's round corner.
-  const strips = list => list.map(([p, i]) => paint(p, `M0 ${E}${curve(i)}V${T + (p === first ? R : .5)}H0`, i)).reverse().join('');
-  const body = (l, cut, seen) => paint(l.p, `M0 ${H}V${T + cut}H${E}${arc(cut, E + cut, T)}H${W - E - R}${arc(R, W - E, T + R)}H${W}V${H}`, l.items.get(l.p), seen);
+  // Along the top, and an S to the front card. During a change some of them turn from one way to the other, and are upright halfway.
+  const curve = ({ at, lean }) => { const w = S * lean, a = at - w / 2; return `H${a}C${a + w * .55} ${E} ${a + w * .45} ${T} ${a + w} ${T}`; };
+  // They are painted from the last to the first. Each one starts a little under the tab before it, so what shows of it is what lies between its two sides.
+  // They all reach down behind the front card's round corners.
+  function strips(list) {
+    let from = 0;
+    return list.map(([p, i]) => {
+      const start = from; if (i.seen === 1) from = i.at - S / 2;
+      return paint(p, `M${start} ${E}${p === last ? `H${W}` : curve(i)}V${T + R}H${start}`, i, i.seen);
+    }).reverse().join('');
+  }
+  const body = (l, left, right, seen) => paint(l.p, `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, l.items.get(l.p), seen);
 
   // the desk: every card names the color that goes with its own. It fills the window and the phone's browser bar.
   const browserBar = document.querySelector('meta[name=theme-color]');
@@ -102,9 +115,9 @@ const TABS = (() => {
   // one moment of a change from layout a to layout b. g: how far along it is, from 0 to 1.
   function show({ a, b, all }, g) {
     const still = calm.matches && a !== b, at = still ? Math.round(g) : g;
-    const list = k => all.map(p => [p, between(placeOf(a, p), placeOf(b, p), k)]), tops = k => strips(list(k)), cut = mix(a.cut, b.cut, at);
+    const list = k => all.map(p => [p, between(placeOf(a, p), placeOf(b, p), k)]), tops = k => strips(list(k)), left = mix(a.left, b.left, at), right = mix(a.right, b.right, at);
     shades = 0;
-    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + body(a, cut, 1) + (a === b ? '' : body(b, cut, g));
+    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + body(a, left, right, 1) + (a === b ? '' : body(b, left, right, g));
     desk(a, b, g);
     for (const [p, i] of list(at)) {
       const was = placeOf(a, p).name, is = placeOf(b, p).name;      // how wide its name was before the change, and how wide it is after it
@@ -228,11 +241,11 @@ const TABS = (() => {
     return (p || first).id; };
   addEventListener('popstate', () => open(fromAddress())); addEventListener('hashchange', () => open(fromAddress()));
 
-  // ---- start, and fit again whenever the window changes ----
+  // ---- start, and fit again whenever the cards get another size, as when a phone is turned ----
   const fit = () => { settle(); measure(); deck.setAttribute('viewBox', `0 0 ${W} ${H}`); foot(front); rest(); };
   front = byId.get(fromAddress());
   cards.forEach(p => { p.el.inert = true; });
   history.replaceState(null, '', '#' + front.id);
-  fit(); addEventListener('resize', fit); addEventListener('shade', fit); document.fonts?.ready.then(fit);
+  fit(); new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) fit(); }).observe(box); addEventListener('shade', fit); document.fonts?.ready.then(fit);
   return { projects: cards.slice(1), open, step, get now() { return front.id; } };
 })();
