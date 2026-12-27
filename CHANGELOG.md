@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.29 (2026-12-27)
+
+- The scroll bar at the right edge of a card is hidden, and only shows while the card scrolls or while the mouse is on it. It fades away a second after the scrolling stops. The words stay where they are.
+
 ## 0.1.28 (2026-12-27)
 
 - The open tab is one wide bump: up on its left side and down on its right, with its logo and name on the left. It takes most of the row.

@@ -1,10 +1,17 @@
-// Finding a project, the rocket, the puck that looks at you, and the ways to reach someone.
+// The scroll bar, finding a project, the rocket, the puck that looks at you, and the ways to reach someone.
 {
   const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-mark]').forEach(el => { if (!el.matches('.sheet')) el.innerHTML = DRAW.mark[el.dataset.mark]; });
 
   document.querySelectorAll('.sign').forEach(el => { el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[el.dataset.icon]}</svg>`; });
   FONT.box($('font')); SHADE.box($('shade'), $('strength'), $('times'));
+
+  // ---- the scroll bar shows while a card scrolls, and goes away a second after it stops. A card that is on its way up starts at its top, which isn't scrolling. ----
+  const stopping = new WeakMap();
+  $('sheets').addEventListener('scroll', ({ target: el }) => {
+    if (!el.matches('.inside') || el.parentElement.inert) return;
+    el.classList.add('scrolls'); clearTimeout(stopping.get(el)); stopping.set(el, setTimeout(() => el.classList.remove('scrolls'), 1000));
+  }, { capture: true, passive: true });
 
   // ---- find a project: names that start with it, then words that do, then anything that has it ----
   const MOST = 4, plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
