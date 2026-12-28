@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.63 (2026-12-28)
+
+- A change that nobody has tried yet took long to open, as its files came one after the other. They're now asked for all at once, and the page says that the first time takes longest.
+
 ## 0.1.62 (2026-12-28)
 
 - **Try offered changes**, a button on every project with open code. It lists what people have offered on GitHub: what it's called, who made it and how many files it changes. Try it shows the page with the change in it, and one tap switches to the page as it is now. The answer is still given on GitHub.

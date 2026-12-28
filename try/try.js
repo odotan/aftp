@@ -66,16 +66,18 @@
     return `<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${only}"><base href="${root}${folder}"><script>${FIRST}</${'script'}>${page}`;
   }
   let turn = 0;
-  async function run(version, page) {          // version: { repo, sha }
-    const mine = ++turn, root = `${FILES}${version.repo}@${version.sha}/`; $('frame').replaceChildren(make('p', 'One moment.'));
+  // The files of a version nobody has looked at yet come one after the other, each with a wait. Asking for all that the page names at once, ahead of it, makes them quick.
+  const ahead = (root, html, files) => Promise.race([new Promise(r => setTimeout(r, 9000)), Promise.allSettled(files.filter(f => /\.(js|mjs|css)$/.test(f) && html.includes(f)).slice(0, 200).map(f => fetch(root + path(f)).then(r => r.arrayBuffer())))]);
+  async function run(version, page, files) {   // version: { repo, sha }
+    const mine = ++turn, root = `${FILES}${version.repo}@${version.sha}/`, wait = make('p', 'One moment. The first time takes longest.'); $('frame').replaceChildren(wait);
     let html;
     try { const r = await fetch(root + path(page)); if (!r.ok) throw r.status; html = await r.text(); }
     catch (e) { if (mine === turn) $('frame').replaceChildren(make('p', e === 404 ? 'This page isn’t in this version.' : 'The files didn’t come. Try again in a minute.')); return; }
-    if (mine !== turn) return;
+    await ahead(root, html, files); if (mine !== turn) return;
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', 'allow-scripts allow-forms'); frame.referrerPolicy = 'no-referrer'; frame.title = 'The page, as a try-out';
     frame.srcdoc = wrap(html, root, path(page.split('/').slice(0, -1).join('/')) + (page.includes('/') ? '/' : ''));
-    $('frame').replaceChildren(frame);
+    frame.onload = () => wait.remove(); setTimeout(() => wait.remove(), 15000); $('frame').append(frame);
   }
 
   // ---- what shows ----
@@ -109,7 +111,7 @@
     const [files, tip] = await Promise.all([c ? ask(`${p.repo}/pulls/${number}/files?per_page=100`) : [], ask(`${p.repo}/commits/${encodeURIComponent(main)}`)]);
     const now = { repo: p.repo, sha: tip.sha }, next = c && { repo: c.head.repo && RULES.code('github.com/' + c.head.repo.full_name)?.slice(19) || p.repo, sha: c.head.sha };
     if (![now, next].every(v => !v || /^[0-9a-f]{40}$/.test(v.sha))) throw 0;
-    const which = next || now, list = pages(await ask(`${which.repo}/git/trees/${which.sha}?recursive=1`), files); if (!still()) return;
+    const which = next || now, tree = await ask(`${which.repo}/git/trees/${which.sha}?recursive=1`), list = pages(tree, files); if (!still()) return;
     const close = places(files);
     say(c ? clean(c.title, 140) || `Change ${number}` : and(p.names), close.length ? `Look closely at the code: it changes ${and(close)}. That part doesn’t show here.` : '');
     if (c) { $('answer').href = c.html_url.startsWith('https://github.com/') ? c.html_url : `https://github.com/${p.repo}/pull/${number}`; }
@@ -117,7 +119,7 @@
     $('trial').hidden = false; $('which').hidden = $('answer').hidden = !c; $('pages-row').hidden = list.length < 2;
     $('pages').replaceChildren(...list.map(f => new Option(f === 'index.html' ? 'First page' : f.replace(/\/index\.html$/, ''), f)));
     let side = c ? 'new' : 'now';
-    const show = () => { $('which').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === side)); run(side === 'new' ? next : now, $('pages').value); };
+    const show = () => { $('which').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.side === side)); run(side === 'new' ? next : now, $('pages').value, tree.tree.map(f => f.path)); };
     $('which').onclick = e => { const to = e.target.dataset?.side; if (to && to !== side) { side = to; show(); } }; $('pages').onchange = show;
     show();
   }
