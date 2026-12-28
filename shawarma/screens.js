@@ -36,13 +36,13 @@ const SCREENS = (() => {
   // ---- drawings: the plate is the map, the spit is you ----
   const SPIT = '<g stroke-linecap="round"><path class="rod" d="M150 119v62" stroke-width="4"/><path class="meat" d="M134 130q16-9 32 0l-7 38q-9 6-18 0z"/><path class="cut" d="M135 137q15 7 30 0M137 147q13 7 26 0M139 157q11 6 22 0" stroke-width="3.500"/><path class="rod" d="M141 182h18" stroke-width="5"/></g>'
   function plate(rows, waiting) {
-    const R = 124, dots = rows.map((x, i) => { const a = Math.atan2((x.place.lon - last.here.lon) * Math.cos(last.here.lat * Math.PI / 180), x.place.lat - last.here.lat), d = Math.min(1, Math.max(.27, x.far / view.r)) * R; return { x: 150 + Math.sin(a) * d, y: 150 - Math.cos(a) * d, i, row: x } })
-    const mark = d => { const big = d.i < 9; return `<g role="button" tabindex="0" data-i="${d.i}" transform="translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})"><circle class="pin${d.row.place.kind === 'like' ? ' like' : ''}" r="${big ? 13 : 5}" stroke-width="2"/>${big ? `<text y="4.700">${d.i + 1}</text>` : ''}</g>` }
+    const R = 124, dots = CORE.spread(rows.map((x, i) => { const a = Math.atan2((x.place.lon - last.here.lon) * Math.cos(last.here.lat * Math.PI / 180), x.place.lat - last.here.lat), d = Math.min(1, Math.max(.27, x.far / view.r)) * R; return { x: Math.sin(a) * d, y: -Math.cos(a) * d, i, big: i < 9, row: x } }), .27 * R, R), half = far(view.r / 2), at = rows.length && CORE.room(dots, R / 2, half.length * 3.6 + 4)
+    const mark = d => `<g role="button" tabindex="0" data-i="${d.i}" transform="translate(${(150 + d.x).toFixed(1)} ${(150 + d.y).toFixed(1)})"><circle class="pin${d.row.place.kind === 'like' ? ' like' : ''}" r="${d.big ? 13 : 5}" stroke-width="2"/>${d.big ? `<text y="4.700">${d.i + 1}</text>` : ''}</g>`
     const svg = drawing(`<svg class="plate" viewBox="0 0 300 300" ${rows.length ? '' : 'aria-hidden="true"'}>
       <circle cx="150" cy="150" class="rim" r="148"/><circle cx="150" cy="150" class="dish" r="139"/>
       <circle cx="150" cy="150" r="${R / 2}" class="rod" stroke-width="1.500" stroke-dasharray="2 6" stroke-linecap="round"/>
       ${waiting ? '<g class="turn"><circle cx="150" cy="26" r="9" class="pin"/><circle cx="257" cy="212" r="9" class="pin"/><circle cx="43" cy="212" r="9" class="pin"/></g>' : ''}${SPIT}
-      ${rows.length ? `<text x="150" y="${150 + R / 2 + 5}" class="label" stroke-width="8" paint-order="stroke" direction="${LANG.rtl ? 'rtl' : 'ltr'}">${far(view.r / 2)}</text>` : ''}${[...dots].reverse().map(mark).join('')}</svg>`)
+      ${rows.length ? `<text x="${(150 + at.x).toFixed(1)}" y="${(155 + at.y).toFixed(1)}" class="label" stroke-width="8" paint-order="stroke" direction="${LANG.rtl ? 'rtl' : 'ltr'}">${half}</text>` : ''}${[...dots].reverse().map(mark).join('')}</svg>`)
     svg.querySelectorAll('[data-i]').forEach(g => { const x = rows[g.dataset.i], go = () => show(x.place.id); g.setAttribute('aria-label', name(x.place)); g.onclick = go; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } } })
     return svg
   }
@@ -197,7 +197,7 @@ const SCREENS = (() => {
     }
   }
   let sure = false, waking
-  const VERSION = '0.1.10'
+  const VERSION = '0.1.11'
   const credit = () => make('p', { className: 'credit' }, ...LANG.nodes('Places: © {osm} contributors, under the {odbl}. Reviews: {open}. Towns: {geo}.', { osm: link('OpenStreetMap', 'https://www.openstreetmap.org/copyright', ''), odbl: link('ODbL', 'https://opendatacommons.org/licenses/odbl/', ''), open: link('Open Reviews', 'https://open-reviews.net/', ''), geo: link('GeoNames', 'https://www.geonames.org/', '') }))
 
   // ---- the photo of a menu ----

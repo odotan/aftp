@@ -1,0 +1,17 @@
+/* One comfortable column on a wide screen. */
+#a_app { width: 100%; max-width: 480px; margin: 0 auto; }
+#a_app #a_addrBox .a_addrs { overflow-y: hidden; }
+
+/* Inside its tab on another page (js/tab.js): that page's own background shows through, and nothing here is as tall as the screen. */
+html.in-tab, html.in-tab body { height: auto !important; min-height: 0 !important; background: transparent !important; overflow: hidden; }
+.in-tab #a_app, .in-tab #a_app.has { min-height: 0 !important; padding: 8px 14px !important; }
+.in-tab #a_app #a_top { min-height: 0 !important; height: 500px !important; }
+.in-tab #a_app #a_top:has(#a_txtWrap.hasClear) { height: auto !important; grid-template-rows: auto auto auto !important; }
+.in-tab #w_sheet, .in-tab #a_confirm, .in-tab #a_coinMenu { position: absolute; inset: 0; height: var(--tall); }
+.in-tab #w_sheet .w_card { left: 0; right: 0; margin: 0 auto; }
+.in-tab #w_sheet .w_card, .in-tab #a_coinMenu .a_coinMenuCard { max-height: none !important; overflow: visible; }
+.in-tab #w_update { position: absolute; bottom: auto; }
+/* no dark sheet behind a pop-up, since it would end where the frame does: the cards fade into the page's color instead */
+.in-tab #w_sheet, .in-tab #a_confirm, .in-tab #a_coinMenu { background: none; }
+.in-tab #a_app { transition: opacity .15s; }
+.in-tab:has(#w_sheet, #a_coinMenu, #a_confirm:not([hidden])) #a_app { opacity: .3; }

@@ -4,6 +4,7 @@ import '../js/rules.js';
 import { made, used } from './passkey.js';
 import LOOK from './look.html';
 import { shawarma, hourly } from './prices.js';
+import { cards } from './cards.js';
 export { Store } from './store.js';
 export { Prices } from './prices.js';
 
@@ -54,6 +55,7 @@ const json = (what, status = 200, more = {}) => new Response(JSON.stringify(what
 
 export default {
   async fetch(request, env, ctx) {
+    if (new URL(request.url).hostname === `cards.${new URL(env.SITE).hostname}`) return cards(request, env);
     const url = new URL(request.url), from = request.headers.get('Origin'), s = store(env), here = url.origin;
     const cors = from === env.SITE ? { 'Access-Control-Allow-Origin': env.SITE, Vary: 'Origin' } : { Vary: 'Origin' };
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Max-Age': '86400' } });

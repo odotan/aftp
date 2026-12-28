@@ -37,6 +37,31 @@ const CORE = (() => {
     return { n, until: t + Math.min(Math.max(waits[Math.min(n, waits.length - 1)], told), 2880) * 60e3 }
   }
 
+  // The round map, around a middle of 0,0. Its numbers (big) move aside until none covers another, between least and most from the middle.
+  function spread(dots, least, most, gap = 28) {
+    const out = dots.map(d => ({ ...d })), big = out.filter(d => d.big), hold = d => { const r = Math.hypot(d.x, d.y) || 1, to = Math.min(most, Math.max(least, r)) / r; d.x *= to; d.y *= to }
+    for (let n = 0; n < 60; n++) {
+      let moved = false
+      big.forEach((a, i) => big.slice(0, i).forEach(b => {
+        let x = a.x - b.x, y = a.y - b.y, d = Math.hypot(x, y); if (d >= gap) return
+        if (d < .01) { x = Math.cos(i); y = Math.sin(i); d = 1 }
+        const by = (gap + .5 - Math.min(d, gap)) / 2 / d; a.x += x * by; a.y += y * by; b.x -= x * by; b.y -= y * by; moved = true
+      }))
+      big.forEach(hold); if (!moved) break
+    }
+    return out
+  }
+  // Where on a circle a label of that half width has the most room: below if it's free there, else the nearest spot to it that is.
+  function room(dots, r, half) {
+    let best = null
+    for (const turn of [0, ...Array.from({ length: 12 }, (_, i) => [15 * (i + 1), -15 * (i + 1)]).flat()]) {
+      const a = turn * Math.PI / 180, at = { x: r * Math.sin(a), y: r * Math.cos(a) }, free = Math.min(...dots.map(d => Math.hypot(Math.max(0, Math.abs(d.x - at.x) - half), Math.max(0, Math.abs(d.y - at.y) - 7)) - (d.big ? 14 : 6)))
+      if (free >= 2) return at
+      if (!best || free > best.free) best = { ...at, free }
+    }
+    return best
+  }
+
   // Open reviews are about a point and a name: geo:LAT,LON?q=NAME. One belongs to a place that stands there and has that name or that number on the map.
   const plain = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
   function reviewed(list, all) {
@@ -148,6 +173,6 @@ const CORE = (() => {
   const clock = (zone = Intl.DateTimeFormat().resolvedOptions().timeZone) => Object.values(MONEY).join(' ').split(' ').find(c => { try { const l = new Intl.Locale('und-' + c); return (l.getTimeZones?.() || l.timeZones || []).includes(zone) } catch { return false } }) || null
   const money = languages => { for (const l of languages) { const c = /-([A-Z]{2})\b/.exec(l)?.[1]; const m = c && Object.keys(MONEY).find(k => MONEY[k].split(' ').includes(c)); if (m) return m } return null }
 
-  return { FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, block, sweep, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, shelf, best, sample, join, script, towns, suggest, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
+  return { spread, room, FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, block, sweep, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, shelf, best, sample, join, script, towns, suggest, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
 })()
 if (typeof module !== 'undefined') module.exports = CORE

@@ -93,6 +93,14 @@ test('open reviews: signed ones only, at the right place', async () => {
   const all = [{ id: 'n1', ...HERE, name: 'Shawarma One' }, { id: 'n2', ...at(20, 0), name: 'Other' }, { id: 'n3', ...at(900, 0), name: 'Shawarma One' }], out = CORE.reviewed(list, all)
   is.deepEqual(Object.keys(out), ['n1']); is.equal(out.n1[0].stars, 4)
 })
+test('on the round map no number covers another, and the distance stands where it’s free', () => {
+  for (const list of [[[4, 40], [22, 58], [24, 62], [-30, 60], [-24, 82], [-8, 90]], Array(9).fill([0, 0]), Array(9).fill([80, 90])]) {
+    const out = CORE.spread(list.map(([x, y]) => ({ x, y, big: true })), 33, 124), at = CORE.room(out, 62, 26)
+    out.forEach((a, i) => { const r = Math.hypot(a.x, a.y); is.ok(r > 32.9 && r < 124.1, r); out.slice(0, i).forEach(b => is.ok(Math.hypot(a.x - b.x, a.y - b.y) > 26, JSON.stringify([a, b]))) })
+    is.ok(!('free' in at), JSON.stringify(at)); is.ok(Math.abs(Math.hypot(at.x, at.y) - 62) < .01)
+  }
+  is.deepEqual(CORE.spread([{ x: 40, y: 0, big: true }, { x: 41, y: 0 }], 33, 124).map(d => d.x), [40, 41]); is.deepEqual(CORE.room([], 62, 26), { x: 0, y: 62 })
+})
 test('every address the app asks is allowed by the page, and no other', () => {
   const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), allowed = /connect-src ([^;]+)/.exec(read('index.html'))[1].split(' ').sort(), asked = [...read('sources.js').matchAll(/https:\/\/[a-z.]+/g)].map(m => m[0]).sort()
   is.deepEqual(allowed, asked); for (const f of ['core.js', 'screens.js']) is.ok(!/fetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(read(f)), f)

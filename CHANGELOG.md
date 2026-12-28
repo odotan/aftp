@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.90 (2026-12-28)
+
+- **Cards**, the wallet that Jonemo started out as, is online at an address of its own, cards.aftpeople.net. The site's own server program hands out its files. Its tab follows.
+- **Get Shawarma** 0.1.11: on the round map, the distance on the inner circle stands where no place is, and two places close together move apart a little, so every number can be read and pressed.
+
 ## 0.1.89 (2026-12-28)
 
 - **ANY OS**: its first screen stands right on its tab's dark blue, as high as what's in it, so nothing in it scrolls by itself. Once the OS is open, it gets a whole screen, and its sign makes it fill the tab.
