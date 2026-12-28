@@ -16,7 +16,7 @@ STEPS = [
   ('first', "return title()", 'Get Shawarma'),
   ('press', "B('Show what').click();return title()", 'Looking around you'),
   ('list', "return names()", 'Shawarma A|Shoarma B|Döner C|No name on the map'),
-  ('asked', "const a=asked.map(x=>decodeURIComponent(x.replace(/\\+/g,' ')));return [a.length,a[0].includes('around:4200,52.091,5.121'),/sub=geo:52.091,5.121\\?u=4200/.test(a[1]),/prices\\?at=[-\\d,;]+ $/.test(a[2])].join()", '3,true,true,true'),
+  ('asked', "const a=asked.map(x=>decodeURIComponent(x.replace(/\\+/g,' ')));return [a.length,/places\\?at=[-\\d,;]+ $/.test(a[0]),a[1].includes('around:4200,52.091,5.121'),/sub=geo:52.091,5.121\\?u=4200/.test(a[2]),/prices\\?at=[-\\d,;]+ $/.test(a[3])].join()", '4,true,true,true,true'),
   ('place', "B('Shoarma B').click();$('#much').value='7,50';$('#coin').value='EUR';$('#coin').onchange();B('Keep this').click();return [$('main').textContent.includes('Mo-Su 12:00-22:00'),B('Its menu').href,$('.price b').textContent.replace(/\\s/g,'')].join()", 'true,https://b.example/menu,€7.50'),
   ('wrong', "$('#much').value='abc';B('Keep this').click();return $('main').textContent.includes('Write the price as a number')", 'true'),
   ('menu', "const c=document.createElement('canvas');c.width=2400;c.height=1200;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2400,1200);x.fillStyle='#000';x.font='100px sans-serif';['Shoarma pita  7.50','Dürüm shoarma  9.00','Cola  2.50'].forEach((t,i)=>x.fillText(t,200,300+i*250));c.toBlob(b=>{const d=new DataTransfer();d.items.add(new File([b],'menu.png',{type:'image/png'}));const f=$('input[type=file]');f.files=d.files;f.dispatchEvent(new Event('change'))});return title()", 'Test Shoarma B'),
@@ -48,9 +48,11 @@ STEPS = [
   ('failed', "return [title(),$('h2').textContent,document.querySelectorAll('.row').length].join()", 'Around you,The map didn’t answer,4'),
   ('forget', "window.broken=0;tab(1);B('Forget everything').click();B('Yes, forget').click();return [title(),Object.keys(localStorage).filter(k=>k.startsWith('shawarma')).length].join()", 'Get Shawarma,0'),
   ('nothing', "window.broken=1;B('Show what').click();return ''", ''),
-  ('failed2', "const n=asked.length;window.n=n;window.broken=0;return [title(),!!B('Try again'),/asked again at \\d+:\\d\\d/.test($('main').textContent)].join()", 'The map didn’t answer,false,true'),
+  ('failed2', "const n=asked.length;window.n=n;window.broken=0;return [title(),!!B('Try again'),/by itself at \\d+:\\d\\d/.test($('main').textContent)].join()", 'The map didn’t answer,true,true'),
   ('patient', "$('#town').value='Ringstrasse 1, Vienna';$('#town').form.requestSubmit();return ''", ''),
-  ('patient2', "return [title(),asked.slice(n).filter(a=>a.includes('overpass')).length].join()", 'The map didn’t answer,0'),
+  ('patient2', "return [title(),$('#town').value,asked.slice(n).filter(a=>a.includes('overpass')).length].join()", 'The map didn’t answer for Vienna,Vienna,0'),
+  ('server', "window.held=[{id:'n77',lat:48.201,lon:16.37,kind:'shawarma',name:'Kept S'},{id:'n78',lat:48.4,lon:16.37,kind:'shawarma',name:'Too far'}];window.n=asked.length;B('Look there').click();return title()", 'Looking around Vienna'),
+  ('server2', "window.held=null;return [title(),names(),$('#town').value,asked.slice(n).filter(a=>a.includes('overpass')).length].join('|')", 'Vienna|Kept S|Vienna|0'),
   ('fresh', "tab(1);B('Forget everything').click();B('Yes, forget').click();return title()", 'Get Shawarma'),
   ('add', "B('Show what').click();return ''", ''),
   ('add2', "B('Add a place').click();$('#name').value='My <b>corner</b>';$('#name').form.requestSubmit();return ''", ''),
@@ -73,5 +75,5 @@ def step(i):
         GLib.timeout_add(220, after)
     view.evaluate_javascript('(()=>{' + HELP + js + '})()+""', -1, None, None, None, done); return False
 view.connect('load-changed', lambda v, e: e == WebKit2.LoadEvent.FINISHED and GLib.timeout_add(500, step, 0))
-view.load_uri(f'http://127.0.0.1:{server.server_port}/?menu&lang=en'); GLib.timeout_add_seconds(50, Gtk.main_quit); Gtk.main()
+view.load_uri(f'http://127.0.0.1:{server.server_port}/?lang=en'); GLib.timeout_add_seconds(50, Gtk.main_quit); Gtk.main()
 shutil.rmtree(site); print(len(STEPS), 'steps,', bad, 'wrong'); sys.exit(bad > 0)

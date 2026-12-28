@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.85 (2026-12-28)
+
+- **Get Shawarma** 0.1.8: the places come from the site's own server now. It keeps what the map told it, for everyone, and reads big cities ahead of time. So a search is quick, and a busy map stops nobody. The server hears only which squares of about 25 km someone looks at. The map itself is asked only when the server has no answer.
+- A town stays in its box, "Look there" always answers and says for which town, and after a busy answer the page asks again by itself.
+- Prices that everyone sees. Photograph the menu, check what was read, and share it. Or type what you paid. "Prices updated by the people who eat it" stands under the headline now. Each price shows its day and how many people said so, and anyone can say that it's still right or that it's wrong.
+- The privacy page says what goes where: a shared price has a place and a day and no name. The photo goes to Cloudflare to be read and is dropped right after. The names of the dishes stay for two hours at most, or until they're shared.
+- On a computer, the app stands in a column of a comfortable width.
+
 ## 0.1.84 (2026-12-28)
 
 - **Get Shawarma** and **ANY OS** open inside their own tab. The button, or the picture, fills the card with the app, and the tabs stay above it. Back closes it, and so do the browser's own back button and a press on the tab. The app stays as it was left, also while another tab is in front. The small link at the top opens it in a window of its own, for whoever wants that.

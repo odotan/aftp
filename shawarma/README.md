@@ -18,7 +18,7 @@ It's online at https://aftpeople.net/shawarma/. This folder is the whole app and
 - **Prices and marks:** what people add on their own phone. "Send my prices" puts them into a link; whoever opens it gets them. The newest price counts, and one over 60 days old is red.
 - **Quality** is the average of your own marks and those of friends who sent you theirs. **Reviews** is the average of the open reviews.
 
-- **Prices that everyone sees** (behind `?menu` for now, `OPEN` in `screens.js`): `../server/prices.js`, a part of the site's own server. Kept there: place, dish, form, price, currency and day. A place counts only if the map has it as a shawarma place.
+- **Prices that everyone sees**: `../server/prices.js`, a part of the site's own server. Kept there: place, dish, form, price, currency and day. A place counts only if the map has it as a shawarma place.
 - **A photo of a menu** is read by an open model, Gemma 4, that Cloudflare runs. When it can't, a second one is asked, Mistral Small 3.1. The free share for a day is counted, and reading stops before it's used up, so it costs nothing.
 
 Which shared price counts: everyone who said the same one counts together, and a word loses half its weight in 60 days. Three people who say a price is wrong hide it. One that is four times higher or lower than what's usual around there waits for a second person.

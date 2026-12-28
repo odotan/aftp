@@ -1,13 +1,15 @@
 // The only file that asks anyone for anything. Every address the app can reach stands here and in the page's Content-Security-Policy.
 const SOURCES = (() => {
   const PLACES = 'https://overpass.private.coffee/api/interpreter', REVIEWS = 'https://api.mangrove.reviews/reviews', TOWNS = 'https://nominatim.openstreetmap.org/search', SHARED = 'https://api.aftpeople.net/shawarma/'
-  const get = async (url, more = {}) => { const r = await fetch(url, { ...more, signal: AbortSignal.timeout(30e3), credentials: 'omit' }); const text = await r.text(); try { if (r.ok) return JSON.parse(text) } catch {} throw Object.assign(new Error(r.status), { text }) }
+  const get = async (url, more = {}, wait = 30e3) => { const r = await fetch(url, { ...more, signal: AbortSignal.timeout(wait), credentials: 'omit' }); const text = await r.text(); try { if (r.ok) return JSON.parse(text) } catch {} throw Object.assign(new Error(r.status), { text }) }
 
   const position = () => new Promise((yes, no) => navigator.geolocation
     ? navigator.geolocation.getCurrentPosition(p => yes({ lat: p.coords.latitude, lon: p.coords.longitude }), e => no(new Error(e.code === 1 ? 'refused' : 'unknown')), { enableHighAccuracy: true, timeout: 20e3, maximumAge: 60e3 })
     : no(new Error('unknown')))
 
-  const places = async (here, r) => CORE.places(await get(PLACES, { method: 'POST', body: new URLSearchParams({ data: CORE.query(here, r) }) }))
+  // The site's own server keeps what the map told it, and hears only which squares are looked at. The map itself is asked when the server has no answer.
+  const places = async (here, r) => { const { places: list } = await get(`${SHARED}places?${new URLSearchParams({ at: CORE.cells(here, r).sort().join(';') })}`, {}, 45e3); if (!Array.isArray(list)) throw new Error('no answer'); return list.filter(p => CORE.metres(here, p) <= r) }
+  const map = async (here, r) => CORE.places(await get(PLACES, { method: 'POST', body: new URLSearchParams({ data: CORE.query(here, r) }) }))
 
   // A review is signed by whoever wrote it. One whose signature doesn't fit its words isn't shown.
   const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), words = s => JSON.parse(new TextDecoder().decode(bytes(s)))
@@ -44,5 +46,5 @@ const SOURCES = (() => {
     return { photo, got: await tell('read', { photo }, 90e3) }
   }
 
-  return { position, places, reviews, signed, town, towns, list, shared, tell, read }
+  return { position, places, map, reviews, signed, town, towns, list, shared, tell, read }
 })()

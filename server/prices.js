@@ -6,7 +6,10 @@ import CORE from '../shawarma/core.js';
 import { random, hash } from './passkey.js';
 
 const DAY = 864e5, HOUR = 36e5, MAP = 'https://overpass.private.coffee/api/interpreter';
-export const MOST = { photo: 1.6e6, items: 40, readsADay: 30, addsADay: 60, saysADay: 100, allAddsADay: 3000, checksADay: 200, cells: 9 };
+export const MOST = { photo: 1.6e6, items: 40, readsADay: 30, addsADay: 60, saysADay: 100, mapsADay: 40, allMapsADay: 400, allAddsADay: 3000, checksADay: 200, cells: 9 };
+
+// Blocks of a degree that are read before anyone asks: big cities, and all of the first region, once a week.
+const AHEAD = ['29,34 29,35 30,34 30,35 31,34 31,35 32,34 32,35 33,34 33,35', '41,28 41,29 40,28 40,29', '52,13', '51,-1 51,0', '48,2', '52,4 51,4', '50,4', '48,16', '40,-75 40,-74', '30,31', '33,35', '31,35', '25,55', '48,11', '53,9 53,10', '50,6 51,6 51,7', '50,8', '59,17 59,18', '55,12', '37,23', '44,26', '55,37', '50,30', '41,12', '40,-4', '41,2', '34,-119', '43,-80', '35,139', '19,72', '28,77'].map(x => x.split(' '));
 
 // ---- reading a menu ----
 // Open models that Cloudflare runs. Its free share is 10,000 neurons a day. What each menu used is added up, and nothing is read once the share is nearly gone, so it can't cost anything.
@@ -78,6 +81,9 @@ export class Prices extends DurableObject {
       'wrong (place TEXT NOT NULL, dish TEXT NOT NULL, form TEXT NOT NULL, amount REAL NOT NULL, cur TEXT NOT NULL, day INTEGER NOT NULL, who TEXT NOT NULL, PRIMARY KEY (place, dish, form, amount, cur, who))',
       // the dishes of a menu that was read, for an hour or until they're shared, so that nobody can put words of their own on everyone's list
       'menus (id TEXT PRIMARY KEY, dishes TEXT NOT NULL, until INTEGER NOT NULL)',
+      // what the map says stands in a block of a degree, the day it was read and the last day someone looked
+      'blocks (id TEXT PRIMARY KEY, day INTEGER NOT NULL, used INTEGER NOT NULL, list TEXT NOT NULL)',
+      'notes (k TEXT PRIMARY KEY, v TEXT NOT NULL)',
       'salts (day INTEGER PRIMARY KEY, salt TEXT NOT NULL)',
       'days (day INTEGER, what TEXT, n INTEGER NOT NULL, PRIMARY KEY (day, what))',
     ]) this.sql(`CREATE TABLE IF NOT EXISTS ${t}`);
@@ -113,9 +119,39 @@ export class Prices extends DurableObject {
     this.all(() => { this.sql('INSERT INTO places VALUES (?, NULL, 0, 0) ON CONFLICT DO NOTHING', place); if (b.menu) this.sql('DELETE FROM menus WHERE id = ?', String(b.menu)); for (const r of rows) this.sql('INSERT INTO prices VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET amount = excluded.amount, cur = excluded.cur, at = excluded.at', ...r); });
     const state = await this.check(place); return state === -1 ? { error: 'place' } : { ok: true, shown: state === 1 };
   }
+  // ---- places, kept from the map ----
+  // The map is a free service that many share. So one answer serves everyone who looks around there, for two weeks, and an old one is better than none.
+  held(ids) { return new Map(ids.flatMap(id => this.sql('SELECT * FROM blocks WHERE id = ?', id)).map(b => [b.id, b])); }
+  async places(cells, who) {
+    const ids = [...new Set(cells.map(CORE.block))], today = this.today(), wide = i => { const n = ids.map(id => +id.split(',')[i]); return Math.max(...n) - Math.min(...n) > 1; }; if (wide(0) || wide(1)) return { error: 'no' };
+    let have = this.held(ids);
+    if (have.size < ids.length) { if (this.count('maps ' + who, MOST.mapsADay)) { await this.sweep(ids.filter(id => !have.has(id))); have = this.held(ids); } }
+    else if ([...have.values()].some(b => b.day < today - 14)) this.ctx.waitUntil(this.sweep(ids));
+    if (have.size < ids.length) return { error: 'busy' };
+    for (const b of have.values()) if (b.used < today) this.sql('UPDATE blocks SET used = ? WHERE id = ?', today, b.id);
+    return { places: [...have.values()].flatMap(b => JSON.parse(b.list)).filter(p => cells.includes(CORE.cell(p))) };
+  }
+  // Reads blocks that lie together. After a refusal nothing is asked before the wait is over.
+  sweep(ids) { const key = [...ids].sort().join(' '); this.asking ??= new Map(); if (!this.asking.has(key)) this.asking.set(key, this.ask(ids).finally(() => this.asking.delete(key))); return this.asking.get(key); }
+  async ask(ids) {
+    const rest = JSON.parse(this.sql("SELECT v FROM notes WHERE k = 'rest'")[0]?.v ?? 'null'); if (rest && Date.now() < rest.until || !this.count('maps', MOST.allMapsADay)) return false;
+    try {
+      const r = await fetch(this.env.MAP || MAP, { method: 'POST', headers: { 'User-Agent': 'aftpeople.net/shawarma' }, body: new URLSearchParams({ data: CORE.sweep(ids) }), signal: AbortSignal.timeout(40e3) }), text = await r.text(); if (!r.ok) throw Object.assign(new Error(r.status), { text });
+      const list = CORE.places(JSON.parse(text)), by = Object.groupBy(list, p => CORE.block(CORE.cell(p))), today = this.today();
+      this.all(() => { for (const id of ids) this.sql('INSERT INTO blocks VALUES (?, ?, 0, ?) ON CONFLICT DO UPDATE SET day = excluded.day, list = excluded.list', id, today, JSON.stringify(by[id] || [])); this.sql("DELETE FROM notes WHERE k = 'rest'"); });
+      return true;
+    } catch (e) { this.sql("INSERT INTO notes VALUES ('rest', ?) ON CONFLICT DO UPDATE SET v = excluded.v", JSON.stringify(CORE.rest(rest, e.text))); return false; }
+  }
+  // One reading an hour at most: first what was never read, then what is a week old, and what someone looked at this month.
+  async ahead() {
+    const today = this.today(), next = AHEAD.find(ids => this.held(ids).size < ids.length) || AHEAD.find(ids => [...this.held(ids).values()].some(b => b.day < today - 7)) || this.sql('SELECT id FROM blocks WHERE day < ? AND used > ? ORDER BY day LIMIT 1', today - 10, today - 30).map(b => b.id);
+    if (next.length) await this.sweep(next);
+  }
+
   // Only places that are on the map count, and where they stand comes from the map too, never from whoever adds a price.
   async check(id) {
     const p = this.sql('SELECT * FROM places WHERE id = ?', id)[0]; if (p.state) return p.state;
+    const [b] = this.sql('SELECT list FROM blocks WHERE instr(list, ?) LIMIT 1', `"id":"${id}"`); if (b) { this.sql('UPDATE places SET state = 1, cell = ? WHERE id = ?', CORE.cell(JSON.parse(b.list).find(x => x.id === id)), id); return 1; }
     if (Date.now() - p.tried < HOUR || !this.count('checks', MOST.checksADay)) return 0;
     this.sql('UPDATE places SET tried = ? WHERE id = ?', Date.now(), id);
     try {
@@ -125,7 +161,7 @@ export class Prices extends DurableObject {
       this.sql('UPDATE places SET state = 1, cell = ? WHERE id = ?', CORE.cell(found), id); return 1;
     } catch { return 0; }
   }
-  async waiting() { this.sql('DELETE FROM menus WHERE until < ?', Date.now()); for (const p of this.sql('SELECT id FROM places WHERE state = 0 AND tried < ? ORDER BY tried LIMIT 5', Date.now() - HOUR)) if (!await this.check(p.id)) break; this.sql('DELETE FROM prices WHERE day < ?', this.today() - 730); this.sql('DELETE FROM wrong WHERE day < ?', this.today() - 60); }
+  async waiting() { await this.ahead(); this.sql('DELETE FROM menus WHERE until < ?', Date.now()); for (const p of this.sql('SELECT id FROM places WHERE state = 0 AND tried < ? ORDER BY tried LIMIT 5', Date.now() - HOUR)) if (!await this.check(p.id)) break; this.sql('DELETE FROM prices WHERE day < ?', this.today() - 730); this.sql('DELETE FROM wrong WHERE day < ?', this.today() - 60); }
 
   // someone says of a price that they see that it's still right, or that it's wrong
   say(who, b) {
@@ -150,16 +186,17 @@ const shelf = env => env.PRICES.get(env.PRICES.idFromName('all'));
 export const hourly = async env => shelf(env).waiting();
 // What the app asks for, under /shawarma/. The door to the site itself was checked before this.
 export async function shawarma(what, request, env, ctx, answer) {
-  const s = shelf(env), url = new URL(request.url);
+  const s = shelf(env), url = new URL(request.url), address = request.headers.get('CF-Connecting-IP') || 'here';
   if (request.method === 'GET') {
-    const cells = [...new Set((url.searchParams.get('at') || '').split(';'))].filter(c => /^-?\d{1,4},-?\d{1,4}$/.test(c)).sort(); if (what !== 'prices' || !cells.length || cells.length > MOST.cells) return answer({ error: 'no' }, 400);
-    const key = `${url.origin}/shawarma/prices?at=${cells.join(';')}`, kept = await caches.default.match(key), list = kept ? await kept.json() : await s.around(cells);
-    if (!kept) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(list), { headers: { 'Cache-Control': 'max-age=60' } })));
+    const cells = [...new Set((url.searchParams.get('at') || '').split(';'))].filter(c => /^-?\d{1,4},-?\d{1,4}$/.test(c)).sort(); if (!/^(prices|places)$/.test(what) || !cells.length || cells.length > MOST.cells) return answer({ error: 'no' }, 400);
+    const key = `${url.origin}/shawarma/${what}?at=${cells.join(';')}`, kept = await caches.default.match(key), list = kept ? await kept.json() : what === 'places' ? await s.places(cells, await s.who(address)) : await s.around(cells);
+    if (list.error) return answer(list, list.error === 'no' ? 400 : 503);
+    if (!kept) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(list), { headers: { 'Cache-Control': what === 'places' ? 'max-age=3600' : 'max-age=60' } })));
     return answer(list);
   }
   const raw = await request.text(); if (raw.length > (what === 'read' ? MOST.photo : 12000)) return answer({ error: 'big' }, 413);
   let b; try { b = JSON.parse(raw); } catch { b = null; } if (!b || typeof b !== 'object') return answer({ error: 'no' }, 400);
-  const who = await s.who(request.headers.get('CF-Connecting-IP') || 'here'), end = r => answer(r, r.error ? 400 : 200);
+  const who = await s.who(address), end = r => answer(r, r.error ? 400 : 200);
   if (what === 'add') return end(await s.put(who, b));
   if (what === 'say') return end(await s.say(who, b));
   if (what !== 'read') return answer({ error: 'no' }, 404);

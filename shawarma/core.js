@@ -12,7 +12,11 @@ const CORE = (() => {
   // Shared prices are asked for by squares of a quarter degree, 28 km or less a side, so the question says no more than which part of the country.
   const cell = p => `${Math.floor(p.lat * 4)},${Math.floor(p.lon * 4)}`
   function cells(here, r) { const up = r / 111195, side = up / Math.max(.2, Math.cos(here.lat * Math.PI / 180)), out = []; for (let a = Math.floor((here.lat - up) * 4); a <= Math.floor((here.lat + up) * 4); a++) for (let o = Math.floor((here.lon - side) * 4); o <= Math.floor((here.lon + side) * 4); o++) out.push(`${a},${o}`); return out.slice(0, 9) }
-  const query = (here, r) => { const { lat, lon } = round(here), at = `(around:${Math.round(r)},${lat},${lon})["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]`; return `[out:json][timeout:25];(nwr${at}["cuisine"~"${WORDS}",i];nwr${at}["name"~"${WORDS}",i];);out center tags 1500;` }
+  const ask = (where, wait, most) => { const at = `(${where})["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]`; return `[out:json][timeout:${wait}];(nwr${at}["cuisine"~"${WORDS}",i];nwr${at}["name"~"${WORDS}",i];);out center tags ${most};` }
+  const query = (here, r) => { const { lat, lon } = round(here); return ask(`around:${Math.round(r)},${lat},${lon}`, 25, 1500) }
+  // The server reads the map by blocks of a whole degree: one answer serves everyone who looks in there.
+  const block = cell => cell.split(',').map(n => Math.floor(n / 4)).join(',')
+  const sweep = blocks => { const at = blocks.map(b => b.split(',').map(Number)), lat = at.map(b => b[0]), lon = at.map(b => b[1]); return ask([Math.min(...lat), Math.min(...lon), Math.max(...lat) + 1, Math.max(...lon) + 1].join(), 60, 8000) }
   function places(json) {
     if (!Array.isArray(json?.elements) || json.remark && /error|timed out|out of memory/i.test(json.remark)) throw Object.assign(new Error('no answer'), { text: String(json?.remark || '') })
     const out = []
@@ -144,6 +148,6 @@ const CORE = (() => {
   const clock = (zone = Intl.DateTimeFormat().resolvedOptions().timeZone) => Object.values(MONEY).join(' ').split(' ').find(c => { try { const l = new Intl.Locale('und-' + c); return (l.getTimeZones?.() || l.timeZones || []).includes(zone) } catch { return false } }) || null
   const money = languages => { for (const l of languages) { const c = /-([A-Z]{2})\b/.exec(l)?.[1]; const m = c && Object.keys(MONEY).find(k => MONEY[k].split(' ').includes(c)); if (m) return m } return null }
 
-  return { FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, shelf, best, sample, join, script, towns, suggest, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
+  return { FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, block, sweep, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, shelf, best, sample, join, script, towns, suggest, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
 })()
 if (typeof module !== 'undefined') module.exports = CORE

@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.8 (2026-12-28)
+Prices that everyone sees, and prices from a photo of the menu, are there for everyone. The first screen says that the people who eat it keep the prices up to date, and My prices says what leaves the phone now.
+- The places come from the site's own server, which keeps what the map told it for everyone. So a search is quick, a busy map stops nobody, and the map hears of fewer people. The map itself is asked only when the server has no answer.
+- A town stays in its box, "Look there" always answers and says for which town, and after a busy answer the page asks again by itself. Another town can be looked up from the list of places too.
+- On a computer everything stands in a column of a comfortable width.
+
 ## 0.1.7 (2026-12-28)
 The app has a name, Get Shawarma.
 - Towns to pick from while someone types, in every language's letters: a list that comes with the app, so what's typed stays on the phone. Towns in the phone's own country go first.
