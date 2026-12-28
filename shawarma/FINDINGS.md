@@ -28,10 +28,16 @@ How to ask OpenStreetMap from a phone:
 - Open Prices (Open Food Facts) collects prices with a photo as proof, but for products in shops; nothing on its page covers restaurant dishes.
 - So: people write what they paid. In 0.1.0 it stays on the phone and travels to friends in a link.
 
+## Reading a photo of a menu
+- On the phone itself: Tesseract 5 found almost nothing on a photographed French kebab menu. On a made-up Hebrew one it got the dishes, and most prices wrong (42 became 2), so it isn't used.
+- Models that Cloudflare runs: 10,000 neurons a day are free. On the free plan more is refused; on a paid plan it costs $0.011 for each 1,000. So the server counts for itself and stops at 9,000. A menu takes at most about 95 with Gemma 4 26B (Apache 2.0), which leaves room for about 95 a day.
+- Cloudflare says it doesn't train on what's sent to the models, and doesn't keep it.
+
 ## On an iPhone
 Safari clears what a page keeps after seven days of use without a visit, except for a page on the home screen (WebKit). A page on the home screen has its own store, apart from Safari's, so prices should be added there from the start, and a friend's link is pasted there.
 
 ## Pages
+- https://developers.cloudflare.com/workers-ai/platform/pricing/, https://developers.cloudflare.com/workers-ai/platform/errors/ and https://developers.cloudflare.com/workers-ai/platform/data-usage/
 - https://wiki.openstreetmap.org/wiki/Overpass_API (saved copy)
 - https://dev.overpass-api.de/overpass-doc/en/preface/commons.html
 - https://help.openstreetmap.org/questions/15990/api-js-cross-domain-problem/

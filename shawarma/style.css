@@ -57,6 +57,17 @@ select { -webkit-appearance: none; appearance: none; padding-inline-end: 38px; b
 .price { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 12px; padding: 10px 0; border-top: 1.5px solid var(--line); }
 .price:first-child { border-top: 0; }
 .price b { font-weight: 900; font-size: 24px; }
+button.price { background: none; color: var(--ink); border-radius: 0; text-align: start; min-height: 60px; padding: 10px 0; font-weight: 700; }
+button.price > :first-child { text-decoration: underline; text-underline-offset: 4px; }
+.price + .pair { padding-bottom: 12px; }
+.shoot { cursor: pointer; }
+.shoot input { position: absolute; width: 1px; min-height: 1px; height: 1px; padding: 0; border: 0; opacity: 0; overflow: hidden; }
+.shoot:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.photo { display: block; max-width: 100%; max-height: 38vh; border-radius: 14px; margin: 0 auto; }
+.item { display: grid; grid-template-columns: 1fr 104px; gap: 8px; padding: 14px 0; border-top: 1.5px solid var(--line); }
+.item b { font-weight: 900; font-size: 18px; line-height: 1.25; align-self: center; overflow-wrap: anywhere; }
+.item .off { border: 0; min-height: 44px; padding: 4px 0; font-size: 15px; justify-content: end; text-decoration: underline; text-underline-offset: 4px; }
+.told { background: var(--tint); border-radius: 14px; padding: 12px 16px; }
 .price .small { grid-column: 1 / -1; }
 .stars { direction: ltr; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .stars button { background: none; color: var(--ink); border: 2.5px solid var(--ink); padding: 0; }

@@ -1,6 +1,6 @@
 // The only file that asks anyone for anything. Every address the app can reach stands here and in the page's Content-Security-Policy.
 const SOURCES = (() => {
-  const PLACES = 'https://overpass.private.coffee/api/interpreter', REVIEWS = 'https://api.mangrove.reviews/reviews', TOWNS = 'https://nominatim.openstreetmap.org/search'
+  const PLACES = 'https://overpass.private.coffee/api/interpreter', REVIEWS = 'https://api.mangrove.reviews/reviews', TOWNS = 'https://nominatim.openstreetmap.org/search', SHARED = 'https://api.aftpeople.net/shawarma/'
   const get = async (url, more = {}) => { const r = await fetch(url, { ...more, signal: AbortSignal.timeout(30e3), credentials: 'omit' }); const text = await r.text(); try { if (r.ok) return JSON.parse(text) } catch {} throw Object.assign(new Error(r.status), { text }) }
 
   const position = () => new Promise((yes, no) => navigator.geolocation
@@ -10,11 +10,11 @@ const SOURCES = (() => {
   const places = async (here, r) => CORE.places(await get(PLACES, { method: 'POST', body: new URLSearchParams({ data: CORE.query(here, r) }) }))
 
   // A review is signed by whoever wrote it. One whose signature doesn't fit its words isn't shown.
-  const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), read = s => JSON.parse(new TextDecoder().decode(bytes(s)))
+  const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), words = s => JSON.parse(new TextDecoder().decode(bytes(s)))
   async function signed(jwt) {
     try {
-      const [head, body, sign] = jwt.split('.'), key = await crypto.subtle.importKey('spki', bytes(read(head).kid.replace(/-----[A-Z ]+-----|\s/g, '')), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify'])
-      return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, bytes(sign), new TextEncoder().encode(head + '.' + body)) ? read(body) : null
+      const [head, body, sign] = jwt.split('.'), key = await crypto.subtle.importKey('spki', bytes(words(head).kid.replace(/-----[A-Z ]+-----|\s/g, '')), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify'])
+      return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, bytes(sign), new TextEncoder().encode(head + '.' + body)) ? words(body) : null
     } catch { return null }
   }
   async function reviews(here, r) {
@@ -25,5 +25,15 @@ const SOURCES = (() => {
   // Asked only when someone presses Search, never while they type.
   const town = async text => { const [t] = await get(`${TOWNS}?${new URLSearchParams({ q: text, format: 'jsonv2', limit: 1, addressdetails: 1, 'accept-language': LANG.now })}`); return t ? { lat: +t.lat, lon: +t.lon, name: String(t.name || text).slice(0, 60), country: /^[a-z]{2}$/.test(t.address?.country_code) ? t.address.country_code.toUpperCase() : null } : null }
 
-  return { position, places, reviews, signed, town }
+  // Prices that everyone shares, on the site's own server (server/prices.js). A refusal comes back as { error: 'one word' }.
+  const shared = (here, r) => get(`${SHARED}prices?${new URLSearchParams({ at: CORE.cells(here, r).sort().join(';') })}`)
+  const tell = async (what, body, wait = 30e3) => { const r = await fetch(SHARED + what, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(wait) }); return await r.json() }
+  // The photo is drawn again, smaller, so nothing that the camera wrote into the file goes along, like the spot where it was taken.
+  async function read(file) {
+    const image = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(image.width, image.height)), page = Object.assign(document.createElement('canvas'), { width: Math.round(image.width * k), height: Math.round(image.height * k) })
+    page.getContext('2d').drawImage(image, 0, 0, page.width, page.height); let photo = page.toDataURL('image/jpeg', .85); if (photo.length > 1.5e6) photo = page.toDataURL('image/jpeg', .6)
+    return { photo, got: await tell('read', { photo }, 90e3) }
+  }
+
+  return { position, places, reviews, signed, town, shared, tell, read }
 })()

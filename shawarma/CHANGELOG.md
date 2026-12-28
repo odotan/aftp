@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.6 (2026-12-28)
+Prices that everyone sees, and prices from a photo of the menu. Both are written and tested, and stay behind a switch (`?menu` in the address) until the reading was tried on real menus.
+- A photo of the menu is made smaller on the phone, read by an open model, and dropped. Whoever took it checks the list, and then it can be shared.
+- Each price shows its day and how many people said so, with "Still right" and "It's wrong" under it.
+
 ## 0.1.5 (2026-12-28)
 A price starts in the money that fits. Hebrew, Japanese and Hindi start with their own currency. The other languages belong to many countries, so there it's the currency of the town that was typed, or of the country that the phone's clock is set to, then of the phone's region. US dollars come last.
 - A currency that someone picks holds for that language in that country. One that was only filled in is never kept, so an old US dollar doesn't stick.

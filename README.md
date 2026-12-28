@@ -29,7 +29,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `css/any-os.css` and `js/any-os.js`: the small ANY OS desktop on its card, in its two styles. `pictures/` holds its backgrounds and icons, drawn by the real desktops.
 - `css/fonts.css` and `js/font.js`: the fonts, and the box that changes them.
 - `js/shade.js`: the shading of the cards, the tabs and the background, and the box that changes it.
-- `shawarma/`: the Shawarma app, a page of its own at `/shawarma/`, with its own words in eleven languages. It asks OpenStreetMap (at private.coffee) and Open Reviews for places and reviews, and keeps prices on the phone. See its own README.
+- `shawarma/`: the Shawarma app, a page of its own at `/shawarma/`, with its own words in eleven languages. It asks OpenStreetMap (at private.coffee) and Open Reviews for places and reviews, and keeps prices on the phone. Prices that everyone shares are in `server/prices.js`. See its own README.
 - `open/`: a small page of its own, for the People and Apps widget on the iPhone, which can only open web links. `/open/#mail=ADDRESS` goes on to Mail and `/open/#tel=NUMBER` to Phone. What stands after the # never leaves the browser, and the page saves nothing.
 - `fonts/`: Nunito, Familjen Grotesk, Inter, Outfit, Space Grotesk and Fraunces, from [google/fonts](https://github.com/google/fonts) at commit `d50d12f162efc7bde4ce60f64b03949c56c9f317`, cut down to Latin letters and packed as woff2. Each one's license, the SIL Open Font License, is beside it.
 - `he/`, `es/` and the other nine languages: short links that open a project in that language, like aftpeople.net/he/shawarma, with a preview in it too. `node tools/links.mjs` writes them from `index.html` and `lang/`; nothing in them is changed by hand. Their pictures are `pictures/link*.png`.
@@ -44,8 +44,9 @@ A small program that lets people post projects. It runs as a Cloudflare Worker a
 - `server/store.js`: where the projects are kept, a small SQLite database in one Durable Object. It's the only file that knows how, so they can move somewhere else later, such as to a place with no company in the middle.
 - `server/passkey.js`: signing up and in with a passkey, checked with the built-in crypto and no library.
 - `server/look.html`: the page behind the e-mail's link, with Approve and Decline. Opening it changes nothing. A yes only counts for the words that were on it.
+- `server/prices.js`: the shared prices of the Shawarma app, in a database of its own, and the reading of a photographed menu by an open model on Cloudflare. It keeps no photo and no person. It counts what it uses of the free share for each day and stops before the end. When the models can't be reached, only the reading stops.
 - `js/rules.js`: what a project may hold. The page and the server both check with this one file, and both stop a wallet's words and private keys. A project can also name its open code: only an address on GitHub is taken, and it's kept in one form, `https://github.com/WHO/WHAT`.
-- `server/wrangler.jsonc`: the settings. `npx wrangler dev -c server/wrangler.jsonc` runs it on your own computer. Its only tool is Cloudflare's own wrangler, at one exact version, with a checksum for every package in `package-lock.json`.
+- `server/wrangler.jsonc`: the settings. `npx wrangler dev -c server/wrangler.jsonc` runs it on your own computer, once the line `"ai"` is taken out: Cloudflare's models only run at Cloudflare. Its only tool is Cloudflare's own wrangler, at one exact version, with a checksum for every package in `package-lock.json`.
 
 ## Languages
 

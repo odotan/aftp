@@ -47,6 +47,17 @@ test('the currency to start with, in every language', () => {
   for (const [z, c] of [['Asia/Jerusalem', 'IL'], ['Europe/Berlin', 'DE'], ['Asia/Dubai', 'AE'], ['America/New_York', 'US'], ['Nowhere/Here', null]]) is.equal(CORE.clock(z), c, z)
   const m = CORE.fresh(); CORE.price(m, { id: 'n1', name: 'S', ...HERE, kind: 'shawarma' }, 'pita', 7, 'USD'); is.equal(m.cur, undefined)
 })
+test('prices that everyone shares: the cheapest on the newest menu, unless you paid something later', () => {
+  const day = n => new Date(Date.now() - n * CORE.DAY).toISOString().slice(0, 10), p = { id: 'n1', name: 'S', ...HERE, kind: 'shawarma' }, mine = CORE.fresh()
+  const shared = { n1: [['Big', 'pita', 9, 'EUR', day(20), 2], ['Small', 'pita', 7, 'EUR', day(22), 1], ['Old', 'pita', 3, 'EUR', day(60), 1], ['Cola', 'other', 2, 'EUR', day(1), 1], ['', 'pita', 9, 'EUR', day(20), 1], ['bad', 'pita', -1, 'EUR', day(1)], null] }
+  is.equal(CORE.best(mine, shared, 'n1', 'pita').dish, 'Small'); is.equal(CORE.best(mine, shared, 'n1', 'roll'), null); is.equal(CORE.best(mine, undefined, 'n1', 'pita'), null); is.deepEqual(CORE.shelf(shared, 'n1').map(x => x.dish), ['Old', 'Small', 'Big', 'Cola'])
+  CORE.price(mine, p, 'pita', 8, 'EUR', day(40)); is.equal(CORE.best(mine, shared, 'n1', 'pita').amount, 7); CORE.price(mine, p, 'pita', 8, 'EUR', day(2)); is.equal(CORE.best(mine, shared, 'n1', 'pita').amount, 8)
+  const b = CORE.board({ found: [p, { ...p, id: 'n2' }], mine: CORE.fresh(), shared, here: HERE, r: 3000, sort: 'price', form: 'pita', cur: 'EUR', like: true }); is.equal(b.known, 1); is.equal(b.rows[0].price.amount, 7)
+  const more = CORE.join(shared, 'n1', 'EUR', [{ dish: 'Small', form: 'pita', amount: 7.5 }]); is.equal(CORE.shelf(more, 'n1').find(x => x.dish === 'Small').amount, 7.5); is.equal(shared.n1.length, 7)
+})
+test('the squares around a spot', () => {
+  is.equal(CORE.cell({ lat: 52.09, lon: 5.12 }), '208,20'); is.equal(CORE.cell({ lat: -33.9, lon: -70.6 }), '-136,-283'); const c = CORE.cells(HERE, 10000); is.ok(c.includes('208,20') && c.length <= 9); is.ok(CORE.cells({ lat: 89.9, lon: 179.99 }, 10000).length <= 9)
+})
 test('the map is left alone after a busy answer, longer each time', () => {
   const min = r => (r.until - 0) / 60e3; let r = CORE.rest(null, '', 0); is.equal(min(r), 1); r = CORE.rest(r, '', 60e3); is.equal(min(r), 6); r = CORE.rest(r, '', 360e3); is.equal(min(r), 26); r = CORE.rest(r, '', 26 * 60e3); is.equal(min(r), 86); is.equal(min(CORE.rest(r, '', 86 * 60e3)), 146)
   is.equal(min(CORE.rest(null, 'runtime error: Your address is blocked for 6.5 hours because', 0)), 390); is.equal(CORE.rest(r, '', 86 * 60e3 + 7 * 3600e3).n, 0)

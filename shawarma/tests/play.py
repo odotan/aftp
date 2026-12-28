@@ -16,10 +16,17 @@ STEPS = [
   ('first', "return title()", 'Shawarma near you'),
   ('press', "B('Show what').click();return title()", 'Looking around you'),
   ('list', "return names()", 'Shawarma A|Shoarma B|Döner C|No name on the map'),
-  ('asked', "const a=asked.map(x=>decodeURIComponent(x.replace(/\\+/g,' ')));return [a.length,a[0].includes('around:4200,52.091,5.121'),/sub=geo:52.091,5.121\\?u=4200/.test(a[1])].join()", '2,true,true'),
+  ('asked', "const a=asked.map(x=>decodeURIComponent(x.replace(/\\+/g,' ')));return [a.length,a[0].includes('around:4200,52.091,5.121'),/sub=geo:52.091,5.121\\?u=4200/.test(a[1]),/prices\\?at=[-\\d,;]+ $/.test(a[2])].join()", '3,true,true,true'),
   ('place', "B('Shoarma B').click();$('#much').value='7,50';$('#coin').value='EUR';$('#coin').onchange();B('Keep this').click();return [$('main').textContent.includes('Mo-Su 12:00-22:00'),B('Its menu').href,$('.price b').textContent.replace(/\\s/g,'')].join()", 'true,https://b.example/menu,€7.50'),
   ('wrong', "$('#much').value='abc';B('Keep this').click();return $('main').textContent.includes('Write the price as a number')", 'true'),
-  ('price', "document.querySelectorAll('.stars button')[3].click();B('Back').click();B('Price').click();return names()+' '+$('.rest').textContent", 'Shoarma B|Shawarma A|Döner C|No name on the map 3 places without a price yet'),
+  ('menu', "const c=document.createElement('canvas');c.width=2400;c.height=1200;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2400,1200);x.fillStyle='#000';x.font='100px sans-serif';['Shoarma pita  7.50','Dürüm shoarma  9.00','Cola  2.50'].forEach((t,i)=>x.fillText(t,200,300+i*250));c.toBlob(b=>{const d=new DataTransfer();d.items.add(new File([b],'menu.png',{type:'image/png'}));const f=$('input[type=file]');f.files=d.files;f.dispatchEvent(new Event('change'))});return title()", 'Test Shoarma B'),
+  ('wait', "return ''", ''),
+  ('read', "const b=JSON.parse(asked.at(-1).split('/read ')[1]);return [title(),b.photo.startsWith('data:image/jpeg;base64,/9j/'),b.photo.length<1.5e6,$('.photo').naturalWidth,[...document.querySelectorAll('.item input')].map(x=>x.value).join('/')].join()", 'Check the prices,true,true,1600,7.50/9/2.50'),
+  ('fix', "const i=document.querySelectorAll('.item input')[1];i.value='x';i.dispatchEvent(new Event('input'));B('Share these').click();const t=$('main').textContent.includes('Write the price as a number');const j=document.querySelectorAll('.item input')[1];j.value='9,50';j.dispatchEvent(new Event('input'));document.querySelectorAll('.off')[2].click();B('Share these').click();return t", 'true'),
+  ('shared', "const b=JSON.parse(asked.at(-1).split('/add ')[1]);return [title(),b.place,b.menu,JSON.stringify(b.items),[...document.querySelectorAll('.price b')].map(x=>x.textContent.replace(/\\s/g,'')).join('/')].join()", 'Test Shoarma B,w2,abc,[{"i":0,"form":"pita","amount":7.5},{"i":1,"form":"roll","amount":9.5}],€7.50/€9.50'),
+  ('still', "B('Shoarma pita').click();const n=document.querySelectorAll('.price + .pair button').length;B('Still right').click();return n", '2'),
+  ('said', "return [/still/.test(asked.at(-1)),$('.told').textContent==='Thank you.'].join()", 'true,true'),
+  ('price', "document.querySelectorAll('.stars button')[3].click();B('Back').click();B('Price').click();return names()+' '+$('.rest').textContent", 'Shoarma B|Shawarma A|Döner C|No name on the map 2 places without a price yet'),
   ('quality', "B('Quality').click();return names().split('|')[0]+' '+$('.big').textContent", 'Shoarma B 4 of 51 mark'),
   ('plate', "B('Distance').click();document.querySelector('.plate [data-i=\"2\"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));return title()", 'Test Döner C'),
   ('send', "tab(1);Object.defineProperty(navigator,'share',{value:async x=>{window.got=x.url},configurable:true});B('Send my').click();const c=CORE.unpack(got.split('#from=')[1]);return [c.prices.length,c.prices[0].amount,c.marks.w2,Object.keys(c.places)].join()", '1,7.5,4,w2'),
@@ -29,11 +36,11 @@ STEPS = [
   ('hash', "location.hash='#from='+got.split('#from=')[1];return ''", ''),
   ('arrived', "const t=title()+location.hash;B('No thanks').click();window.refuse=1;B('Look again').click();return t", 'Someone sent you prices'),
   ('refused', "const t=title();$('#town').value='Vienna';$('#town').form.requestSubmit();return t", 'The page can’t see where you are'),
-  ('town', "return title()+' '+/around:4200,48.2,16.37\\)/.test(decodeURIComponent(asked.at(-2)))", 'Vienna true'),
+  ('town', "return title()+' '+/around:4200,48.2,16.37\\)/.test(decodeURIComponent(asked.at(-3)))", 'Vienna true'),
   ('money', "const v=JSON.parse(localStorage.getItem('shawarma.view')).money;return [JSON.parse(localStorage.getItem('shawarma.last')).here.country,Object.values(v||{})].join()", 'AT,EUR'),
   ('week', "window.refuse=0;B('Look again').click();return ''", ''),
   ('back', "const n=asked.length;window.n=n;B('Look again').click();return ''", ''),
-  ('kept', "return [title(),asked.length-n].join()", 'Around you,0'),
+  ('kept', "return [title(),asked.slice(n).filter(a=>!a.includes('/shawarma/prices')).length].join()", 'Around you,0'),
   ('broken', "window.broken=1;localStorage.removeItem('x');SCREENS.set('r',10000);return ''", ''),
   ('failed', "return [title(),$('h2').textContent,document.querySelectorAll('.row').length].join()", 'Around you,The map didn’t answer,4'),
   ('forget', "window.broken=0;tab(1);B('Forget everything').click();B('Yes, forget').click();return [title(),Object.keys(localStorage).filter(k=>k.startsWith('shawarma')).length].join()", 'Shawarma near you,0'),
@@ -63,5 +70,5 @@ def step(i):
         GLib.timeout_add(220, after)
     view.evaluate_javascript('(()=>{' + HELP + js + '})()+""', -1, None, None, None, done); return False
 view.connect('load-changed', lambda v, e: e == WebKit2.LoadEvent.FINISHED and GLib.timeout_add(500, step, 0))
-view.load_uri(f'http://127.0.0.1:{server.server_port}/?lang=en'); GLib.timeout_add_seconds(50, Gtk.main_quit); Gtk.main()
+view.load_uri(f'http://127.0.0.1:{server.server_port}/?menu&lang=en'); GLib.timeout_add_seconds(50, Gtk.main_quit); Gtk.main()
 shutil.rmtree(site); print(len(STEPS), 'steps,', bad, 'wrong'); sys.exit(bad > 0)

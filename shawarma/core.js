@@ -9,6 +9,9 @@ const CORE = (() => {
   // The place that is asked about is a round one, about 100 m; the distances are counted on the phone.
   const round = here => ({ lat: Math.round(here.lat * 1e3) / 1e3, lon: Math.round(here.lon * 1e3) / 1e3 })
   const WORDS = '(s|c|sc)h[ao]?[ao]?[wuvo]+[ae]?r+m|شاورم|شورما|ש(א|ו)+רמ|(Ш|ш)а(ур|вер|вор)м|沙威|沙瓦|シャワルマ|d(o|ö|oe)ner|keba[bp]|(К|к)ебаб|דונר|دونر|ケバブ'
+  // Shared prices are asked for by squares of a quarter degree, 28 km or less a side, so the question says no more than which part of the country.
+  const cell = p => `${Math.floor(p.lat * 4)},${Math.floor(p.lon * 4)}`
+  function cells(here, r) { const up = r / 111195, side = up / Math.max(.2, Math.cos(here.lat * Math.PI / 180)), out = []; for (let a = Math.floor((here.lat - up) * 4); a <= Math.floor((here.lat + up) * 4); a++) for (let o = Math.floor((here.lon - side) * 4); o <= Math.floor((here.lon + side) * 4); o++) out.push(`${a},${o}`); return out.slice(0, 9) }
   const query = (here, r) => { const { lat, lon } = round(here), at = `(around:${Math.round(r)},${lat},${lon})["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]`; return `[out:json][timeout:25];(nwr${at}["cuisine"~"${WORDS}",i];nwr${at}["name"~"${WORDS}",i];);out center tags 1500;` }
   function places(json) {
     if (!Array.isArray(json?.elements) || json.remark && /error|timed out|out of memory/i.test(json.remark)) throw Object.assign(new Error('no answer'), { text: String(json?.remark || '') })
@@ -59,6 +62,17 @@ const CORE = (() => {
   function price(mine, place, form, amount, cur, day = today()) { mine.places[place.id] = keep(place); mine.prices = mine.prices.filter(p => !(p.place === place.id && p.form === form && p.day === day)); mine.prices.push({ place: place.id, form, amount, cur, day }); return mine }
   function mark(mine, place, n) { if (n) { mine.places[place.id] = keep(place); mine.marks[place.id] = n } else delete mine.marks[place.id]; return mine }
 
+  // ---- what everyone shares: place → [dish, form, amount, currency, day, how many said so] ----
+  const shelf = (shared, place) => (shared?.[place] || []).filter(x => Array.isArray(x) && typeof x[0] === 'string' && x[2] > 0 && /^[A-Z]{3}$/.test(x[3]) && /^\d{4}-\d\d-\d\d$/.test(x[4])).map(([dish, form, amount, cur, day, n]) => ({ dish: dish.slice(0, 60), form, amount, cur, day, n: n || 1, all: true })).filter((x, i, all) => x.dish || !all.some(o => o.dish && o.form === x.form && o.amount === x.amount && o.cur === x.cur)).sort((a, b) => ORDER.indexOf(a.form) - ORDER.indexOf(b.form) || a.amount - b.amount)
+  const ORDER = [...FORMS, 'other']
+  // The price of a pita, a roll or a plate: the cheapest one on the newest menu, or what someone here paid after that.
+  function best(mine, shared, place, form) {
+    const all = shelf(shared, place).filter(x => x.form === form), newest = Math.max(...all.map(x => Date.parse(x.day))), menu = all.find(x => newest - Date.parse(x.day) <= 14 * DAY), own = prices(mine, place, form)[0]
+    return !menu || own && own.day >= menu.day ? own || null : menu
+  }
+  // What was read from a photo stands on the phone at once, before everyone's copy is new again.
+  const join = (shared, place, cur, items) => ({ ...shared, [place]: [...(shared?.[place] || []).filter(o => o && !items.some(x => x.dish === o[0] && x.form === o[1])), ...items.map(x => [x.dish, x.form, x.amount, cur, today(), 1])] })
+
   // 32, 32.5, 32,50, and the same in Arabic and Persian digits. Some currencies have three digits after the point.
   const digits = cur => { try { return new Intl.NumberFormat('en', { style: 'currency', currency: cur }).resolvedOptions().maximumFractionDigits } catch { return 2 } }
   function amount(text, cur) {
@@ -69,10 +83,10 @@ const CORE = (() => {
   }
 
   // ---- the list, sorted ----
-  function board({ found, mine, reviews = {}, here, r, sort, form, cur, like }) {
-    const own = Object.entries(mine.places).filter(([k]) => k[0] === 'x').map(([k, p]) => ({ id: k, ...p })), shared = Object.values(mine.from).flatMap(l => Object.entries(l.places).filter(([k]) => k[0] === 'x').map(([k, p]) => ({ id: k, ...p })))
-    const rows = [...found, ...own, ...shared].filter((p, i, all) => all.findIndex(o => o.id === p.id) === i).map(place => {
-      const last = prices(mine, place.id, form)[0] || null, m = marks(mine, place.id), rs = (reviews[place.id] || []).map(x => x.stars).filter(s => s != null)
+  function board({ found, mine, shared, reviews = {}, here, r, sort, form, cur, like }) {
+    const own = Object.entries(mine.places).filter(([k]) => k[0] === 'x').map(([k, p]) => ({ id: k, ...p })), sent = Object.values(mine.from).flatMap(l => Object.entries(l.places).filter(([k]) => k[0] === 'x').map(([k, p]) => ({ id: k, ...p })))
+    const rows = [...found, ...own, ...sent].filter((p, i, all) => all.findIndex(o => o.id === p.id) === i).map(place => {
+      const last = best(mine, shared, place.id, form), m = marks(mine, place.id), rs = (reviews[place.id] || []).map(x => x.stars).filter(s => s != null)
       return { place, far: metres(here, place), price: last, quality: mean(m), marks: m.length, reviews: mean(rs), count: (reviews[place.id] || []).length }
     }).filter(x => x.far <= r && (like || x.place.kind !== 'like'))
     // prices are compared in the money that most of them are in
@@ -116,6 +130,6 @@ const CORE = (() => {
   const clock = (zone = Intl.DateTimeFormat().resolvedOptions().timeZone) => Object.values(MONEY).join(' ').split(' ').find(c => { try { const l = new Intl.Locale('und-' + c); return (l.getTimeZones?.() || l.timeZones || []).includes(zone) } catch { return false } }) || null
   const money = languages => { for (const l of languages) { const c = /-([A-Z]{2})\b/.exec(l)?.[1]; const m = c && Object.keys(MONEY).find(k => MONEY[k].split(' ').includes(c)); if (m) return m } return null }
 
-  return { FORMS, SORTS, DAY, metres, kind, round, query, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, digits, amount, board, pack, unpack, take, money, currency, clock }
+  return { FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, shelf, best, join, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
 })()
 if (typeof module !== 'undefined') module.exports = CORE

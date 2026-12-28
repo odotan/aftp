@@ -3,7 +3,9 @@
 import '../js/rules.js';
 import { made, used } from './passkey.js';
 import LOOK from './look.html';
+import { shawarma, hourly } from './prices.js';
 export { Store } from './store.js';
+export { Prices } from './prices.js';
 
 const RULES = globalThis.RULES;
 const store = env => env.STORE.get(env.STORE.idFromName('all'));
@@ -55,6 +57,12 @@ export default {
     const url = new URL(request.url), from = request.headers.get('Origin'), s = store(env), here = url.origin;
     const cors = from === env.SITE ? { 'Access-Control-Allow-Origin': env.SITE, Vary: 'Origin' } : { Vary: 'Origin' };
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Max-Age': '86400' } });
+    // the Shawarma app's prices are kept apart from all this
+    if (url.pathname.startsWith('/shawarma/') && /^(GET|POST)$/.test(request.method)) {
+      const reply = (what, status = 200) => json(what, status, cors);
+      if (request.method === 'POST' && from !== env.SITE) return reply({ error: 'no' }, 403);
+      return shawarma(url.pathname.slice(10), request, env, ctx, reply).catch(() => reply({ error: 'busy' }, 500));
+    }
     if (request.method === 'GET' || request.method === 'HEAD') {
       if (url.pathname === '/look') { const nonce = crypto.randomUUID(); return new Response(LOOK.replaceAll('NONCE', nonce), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`, ...SAFE } }); }
       if (url.pathname !== '/projects') return json({ error: 'There’s nothing here.' }, 404);
@@ -80,5 +88,5 @@ export default {
       return answer(await own[first](s, who, b, env, later, token));
     } catch { return json({ error: 'That didn’t work. Try once more.' }, 400, cors); }
   },
-  async scheduled(event, env) { const s = store(env); for (const r of await s.unsent()) { const l = await s.look(r.id, r.key); if (!l.error) await mail(env, r, l.words.name, l.online ? 'change' : 'new'); } },
+  async scheduled(event, env, ctx) { ctx.waitUntil(hourly(env)); const s = store(env); for (const r of await s.unsent()) { const l = await s.look(r.id, r.key); if (!l.error) await mail(env, r, l.words.name, l.online ? 'change' : 'new'); } },
 };

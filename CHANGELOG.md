@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.77 (2026-12-28)
+
+- **Shawarma** 0.1.6 gets ready for prices that everyone shares, and for reading them from a photo of the menu. It's behind a switch until the reading was tried on real menus, so nothing looks different yet.
+- On the server: a second small database for the shared prices, with place, dish, price, currency and day, and no person and no photo. An open model that Cloudflare runs reads the photo. The server counts what that takes of the free share for each day, and stops before the end.
+- A place counts only when the map has it as a shawarma place, and three people who say a price is wrong hide it.
+
 ## 0.1.76 (2026-12-28)
 
 - **Shawarma** 0.1.5: a price starts in the money that fits. Hebrew, Japanese and Hindi start with their own currency. The other languages belong to many countries, so there it's the currency of the town that was typed, or of the country that the phone's clock is set to, then of the phone's region. US dollars come last.
