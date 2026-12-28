@@ -84,9 +84,9 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Lost and Found (`plum`) | `#36082E` | Turquoise Green `#B5DECC` | none |
 | Prezzo (`olive`) | `#4C5C00` | Light Pinkish Cinnamon `#FCC79B` | none |
 | Parking (`orange`) | `#FF8A2B` | `#9AD0D0` | none |
-| Shawarma (`tomato`) | `#FF7070` | `#A5D6A7` | Tropical Smoothie, Herb Garden |
+| Shawarma (`bread`) | `#806044` | `#3A2B21` | Rustic Parchment |
 
-Shawarma's red (a little lighter, so that small text stays easy to read) and its background are from two of [Media.io's food palettes](https://www.media.io/color-palette/food-color-palette.html). Terracotta Surf is a ready-made scheme from [Media.io's color palettes](https://www.media.io/color-palette/orange-turquoise-color-palette.html). On thanx's card the logo is `#3BB2B8` and `#F28F3B`, the lines and marks are those same two, and the words are `#F2EFE9`. Yellow `#FFF200` on Hermosa Pink `#F9C1CE` (`yellow`) is free for a new project. The Generator's azure `#00B4FC` on `#17F9FF`, with `#001449` for its mark, is a scheme from ColourLovers.com.
+Rustic Parchment is one of [Media.io's beige and brown palettes](https://www.media.io/color-palette/beige-brown-color-palette.html), and the Shawarma app uses the same five colors. Terracotta Surf is a ready-made scheme from [Media.io's color palettes](https://www.media.io/color-palette/orange-turquoise-color-palette.html). On thanx's card the logo is `#3BB2B8` and `#F28F3B`, the lines and marks are those same two, and the words are `#F2EFE9`. Yellow `#FFF200` on Hermosa Pink `#F9C1CE` (`yellow`) is free for a new project. The Generator's azure `#00B4FC` on `#17F9FF`, with `#001449` for its mark, is a scheme from ColourLovers.com.
 
 Lost and Found, Prezzo and Parking aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring. All but Parking's background are colors from the book.
 

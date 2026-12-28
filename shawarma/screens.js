@@ -25,19 +25,19 @@ const SCREENS = (() => {
   const safe = url => { try { const u = new URL(/^https?:/i.test(url) ? url : 'https://' + url); return /^https?:$/.test(u.protocol) ? u.href : null } catch { return null } }
 
   // ---- drawings: the plate is the map, the spit is you ----
-  const SPIT = '<g><path d="M150 119v62" stroke="#3D405B" stroke-width="4" stroke-linecap="round"/><path d="M134 130q16-9 32 0l-7 38q-9 6-18 0z" fill="#B81D13"/><path d="M135 137q15 7 30 0M137 147q13 7 26 0M139 157q11 6 22 0" fill="none" stroke="#6D071A" stroke-width="3.500" stroke-linecap="round"/><path d="M141 182h18" stroke="#3D405B" stroke-width="5" stroke-linecap="round"/></g>'
+  const SPIT = '<g stroke-linecap="round"><path class="rod" d="M150 119v62" stroke-width="4"/><path class="meat" d="M134 130q16-9 32 0l-7 38q-9 6-18 0z"/><path class="cut" d="M135 137q15 7 30 0M137 147q13 7 26 0M139 157q11 6 22 0" stroke-width="3.500"/><path class="rod" d="M141 182h18" stroke-width="5"/></g>'
   function plate(rows, waiting) {
     const R = 124, dots = rows.map((x, i) => { const a = Math.atan2((x.place.lon - last.here.lon) * Math.cos(last.here.lat * Math.PI / 180), x.place.lat - last.here.lat), d = Math.min(1, Math.max(.27, x.far / view.r)) * R; return { x: 150 + Math.sin(a) * d, y: 150 - Math.cos(a) * d, i, row: x } })
-    const mark = d => { const big = d.i < 9, fill = d.row.place.kind === 'like' ? '#3D405B' : '#B81D13'; return `<g role="button" tabindex="0" data-i="${d.i}" transform="translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})"><circle r="${big ? 13 : 5}" fill="${fill}" stroke="#F4E04D" stroke-width="2"/>${big ? `<text y="4.700" fill="#F4F1DE">${d.i + 1}</text>` : ''}</g>` }
+    const mark = d => { const big = d.i < 9; return `<g role="button" tabindex="0" data-i="${d.i}" transform="translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})"><circle class="pin${d.row.place.kind === 'like' ? ' like' : ''}" r="${big ? 13 : 5}" stroke-width="2"/>${big ? `<text y="4.700">${d.i + 1}</text>` : ''}</g>` }
     const svg = drawing(`<svg class="plate" viewBox="0 0 300 300" ${rows.length ? '' : 'aria-hidden="true"'}>
-      <circle cx="150" cy="150" r="148" fill="#F4F1DE"/><circle cx="150" cy="150" r="139" fill="#F4E04D"/>
-      <circle cx="150" cy="150" r="${R / 2}" fill="none" stroke="#6D071A" stroke-width="1.500" stroke-dasharray="2 6" stroke-linecap="round"/>
-      ${waiting ? '<g class="turn"><circle cx="150" cy="26" r="9" fill="#B81D13"/><circle cx="257" cy="212" r="9" fill="#B81D13"/><circle cx="43" cy="212" r="9" fill="#B81D13"/></g>' : ''}${SPIT}
-      ${rows.length ? `<text x="150" y="${150 + R / 2 + 5}" fill="#6D071A" stroke="#F4E04D" stroke-width="8" paint-order="stroke" direction="${LANG.rtl ? 'rtl' : 'ltr'}">${far(view.r / 2)}</text>` : ''}${[...dots].reverse().map(mark).join('')}</svg>`)
+      <circle cx="150" cy="150" class="rim" r="148"/><circle cx="150" cy="150" class="dish" r="139"/>
+      <circle cx="150" cy="150" r="${R / 2}" class="rod" stroke-width="1.500" stroke-dasharray="2 6" stroke-linecap="round"/>
+      ${waiting ? '<g class="turn"><circle cx="150" cy="26" r="9" class="pin"/><circle cx="257" cy="212" r="9" class="pin"/><circle cx="43" cy="212" r="9" class="pin"/></g>' : ''}${SPIT}
+      ${rows.length ? `<text x="150" y="${150 + R / 2 + 5}" class="label" stroke-width="8" paint-order="stroke" direction="${LANG.rtl ? 'rtl' : 'ltr'}">${far(view.r / 2)}</text>` : ''}${[...dots].reverse().map(mark).join('')}</svg>`)
     svg.querySelectorAll('[data-i]').forEach(g => { const x = rows[g.dataset.i], go = () => show(x.place.id); g.setAttribute('aria-label', name(x.place)); g.onclick = go; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go() } } })
     return svg
   }
-  const STAR = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.100 6.700.900-4.900 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.400 9.500l6.700-.900z" fill="${on ? '#B81D13' : 'none'}" stroke="#6D071A" stroke-width="2" stroke-linejoin="round"/></svg>`
+  const STAR = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.100 6.700.900-4.900 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.400 9.500l6.700-.900z" class="star${on ? ' on' : ''}" stroke-width="2" stroke-linejoin="round"/></svg>`
 
   // ---- finding ----
   async function find(where) {
@@ -141,7 +141,7 @@ const SCREENS = (() => {
     }
   }
   let sure = false, waking
-  const VERSION = '0.1.2'
+  const VERSION = '0.1.3'
   const credit = () => make('p', { className: 'credit' }, ...LANG.nodes('Places: © {osm} contributors, under the {odbl}. Reviews: {open}.', { osm: link('OpenStreetMap', 'https://www.openstreetmap.org/copyright', ''), odbl: link('ODbL', 'https://opendatacommons.org/licenses/odbl/', ''), open: link('Open Reviews', 'https://open-reviews.net/', '') }))
 
   async function send() {

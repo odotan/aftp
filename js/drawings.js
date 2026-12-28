@@ -90,9 +90,9 @@ const DRAW = (() => {
     + `<path d="M112 22H288Q304 22 304 38V74Q304 90 288 90H214L200 108L186 90H112Q96 90 96 74V38Q96 22 112 22Z" fill="${ink.night}"/><text x="200" y="65" text-anchor="middle" font-size="${LANG.now === 'en' ? 26 : 24}" font-weight="700" fill="#FFFFFF">${LANG('Free in 10 min')}</text>`);
 
   // a plate as the map, as in the app itself: the spit in the middle is you
-  const spit = () => svg('0 0 300 300', '<circle cx="150" cy="150" r="148" fill="#F4F1DE"/><circle cx="150" cy="150" r="138" fill="#F4E04D"/><circle cx="150" cy="150" r="82" fill="none" stroke="#6D071A" stroke-width="2" stroke-dasharray=".1 8" stroke-linecap="round"/>'
-    + '<g transform="translate(-37.500 -37.500) scale(1.25)"><path d="M150 119V181M141 182H159" stroke="#3D405B" stroke-width="5" stroke-linecap="round"/><path d="M134 130Q150 121 166 130L159 168Q150 174 141 168Z" fill="#B81D13"/><path d="M135 137Q150 144 165 137M137 147Q150 154 163 147M139 157Q150 163 161 157" fill="none" stroke="#6D071A" stroke-width="3.500" stroke-linecap="round"/></g>'
-    + [[202, 104], [84, 122], [196, 214], [92, 214], [244, 152], [140, 44], [56, 172]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="17" fill="#B81D13" stroke="#6D071A" stroke-width="2.500"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="800" fill="#F4F1DE">${i + 1}</text>`).join(''));
+  const spit = () => svg('0 0 300 300', '<circle cx="150" cy="150" r="148" fill="#E1D2B8"/><circle cx="150" cy="150" r="138" fill="#F5ECDD"/><circle cx="150" cy="150" r="82" fill="none" stroke="#3A2B21" stroke-width="2" stroke-dasharray=".1 8" stroke-linecap="round"/>'
+    + '<g transform="translate(-37.500 -37.500) scale(1.25)"><path d="M150 119V181M141 182H159" stroke="#3A2B21" stroke-width="5" stroke-linecap="round"/><path d="M134 130Q150 121 166 130L159 168Q150 174 141 168Z" fill="#806044"/><path d="M135 137Q150 144 165 137M137 147Q150 154 163 147M139 157Q150 163 161 157" fill="none" stroke="#F5ECDD" stroke-width="3.500" stroke-linecap="round"/></g>'
+    + [[202, 104], [84, 122], [196, 214], [92, 214], [244, 152], [140, 44], [56, 172]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="17" fill="#3A2B21"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="800" fill="#F5ECDD">${i + 1}</text>`).join(''));
 
   // four dishes, seen from above
   const plateOf = inner => svg('0 0 120 120', `<circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#D9D6CC" stroke-width="3"/>${inner}`);

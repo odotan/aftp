@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.72 (2026-12-28)
+
+- **Shawarma** has new colors, warm bread: brown, dark brown and cream in place of red and yellow, in the app, on its page and on its tab. They're Rustic Parchment, a ready-made palette from Media.io.
+- In the app (0.1.3), each color has the name of what it's for, so all of them stand in one line of its style sheet.
+
 ## 0.1.71 (2026-12-28)
 
 - **Shawarma** 0.1.2: when the map doesn't answer, the app waits before it asks again, longer each time, and shows when. Until then it shows what it found before. The map is a free service that shuts out an address for hours when it keeps asking right after a busy answer.
