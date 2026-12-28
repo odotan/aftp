@@ -6,7 +6,7 @@ It's online at https://aftpeople.net/shawarma/. This folder is the whole app and
 
 - `core.js` knows and decides, with no screen and no network. `sources.js` is the only file that asks anyone for anything. `screens.js` draws. `style.css` holds every color and shape.
 - `lang/`: `lang.js` and `lang.css` are the site's own shared part, copied from `../lang/` (a test says when they differ), and beside them the app's ten translations.
-- `tests/`: `node --test tests/core.test.cjs`, `node tools/lang.mjs` (every sentence in every language) and `python3 tests/play.py` (plays the app in WebKit, with `stub.js` answering in place of the services).
+- `tests/`: `node --test tests/core.test.cjs`, `node tools/lang.mjs` (every sentence in every language) and `python3 tests/play.py` (plays the app in WebKit, with `stub.js` answering in place of the services). `tests/read.html` sends a photo to the live server and shows what was read, as it comes.
 - A new version: the number stands in `screens.js` (VERSION) and after `?v=` in `index.html`, with an entry in `CHANGELOG.md`.
 - `FINDINGS.md`: where places, prices and reviews can come from, with the pages it was read on.
 

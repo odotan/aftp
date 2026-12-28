@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.78 (2026-12-28)
+
+- **Shawarma**: a page for trying out how a menu is read, at /shawarma/tests/read.html. It shows what the server reads from a photo, just as it comes, and shares nothing.
+- Many phones on a mobile network share one address, so one address may have 30 photos read a day in place of 8. The limit for everyone together stays, inside the free share.
+
 ## 0.1.77 (2026-12-28)
 
 - **Shawarma** 0.1.6 gets ready for prices that everyone shares, and for reading them from a photo of the menu. It's behind a switch until the reading was tried on real menus, so nothing looks different yet.

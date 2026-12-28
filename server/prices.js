@@ -6,7 +6,7 @@ import CORE from '../shawarma/core.js';
 import { random, hash } from './passkey.js';
 
 const DAY = 864e5, HOUR = 36e5, MAP = 'https://overpass.private.coffee/api/interpreter';
-export const MOST = { photo: 1.6e6, items: 40, readsADay: 8, addsADay: 30, saysADay: 100, allAddsADay: 3000, checksADay: 200, cells: 9 };
+export const MOST = { photo: 1.6e6, items: 40, readsADay: 30, addsADay: 60, saysADay: 100, allAddsADay: 3000, checksADay: 200, cells: 9 };
 
 // ---- reading a menu ----
 // Open models that Cloudflare runs. Its free share is 10,000 neurons a day. What each menu used is added up, and nothing is read once the share is nearly gone, so it can't cost anything.

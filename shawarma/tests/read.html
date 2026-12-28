@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src https://api.aftpeople.net; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Reading a menu, tried out</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<header class="top"><h1>Reading a menu, tried out</h1><p>Shows what the server reads from a photo, just as it comes. Nothing is shared, and the photo isn’t kept.</p></header>
+<section class="panel fill"><label class="field">A photo of a menu<input type="file" accept="image/*"></label><pre id="out" dir="auto" translate="no" style="white-space:pre-wrap;font:600 15px/1.5 Nunito,sans-serif"></pre></section>
+</main>
+<script src="../lang/lang.js"></script><script src="../core.js"></script><script src="../sources.js"></script>
+<script>
+document.querySelector('input').onchange = async function () {
+  const out = document.getElementById('out'), t = Date.now(); if (!this.files[0]) return; out.textContent = 'Reading…';
+  try { const { photo, got } = await SOURCES.read(this.files[0]); out.textContent = `${Math.round((Date.now() - t) / 100) / 10} s, ${Math.round(photo.length / 1024)} KB\n${got.items ? `${got.cur}, ${got.items.length} dishes\n` + got.items.map(x => `${x.dish} | ${x.amount} | ${x.form}`).join('\n') : JSON.stringify(got)}`; } catch (e) { out.textContent = String(e); }
+};
+</script>
+</body>
+</html>
