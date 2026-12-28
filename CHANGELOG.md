@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.46 (2026-12-28)
+
+- thanx has its own logo in place of the heart: two ribbons wound on a cylinder that lies on its side. Seen from the front, they cross as an X.
+- Its colors are a ready-made scheme, Terracotta Surf: dark petrol, teal, orange, terracotta and cream. Yellow is free again, for a new project.
+- ANY network’s green is a little greener, and the gray around the first page a little lighter at its brightest, so that neither looks like thanx’s new tab.
+
 ## 0.1.45 (2026-12-28)
 
 - The way to What this is moved from the top of the first page to its foot. The projects come first, and whoever wants to know why this is here finds it below.

@@ -52,15 +52,17 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | --- | --- | --- | --- |
 | Your idea (`violet`) | Blue Violet `#6450A1` | Cameo Pink `#E0B3B6` | 116 |
 | Jonemo (`blue`) | Blue `#006EB8` | Pale King's Blue `#A7D4E4` | 49 |
-| ANY network (`forest`) | Dusky Green `#004F46` | Ivory Buff `#EBD3A2` | 94 |
+| ANY network (`forest`) | `#005236` | Ivory Buff `#EBD3A2` | 94, its green a little greener |
 | hiu.sh (`raspberry`) | Pomegranate Purple `#B71F57` | Cobalt Green `#96D1AA` | 271 |
 | ANY OS (`madder`) | Madder Brown `#762C19` | Cinnamon Buff `#FDC57E` | 323 |
-| thanx (`yellow`) | Yellow `#FFF200` | Hermosa Pink `#F9C1CE` | none |
+| thanx (`petrol`) | `#1F3C44` | `#3BB2B8` | Terracotta Surf |
 | Lost and Found (`plum`) | `#36082E` | Turquoise Green `#B5DECC` | none |
 | Prezzo (`olive`) | `#4C5C00` | Light Pinkish Cinnamon `#FCC79B` | none |
 | Parking (`orange`) | `#FF8A2B` | `#9AD0D0` | none |
 
-The last four aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring. All but Parking's background are colors from the book.
+Terracotta Surf is a ready-made scheme from [Media.io's color palettes](https://www.media.io/color-palette/orange-turquoise-color-palette.html). The whole of it is on thanx's card: its logo is `#3BB2B8` and `#F28F3B`, its lines are `#C8553D` and its words `#F2EFE9`. Yellow `#FFF200` on Hermosa Pink `#F9C1CE` (`yellow`) is free for a new project.
+
+The last three aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring. All but Parking's background are colors from the book.
 
 The first page is white on black. The rule for every card: no two tabs look alike, and no background looks like any tab, because every tab can show in front of every background.
 
