@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.59 (2026-12-28)
+
+- A project's page can show where its open code is, with a link to it on GitHub. The form has a new question for it, and it can stay empty.
+- Only an address of a project on GitHub is taken. Anything else is sent back with a word on what it should look like.
+- Jonemo, ANY network, hiu.sh and ANY OS link their code.
+- Build it with your AI names the code too: the AI reads it first, works on a copy, and shows how to offer the result back.
+- Whoever looks at a new project before it goes online sees the link as well.
+
 ## 0.1.58 (2026-12-28)
 
 - The Generator's page is made like every other project's now: one background color, a name with its logo, a headline, a short summary and one picture.

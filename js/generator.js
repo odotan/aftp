@@ -75,7 +75,7 @@
     if (typeof DRAFT !== 'undefined' && DRAFT.id) DRAFT.clear();      // one that was posted before stays posted
     const say = { name: p.name, what: `${p.head.replace(/[.?!]$/, '')}.\n${p.lead}`, can: '', who: '', pay: '' };
     for (const [k, v] of Object.entries(say)) { form.elements[k].value = v; form.elements[k].dispatchEvent(new Event('input', { bubbles: true })); }
-    form.elements.color.value = nearest(ART.colors(p.look).page); form.elements.from.value = p.code;
+    form.elements.color.value = nearest(ART.colors(p.look).page); form.elements.from.value = p.code; form.elements.code.value = '';
     if (edit) { form.dispatchEvent(new Event('input')); TABS.open('your-idea'); } else form.requestSubmit();
   }
 

@@ -11,6 +11,7 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 
 .ways { margin-top: 26px; }
 .ways div { padding: 13px 0; border-top: 2px solid var(--rule); }
+.ways a { font-weight: 700; color: var(--bright); text-decoration: underline; text-underline-offset: 3px; }
 .ways dt, .three dt { font-weight: 700; font-size: 20px; line-height: 1.3; }
 .state { margin-top: 18px; font-weight: 700; color: var(--bright); }
 .lead a { font-weight: 700; color: var(--bright); }

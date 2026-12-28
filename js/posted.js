@@ -9,9 +9,11 @@ const PAGE = (() => {
     const big = card.querySelector('.big'); big.textContent = p.name; big.hidden = false; DRAW.mark[card.dataset.mark] = LOOKS.logo(p) || DRAW.mark[card.dataset.mark];
     const lead = card.querySelector('.lead'); lead.textContent = p.what; lead.hidden = !p.what;
     card.querySelector('.ways').replaceChildren(...words.filter(k => RULES.fields[k].title && p[k]).map(k => { const div = document.createElement('div'); div.append(make('dt', RULES.fields[k].title), make('dd', p[k])); return div; }));
+    const code = RULES.code(p.code);
+    if (code) { const div = document.createElement('div'), dd = make('dd', ''); dd.append(make('a', 'See it on GitHub', { href: code, target: '_blank', rel: 'noopener nofollow ugc' })); div.append(make('dt', 'Open code'), dd); card.querySelector('.ways').append(div); }
     LOOKS.dress(card, p);
   }
-  const text = p => [p.name, p.what, ...words.filter(k => RULES.fields[k].title && p[k]).map(k => `${RULES.fields[k].title}: ${p[k]}`)].filter(Boolean).join('\n\n');
+  const text = p => [p.name, p.what, ...words.filter(k => RULES.fields[k].title && p[k]).map(k => `${RULES.fields[k].title}: ${p[k]}`), RULES.code(p.code) && `Open code: ${RULES.code(p.code)}`].filter(Boolean).join('\n\n');
   // a button that says something else for a moment, and one that needs two presses so that nothing goes by accident
   const flash = (b, says) => { b.dataset.was ??= b.textContent; b.textContent = says; clearTimeout(b.timer); b.timer = setTimeout(() => { b.textContent = b.dataset.was; delete b.dataset.sure; }, 3000); };
   const twice = (b, says, act) => { b.onclick = () => { if (!b.dataset.sure) { flash(b, says); b.dataset.sure = 1; return; } clearTimeout(b.timer); b.textContent = b.dataset.was; delete b.dataset.sure; act(b); }; };
@@ -33,13 +35,13 @@ const PAGE = (() => {
     el.querySelector('.who').append(make('b', `Posted by ${p.by}`), document.createElement('br'), when(p.since));
     copy(el.querySelector('[data-do=copy]'), () => kept.get(p.id));
     twice(el.querySelector('[data-do=report]'), 'Press again to report it', b => dispatchEvent(new CustomEvent('report', { detail: { id: p.id, b } })));
-    BUILD.add(el, () => { const p = kept.get(el.id); return { name: p.name, text: text(p) }; });
+    BUILD.add(el, () => { const p = kept.get(el.id); return { name: p.name, text: text(p), code: RULES.code(p.code) }; });
     fill(el, p); kept.set(p.id, p); return el;
   }
   const good = p => p && typeof p.id === 'string' && /^[a-z0-9-]{6,60}$/.test(p.id) && !document.getElementById(p.id)?.matches(':not([data-posted])') && typeof p.name === 'string' && typeof p.what === 'string' && typeof p.by === 'string' && Object.hasOwn(RULES.colors, p.color);
   // the newest list: new projects get a card, changed ones their new words, and those that are gone are taken away
   function bring(list) {
-    list = list.filter(good).map(p => ({ ...p, from: RULES.look(p.from) })); const ids = new Set(list.map(p => p.id));
+    list = list.filter(good).map(p => ({ ...p, from: RULES.look(p.from), code: RULES.code(p.code) })); const ids = new Set(list.map(p => p.id));
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {}
     for (const id of [...kept.keys()]) if (!ids.has(id)) { kept.delete(id); TABS.change(id, { off: true }); }
     for (const p of list) {

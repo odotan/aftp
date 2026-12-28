@@ -8,7 +8,7 @@ const DRAFT = (() => {
 
   $('idea-colors').innerHTML = Object.entries(RULES.colors).map(([k, name]) => `<label title="${name}"><input type="radio" name="color" value="${k}" aria-label="${name}"><span class="project ${k}"></span></label>`).join('');
   for (const k of FIELDS) form.elements[k].maxLength = RULES.fields[k].most;
-  function write(p) { for (const k of FIELDS) form.elements[k].value = typeof p[k] === 'string' ? p[k] : ''; form.elements.color.value = Object.hasOwn(RULES.colors, p.color) ? p.color : 'forest'; form.elements.from.value = RULES.look(p.from) || ''; looks(); }
+  function write(p) { for (const k of FIELDS) form.elements[k].value = typeof p[k] === 'string' ? p[k] : ''; form.elements.color.value = Object.hasOwn(RULES.colors, p.color) ? p.color : 'forest'; form.elements.from.value = RULES.look(p.from) || ''; form.elements.code.value = typeof p.code === 'string' ? p.code : ''; looks(); }
   // a draft from the Generator keeps the idea's looks, until someone takes them off
   const row = $('idea-look');
   function looks() {
@@ -24,7 +24,7 @@ const DRAFT = (() => {
   const growAll = () => FIELDS.forEach(k => grow(form.elements[k]));
   addEventListener('front', e => { if (e.detail === 'your-idea') growAll(); }); growAll();
 
-  const now = () => ({ ...Object.fromEntries([...FIELDS, 'color'].map(k => [k, form.elements[k].value.trim()])), from: form.elements.from.value || undefined }), same = p => JSON.stringify(p);
+  const now = () => ({ ...Object.fromEntries([...FIELDS, 'color'].map(k => [k, form.elements[k].value.trim()])), from: form.elements.from.value || undefined, code: form.elements.code.value.trim() || undefined }), same = p => JSON.stringify(p);
   function keep(more = {}) { const { id, sent, state } = kept; kept = { ...now(), id, sent, state, ...more }; try { localStorage.setItem(KEY, JSON.stringify(kept)); return true; } catch { return false; } }
 
   // ---- the page, and what its box says and offers ----
@@ -48,8 +48,10 @@ const DRAFT = (() => {
   }
   form.addEventListener('input', e => { grow(e.target); looks(); says.textContent = keep() ? 'Kept in this browser.' : 'This browser doesn’t let the page keep it. Copy your words before you leave.'; });
   form.addEventListener('submit', e => {
+    const code = form.elements.code, address = RULES.code(code.value); if (address) code.value = address;
     e.preventDefault(); keep();
     if (!kept.name) { says.textContent = 'Give it a name first.'; form.elements.name.focus(); return; }
+    if (kept.code && !address) { says.textContent = RULES.noCode; code.focus(); return; }
     document.activeElement?.blur(); show(); TABS.open('my-idea');
   });
 

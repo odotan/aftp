@@ -115,7 +115,7 @@
     $('news').replaceChildren(p.state === 'online' ? `Everyone can see “${p.name}” now. ` : `“${p.name}” wasn’t taken. `, a); $('news').hidden = false;
     if (p.state === 'online' && !TABS.isPinned(p.id)) TABS.pin(p.id);
   }
-  const wordsOf = p => Object.fromEntries([...Object.keys(RULES.fields), 'color', 'from'].map(k => [k, p[k]]));
+  const wordsOf = p => Object.fromEntries([...Object.keys(RULES.fields), 'color', 'from', 'code'].map(k => [k, p[k]]));
   let running = null;
   const sync = () => running ??= (async () => {
     const from = Date.now();

@@ -37,7 +37,7 @@ A small program that lets people post projects. It runs as a Cloudflare Worker a
 - `server/store.js`: where the projects are kept, a small SQLite database in one Durable Object. It's the only file that knows how, so they can move somewhere else later, such as to a place with no company in the middle.
 - `server/passkey.js`: signing up and in with a passkey, checked with the built-in crypto and no library.
 - `server/look.html`: the page behind the e-mail's link, with Approve and Decline. Opening it changes nothing. A yes only counts for the words that were on it.
-- `js/rules.js`: what a project may hold. The page and the server both check with this one file, and both stop a wallet's words and private keys.
+- `js/rules.js`: what a project may hold. The page and the server both check with this one file, and both stop a wallet's words and private keys. A project can also name its open code: only an address on GitHub is taken, and it's kept in one form, `https://github.com/WHO/WHAT`.
 - `server/wrangler.jsonc`: the settings. `npx wrangler dev -c server/wrangler.jsonc` runs it on your own computer. Its only tool is Cloudflare's own wrangler, at one exact version, with a checksum for every package in `package-lock.json`.
 
 ## Adding a project
