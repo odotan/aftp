@@ -57,7 +57,9 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Card | Color | Background | Combination |
 | --- | --- | --- | --- |
 | Your idea (`violet`) | Blue Violet `#6450A1` | Cameo Pink `#E0B3B6` | 116 |
-| Jonemo (`blue`) | Blue `#006EB8` | Pale King's Blue `#A7D4E4` | 49 |
+| Jonemo (`jonemo`) | Base light blue `#C8D3EA` | Base blue `#1C2840` | Jonemo's own |
+| Posted projects (`blue`) | Blue `#006EB8` | `#CDB380` | none |
+| Posted projects, Generator (`yellow`) | Yellow `#FFF200` | `#F9C1CE` | see `css/tabs.css` |
 | ANY network (`forest`) | `#005236` | Ivory Buff `#EBD3A2` | 94, its green a little greener |
 | hiu.sh (`raspberry`) | Pomegranate Purple `#B71F57` | Cobalt Green `#96D1AA` | 271 |
 | ANY OS (`madder`) | Madder Brown `#762C19` | Cinnamon Buff `#FDC57E` | 323 |

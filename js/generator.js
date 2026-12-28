@@ -39,7 +39,7 @@
   const doors = () => el('div', 'made-doors', button('Submit it', b => pass(b, false)), button('Edit it, then submit', b => pass(b, true), true));
 
   function show(p) {
-    page = p; const C = LOOKS.paint(root, p);
+    page = p; const C = LOOKS.paint(root, p); root.parentNode.style.setProperty('--made', '#' + C.page);
     const back = was.indexOf(p.code) < was.length - 1 ? button('Go back one', () => before(), true) : null;
     const news = el('ul', 'made-news'); news.hidden = true;
     const stars = n => { const s = el('span', 'made-stars', '★'.repeat(n) + '☆'.repeat(5 - n)); s.setAttribute('aria-label', `${n} of 5 stars`); s.setAttribute('role', 'img'); return s; };

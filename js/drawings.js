@@ -1,9 +1,9 @@
-// Every drawing on the page: the marks on the tabs, the rocket, the puck, the hexagons.
+// Every drawing on the page: the marks on the tabs, the rocket, Jonemo, the hexagons.
 const DRAW = (() => {
   const svg = (box, inner) => `<svg viewBox="${box}" aria-hidden="true">${inner}</svg>`;
   const ink = { night: '#110D1C', white: '#FFFFFF', sky: '#26B9FC', aqua: '#00F6FF', green: '#1CC580', amber: '#F8BF4C', coral: '#FF6162', pink: '#FF64FE', violet: '#6E4CD4', deep: '#184667' };
 
-  // the puck's two eyes. "pupil" moves when the pointer does.
+  // Jonemo's two eyes. "pupil" moves when the pointer does.
   const eyes = (x, y, r, light, dark) => [-1, 1].map(s => `<g transform="translate(${x + s * 1.18 * r} ${y}) scale(${r})"><g class="eye"><circle r="1" fill="${light}"/><g class="pupil"><circle cx=".12" cy="-.06" r=".52" fill="${dark}"/><circle cx=".31" cy="-.27" r=".14" fill="${light}"/></g></g></g>`).join('');
 
   // the platform's mark: many different rings making one round thing
@@ -13,7 +13,7 @@ const DRAW = (() => {
   const mark = {
     dice: svg('0 0 256 256', '<path fill="currentColor" d="M192,32H64A32,32,0,0,0,32,64V192a32,32,0,0,0,32,32H192a32,32,0,0,0,32-32V64A32,32,0,0,0,192,32ZM92,176a12,12,0,1,1,12-12A12,12,0,0,1,92,176Zm0-72a12,12,0,1,1,12-12A12,12,0,0,1,92,104Zm36,36a12,12,0,1,1,12-12A12,12,0,0,1,128,140Zm36,36a12,12,0,1,1,12-12A12,12,0,0,1,164,176Zm0-72a12,12,0,1,1,12-12A12,12,0,0,1,164,104Z"/>'),
     platform: svg('0 0 32 32', rings(16, 16, 1.12, 'currentColor')),
-    puck: svg('0 0 32 32', `<circle cx="16" cy="16" r="15.5" fill="none"/>` + eyes(16, 16, 7, ink.white, '#1C2840').replace(/<circle r="1"/g, '<circle r=".93" stroke="#1C2840" stroke-width=".17"')),
+    jonemo: svg('0 0 32 32', `<circle cx="16" cy="16" r="15.5" fill="none"/>` + eyes(16, 16, 7, ink.white, '#1C2840').replace(/<circle r="1"/g, '<circle r=".93" stroke="#1C2840" stroke-width=".17"')),
     any: svg('0 0 24 24', '<path fill="currentColor" d="M15.39,3.5Q15.85,4.3 15.39,5.1L14.39,6.83Q13.93,7.63 13,7.63L11,7.63Q10.08,7.63 9.61,6.83L8.61,5.1Q8.15,4.3 8.61,3.5L9.61,1.77Q10.07,0.97 11,0.97L13,0.97Q13.93,0.97 14.39,1.77zM22.06,7.35Q22.52,8.15 22.06,8.95L21.06,10.68Q20.59,11.48 19.67,11.48L17.67,11.48Q16.74,11.48 16.28,10.68L15.28,8.95Q14.82,8.15 15.28,7.35L16.28,5.62Q16.74,4.82 17.67,4.82L19.67,4.82Q20.59,4.82 21.06,5.62zM22.06,15.05Q22.52,15.85 22.06,16.65L21.06,18.38Q20.59,19.18 19.67,19.18L17.67,19.18Q16.74,19.18 16.28,18.38L15.28,16.65Q14.82,15.85 15.28,15.05L16.28,13.32Q16.74,12.52 17.67,12.52L19.67,12.52Q20.59,12.52 21.06,13.32zM15.39,18.9Q15.85,19.7 15.39,20.5L14.39,22.23Q13.93,23.03 13,23.03L11,23.03Q10.08,23.03 9.61,22.23L8.61,20.5Q8.15,19.7 8.61,18.9L9.61,17.17Q10.07,16.37 11,16.37L13,16.37Q13.93,16.37 14.39,17.17zM8.72,15.05Q9.18,15.85 8.72,16.65L7.72,18.38Q7.26,19.18 6.33,19.18L4.33,19.18Q3.41,19.18 2.94,18.38L1.94,16.65Q1.48,15.85 1.94,15.05L2.94,13.32Q3.41,12.52 4.33,12.52L6.33,12.52Q7.26,12.52 7.72,13.32zM8.72,7.35Q9.18,8.15 8.72,8.95L7.72,10.68Q7.26,11.48 6.33,11.48L4.33,11.48Q3.41,11.48 2.94,10.68L1.94,8.95Q1.48,8.15 1.94,7.35L2.94,5.62Q3.41,4.82 4.33,4.82L6.33,4.82Q7.26,4.82 7.72,5.62zM15.39,11.2Q15.85,12 15.39,12.8L14.39,14.53Q13.93,15.33 13,15.33L11,15.33Q10.08,15.33 9.61,14.53L8.61,12.8Q8.15,12 8.61,11.2L9.61,9.47Q10.07,8.67 11,8.67L13,8.67Q13.93,8.67 14.39,9.47z"/>'),      // ANY OS's own sign
     hi: svg('-7 -3 107 113', `<path fill="currentColor" fill-rule="evenodd" d="${hexPath}M22 28H32V47C35 44 38 43 42 43C53 43 58 49 58 59V79H48V60C48 54 45 51.500 40.500 51.500C35 51.500 32 55 32 61V79H22ZM66 44H76V79H66ZM71 25.500A6 6 0 1 0 71 37.500A6 6 0 1 0 71 25.500Z"/>`),
     os: svg('-7 -3 107 113', `<path d="${hexPath}" fill="none" stroke="currentColor" stroke-width="9"/>`),
@@ -25,16 +25,11 @@ const DRAW = (() => {
     idea: svg('0 0 32 32', '<path d="M16 5V27M5 16H27" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'),
   };
 
-  // the puck itself: name, color, ink, place and size of each marble, in parts of the screen's radius
-  const marbles = [
-    ['Create a|wallet', ink.sky, ink.night, -.4, .42, .31], ['I have a|wallet', ink.violet, ink.white, .3, .54, .28],
-    ['Settings', ink.green, ink.night, .55, 0, .22], ['Colors', ink.amber, ink.night, .05, .0, .18], ['Scan', ink.coral, ink.night, -.52, -.1, .17]];
-  // sky running into aqua, as on the old page
-  const blend = (id, size) => `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${size}" y1="0" x2="0" y2="${size}"><stop offset="0" stop-color="${ink.sky}"/><stop offset="1" stop-color="${ink.aqua}"/></linearGradient></defs>`;
-  const puck = () => svg('0 0 400 400', blend('ring', 400) + `<rect x="180" y="2" width="40" height="16" rx="5" fill="url(#ring)"/><circle cx="200" cy="203" r="194" fill="url(#ring)"/><circle cx="200" cy="203" r="180" fill="${ink.night}"/>`
-    + eyes(200, 84, 25, ink.white, ink.night)
-    + marbles.map(([t, c, i, x, y, r]) => { const X = 200 + x * 178, Y = 203 + y * 178, R = r * 178, f = Math.max(13, R * .3), l = t.split('|');
-      return `<circle cx="${X}" cy="${Y}" r="${R}" fill="${c}"/>` + l.map((q, n) => `<text x="${X}" y="${Y + f * .34 + (n - (l.length - 1) / 2) * f * 1.15}" text-anchor="middle" font-size="${f}" font-weight="600" fill="${i}">${q}</text>`).join(''); }).join(''));
+  // Jonemo, in his own colors, until the real one has loaded: name, color, ink, place and size of each circle, in parts of his radius
+  const marbles = [['Create|a wallet', '#EAC8CF', '#411A23', -.6, .35, .3], ['I have a|wallet', '#411A23', '#EAC8CF', .6, .35, .3]];
+  const jonemo = () => svg('0 0 400 400', `<circle cx="200" cy="200" r="196" fill="#1C2840"/>` + eyes(200, 190, 28, ink.white, '#1C2840') + '<path d="M172 246Q200 266 228 246" fill="none" stroke="#C8D3EA" stroke-width="7" stroke-linecap="round"/>'
+    + marbles.map(([t, c, i, x, y, r]) => { const X = 200 + x * 196, Y = 200 + y * 196, R = r * 196, l = t.split('|');
+      return `<circle cx="${X}" cy="${Y}" r="${R}" fill="${c}"/>` + l.map((q, n) => `<text x="${X}" y="${Y + 5.500 + (n - .5) * 19}" text-anchor="middle" font-size="16.500" font-weight="700" fill="${i}">${q}</text>`).join(''); }).join(''));
 
   const hex = `<svg class="hex" viewBox="-3 -3 99 113.3" aria-hidden="true"><path d="${hexPath}"/></svg>`;
   const icon = {
@@ -102,5 +97,5 @@ const DRAW = (() => {
   };
   // the mark of a project that has no drawing: the first letter of its name
   const letter = name => { const c = ([...name.trim()][0] || '?').toUpperCase().replace(/[&<>"']/g, k => `&#${k.charCodeAt(0)};`); return svg('0 0 32 32', `<text x="16" y="25.500" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor">${c}</text>`); };
-  return { letter, mark, puck, hex, icon, rocket, map, street, dish };
+  return { letter, mark, jonemo, hex, icon, rocket, map, street, dish };
 })();

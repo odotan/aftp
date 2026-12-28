@@ -3,7 +3,7 @@
 .again { position: absolute; top: 0; right: 0; width: 56px; height: 100%; display: grid; place-items: center; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .again svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 #generator .inside, .sheet .inside.made { padding: 0; }
-#generator .inside { background: var(--sheet); }
+#generator .inside { background: var(--made, var(--sheet)); }
 .made { --page: #FFF200; --ink: #110D1C; --loud: #A3123F; --panel: #F9C1CE; --on-loud: #FFFFFF; --on-panel: #110D1C; --face: var(--font); background: var(--page); color: var(--ink); }
 #generated { min-height: 100%; overflow-x: hidden; }
 .made h2, .made h3, .made-name { font-family: var(--face), var(--font), sans-serif; }

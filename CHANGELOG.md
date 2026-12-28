@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.52 (2026-12-28)
+
+- The page calls Jonemo by name everywhere.
+- The drawing that shows while Jonemo loads has the real one's colors and smile.
+- On a computer, the Generator's page has its own color right up to the edge.
+
 ## 0.1.51 (2026-12-28)
 
 - Jonemo's tab and page have Jonemo's own light blue and dark blue, the same as at jonemo.com.

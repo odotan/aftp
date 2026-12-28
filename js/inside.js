@@ -1,4 +1,4 @@
-// The scroll bar, finding a project, the rocket, the puck that looks at you, and the ways to reach someone.
+// The scroll bar, finding a project, the rocket, Jonemo, who looks at you, and the ways to reach someone.
 {
   const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-mark]').forEach(el => { if (!el.matches('.sheet')) el.innerHTML = DRAW.mark[el.dataset.mark]; });
@@ -63,9 +63,9 @@
 
   $('rocket').innerHTML = DRAW.rocket();
 
-  // ---- the puck looks around, and at your finger or mouse ----
-  const pic = $('puck-picture');
-  pic.innerHTML = DRAW.puck();
+  // ---- Jonemo looks around, and at your finger or mouse ----
+  const pic = $('jonemo-picture');
+  pic.innerHTML = DRAW.jonemo();
   if (!calm.matches) {
     const pupils = pic.querySelectorAll('.pupil'), eyes = pic.querySelectorAll('.eye'), here = () => TABS.now === 'jonemo' && !document.hidden;
     const look = (x, y) => pupils.forEach(p => { p.style.transition = 'transform .25s'; p.style.transform = `translate(${x}px, ${y}px)`; });
