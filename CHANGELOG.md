@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.39 (2026-12-28)
+
+- What this is goes straight from how things are made to how the pieces fit. The part about beliefs is gone: this place is about the people who make things here.
+
 ## 0.1.38 (2026-12-28)
 
 - The program that will keep posted projects is here to read, in `server/`. It isn’t switched on, and nothing on the site has changed.
