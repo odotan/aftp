@@ -153,10 +153,14 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 #my-idea p, #my-idea dd { white-space: pre-line; overflow-wrap: anywhere; }
 #my-idea .big { overflow-wrap: anywhere; }
 .offers { padding-bottom: 18px; }
+.offers li { align-items: start; }
 .offers .sign { --c: #FFFFFF; border: 2px solid var(--night); }
-.offers .sign[aria-pressed=true] { --c: var(--coral); }
+.offers .sign[aria-pressed=true] { --c: var(--bright); }
 .offers .sign[aria-pressed=true] svg { fill: var(--night); }
 .offers li:last-child p { border-bottom: 0; }
+.offers .paid { display: block; font-variant-numeric: tabular-nums; }
+.offers .paid b { margin-left: 4px; padding: 0 5px; border-radius: 7px; }
+.offers .sign[aria-pressed=true] + p .paid b { background: var(--bright); }
 #map svg, #street svg { border-radius: 8.5%; }
 /* a menu in pictures */
 .dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 440px; margin: 0 auto; padding: 18px; background: var(--paper); color: var(--night); border-radius: 22px; font-weight: 700; font-size: 18px; }

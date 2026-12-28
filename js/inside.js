@@ -112,13 +112,14 @@
     }, 400);
   });
 
-  // ---- thanx: say thanks to someone ----
-  $('offers').innerHTML = [['Maya', 'fixed my bike'], ['Leo', 'gave me a guitar'], ['Ella', 'taught me to bake bread']].map(([who, what]) =>
-    `<li><button type="button" class="sign" aria-pressed="false" aria-label="Say thanks to ${who}"><svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon.heart}</svg></button><p><b>${who}</b> ${what}</p></li>`).join('');
+  // ---- thanx: the last four digits of a payment say thanks ----
+  $('offers').innerHTML = [['Maya', 'fixed my bike', '0.0004'], ['Leo', 'taught me guitar', '0.0003'], ['Ella', 'baked us bread', '0.0001']].map(([who, what, paid]) =>
+    `<li><button type="button" class="sign" aria-pressed="false" aria-label="Say thanks to ${who}"><svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon.heart}</svg></button><p><b>${who}</b> ${what}<span class="paid">${paid}<b>0000</b> BTC</span></p></li>`).join('');
   $('offers').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    const on = b.getAttribute('aria-pressed') !== 'true', who = b.nextSibling.firstChild.textContent;
-    b.setAttribute('aria-pressed', on); $('thanx-says').textContent = on ? `You said thanks to ${who}.` : 'Press a heart to say thanks.';
+    const on = b.getAttribute('aria-pressed') !== 'true', p = b.nextSibling, who = p.firstChild.textContent;
+    b.setAttribute('aria-pressed', on); p.querySelector('.paid b').textContent = on ? '9999' : '0000';
+    $('thanx-says').textContent = on ? `${who} can see how happy you are: 9999.` : 'Press a heart and look at the last four digits.';
   });
 
   // ---- Lost and Found ----

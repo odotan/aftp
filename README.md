@@ -60,7 +60,7 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Prezzo (`olive`) | `#4C5C00` | Light Pinkish Cinnamon `#FCC79B` | none |
 | Parking (`orange`) | `#FF8A2B` | `#9AD0D0` | none |
 
-Terracotta Surf is a ready-made scheme from [Media.io's color palettes](https://www.media.io/color-palette/orange-turquoise-color-palette.html). The whole of it is on thanx's card: its logo is `#3BB2B8` and `#F28F3B`, its lines are `#C8553D` and its words `#F2EFE9`. Yellow `#FFF200` on Hermosa Pink `#F9C1CE` (`yellow`) is free for a new project.
+Terracotta Surf is a ready-made scheme from [Media.io's color palettes](https://www.media.io/color-palette/orange-turquoise-color-palette.html). On thanx's card the logo is `#3BB2B8` and `#F28F3B`, the lines and marks are those same two, and the words are `#F2EFE9`. Yellow `#FFF200` on Hermosa Pink `#F9C1CE` (`yellow`) is free for a new project.
 
 The last three aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring. All but Parking's background are colors from the book.
 

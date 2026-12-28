@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.47 (2026-12-28)
+
+- thanx’s page says what it’s for: an app that tries for mass adoption of Bitcoin. It isn’t a marketplace, and what it becomes is still open.
+- Its example shows three payments. Press a heart, and the last four digits of the amount say thanks.
+- The lines on its page are the teal of its logo, in place of the red.
+
 ## 0.1.46 (2026-12-28)
 
 - thanx has its own logo in place of the heart: two ribbons wound on a cylinder that lies on its side. Seen from the front, they cross as an X.
