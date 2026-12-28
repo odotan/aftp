@@ -17,6 +17,7 @@ p { margin-top: 10px; white-space: pre-line; overflow-wrap: anywhere; }
 button { flex: 1 1 160px; min-height: 58px; border: 2px solid #FFFFFF; border-radius: 18px; background: none; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 20px; cursor: pointer; }
 button.yes { background: #FFFFFF; color: #110D1C; }
 button:disabled { opacity: .4; }
+a { color: inherit; }
 #says { min-height: 1.5em; font-weight: 700; }
 </style>
 </head>
@@ -27,6 +28,7 @@ button:disabled { opacity: .4; }
   <div id="words"></div>
   <div class="buttons" id="buttons"></div>
   <p id="says" aria-live="polite"></p>
+  <p id="there" hidden><a>Open its page</a></p>
 </main>
 <script nonce="NONCE">
 // Opening this page changes nothing: mail programs open links by themselves. Only a press on a button does.
@@ -40,6 +42,7 @@ function show(r) {
   $('top').textContent = r.waits ? (r.online ? 'A change, by ' : 'A new project, by ') + r.by : r.reports ? `Someone reported this. It’s online, by ${r.by}` : (r.online ? 'Online now, by ' : 'Not online, by ') + r.by;
   $('name').textContent = w.name;
   $('words').replaceChildren(...Object.entries(NAMES).filter(([k]) => w[k]).flatMap(([k, title]) => { const t = document.createElement('p'); t.textContent = w[k]; if (!title) return [t]; const h = document.createElement('h2'); h.textContent = title; return [h, t]; }));
+  $('there').hidden = !r.online; $('there').firstChild.href = `https://${location.hostname.replace(/^api\./, '')}/#${id}`;
   const all = r.waits ? [['yes', 'Approve'], ['no', 'Decline']] : r.online ? [...(r.reports ? [['fine', 'It’s fine']] : []), ['down', 'Take it down']] : [];
   $('buttons').replaceChildren(...all.map(([what, text], i) => { const b = document.createElement('button'); b.textContent = text; b.className = i || what === 'down' ? '' : 'yes'; b.onclick = () => decide(what, b); return b; }));
 }

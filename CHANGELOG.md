@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.49 (2026-12-28)
+
+- The first page has a new part, Just posted: the newest three projects that people posted, each with who it's by. It only shows once there is one.
+- After approving a project, the approval page has a link that opens it.
+
 ## 0.1.48 (2026-12-28)
 
 - You can post a project now. Write it down under the plus, see it as a page, and post it for everyone. Someone looks at each one before everyone can see it.

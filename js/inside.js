@@ -34,6 +34,12 @@
     $('found').replaceChildren(...hits.slice(0, MOST).map(link)); if ($('ask').value.trim()) tell($('count'), hits, MOST); else $('count').textContent = '';
     return hits;
   }
+  // what people posted last, on the first page too
+  function fresh() {
+    const posted = TABS.projects.filter(p => p.since).slice(0, 3);
+    $('newest').replaceChildren(...posted.map(p => { const li = link(p), by = document.createElement('i'); by.textContent = p.state; li.querySelector('.words').append(by); return li; })); $('fresh').hidden = !posted.length;
+  }
+  fresh(); addEventListener('shade', fresh);
   // the page with all of them, each with how far it is and its pin
   const PAGE = 60, pinIcon = `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon.pin}</svg>`;
   function list() {
@@ -53,7 +59,7 @@
     $(form).addEventListener('submit', e => { e.preventDefault(); const h = fill(); if ($(input).value.trim() && h[0]) { $(input).blur(); TABS.open(h[0].id); } });
     fill();
   }
-  addEventListener('pins', () => { learn(); search(); list(); });
+  addEventListener('pins', () => { learn(); search(); list(); fresh(); });
 
   $('rocket').innerHTML = DRAW.rocket();
 
