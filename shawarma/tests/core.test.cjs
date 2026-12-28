@@ -101,9 +101,14 @@ test('on the round map no number covers another, and the distance stands where i
   }
   is.deepEqual(CORE.spread([{ x: 40, y: 0, big: true }, { x: 41, y: 0 }], 33, 124).map(d => d.x), [40, 41]); is.deepEqual(CORE.room([], 62, 26), { x: 0, y: 62 })
 })
+test('the flat map and back', () => {
+  is.deepEqual(CORE.flat({ lat: 0, lon: 0 }, 0), { x: 128, y: 128 })
+  for (const at of [{ lat: 52.09123, lon: 5.12345 }, { lat: -33.9, lon: -179.9 }, { lat: 70, lon: 179 }]) is.deepEqual(CORE.round5(CORE.globe(CORE.flat(at, 17), 17)), at)
+})
 test('every address the app asks is allowed by the page, and no other', () => {
-  const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), allowed = /connect-src ([^;]+)/.exec(read('index.html'))[1].split(' ').sort(), asked = [...read('sources.js').matchAll(/https:\/\/[a-z.]+/g)].map(m => m[0]).sort()
-  is.deepEqual(allowed, asked); for (const f of ['core.js', 'screens.js']) is.ok(!/fetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(read(f)), f)
+  const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), allowed = /connect-src ([^;]+)/.exec(read('index.html'))[1].split(' ').sort(), pictures = /img-src ([^;]+)/.exec(read('index.html'))[1].split(' ').filter(x => /^https/.test(x)), asked = [...read('sources.js').matchAll(/https:\/\/[a-z.]+/g)].map(m => m[0]).filter(x => !pictures.includes(x)).sort()
+  is.deepEqual(pictures, ['https://tile.openstreetmap.org'])
+  is.deepEqual(allowed, asked); for (const f of ['core.js', 'screens.js', 'map.js']) is.ok(!/fetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(read(f)), f)
 })
 test('one version everywhere, and the shared language part is the site’s own', () => {
   const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), v = /VERSION = '([\d.]+)'/.exec(read('screens.js'))[1]

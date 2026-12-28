@@ -24,6 +24,9 @@ const SOURCES = (() => {
     return (await Promise.all(list.map(x => signed(x.jwt)))).filter(Boolean)
   }
 
+  // One picture of the map, 256 points a side. Asked only when someone opens the map to pick a spot, and only for what's in view.
+  const tile = (z, x, y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`
+
   // Asked only when someone presses Search, never while they type.
   const town = async text => { const [t] = await get(`${TOWNS}?${new URLSearchParams({ q: text, format: 'jsonv2', limit: 1, addressdetails: 1, 'accept-language': LANG.now })}`); return t ? { lat: +t.lat, lon: +t.lon, name: String(t.name || text).slice(0, 60), country: /^[a-z]{2}$/.test(t.address?.country_code) ? t.address.country_code.toUpperCase() : null } : null }
 
@@ -46,5 +49,5 @@ const SOURCES = (() => {
     return { photo, got: await tell('read', { photo }, 90e3) }
   }
 
-  return { position, places, map, reviews, signed, town, towns, list, shared, tell, read }
+  return { tile, position, places, map, reviews, signed, town, towns, list, shared, tell, read }
 })()

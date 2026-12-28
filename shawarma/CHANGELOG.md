@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.12 (2026-12-29)
+Missing places and wrong prices can be put right.
+- "Add a place" stands under the name of the town, next to the search, and also where nothing was found. The spot comes from the phone, from an address, or from a map that's moved under a pin, and a photo of the menu can go along. A new place is on that phone only for now.
+- Every price has "Update price": type the new one, photograph the menu, or say that it's still right. A new price for a dish from a menu replaces the old one once more people say the same, or at once if nobody else had confirmed the old one.
+- A price says how many times it was confirmed and when last.
+- "Who can change a price" shows how trust is meant to work. It's marked as coming, and its example as not real.
+- A link that sends your prices to a friend shows its preview in your language.
+
 ## 0.1.11 (2026-12-28)
 The round map is easier to read.
 - The distance on the inner circle stands where no place is.

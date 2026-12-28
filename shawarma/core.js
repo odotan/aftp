@@ -62,6 +62,11 @@ const CORE = (() => {
     return best
   }
 
+  // The flat map that everyone draws: the world is 256 points wide, and twice as wide with each step closer.
+  const flat = ({ lat, lon }, z) => { const s = 256 * 2 ** z, a = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180); return { x: (lon + 180) / 360 * s, y: (.5 - Math.log((1 + a) / (1 - a)) / (4 * Math.PI)) * s } }
+  const globe = ({ x, y }, z) => { const s = 256 * 2 ** z, lon = x / s * 360 - 180; return { lat: Math.atan(Math.sinh(Math.PI * (1 - 2 * y / s))) * 180 / Math.PI, lon: ((lon + 180) % 360 + 360) % 360 - 180 } }
+  const round5 = p => ({ lat: Math.round(p.lat * 1e5) / 1e5, lon: Math.round(p.lon * 1e5) / 1e5 })
+
   // Open reviews are about a point and a name: geo:LAT,LON?q=NAME. One belongs to a place that stands there and has that name or that number on the map.
   const plain = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
   function reviewed(list, all) {
@@ -103,7 +108,7 @@ const CORE = (() => {
   const TRY = { ILS: [44, 54, 68, 1], USD: [10, 12, 17, 1], EUR: [7, 8.5, 14, .5], GBP: [8, 9, 14, .5] }
   function sample(place, form, cur) { const t = TRY[cur]; if (!t) return null; let h = 7; for (const c of place) h = (h * 31 + c.charCodeAt(0)) % 9973; return { form, amount: t[FORMS.indexOf(form)] + (h % 9 - 4) * t[3], cur } }
   // What was read from a photo stands on the phone at once, before everyone's copy is new again.
-  const join = (shared, place, cur, items) => ({ ...shared, [place]: [...(shared?.[place] || []).filter(o => o && !items.some(x => x.dish === o[0] && x.form === o[1])), ...items.map(x => [x.dish, x.form, x.amount, cur, today(), 1])] })
+  const join = (shared, place, cur, items, before = 0) => ({ ...shared, [place]: [...(shared?.[place] || []).filter(o => o && !items.some(x => x.dish === o[0] && x.form === o[1])), ...items.map(x => [x.dish, x.form, x.amount, cur, today(), 1 + before])] })
 
   // 32, 32.5, 32,50, and the same in Arabic and Persian digits. Some currencies have three digits after the point.
   const digits = cur => { try { return new Intl.NumberFormat('en', { style: 'currency', currency: cur }).resolvedOptions().maximumFractionDigits } catch { return 2 } }
@@ -173,6 +178,6 @@ const CORE = (() => {
   const clock = (zone = Intl.DateTimeFormat().resolvedOptions().timeZone) => Object.values(MONEY).join(' ').split(' ').find(c => { try { const l = new Intl.Locale('und-' + c); return (l.getTimeZones?.() || l.timeZones || []).includes(zone) } catch { return false } }) || null
   const money = languages => { for (const l of languages) { const c = /-([A-Z]{2})\b/.exec(l)?.[1]; const m = c && Object.keys(MONEY).find(k => MONEY[k].split(' ').includes(c)); if (m) return m } return null }
 
-  return { spread, room, FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, block, sweep, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, shelf, best, sample, join, script, towns, suggest, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
+  return { spread, room, flat, globe, round5, FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, block, sweep, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, shelf, best, sample, join, script, towns, suggest, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
 })()
 if (typeof module !== 'undefined') module.exports = CORE

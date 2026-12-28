@@ -44,6 +44,7 @@ select { -webkit-appearance: none; appearance: none; padding-inline-end: 38px; b
 
 .rows { display: grid; }
 .row { color: var(--ink); display: grid; grid-template-columns: 34px 1fr auto; gap: 2px 12px; align-items: center; width: 100%; min-height: 72px; padding: 12px 0; border-radius: 0; border-top: 1.5px solid var(--line); background: none; text-align: start; }
+.row.two { grid-template-columns: 1fr auto; }
 .row:first-child { border-top: 0; }
 .row .n { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--on-ink); border: 2.5px solid var(--ink); display: grid; place-items: center; font-weight: 900; font-size: 16px; }
 .row .n.like { background: none; color: var(--ink); }
@@ -98,12 +99,31 @@ nav button[aria-current] { background: var(--on-head); color: var(--head); }
 .star { fill: none; stroke: var(--ink); } .star.on { fill: var(--ink); }
 
 /* inside its card on the site (?part): as high as what's in it, and see-through, so the card's own color and shading are its background */
+.top .pair, .top .field { grid-column: 1 / -1; }
+.top .quiet, .top .found button { color: var(--on-head); }
+.top .quiet { border-color: var(--on-head); min-height: 44px; }
+.price .small:has(+ .slim) { grid-column: 1; }
+.price .slim, .price b { justify-self: end; }
+.slim { width: auto; min-height: 44px; padding: 4px 16px; font-size: 15px; }
+.fix { display: grid; gap: 10px; background: var(--tint); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.much { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+.soon { display: inline-block; font-size: 14px; font-weight: 800; border: 2px solid var(--ink); border-radius: 9px; padding: 1px 9px; }
+.sample { border: 2px dashed var(--ink); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; font-style: italic; }
+.map { position: relative; height: 280px; border: 2.5px solid var(--ink); border-radius: 14px; overflow: hidden; background: #E1D2B8; color: #3A2B21; }
+.layer { position: absolute; inset: 0; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.layer img { position: absolute; top: 0; left: 0; max-width: none; pointer-events: none; }
+.needle { position: absolute; left: calc(50% - 16px); top: calc(50% - 42px); width: 32px; height: 44px; pointer-events: none; fill: #3A2B21; stroke: #F5ECDD; }
+.needle circle { fill: #F5ECDD; }
+.zoom { position: absolute; top: 10px; right: 10px; display: grid; gap: 6px; }
+.zoom button { width: 44px; min-height: 44px; padding: 0; font-size: 24px; background: #3A2B21; color: #F5ECDD; }
+.from { position: absolute; right: 0; bottom: 0; background: #F5ECDD; padding: 2px 8px; font-size: 13px; border-start-start-radius: 9px; }
 .part { --head: transparent; --paper: transparent; --ink: #F5ECDD; --on-ink: #806044; --tint: rgb(245 236 221 / .14); --side: 4px; }
 .part, .part body { height: auto; }
 .part body { background: none; overflow: hidden; }
 .part main { flex: none; display: block; overflow: visible; padding: 0; }
 .part .plate { width: min(100%, 290px); margin: 8px auto 14px; }
 .part .tools { position: static; }
+.part .panel.warm { border-radius: 14px; padding-inline: 14px; }
 .part .test, .part .told { color: var(--ink); }
 .part select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9' fill='none' stroke='%23F5ECDD' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.500 1.500l5.500 5.500 5.500-5.500'/%3E%3C/svg%3E"); }
 .part option { background: #F5ECDD; color: #3A2B21; }

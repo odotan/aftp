@@ -17,6 +17,7 @@ How to ask OpenStreetMap from a phone:
 - Overpass sends the header that lets a web page ask it (its author's own answer).
 - Nominatim (a typed town): at most 1 request a second for all users together, no search while typing, results kept, credit shown. Fits a search on pressing a button; not many users.
 - So the suggestions while someone types come from a list in the app, made from GeoNames (CC BY 4.0): towns from 15,000 people everywhere and smaller ones in some countries, in seven scripts.
+- The map for picking a spot comes from tile.openstreetmap.org. Its rules allow pages where people look at the map themselves, with the credit in view, and nothing asked for ahead of time. So only the pictures in view are asked for, and only once someone opens that map.
 - Shawarma places aren't written one way on the map: `cuisine=shawarma` isn't in the wiki, which points to kebab. So the app looks in the name and in the cuisine, in several scripts. A shawarma place whose entry says neither is missed.
 
 ## Reviews and stars

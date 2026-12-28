@@ -48,7 +48,7 @@ for (const code of CODES) {
 <meta name="twitter:card" content="summary_large_image">
 <style>body { margin: 0; background: #070707; } a { display: block; padding: 40px 24px; color: #F8F8F8; font: 700 22px/1.4 ui-rounded, system-ui, sans-serif; } .js a { display: none; }</style>
 <script>
-${there ? `document.documentElement.className = 'js'; location.replace('${there}');` : `// The language holds for this visit, so the address can stay without it. A browser that keeps nothing gets it in the address.
+${there ? `document.documentElement.className = 'js'; location.replace('${there}' + location.hash);` : `// The language holds for this visit, so the address can stay without it. A browser that keeps nothing gets it in the address.
 document.documentElement.className = 'js';
 let kept = false; try { sessionStorage.setItem('lang', '${code}'); kept = sessionStorage.getItem('lang') === '${code}';${app ? " sessionStorage.setItem('aftp-to', 'app');" : ''} } catch {}
 location.replace('/' + (kept ? '' : '?lang=${code}') + '${to}');`}

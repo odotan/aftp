@@ -1,5 +1,14 @@
 # Change log
 
+## 0.1.98 (2026-12-28)
+
+- **The tabs** stand in a new order: ANY OS, Jonemo, hiu.sh, ANY network, Parking, Lost and Found, Cards, Prezzo and Get Shawarma. The names at the foot of each page follow it.
+- **Get Shawarma** 0.1.12: "Add a place" stands under the name of the town and wherever nothing was found. The spot comes from the phone, from an address or from a small map, and a photo of the menu can go along. A new place is on that phone only for now.
+- Every price has "Update price": type the new one, photograph the menu, or say that it's still right. A price says how many times it was confirmed and when last.
+- "Who can change a price" shows how trust is meant to work, marked as coming.
+- The map for picking a spot comes from OpenStreetMap, only when someone opens it. The privacy page says so.
+- A link that sends your prices to a friend shows its preview in your language.
+
 ## 0.1.97 (2026-12-28)
 
 - **Make it smaller**: an app that fills its tab has this sign in the same place where the sign that made it bigger was, with its words on a computer. Back is still there on the other side.

@@ -1,6 +1,6 @@
 // Finds every sentence of the app, and says what is missing or left over in each lang/xx.js. --list writes them all.
 import { readFileSync, existsSync } from 'node:fs'
-const app = new URL('../', import.meta.url), code = readFileSync(new URL('screens.js', app), 'utf8'), all = new Set(['Language'])
+const app = new URL('../', import.meta.url), code = ['screens.js', 'map.js'].map(f => readFileSync(new URL(f, app), 'utf8')).join('\n'), all = new Set(['Language'])
 const text = s => s.slice(1, -1).replace(/\\'/g, "'")
 for (const m of code.matchAll(/LANG(?:\.nodes)?\(('(?:[^'\\]|\\.)*')/g)) all.add(text(m[1]))
 for (const m of code.matchAll(/LANG\.many\([^']*?('(?:[^'\\]|\\.)*'), ('(?:[^'\\]|\\.)*')\)/g)) all.add(text(m[1])).add(text(m[2]))

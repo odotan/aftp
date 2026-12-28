@@ -117,7 +117,7 @@ export class Prices extends DurableObject {
     if (!this.count('adds ' + who, MOST.addsADay) || !this.count('adds', MOST.allAddsADay)) return { error: 'many' };
     if (this.sql('SELECT state FROM places WHERE id = ?', place)[0]?.state === -1) return { error: 'place' };
     this.all(() => { this.sql('INSERT INTO places VALUES (?, NULL, 0, 0) ON CONFLICT DO NOTHING', place); if (b.menu) this.sql('DELETE FROM menus WHERE id = ?', String(b.menu)); for (const r of rows) this.sql('INSERT INTO prices VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET amount = excluded.amount, cur = excluded.cur, at = excluded.at', ...r); });
-    const state = await this.check(place); return state === -1 ? { error: 'place' } : { ok: true, shown: state === 1 };
+    const state = await this.check(place); return state === -1 ? { error: 'place' } : { ok: true, ...this.seen(rows, state === 1) };
   }
   // ---- places, kept from the map ----
   // The map is a free service that many share. So one answer serves everyone who looks around there, for two weeks, and an old one is better than none.
@@ -177,14 +177,23 @@ export class Prices extends DurableObject {
   }
   async waiting() { if (this.next().length) await this.later(); this.sql('DELETE FROM menus WHERE until < ?', Date.now()); for (const p of this.sql('SELECT id FROM places WHERE state = 0 AND tried < ? ORDER BY tried LIMIT 5', Date.now() - HOUR)) if (!await this.check(p.id)) break; this.sql('DELETE FROM prices WHERE day < ?', this.today() - 730); this.sql('DELETE FROM wrong WHERE day < ?', this.today() - 60); }
 
-  // someone says of a price that they see that it's still right, or that it's wrong
+  // Does everyone see these prices now? One can wait for others who say the same: when more people said something else lately, or when it's far from what the places around take.
+  seen(rows, onMap) {
+    if (!onMap) return { shown: false }; const place = rows[0][0], [{ cell }] = this.sql('SELECT cell FROM places WHERE id = ?', place), all = this.around([cell]).prices[place] || [];
+    return rows.every(([, dish, form, amount, cur]) => all.some(x => x[0] === dish && x[1] === form && x[2] === amount && x[3] === cur)) ? { shown: true } : { shown: false, waits: true };
+  }
+  // Someone says of a price that they see that it's still right, that it's wrong, or what it is now. Then the old one counts as wrong too.
   say(who, b) {
     const at = [String(b.place), String(b.dish ?? ''), String(b.form), Number(b.amount), String(b.cur)];
     if (!this.sql('SELECT 1 FROM prices WHERE place = ? AND dish = ? AND form = ? AND amount = ? AND cur = ?', ...at).length) return { error: 'no' };
     if (!this.count('says ' + who, MOST.saysADay)) return { error: 'many' };
     if (b.what === 'still') this.sql('INSERT INTO prices VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET amount = excluded.amount, cur = excluded.cur, at = excluded.at', ...at, this.today(), who, Date.now());
     else if (b.what === 'wrong') this.sql('INSERT INTO wrong VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET day = excluded.day', ...at, this.today(), who);
-    else return { error: 'no' };
+    else if (b.what === 'now') {
+      const to = Math.round(Number(b.to) * 1000) / 1000; if (!(to > 0 && to < 1e7) || to === at[3]) return { error: 'no' }; const row = [at[0], at[1], at[2], to, at[4]];
+      this.all(() => { this.sql('INSERT INTO wrong VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET day = excluded.day', ...at, this.today(), who); this.sql('DELETE FROM wrong WHERE place = ? AND dish = ? AND form = ? AND amount = ? AND cur = ? AND who = ?', ...row, who); this.sql('INSERT INTO prices VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET amount = excluded.amount, cur = excluded.cur, at = excluded.at', ...row, this.today(), who, Date.now()); });
+      return { ok: true, ...this.seen([row], this.sql('SELECT state FROM places WHERE id = ?', at[0])[0]?.state === 1) };
+    } else return { error: 'no' };
     return { ok: true };
   }
   // place → its dishes as [dish, form, amount, currency, day, how many said so]
