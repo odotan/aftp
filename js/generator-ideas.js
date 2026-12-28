@@ -1,7 +1,7 @@
 // Makes the ideas. An idea is a short code, like gym.sock.k3f9: its shape, what it's about, and a number that decides every choice in it. The same code always gives the same page.
 // A thing with a ~ in front, like ~aquarium-hood, comes from Wikipedia. Only its name is in the code: what it is gets looked up again, and checked again.
 globalThis.IDEAS = (() => {
-  const { things, troubles, helpers, olds, crowds } = STOCK, { forms, both, swap, loops, rescue, revival, nobody, states } = SHAPES;
+  const { things, troubles, helpers, olds, crowds } = STOCK, { forms, both, swap, loops, rescue, revival, states } = SHAPES;
   const byKey = list => new Map(list.map(x => [x[0], x]));
   const T = byKey(things), P = byKey(troubles), H = byKey(helpers), O = byKey(olds), C = byKey(crowds);
 
@@ -51,8 +51,8 @@ globalThis.IDEAS = (() => {
     if (!/^[A-Z][a-z]{2,}(?:[ -][a-z]{2,}){0,2}$/.test(name) || name.length > 24 || !/^[A-Za-z][^A-Z\d]{5,90}$/.test(says)) return null;
     if (/(s|ing|ware|ment|ry|ture)$/.test(n) && !/(ss|ring|swing|string|clothing iron|case)$/.test(n) || says.split(' ').length < 2 || /^(topics|topic|any|various|restrictions|process|act|practice|method|technique|collection)\b/i.test(says) || !OBJECT.test(says) || NEVER.test(`${name} ${says}`) || /^\w+(?:ese|[^d]ish|ean|ian|ican) /i.test(name)) return null;
     if (things.some(t => t[1] === n)) return null;
-    const r = chance(n), viewed = Object.entries(page.pageviews || {}).filter(([, v]) => v).pop();
-    return { key: '~' + n.replace(/ /g, '-'), n, pl: plural(n), short: n.length > 13 ? last(n) : n, icon: null, wiki: name.replace(/ /g, '_'), does: does(says), says, bad: one(r, OFTEN.bad), at: one(r, OFTEN.at), wish: one(r, OFTEN.wish), kind: '', live: true, newest: !!page.newest, viewed: viewed ? { day: viewed[0], times: viewed[1] } : null };
+    const r = chance(n);
+    return { key: '~' + n.replace(/ /g, '-'), n, pl: plural(n), short: n.length > 13 ? last(n) : n, icon: null, wiki: name.replace(/ /g, '_'), does: does(says), bad: one(r, OFTEN.bad), at: one(r, OFTEN.at), wish: one(r, OFTEN.wish), kind: '' };
   }
 
   // ---- from a code to a page ----
@@ -86,9 +86,7 @@ globalThis.IDEAS = (() => {
     }
     const say = x => { const t = Array.isArray(x) ? one(r, x) : x; return up(fill(t, w)); };
     const names = some(r, s.name, s.name.length).map(x => fill(x, w)).filter(n => n.length <= 34);
-    const step = ([dt, dd]) => [say(dt), say(dd)], pick = x => Array.isArray(x[0]) ? one(r, x) : x;
-    const page = { code, shape: c.shape, scene: s.scene, sign: s.sign, icons, about, name: names[0] || w.S || w.H || w.O, head: say(s.head), lead: say(s.lead), how: s.how.map(step), who: say(s.who), pay: say(s.pay), ask: pick(s.ask).map(say), risk: say(s.risk), need: say(s.need), state: say(states) };
-    const by = some(r, nobody, 2); page.reviews = some(r, s.rev, 2).map((x, i) => [say(x), by[i], 1 + Math.floor(r() * 5)]);
+    const page = { code, shape: c.shape, scene: s.scene, sign: s.sign, icons, about, name: names[0] || w.S || w.H || w.O, head: say(s.head), lead: say(s.lead), steps: s.steps.map(say), state: say(states) };
     page.look = Math.floor(r() * 1e9);
     return page;
   }
@@ -99,33 +97,6 @@ globalThis.IDEAS = (() => {
     const unknown = [c.a, c.b].filter(k => k?.[0] === '~' && !live.has(k));
     for (const k of unknown) { const n = k.slice(1).replace(/-/g, ' '); live.set(k, { key: k, n, pl: plural(n), short: n.length > 13 ? last(n) : n, icon: null, wiki: '', does: '', bad: '', at: '', wish: '', kind: '' }); }
     try { const p = make(code); return p && { ...p, name }; } finally { unknown.forEach(k => live.delete(k)); }
-  }
-
-  // ---- what the internet has to say about it, today ----
-  // titles: the newest projects that people showed on Hacker News
-  const TALK = [
-    [/\bAI\b|\bLLMs?\b|\bGPT\b/i, 'AI', 'Ours is too, in a way. It has already asked for Fridays off.'],
-    [/\bagents?\b/i, 'agents', 'We have one as well. It’s sitting in the corner, and it has already booked a flight.'],
-    [/\bbrowser\b/i, 'browsers', 'Ours works in any browser, and also in the hallway.'],
-    [/\bRust\b/, 'Rust', 'Ours has rust too, but only at the bottom.'],
-    [/open[- ]source|\bOSS\b/i, 'open source', 'Ours is open as well, weekdays from nine to five.'],
-    [/\bgames?\b/i, 'games', 'This one only feels like a game.'],
-    [/self[- ]hosted|\blocal\b|offline/i, 'things that run at home', 'Ours is so local that it’s in the kitchen.'],
-    [/\b3D\b/i, '3D', 'Ours has been in 3D from the start.'],
-    [/\bfree\b/i, 'free things', 'Ours would be free too, if it weren’t for the price.'],
-    [/\bCLI\b|terminal|command[- ]line/i, 'the command line', 'You can give ours commands as well. It doesn’t listen, but you can.'],
-  ];
-  function today(page, { titles = [], views = null } = {}) {
-    const r = chance(page.code + 'now'), out = [], t = page.about[0], n = v => v.toLocaleString('en-US');
-    if (t?.says) out.push({ text: `${t.newest ? 'Wikipedia got a new page not long ago' : 'There’s a page on Wikipedia'}: “${up(t.n)}”. What it says at the top is “${quotes(t.says.replace(/\.$/, ''))}”. ` + one(r, ['We think that there’s more to it.', 'And that’s where they stopped. We didn’t.', 'Not a word about its feelings.', 'We read that and couldn’t sleep.']), wiki: t.wiki });
-    const v = t && (views || t.viewed);
-    if (v?.times) { const c = Math.floor(v.times / 100); out.push({ text: `${n(v.times)} ${v.times === 1 ? 'person' : 'people'} looked up ${t.pl} on Wikipedia ${v.day ? 'on ' + new Date(v.day + 'T00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' }) : 'yesterday'}. ` + (c > 1 ? `If one in a hundred buys this, that’s ${n(c)} customers a day.` : v.times > 1 ? 'We’ll be able to thank every customer by name.' : 'We’d like to talk to that person.'), wiki: t.wiki }); }
-    if (titles.length > 20) {
-      const word = t ? new RegExp(`\\b${last(t.n)}`, 'i') : null, about = word ? titles.filter(x => word.test(x)).length : 0;
-      const hits = TALK.map(([re, name, joke]) => [titles.filter(x => re.test(x)).length, name, joke]).filter(([k]) => k > 2);
-      if (hits.length) { const [k, name, joke] = one(r, hits); out.push({ text: `Of the last ${titles.length} projects that people showed on Hacker News, ${k} are about ${name}` + (t && !about ? `, and not one is about ${t.pl}. ` : '. ') + joke, news: true }); }
-    }
-    return out;
   }
 
   // ---- a new one ----
@@ -147,5 +118,5 @@ globalThis.IDEAS = (() => {
     if (!all[shape].two) return `${shape}.${a.key}.${seed()}`;
     let b; do b = one(r, mine); while (b.key === a.key); return `${shape}.${a.key}.${b.key}.${seed()}`;
   }
-  return { make, picture, read, missing, invent, today, fresh, chance, some, one, keep: t => live.set(t.key, t) };
+  return { make, picture, read, missing, invent, fresh, chance, some, one, keep: t => live.set(t.key, t) };
 })();

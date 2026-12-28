@@ -1,14 +1,21 @@
-// The pictures of an idea: its logo, a scene that goes with its shape, a pattern and a T-shirt. All of them are drawn here, from the idea's own things and in its own colors.
+// The two pictures of an idea: its logo, and a scene that goes with its shape. Both are drawn here, from the idea's own things, in its own colors and right on the color of the card.
 globalThis.ART = (() => {
   const hex = c => [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16));
   const light = c => { const [r, g, b] = hex(c).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
   const contrast = (a, b) => { const x = light(a), y = light(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const vivid = c => { const v = hex(c); return Math.max(...v) - Math.min(...v); };
   // the colors of one idea. on(c): what to write with on the color c. next(c, not): the liveliest one that stands out from c
-  function colors(look) {
-    const [page, ink, loud, panel, extra] = PALETTES[look % PALETTES.length].split(' '), all = [page, ink, loud, panel, extra];
+  // card: the color of the card that it's drawn on, when that isn't the idea's own
+  function colors(look, card) {
+    let [page, ink, loud, panel, extra, desk] = PALETTES[look % PALETTES.length].split(' ');
+    if (card) {
+      const best = [page, ink, loud, panel, extra, '110D1C', 'FFFFFF'].sort((a, b) => contrast(b, card) - contrast(a, card)); ink = best[0];
+      [loud, panel, extra] = [page, loud, panel, extra].filter(c => c !== ink).sort((a, b) => (contrast(b, card) > 2) - (contrast(a, card) > 2) || vivid(b) - vivid(a)); page = card;
+    }
+    const all = [page, ink, loud, panel, extra];
     const on = c => all.filter(x => x !== c).sort((a, b) => contrast(b, c) - contrast(a, c))[0];
     const next = (c, ...not) => [loud, extra, panel, page, ink].find(x => x !== c && !not.includes(x) && contrast(x, c) > 1.7) || on(c);
-    return { page, ink, loud, panel, extra, on, next };
+    return { page, ink, loud, panel, extra, desk, on, next };
   }
   const safe = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -78,7 +85,7 @@ globalThis.ART = (() => {
     },
     poster(p, C, w) {
       const { ground: g, dark: A, loud: B, other: D } = w, face = C.on(B), rays = Array.from({ length: 14 }, (_, i) => { const a = i * Math.PI / 7, b = a + Math.PI / 14, q = v => `${(200 + 260 * Math.cos(v)).toFixed(0)} ${(150 + 260 * Math.sin(v)).toFixed(0)}`; return `<path d="M200 150L${q(a)}L${q(b)}Z"/>`; }).join('');
-      return `<clipPath id="paper"><rect x="92" y="14" width="216" height="272" rx="6"/></clipPath><g transform="rotate(-2 200 150)">` + box(98, 22, 216, 272, A, 6, 'opacity=".45"') + `<g clip-path="url(#paper)">${box(92, 14, 216, 272, B)}<g fill="#${face}" opacity=".16">${rays}</g></g>` + words(p.name.toUpperCase(), 200, 48, 28, face, { most: 190 }) + print(p.icons[0], 200, 146, 136, face, C.next(B, face)) + box(112, 226, 176, 2.500, face) + words(p.how[0][0], 200, 246, 16, face, { most: 180 }) + words('Made up by a machine', 200, 268, 11.500, face, { heavy: 400 }) + '</g>' + box(178, 4, 46, 17, A, 1, 'transform="rotate(-5 200 12)"') + put(p.sign, 48, 80, 52, A) + put(p.sign, 354, 226, 52, A);
+      return `<clipPath id="paper"><rect x="92" y="14" width="216" height="272" rx="6"/></clipPath><g transform="rotate(-2 200 150)">` + box(98, 22, 216, 272, A, 6, 'opacity=".45"') + `<g clip-path="url(#paper)">${box(92, 14, 216, 272, B)}<g fill="#${face}" opacity=".16">${rays}</g></g>` + words(p.name.toUpperCase(), 200, 48, 28, face, { most: 190 }) + print(p.icons[0], 200, 146, 136, face, C.next(B, face)) + box(112, 226, 176, 2.500, face) + words(p.steps[0], 200, 246, 16, face, { most: 180 }) + words('Made up by a machine', 200, 268, 11.500, face, { heavy: 400 }) + '</g>' + box(178, 4, 46, 17, A, 1, 'transform="rotate(-5 200 12)"') + put(p.sign, 48, 80, 52, A) + put(p.sign, 354, 226, 52, A);
     },
     box(p, C, w) {
       const { ground: g, dark: A, loud: B, other: D } = w, t = p.icons[0], up = [[92, 118, 58, -24], [150, 74, 70, -10], [214, 52, 82, 6], [276, 82, 66, 16], [318, 132, 52, 28]];
@@ -113,16 +120,16 @@ globalThis.ART = (() => {
       return `<path fill="#${A}" d="M70 60C104 20 168 44 204 32S300 40 322 88S296 150 316 196S262 262 208 252S140 270 98 238S62 190 74 150S46 88 70 60Z"/><path fill="none" stroke="#${face}" stroke-width="2" stroke-dasharray="6 7" opacity=".5" d="M90 130C150 110 180 150 310 130M190 40C180 110 220 170 200 250"/>` + at.map(([x, y, s], i) => put(t, x, y, s, i % 2 ? (contrast(B, A) > 2 ? B : face) : face)).join('') + box(286, 22, 98, 68, B, 12) + words('60%', 335, 48, 30, C.on(B)) + words('or not', 335, 73, 14, C.on(B), { heavy: 400 }) + put(p.sign, 48, 246, 64, A);
     },
     plan(p, C, w) {
-      const { ground: g, dark: A, loud: B, other: D } = w, face = C.on(A), pair = p.shape === 'both' || p.shape === 'swap', a = p.icons[0], b = pair ? p.icons[1] : p.sign;
+      const { ground: g, dark: face, loud: B } = w, A = g, pair = p.shape === 'both' || p.shape === 'swap', a = p.icons[0], b = pair ? p.icons[1] : p.sign;
       const grid = Array.from({ length: 19 }, (_, i) => `M${20 * (i + 1)} 0V300`).join('') + Array.from({ length: 14 }, (_, i) => `M0 ${20 * (i + 1)}H400`).join('');
       const hot = contrast(B, A) > 2.2 ? B : face, note = (x, y, tx, ty, s, at) => `<path fill="none" stroke="#${face}" stroke-width="1.800" d="M${x} ${y}L${tx} ${ty}"/>${round(x, y, 4, face)}` + lines(s, at === 'start' ? tx + 6 : tx - 6, ty, 15, face, { at, most: 104 });
       const main = p.shape === 'swap' ? put(b, 122, 138, 88, face) + `<path stroke="#${hot}" stroke-width="7" stroke-linecap="round" d="M74 90L170 186M170 90L74 186"/>` + put(a, 268, 138, 112, hot) : p.shape === 'both' ? put(a, 178, 138, 124, face) + put(b, 226, 160, 104, A, 'scale(1.140)') + put(b, 226, 160, 104, hot) : put(a, 200, 138, 132, face) + round(256, 92, 27, A) + round(256, 92, 23, hot) + put(b, 256, 92, 30, C.on(hot));
-      return box(0, 0, 400, 300, A) + `<path stroke="#${face}" stroke-width=".7" opacity=".28" d="${grid}"/>` + main + (p.shape === 'swap' ? words('until Friday', 122, 212, 15, face) + words('from Monday', 268, 212, 15, face) : note(150, 110, 118, 60, p.how[0][0], 'end') + note(248, 176, 284, 214, p.how[1][0], 'start') + `<path stroke="#${face}" stroke-width="1.800" d="M136 222H264M136 215V229M264 215V229"/>` + words('about this big', 200, 238, 13, face, { heavy: 400 }))
+      return `<path stroke="#${face}" stroke-width=".7" opacity=".28" d="${grid}"/>` + main + (p.shape === 'swap' ? words('until Friday', 122, 212, 15, face) + words('from Monday', 268, 212, 15, face) : note(150, 110, 118, 60, p.steps[0], 'end') + note(248, 176, 284, 214, p.steps[1], 'start') + `<path stroke="#${face}" stroke-width="1.800" d="M136 222H264M136 215V229M264 215V229"/>` + words('about this big', 200, 238, 13, face, { heavy: 400 }))
         + box(250, 258, 136, 28, face, 3) + words(p.name, 318, 272, 14, A, { most: 124 }) + words('Fig. 1, not to scale', 14, 278, 12, face, { at: 'start', heavy: 400 });
     },
-    // somebody comes to help, or something old comes back: each in three ways
+    // somebody comes to help, or something old comes back: each in two ways
     visit(p, C, w) {
-      const { ground: g, dark: A, loud: B, other: D } = w, [big, small, tool] = p.icons, old = p.shape === 'revival', face = C.on(B), way = (p.look >> 5) % 3, off = C.next(B, face);
+      const { ground: g, dark: A, loud: B, other: D } = w, [big, small, tool] = p.icons, old = p.shape === 'revival', face = C.on(B), way = (p.look >> 5) % 2, off = C.next(B, face);
       const foot = box(0, 260, 400, 40, A) + (tool !== big ? put(tool, 40, 280, 24, C.on(A)) + put(tool, 360, 280, 24, C.on(A)) : '') + words(p.name, 200, 281, 18, C.on(A), { most: 240 });
       const oh = (x, y, c) => [[-38, -30], [0, -50], [38, -30]].map(([a, b]) => `<path stroke="#${c}" stroke-width="4" stroke-linecap="round" d="M${x + a} ${y + b}l${a / 4} ${b / 4}"/>`).join(''), table = box(268, 206, 104, 9, A, 3) + box(280, 215, 7, 48, A) + box(353, 215, 7, 48, A);
       const crowd = put(small, 296, 214, 66, A) + put(small, 350, 220, 52, A) + put(small, 322, 158, 44, A);
@@ -130,30 +137,16 @@ globalThis.ART = (() => {
         const holes = Array.from({ length: 15 }, (_, i) => round(44 + i * 14.300, 22, 5, g) + round(44 + i * 14.300, 246, 5, g)).join('') + Array.from({ length: 16 }, (_, i) => round(37, 28 + i * 14.200, 5, g) + round(251, 28 + i * 14.200, 5, g)).join('');
         return `<g transform="rotate(-3 144 134)">` + box(37, 22, 214, 224, A) + holes + box(54, 39, 180, 190, B) + print(big, 144, 128, 118, face, off) + words('18 cents', 144, 212, 15, face) + '</g>' + `<g transform="rotate(12 300 80)"><circle cx="312" cy="78" r="42" fill="none" stroke="#${A}" stroke-width="4"/><circle cx="312" cy="78" r="32" fill="none" stroke="#${A}" stroke-width="2"/>${words('BACK', 312, 71, 14, A)}${words('AGAIN', 312, 87, 14, A)}</g>` + put(small, 306, 200, 74, A) + put(small, 362, 214, 50, A) + foot;
       }
-      if (old && way === 2) {      // then, and now
-        return `<path fill="#${B}" d="M0 0H232L168 260H0Z"/>` + print(big, 96, 134, 124, face, off) + words('Then', 40, 28, 20, face) + words('Now', 362, 28, 20, A) + put(small, 292, 118, 86, A) + put(big, 318, 206, 62, contrast(B, g) > 1.7 ? B : A) + foot;
-      }
       if (!old && way === 1) {     // in the spotlight
         const rays = Array.from({ length: 12 }, (_, i) => { const a = Math.PI * (1 + i / 12), b = a + Math.PI / 24, q = v => `${(200 + 330 * Math.cos(v)).toFixed(0)} ${(262 + 330 * Math.sin(v)).toFixed(0)}`; return `<path fill="#${B}" opacity=".55" d="M200 262L${q(a)}L${q(b)}Z"/>`; }).join('');
         return rays + round(200, 142, 106, B) + print(big, 200, 134, 150, face, off) + print(small, 334, 212, 64, A, contrast(B, g) > 1.3 ? B : A) + put(small, 66, 222, 48, A) + foot;
-      }
-      if (!old && way === 2) {     // before, and after
-        return `<path fill="#${B}" d="M182 0H400V260H146Z"/>` + print(small, 78, 156, 88, A, contrast(B, g) > 1.3 ? B : A) + oh(78, 154, A) + print(big, 284, 128, 140, face, off) + put(small, 354, 218, 48, face) + words('Before', 48, 28, 20, A) + words('After', 356, 28, 20, face) + foot;
       }
       return (old ? `<path fill="#${B}" d="M36 262V136A104 104 0 0 1 244 136V262Z"/>` + print(big, 140, 158, 136, face, off) + crowd : `<path fill="#${B}" d="M58 262V44A8 8 0 0 1 66 36H222A8 8 0 0 1 230 44V262Z"/>` + print(big, 144, 156, 146, face, off) + round(74, 158, 5, face) + table + print(small, 320, 166, 72, A, contrast(B, g) > 1.3 ? B : A) + oh(320, 164, A)) + foot;
     },
   };
   function scene(p, C) {
-    const ground = C.panel, dark = C.on(ground), other = [C.extra, C.page, C.loud].find(c => c !== ground && c !== dark) || C.loud;
-    const loud = [C.loud, C.extra, C.page].find(c => c !== ground && c !== dark && contrast(c, ground) > 1.3 && contrast(c, dark) > 1.3) || C.loud;
-    return svg(400, 300, box(0, 0, 400, 300, ground) + (SCENES[p.scene] || SCENES.visit)(p, C, { ground, dark, loud, other }), `A picture of ${p.name}: ${p.head}`);
+    const ground = C.page, dark = C.ink, fits = c => contrast(c, ground) > 1.5 && contrast(c, dark) > 1.5, loud = [C.loud, C.panel, C.extra].find(fits) || C.loud, other = [C.extra, C.panel].find(c => c !== loud && fits(c)) || loud;
+    return svg(400, 300, (SCENES[p.scene] || SCENES.visit)(p, C, { ground, dark, loud, other }), `A picture of ${p.name}: ${p.head}`);
   }
-  // the wrapping paper: the idea's own things, over and over
-  function pattern(p, C) {
-    const [a, b] = [p.icons[0], p.icons[p.icons.length - 1]], face = C.on(C.loud), soft = C.next(C.loud, face);
-    return svg(800, 72, box(0, 0, 800, 72, C.loud) + Array.from({ length: 15 }, (_, i) => put(i % 2 ? b : a, 26 + i * 53.500, 36 + (i % 2 ? 4 : -4), i % 2 ? 30 : 44, i % 2 ? soft : face, `rotate(${(i * 37) % 40 - 20})`)).join(''), 'A pattern');
-  }
-  // the one thing that's finished
-  const shirt = (p, C) => svg(240, 200, put('t-shirt', 120, 104, 236, contrast(C.loud, C.page) > 1.5 ? C.loud : C.on(C.page)) + `<svg x="88" y="66" width="64" height="64" viewBox="0 0 120 120">${logo(p, C).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`, `A T-shirt with the logo of ${p.name}`);
-  return { colors, logo, scene, pattern, shirt, contrast, put, svg };
+  return { colors, logo, scene, contrast, put, svg };
 })();

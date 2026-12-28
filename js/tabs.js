@@ -111,8 +111,8 @@ const TABS = (() => {
   // A card and its own tab share one box, so the shading runs through both of them. Every other tab has its own.
   let shades = 0;
   function paint(p, d, place, seen = 1) {
-    const much = SHADE.on('card', colorOf(p.el, '--sheet')), id = 'shade-' + shades++, path = fill => `<path style="fill:${fill}" d="${d}Z"/>`;
-    return `<g opacity="${seen}">${path(rgb(colorOf(p.el, '--sheet')))}${much.some(Boolean) ? SHADE.svg(id, much, place) + path(`url(#${id})`) : ''}</g>`;
+    const color = place.color || colorOf(p.el, '--sheet'), much = SHADE.on('card', color), id = 'shade-' + shades++, path = fill => `<path style="fill:${fill}" d="${d}Z"/>`;
+    return `<g opacity="${seen}">${path(rgb(color))}${much.some(Boolean) ? SHADE.svg(id, much, place) + path(`url(#${id})`) : ''}</g>`;
   }
   // Along the top, and an S to the front card. During a change some of them turn from one way to the other, and are upright halfway.
   const curve = ({ at, lean }) => { const w = S * lean, a = at - w / 2; return `H${a}C${a + w * .55} ${E} ${a + w * .45} ${T} ${a + w} ${T}`; };
@@ -140,13 +140,14 @@ const TABS = (() => {
   // one moment of a change from layout a to layout b. g: how far along it is, from 0 to 1.
   function show({ a, b, all }, g) {
     const still = calm.matches && a !== b, same = a.p === b.p, at = still ? Math.round(g) : g;
-    const list = k => all.map(p => [p, between(placeOf(a, p), placeOf(b, p), k)]), tops = k => strips(list(k)), left = mix(a.left, b.left, at), right = mix(a.right, b.right, at);
+    const list = k => all.map(p => [p, { ...between(placeOf(a, p), placeOf(b, p), k), color: tint(p, (tabFor(a.p) === p) * (1 - k) + (tabFor(b.p) === p) * k) }]), tops = k => strips(list(k)), left = mix(a.left, b.left, at), right = mix(a.right, b.right, at);
     shades = 0;
     deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + dim + body(a, left, right, 1) + (same ? '' : body(b, left, right, g));
     desk(a, b, g);
     for (const [p, i] of list(at)) {
       const was = placeOf(a, p).name, is = placeOf(b, p).name;      // how wide its name was before the change, and how wide it is after it
       const el = tabOf(p), [mark, words] = el.children, s = el.style, name = is || was;
+      if (p.own) for (const k in p.own) tabFor(at < .5 ? a.p : b.p) === p ? s.setProperty(k, p.own[k]) : s.removeProperty(k);
       s.width = i.wide + 'px'; s.transform = `translateX(${i.x}px)`; s.opacity = still ? i.seen * Math.abs(2 * g - 1) : i.seen;
       mark.style.transform = `translateX(${i.mark - i.x}px) scale(${i.size / BIG})`;
       words.style.transform = `translateX(${i.mark - i.x}px)`; words.style.maxWidth = name + 'px';
@@ -203,6 +204,15 @@ const TABS = (() => {
     for (const k of known.keys()) if (k.startsWith(id + '-')) known.delete(k);
     tabs.get(p)?.remove(); tabs.delete(p);
     if (tab && !pins.includes(p)) pin(id); else { if (tab) add(p); fit(); dispatchEvent(new Event('pins')); }
+  }
+  // A card that brings its own colors: own holds them, as in css/tabs.css. While it's open, its tab has them too. Otherwise the tab has the color of its class, which stands apart from every background.
+  const tint = (p, open) => p.own ? p.rest.map((v, i) => mix(v, colorOf(p.el, '--sheet')[i], open)) : null;
+  function wear(id, own) {
+    const p = byId.get(id), names = ['--sheet', '--desk'], from = names.map(k => colorOf(p.el, k)); if (JSON.stringify(own) === JSON.stringify(p.own)) return;
+    settle(); p.rest ??= from[0]; p.own = own; for (const k in own) p.el.style.setProperty(k, own[k]);
+    names.forEach(k => known.delete(id + k)); const to = names.map(k => colorOf(p.el, k)); if (front !== p) return;
+    const l = layout(front, offset), all = [...l.items.keys()], at = g => { names.forEach((k, i) => known.set(id + k, from[i].map((v, j) => mix(v, to[i][j], g)))); show({ a: l, b: l, all }, 1); };
+    if (calm.matches) at(1); else move(280, at, () => {}, ease);
   }
   // a project has another mark now
   function redraw(id) { const p = byId.get(id), m = tabs.get(p)?.querySelector('.mark'); if (m) m.innerHTML = DRAW.mark[p.mark]; dispatchEvent(new Event('pins')); }
@@ -341,5 +351,5 @@ const TABS = (() => {
   history.replaceState(null, '', '#' + front.id);
   fit(); new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) fit(); }).observe(box); addEventListener('shade', fit); document.fonts?.ready.then(fit);
   setTimeout(hint, 1500);
-  return { get projects() { return [...projects.filter(p => !p.off).sort((a, b) => (b.since || 1e15) - (a.since || 1e15)), last]; }, change, redraw, join, open, step, pin, isPinned: p => pins.includes(typeof p === 'string' ? byId.get(p) : p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
+  return { get projects() { return [...projects.filter(p => !p.off).sort((a, b) => (b.since || 1e15) - (a.since || 1e15)), last]; }, change, wear, redraw, join, open, step, pin, isPinned: p => pins.includes(typeof p === 'string' ? byId.get(p) : p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
 })();

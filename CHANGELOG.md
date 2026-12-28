@@ -1,5 +1,14 @@
 # Change log
 
+## 0.1.58 (2026-12-28)
+
+- The Generator's page is made like every other project's now: one background color, a name with its logo, a headline, a short summary and one picture.
+- Every idea brings its own color scheme, and the page, its tab and the picture all use it. While another card is open, the Generator's tab is yellow.
+- Make a new one, Submit it, Edit it and Back are small signs under the words.
+- The parts further down are gone: the steps, the pattern, the costs, the news, the reviews and the T-shirt.
+- A project that was posted from the Generator looks like any other project too, in the color that was picked for it, with its logo and its picture.
+- The first page has a new button, Generate a random idea. It opens the Generator with a new one.
+
 ## 0.1.57 (2026-12-28)
 
 - Every project has a new button at the end of its words: Build it with your AI. It copies a text to start with, for people to paste into whichever AI they use.
