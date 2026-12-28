@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.40 (2026-12-28)
+
+- What this is now says that these are some of my ideas, not all of them, and that some are things I’d still like to do or to have in this world, whether I do it or somebody else does.
+
 ## 0.1.39 (2026-12-28)
 
 - What this is goes straight from how things are made to how the pieces fit. The part about beliefs is gone: this place is about the people who make things here.
