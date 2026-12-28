@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.57 (2026-12-28)
+
+- Every project has a new button at the end of its words: Build it with your AI. It copies a text to start with, for people to paste into whichever AI they use.
+- The text holds what the project's page says and how to begin: one question at a time, three small first steps, and never a password, a private key or a wallet's words.
+- The site itself asks no AI anything, so the button costs nothing.
+
 ## 0.1.56 (2026-12-28)
 
 - Every project has a heart at its foot. Press it to like the project, and press again to take that back. Each account has one like for a project.

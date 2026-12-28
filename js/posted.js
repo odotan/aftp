@@ -15,7 +15,8 @@ const PAGE = (() => {
   // a button that says something else for a moment, and one that needs two presses so that nothing goes by accident
   const flash = (b, says) => { b.dataset.was ??= b.textContent; b.textContent = says; clearTimeout(b.timer); b.timer = setTimeout(() => { b.textContent = b.dataset.was; delete b.dataset.sure; }, 3000); };
   const twice = (b, says, act) => { b.onclick = () => { if (!b.dataset.sure) { flash(b, says); b.dataset.sure = 1; return; } clearTimeout(b.timer); b.textContent = b.dataset.was; delete b.dataset.sure; act(b); }; };
-  const copy = (b, p) => { b.onclick = async () => { try { await navigator.clipboard.writeText(text(p())); flash(b, 'Copied'); } catch { flash(b, 'This browser can’t copy it'); } }; };
+  const clip = async (b, words, says) => { try { await navigator.clipboard.writeText(words); flash(b, says); } catch { flash(b, 'This browser can’t copy it'); } };
+  const copy = (b, p) => { b.onclick = () => clip(b, text(p()), 'Copied'); };
 
   // a few words over the foot of the page, for a moment
   let told = null;
@@ -32,6 +33,7 @@ const PAGE = (() => {
     el.querySelector('.who').append(make('b', `Posted by ${p.by}`), document.createElement('br'), when(p.since));
     copy(el.querySelector('[data-do=copy]'), () => kept.get(p.id));
     twice(el.querySelector('[data-do=report]'), 'Press again to report it', b => dispatchEvent(new CustomEvent('report', { detail: { id: p.id, b } })));
+    BUILD.add(el, () => { const p = kept.get(el.id); return { name: p.name, text: text(p) }; });
     fill(el, p); kept.set(p.id, p); return el;
   }
   const good = p => p && typeof p.id === 'string' && /^[a-z0-9-]{6,60}$/.test(p.id) && !document.getElementById(p.id)?.matches(':not([data-posted])') && typeof p.name === 'string' && typeof p.what === 'string' && typeof p.by === 'string' && Object.hasOwn(RULES.colors, p.color);
@@ -49,5 +51,5 @@ const PAGE = (() => {
   // the pens are here now: every card that waits for its looks gets them, and its mark on the tab and in the lists too
   addEventListener('looks', () => { for (const p of kept.values()) if (p.from) { const el = document.getElementById(p.id); fill(el, p); TABS.redraw(p.id); } });
   try { for (const p of JSON.parse(localStorage.getItem(KEY)) || []) if (good(p) && (!p.from || RULES.look(p.from))) document.getElementById('my-idea').before(card(p)); } catch {}
-  return { fill, line, flash, twice, copy, tell, bring, posted: () => [...kept.values()], has: id => kept.has(id) };
+  return { fill, line, flash, twice, clip, copy, tell, bring, posted: () => [...kept.values()], has: id => kept.has(id) };
 })();

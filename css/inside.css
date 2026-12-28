@@ -40,6 +40,11 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .button { display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; border-radius: 18px; background: var(--night); color: var(--white); font-weight: 700; font-size: 19px; }
 .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 .note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* a project's own button, in the card's two colors */
+.build { margin-top: 22px; }
+.build .button { background: var(--ink); color: var(--sheet); }
+.build .note { margin-top: 10px; }
+
 /* one of a few: a row of buttons, and the one that's on is filled */
 .styles { display: inline-flex; gap: 6px; max-width: 100%; margin-top: 18px; padding: 5px; border-radius: 99px; background: rgb(255 255 255 / .16); }
 .styles button { min-height: 44px; padding: 0 20px; border-radius: 99px; font-weight: 700; font-size: 17px; white-space: nowrap; }

@@ -14,6 +14,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `js/posted.js`: how a posted project's page is made, and a visitor's own draft too. The words go in as plain text, never as code. The newest list is kept in the browser (`aftp-posted`), so that tabs are there at once.
 - `js/draft.js`: a visitor's own idea. The form on the last card makes a page with a tab, `#my-idea`, that only this browser shows (`aftp-idea`) until it's posted.
 - `js/account.js`: signing up and in, posting, and what's new. Every question to the server is in this file. It keeps in the browser that someone is signed in (`aftp-visit`) and how their projects stood last time (`aftp-seen`).
+- `js/build.js`: the button Build it with your AI on every project. It copies what the page says, with a few lines on how to begin, for people to paste into an AI of their own. This site asks no AI anything.
 - `js/likes.js`: how many people like each project and how many added its tab, and the like button at the foot of a project. One like for each account. A pin counts under Most added when someone who is signed in presses it. The numbers are also kept in the browser (`aftp-counts`, `aftp-liked`).
 - `js/rules.js`: what a project may hold (see Posting projects), and the list of the site's own projects that can be liked.
 - `js/looks.js`: a project that came from the Generator keeps the idea's code, and with it its logo, picture and colors. The words are always the ones that were posted.
