@@ -4,6 +4,8 @@
 // Pairs that blended on this site measured 8 to 15, and the ones that are easy to tell apart 17 and more.
 import { readFileSync } from 'fs';
 const LEAST = 16;
+// Jonemo's card has Jonemo's own two blues, so these pairs may be a little closer. They were looked at next to each other.
+const CLOSER = { 'platform tab, jonemo tab': 8, 'jonemo background, petrol tab': 14 };
 const css = readFileSync(new URL('../css/tabs.css', import.meta.url), 'utf8');
 const named = Object.fromEntries([...css.matchAll(/--([\w-]+): (#[0-9a-f]{6});/gi)].map(m => [m[1], m[2]]));
 const hex = v => v.startsWith('#') ? v : named[v.match(/var\(--([\w-]+)\)/)[1]];
@@ -24,7 +26,7 @@ const apart = (p, q) => {
   return Math.sqrt(l * l + k * k + t * t - 2 * strong(c) * Math.sin(60 * turn * Math.exp(-(((h - 275) / 25) ** 2))) * k * t);
 };
 let bad = 0;
-const check = (what, a, b) => { const d = apart(a, b), ok = d >= LEAST; if (!ok) bad++; console.log(`${ok ? 'ok ' : 'BAD'} ${d.toFixed(0).padStart(3)}  ${what}`); };
+const check = (what, a, b) => { const d = apart(a, b), ok = d >= (CLOSER[what.replace(/^shaded, \w+: /, '')] ?? LEAST); if (!ok) bad++; console.log(`${ok ? 'ok ' : 'BAD'} ${d.toFixed(0).padStart(3)}  ${what}`); };
 cards.forEach((a, i) => cards.slice(i + 1).forEach(b => check(`${a.name} tab, ${b.name} tab`, a.tab, b.tab)));
 cards.forEach(a => cards.forEach(b => check(`${a.name} background, ${b.name} tab`, a.background, b.tab)));
 

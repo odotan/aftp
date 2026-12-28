@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.51 (2026-12-28)
+
+- Jonemo's tab and page have Jonemo's own light blue and dark blue, the same as at jonemo.com.
+- No light square shows around him any more: he stands right on the page.
+- His eyes on the tab have a dark edge, so they stay easy to see on the light blue.
+
 ## 0.1.50 (2026-12-28)
 
 - A new tab: Generator. It invents a slightly ridiculous project, with a name, a logo, colors, pictures and a page of text. The sign on its tab makes another one, and a reload keeps the one you have.
