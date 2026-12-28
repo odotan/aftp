@@ -5,6 +5,7 @@ Two files that any website can take in: `lang.js` and `lang.css`. Copy them as t
     <link rel="stylesheet" href="lang/lang.css">
     <script src="lang/lang.js"></script>       in the head, before other scripts
     <div data-lang-menu></div>                 where the menu goes, once or more
+    <div data-lang-menu="small"></div>         the same, as a small globe only
     <script>LANG.page();</script>              at the end of the body, before the scripts that use the page
 
 - The language: a link with `?lang=xx` for this visit, then what was picked here before, then the browser's own languages in their order, then English.

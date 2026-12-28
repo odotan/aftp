@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.67 (2026-12-28)
+
+- The language menu at the top of the first page is now a small globe in the corner. A press opens the same list of eleven languages. Before, it was a wide box beside the drawing.
+- lang/lang.css has this small form for every site: data-lang-menu="small".
+
 ## 0.1.66 (2026-12-28)
 
 - Jonemo and hiu.sh have the same eleven languages now, and inside this site they open in the one that is picked here.

@@ -110,7 +110,7 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 [dir=rtl] .looks select { background-position: left 12px center; }
 [dir=rtl] .looks input { background-position: 100% 50%; }
 /* the language menu, at the top end of the first page */
-.tongue { --lang-paper: var(--field); --lang-line: var(--rule); display: flex; justify-content: flex-end; height: 0; padding-top: 14px; }
+.tongue { display: flex; justify-content: flex-end; height: 0; padding-top: 6px; margin-inline-end: -11px; }
 .tongue .lang { z-index: 1; height: 44px; }
 
 .picture { position: relative; width: 100%; max-width: min(500px, calc(100vh - 260px)); margin: 0 auto; text-align: center; }
@@ -247,7 +247,6 @@ p.button.refresh { bottom: calc(var(--clear-b) + var(--edge) + var(--bar) + 10px
 @media (max-width: 860px), (max-height: 520px) {
   :root { --art: clamp(170px, 34vh, 300px); }
   .first { grid-template-columns: minmax(0, 1fr); row-gap: 26px; align-content: center; }
-  .tongue { justify-content: left; }      /* the drawing has room there, whichever way the words run */
   .three { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
   .lead { font-size: 18px; margin-top: 14px; }
   .find { margin-top: 24px; }
