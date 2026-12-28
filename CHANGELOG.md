@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.44 (2026-12-28)
+
+- A new idea has a tab: Parking, an app that shows the spots that are about to be free. Nobody has started on it yet.
+- It’s orange. The colors were measured against every other tab and background, and stay clear of them all.
+
 ## 0.1.43 (2026-12-28)
 
 - Pinned now simply means that a project has a tab. Pin or unpin it, on its own page or in the list of all projects, and its tab comes or goes at once. A row that’s longer than the screen first moves to where that tab is, so you can see it happen.

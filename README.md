@@ -58,8 +58,9 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | thanx (`yellow`) | Yellow `#FFF200` | Hermosa Pink `#F9C1CE` | none |
 | Lost and Found (`plum`) | `#36082E` | Turquoise Green `#B5DECC` | none |
 | Prezzo (`olive`) | `#4C5C00` | Light Pinkish Cinnamon `#FCC79B` | none |
+| Parking (`orange`) | `#FF8A2B` | `#9AD0D0` | none |
 
-The last three aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring, with backgrounds from the book.
+The last four aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring. All but Parking's background are colors from the book.
 
 The first page is white on black. The rule for every card: no two tabs look alike, and no background looks like any tab, because every tab can show in front of every background.
 

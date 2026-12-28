@@ -8,7 +8,7 @@
   --sky: #26B9FC;   --green: #1CC580; --amber: #F8BF4C; --coral: #FF6162;
   --aqua: #00F6FF;  --pink: #FF64FE;
   /* the projects' cards */
-  --violet: #6450A1; --blue: #006EB8; --forest: #004F46; --raspberry: #B71F57; --madder: #762C19; --yellow: #FFF200; --plum: #36082E; --olive: #4C5C00;
+  --violet: #6450A1; --blue: #006EB8; --forest: #004F46; --raspberry: #B71F57; --madder: #762C19; --yellow: #FFF200; --plum: #36082E; --olive: #4C5C00; --orange: #FF8A2B;
   /* the shading: how much white at the top left and black at the bottom right, first at 1x, close to the wallet app's own, then at 5x, the strongest.
      Small text stays easy to read at every strength. Light and dark colors have their own numbers, and so has the desk, which has no text. */
   --shade-light-card: .35 .10 / .35 .25;
@@ -50,6 +50,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .project.yellow { --sheet: var(--yellow); --desk: #F9C1CE; --ink: var(--night); --soft: #3A3600; --rule: #A89F00; --bright: #A3123F; }
 .project.plum { --sheet: var(--plum); --desk: #B5DECC; --soft: #F4DDEF; --rule: #8A4A7E; --bright: #FFB3E6; }
 .project.olive { --sheet: var(--olive); --desk: #FCC79B; --soft: #EFF3D8; --rule: #8C9C3A; --bright: #E8F58A; }
+.project.orange { --sheet: var(--orange); --desk: #9AD0D0; --ink: var(--night); --soft: #1C0800; --rule: #B4570A; --bright: #5A1E00; }
 .project.madder { --sheet: var(--madder); --desk: #FDC57E; --soft: #FBEADF; --rule: #A8644F; --bright: #FFD9A6; }
 
 /* the tabs. js/tabs.js says where each one stands: the open card's tab is wide and shows its name, the others are small and show their mark. */

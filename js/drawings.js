@@ -19,6 +19,7 @@ const DRAW = (() => {
     thanx: svg('0 0 24 24', '<path fill="currentColor" d="M12 21S2.5 15.4 2.5 8.9A5.2 5.2 0 0 1 12 5.9a5.2 5.2 0 0 1 9.5 3C21.500 15.400 12 21 12 21Z"/>'),
     key: svg('0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.800" cy="16.200" r="4.700"/><path d="M11.200 12.800L20.500 3.500M16.300 7.700L19.600 11"/></g>'),
     plate: svg('0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3V8A2.800 2.800 0 0 0 9.600 8V3M6.800 3V21M17 21V14M17 14C14 14 13.500 11 13.700 8.500C13.900 5.500 15.300 3 17 3Z"/></g>'),
+    parking: svg('0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="2.500" width="19" height="19" rx="5.500"/><path d="M9.500 17V7H12.700A3.200 3.200 0 0 1 12.700 13.400H9.500"/></g>'),
     idea: svg('0 0 32 32', '<path d="M16 5V27M5 16H27" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'),
   };
 
@@ -81,6 +82,14 @@ const DRAW = (() => {
     + `<path d="M52 46V84H212V200H316V152" fill="none" stroke="${ink.night}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/><circle cx="52" cy="44" r="13" fill="${ink.sky}" stroke="${ink.night}" stroke-width="6"/><circle cx="316" cy="148" r="13" fill="${ink.sky}" stroke="${ink.night}" stroke-width="6"/>`
     + `<path d="M172 262C126 214 116 192 116 170A56 56 0 0 1 228 170C228 192 218 214 172 262Z" fill="${ink.coral}" stroke="${ink.night}" stroke-width="7" stroke-linejoin="round"/><g fill="none" stroke="${ink.night}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="157" cy="184" r="15"/><path d="M168 173L198 143M184 157L195 168"/></g>`);
 
+  // a street from above: the spots are full, one of them says when it will be free, and a car is already on its way there
+  const car = (x, y, turn, body) => `<g transform="translate(${x} ${y}) rotate(${turn})"><rect x="-23" y="-42" width="46" height="84" rx="15" fill="${body}" stroke="${ink.night}" stroke-width="5"/><path d="M-14 -16Q0 -25 14 -16L11 -3H-11ZM-12 26Q0 32 12 26L10 16H-10Z" fill="${ink.night}"/></g>`;
+  const street = () => svg('0 0 400 400', `<rect width="400" height="400" rx="34" fill="#F4EDE2"/><path d="M24 24H376V74H24ZM24 346H376V376H24Z" fill="#A9DDB4"/><path d="M0 216H400V320H0Z" fill="#8B8794"/><path d="M20 106H380V216H20Z" fill="#8B8794"/>`
+    + `<path d="M20 108V212M92 108V212M164 108V212M236 108V212M308 108V212M380 108V212" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>`
+    + car(56, 160, 0, ink.sky) + car(128, 160, 180, ink.amber) + car(200, 160, 0, ink.coral) + car(272, 160, 180, '#FFFFFF') + car(344, 160, 0, ink.green)
+    + `<path d="M108 268H190Q200 268 200 256V222" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/>` + car(56, 268, 90, ink.pink)
+    + `<path d="M112 22H288Q304 22 304 38V74Q304 90 288 90H214L200 108L186 90H112Q96 90 96 74V38Q96 22 112 22Z" fill="${ink.night}"/><text x="200" y="65" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">Free in 10 min</text>`);
+
   // four dishes, seen from above
   const plateOf = inner => svg('0 0 120 120', `<circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#D9D6CC" stroke-width="3"/>${inner}`);
   const dish = {
@@ -91,5 +100,5 @@ const DRAW = (() => {
   };
   // the mark of a project that has no drawing: the first letter of its name
   const letter = name => { const c = ([...name.trim()][0] || '?').toUpperCase().replace(/[&<>"']/g, k => `&#${k.charCodeAt(0)};`); return svg('0 0 32 32', `<text x="16" y="25.500" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor">${c}</text>`); };
-  return { letter, mark, puck, hex, icon, rocket, map, dish };
+  return { letter, mark, puck, hex, icon, rocket, map, street, dish };
 })();
