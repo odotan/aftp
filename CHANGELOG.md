@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.41 (2026-12-28)
+
+- The version number is now small and faint in the bottom right corner of the platform’s own pages. It was at the end of the small print before.
+
 ## 0.1.40 (2026-12-28)
 
 - What this is now says that these are some of my ideas, not all of them, and that some are things I’d still like to do or to have in this world, whether I do it or somebody else does.
