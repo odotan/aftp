@@ -1,7 +1,7 @@
 // A project's app, at work inside its own card. Every project that has one shows it in the same way: a short description, the app, and then the rest of the page.
 // The card's empty box with class "whole" stands where the app belongs. data-from: the site, or nothing for this one; data-path: its page there; data-own: the address where the app fills a whole window; data-allow: what it may ask the browser for.
-// The app loads when its card is opened for the first time, and stays loaded, so nothing in it is lost. There's no sandbox: ANY OS opens a small window for its login. The box gets an event, "frame", before the page loads.
-// An app that can say how high it is has class "tall": then it's a part of the page, there's one thing to scroll, and it's see-through. Every other one is a bit lower than the card, so that the page can be scrolled past it. Its sign makes it fill the card, under a bar that leads back,
+// The app loads when its card is opened for the first time, and stays loaded and in its place, so nothing in it is lost: neither another page of the site nor filling the card touches it. There's no sandbox: ANY OS opens a small window for its login. The box gets an event, "frame", before the page loads.
+// An app that can say how high it is has class "tall": then it's a part of the page, there's one thing to scroll, and it's see-through. When it says that it needs a whole screen, as ANY OS does once it's open, it's as high as the others. Every other one is a bit lower than the card, so that the page can be scrolled past it. Its sign makes it fill the card, under a bar that leads back,
 // and a button with data-opens does the same with another page of the project's site. That's a page like the others: the browser's back button closes it, and so does a press on the card's own tab.
 // A short link (tools/links.mjs) goes straight to the app.
 const straight = () => { try { const to = sessionStorage.getItem('aftp-to'); sessionStorage.removeItem('aftp-to'); return to === 'app'; } catch { return false; } };
@@ -10,29 +10,36 @@ for (const whole of document.querySelectorAll('.whole')) {
   const sign = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   whole.innerHTML = `<div class="bar"><button type="button" class="back">${sign('M20 12H4M11 5L4 12L11 19')}<span>${LANG('Back')}</span></button><a target="_blank" rel="noopener" translate="no" dir="ltr"></a><button type="button" class="big-one" aria-label="${LANG('Make it bigger')}" title="${LANG('Make it bigger')}">${sign('M14 4H20V10M20 4L13.500 10.500M10 20H4V14M4 20L10.500 13.500')}</button></div><div class="real"></div>`;
   const [back, link, bigger] = whole.firstChild.children, box = whole.lastChild; link.href = own; link.textContent = link.href.replace(/^https?:\/\/|\/$/g, '');
+  const frames = new Map();                  // one for each page of it that was opened
   let shown = null, by = null, place = 0;
   function show(path) {
-    if (path === shown) return; shown = path;
+    if (path === shown) return; shown = path; link.hidden = path !== first;
+    for (const [is, frame] of frames) frame.hidden = is !== path; if (frames.has(path)) return;
     const frame = Object.assign(document.createElement('iframe'), { src: `${from}${path}${path.includes('?') ? '&' : '?'}lang=${LANG.now}`, title: sheet.dataset.name, allow });
-    if (tall && !from) frame.onload = () => {
+    frames.set(path, frame); if (tall && !from) frame.onload = () => {
       const page = frame.contentDocument, dress = () => page.documentElement.style.setProperty('--font', getComputedStyle(document.documentElement).getPropertyValue('--font'));
       page.head.append(Object.assign(page.createElement('link'), { rel: 'stylesheet', href: new URL('css/fonts.css', location).href })); dress(); addEventListener('font', dress);
     };
-    whole.dispatchEvent(new CustomEvent('frame', { detail: frame })); box.replaceChildren(frame);
+    whole.dispatchEvent(new CustomEvent('frame', { detail: frame })); box.append(frame);
   }
-  // what a tall app tells: height, how high it is; to, which line of it to bring to the top of the view; top, back up to where it begins, if that's out of view
+  // what a tall app tells: height, how high it is; screen, that it needs a whole one; to, which line of it to bring to the top of the view; top, back up to where it begins, if that's out of view
   if (tall) addEventListener('message', e => {
-    if (e.source !== box.firstChild?.contentWindow || e.origin !== new URL(from || '/', location).origin || !e.data) return; const { height, to, top } = e.data, y = box.getBoundingClientRect().top - inside.getBoundingClientRect().top;
-    if (height > 0) box.style.height = height + 'px'; if (Number.isFinite(to)) inside.scrollTop += y + to; if (top && y < 0) inside.scrollTop += y - 12;
+    if (e.source !== frames.get(first)?.contentWindow || e.origin !== new URL(from || '/', location).origin || !e.data) return; const { height, screen, to, top } = e.data;
+    if (screen) whole.classList.add('screen'); else if (height > 0) { whole.classList.remove('screen'); box.style.setProperty('--high', height + 'px'); }
+    if (open()) return;
+    const y = box.getBoundingClientRect().top - inside.getBoundingClientRect().top;
+    if (Number.isFinite(to)) inside.scrollTop += y + to - (whole.matches('.screen') ? whole.firstChild.offsetHeight : 0); if (top && y < 0) inside.scrollTop += y - 12;
   });
   const open = () => sheet.classList.contains('filled');
-  function fill(path) { show(path); link.hidden = path !== first; if (!open()) { place = inside.scrollTop; sheet.classList.add('filled'); inside.scrollTop = 0; } box.firstChild.focus({ preventScroll: true }); }
-  function clear() { if (!open()) return; sheet.classList.remove('filled'); inside.scrollTop = place; by?.focus({ preventScroll: true }); }
+  function fill(path) { show(path); if (!open()) { place = inside.scrollTop; sheet.classList.add('filled'); inside.scrollTop = 0; } frames.get(path).focus({ preventScroll: true }); }
+  function clear() { if (!open()) return; sheet.classList.remove('filled'); show(first); inside.scrollTop = place; by?.focus({ preventScroll: true }); }
   const leave = () => { clear(); if (history.state?.whole) history.back(); }, enter = (path, e) => { by = e.currentTarget; history.pushState({ whole: path }, ''); fill(path); };
   back.onclick = leave; bigger.onclick = e => enter(first, e); for (const b of sheet.querySelectorAll('[data-opens]')) b.onclick = e => enter(b.dataset.opens, e);
   addEventListener('again', e => { if (e.detail === sheet.id) leave(); });
   const look = () => { if (location.hash !== '#' + sheet.id) return; const path = history.state?.whole; if (path) fill(path); else clear(); };
   addEventListener('popstate', look);
   const load = e => { if (e.detail !== sheet.id) return; removeEventListener('front', load); if (shown === null) show(first); if (straight()) inside.scrollTop = whole.offsetTop - 12; };
+  // Jonemo is round, and all of it shows without scrolling: its class says so, and --room is what the words above leave free
+  if (whole.matches('.round')) { const fit = new ResizeObserver(() => { if (!open()) whole.style.setProperty('--room', inside.clientHeight - whole.offsetTop - whole.firstChild.offsetHeight - 12 + 'px'); }); fit.observe(inside); fit.observe(whole.parentElement); }
   addEventListener('front', load); load({ detail: TABS.now }); look();
 }

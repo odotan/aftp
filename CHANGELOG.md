@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.89 (2026-12-28)
+
+- **ANY OS**: its first screen stands right on its tab's dark blue, as high as what's in it, so nothing in it scrolls by itself. Once the OS is open, it gets a whole screen, and its sign makes it fill the tab.
+- The OS stays as it is when its preview is opened and closed again. Nothing loads a second time.
+- **Jonemo** is as big as the room under the words, so all of him shows without scrolling on a computer too.
+
 ## 0.1.88 (2026-12-28)
 
 - **Get Shawarma**, the server's part: a town that the map wouldn't give us is asked for again by itself, once a minute at most, until it's there. The next one who looks finds it at once.
