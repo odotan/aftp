@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.71 (2026-12-28)
+
+- **Shawarma** 0.1.2: when the map doesn't answer, the app waits before it asks again, longer each time, and shows when. Until then it shows what it found before. The map is a free service that shuts out an address for hours when it keeps asking right after a busy answer.
+
 ## 0.1.70 (2026-12-28)
 
 - The language globe is in the top corner of every page now: all projects, the lists, the rules and what people post. It takes the page's own color. Drawings and apps that reached the corner make room for it.

@@ -38,6 +38,11 @@ test('the newest price counts, whoever wrote it', () => {
   CORE.take(mine, CORE.unpack(CORE.pack(other))); is.equal(CORE.prices(mine, 'n1').length, 2)
   CORE.price(mine, p, 'pita', 8.5, 'EUR', '2026-01-01'); is.equal(CORE.prices(mine, 'n1').length, 2)
 })
+test('the map is left alone after a busy answer, longer each time', () => {
+  const min = r => (r.until - 0) / 60e3; let r = CORE.rest(null, '', 0); is.equal(min(r), 1); r = CORE.rest(r, '', 60e3); is.equal(min(r), 6); r = CORE.rest(r, '', 360e3); is.equal(min(r), 26); r = CORE.rest(r, '', 26 * 60e3); is.equal(min(r), 86); is.equal(min(CORE.rest(r, '', 86 * 60e3)), 146)
+  is.equal(min(CORE.rest(null, 'runtime error: Your address is blocked for 6.5 hours because', 0)), 390); is.equal(CORE.rest(r, '', 86 * 60e3 + 7 * 3600e3).n, 0)
+  is.throws(() => CORE.places({ elements: [], remark: 'runtime error: blocked for 2 hours' }), e => e.text.includes('2 hours'))
+})
 test('a list in a link keeps every script and refuses what is broken', () => {
   const m = CORE.fresh(); CORE.price(m, { id: 'n1', name: 'שווארמה <b>&"\' 沙威玛', ...HERE, kind: 'shawarma' }, 'roll', 32.5, 'EUR')
   is.equal(CORE.unpack(CORE.pack(m)).places.n1.name, 'שווארמה <b>&"\' 沙威玛')
@@ -50,7 +55,7 @@ test('open reviews: signed ones only, at the right place', async () => {
   const kid = `-----BEGIN PUBLIC KEY-----${b64(await crypto.subtle.exportKey('spki', pair.publicKey))}-----END PUBLIC KEY-----`
   const sign = async p => { const t = url(JSON.stringify({ alg: 'ES256', kid })) + '.' + url(JSON.stringify(p)); return t + '.' + url(new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, pair.privateKey, Buffer.from(t)))) }
   const good = await sign({ sub: `geo:${HERE.lat},${HERE.lon}?q=Shawarma%20One&u=30`, rating: 75, opinion: 'Crisp', iat: 1700000000 }), bad = good.split('.'); bad[1] = url(JSON.stringify({ sub: 'geo:52.09,5.12?q=Shawarma One', rating: 100 }))
-  const asked = [], context = vm.createContext({ CORE, crypto, atob, TextDecoder, TextEncoder, URLSearchParams, Uint8Array, AbortSignal, Error, LANG: { now: 'en' }, fetch: async (u, o) => { asked.push([u, o]); return { ok: true, json: async () => ({ reviews: [{ jwt: good }, { jwt: bad.join('.') }, { jwt: 'x' }] }) } } })
+  const asked = [], context = vm.createContext({ CORE, crypto, atob, TextDecoder, TextEncoder, URLSearchParams, Uint8Array, AbortSignal, Error, Object, JSON, LANG: { now: 'en' }, fetch: async (u, o) => { asked.push([u, o]); return { ok: true, text: async () => JSON.stringify({ reviews: [{ jwt: good }, { jwt: bad.join('.') }, { jwt: 'x' }] }) } } })
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../sources.js'), 'utf8') + ';this.S = SOURCES', context)
   const list = await context.S.reviews(HERE, 3000); is.equal(list.length, 1); is.equal(list[0].rating, 75); is.match(decodeURIComponent(asked[0][0]), /sub=geo:52\.09,5\.12\?u=3000/)
   const all = [{ id: 'n1', ...HERE, name: 'Shawarma One' }, { id: 'n2', ...at(20, 0), name: 'Other' }, { id: 'n3', ...at(900, 0), name: 'Shawarma One' }], out = CORE.reviewed(list, all)

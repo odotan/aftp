@@ -11,7 +11,7 @@ const CORE = (() => {
   const WORDS = '(s|c|sc)h[ao]?[ao]?[wuvo]+[ae]?r+m|شاورم|شورما|ש(א|ו)+רמ|(Ш|ш)а(ур|вер|вор)м|沙威|沙瓦|シャワルマ|d(o|ö|oe)ner|keba[bp]|(К|к)ебаб|דונר|دونر|ケバブ'
   const query = (here, r) => { const { lat, lon } = round(here), at = `(around:${Math.round(r)},${lat},${lon})["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]`; return `[out:json][timeout:25];(nwr${at}["cuisine"~"${WORDS}",i];nwr${at}["name"~"${WORDS}",i];);out center tags 1500;` }
   function places(json) {
-    if (!Array.isArray(json?.elements) || json.remark && /error|timed out|out of memory/i.test(json.remark)) throw new Error('no answer')
+    if (!Array.isArray(json?.elements) || json.remark && /error|timed out|out of memory/i.test(json.remark)) throw Object.assign(new Error('no answer'), { text: String(json?.remark || '') })
     const out = []
     for (const e of json.elements) {
       const t = e.tags || {}, at = e.center || e, k = kind(t); if (!k || !Number.isFinite(at.lat) || !Number.isFinite(at.lon)) continue
@@ -21,6 +21,13 @@ const CORE = (() => {
       if (!out.some(o => o.name && o.name === p.name && metres(o, p) < 30)) out.push(p)
     }
     return out
+  }
+
+  // The map is a free service, and asking again right after a busy answer gets a phone shut out for hours. So each failure waits longer: 1, 5, 20 minutes, then an hour, or as long as the answer itself says.
+  const WAITS = [1, 5, 20, 60]
+  function rest(before, text = '', t = Date.now()) {
+    const n = before && t - before.until < 6 * 3600e3 ? before.n + 1 : 0, m = /blocked for ([\d.]+) (minute|hour|day)/i.exec(text), told = m ? m[1] * { minute: 1, hour: 60, day: 1440 }[m[2].toLowerCase()] : 0
+    return { n, until: t + Math.min(Math.max(WAITS[Math.min(n, WAITS.length - 1)], told), 2880) * 60e3 }
   }
 
   // Open reviews are about a point and a name: geo:LAT,LON?q=NAME. One belongs to a place that stands there and has that name or that number on the map.
@@ -101,6 +108,6 @@ const CORE = (() => {
   const MONEY = { USD: 'US EC SV PR', EUR: 'AT BE HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES ME', GBP: 'GB', ILS: 'IL PS', TRY: 'TR', JOD: 'JO', EGP: 'EG', AED: 'AE', SAR: 'SA', LBP: 'LB', IQD: 'IQ', KWD: 'KW', QAR: 'QA', BHD: 'BH', OMR: 'OM', MAD: 'MA', TND: 'TN', DZD: 'DZ', RUB: 'RU', UAH: 'UA', GEL: 'GE', AMD: 'AM', AZN: 'AZ', KZT: 'KZ', PLN: 'PL', CZK: 'CZ', HUF: 'HU', RON: 'RO', BGN: 'BG', SEK: 'SE', NOK: 'NO', DKK: 'DK', CHF: 'CH LI', CAD: 'CA', AUD: 'AU', NZD: 'NZ', INR: 'IN', CNY: 'CN', JPY: 'JP', KRW: 'KR', BRL: 'BR', MXN: 'MX', ARS: 'AR', CLP: 'CL', COP: 'CO', ZAR: 'ZA', NGN: 'NG', KES: 'KE', THB: 'TH', PHP: 'PH', IDR: 'ID', MYR: 'MY', SGP: 'SG' }
   const money = languages => { for (const l of languages) { const c = /-([A-Z]{2})\b/.exec(l)?.[1]; const m = c && Object.keys(MONEY).find(k => MONEY[k].split(' ').includes(c)); if (m) return m } return null }
 
-  return { FORMS, SORTS, DAY, metres, kind, round, query, places, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, digits, amount, board, pack, unpack, take, money }
+  return { FORMS, SORTS, DAY, metres, kind, round, query, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, digits, amount, board, pack, unpack, take, money }
 })()
 if (typeof module !== 'undefined') module.exports = CORE

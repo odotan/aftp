@@ -37,8 +37,11 @@ STEPS = [
   ('failed', "return [title(),$('h2').textContent,document.querySelectorAll('.row').length].join()", 'Around you,The map didn’t answer,4'),
   ('forget', "window.broken=0;tab(1);B('Forget everything').click();B('Yes, forget').click();return [title(),Object.keys(localStorage).filter(k=>k.startsWith('shawarma')).length].join()", 'Shawarma near you,0'),
   ('nothing', "window.broken=1;B('Show what').click();return ''", ''),
-  ('failed2', "const t=title();window.broken=0;return t", 'The map didn’t answer'),
-  ('add', "B('Try again').click();return ''", ''),
+  ('failed2', "const n=asked.length;window.n=n;window.broken=0;return [title(),!!B('Try again'),/asked again at \\d+:\\d\\d/.test($('main').textContent)].join()", 'The map didn’t answer,false,true'),
+  ('patient', "$('#town').value='Vienna';$('#town').form.requestSubmit();return ''", ''),
+  ('patient2', "return [title(),asked.slice(n).filter(a=>a.includes('overpass')).length].join()", 'The map didn’t answer,0'),
+  ('fresh', "tab(1);B('Forget everything').click();B('Yes, forget').click();return title()", 'Shawarma near you'),
+  ('add', "B('Show what').click();return ''", ''),
   ('add2', "B('Add a place').click();$('#name').value='My <b>corner</b>';$('#name').form.requestSubmit();return ''", ''),
   ('added', "return title()+' '+document.querySelectorAll('h1 b').length", 'My <b>corner</b> 0'),
 ]

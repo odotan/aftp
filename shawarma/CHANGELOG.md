@@ -1,5 +1,8 @@
 # Change log
 
+## 0.1.2 (2026-12-28)
+When the map doesn't answer, the app waits before it asks again: 1, 5, 20, then 60 minutes, or as long as the map's own answer says. It shows when it can be asked, and what it found before in the meantime. The map's owners shut out an address for hours when it asks again right after a busy answer.
+
 ## 0.1.1 (2026-12-28)
 The page is ready for its own address, /shawarma/ on aftpeople.net: its files carry the version, so that a phone fetches the new ones, and My prices leads back to the project's page.
 
