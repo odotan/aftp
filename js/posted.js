@@ -54,5 +54,7 @@ const PAGE = (() => {
   // the pens are here now: every card that waits for its looks gets them, and its mark on the tab and in the lists too
   addEventListener('looks', () => { for (const p of kept.values()) if (p.from) { const el = document.getElementById(p.id); fill(el, p); TABS.redraw(p.id); } });
   try { for (const p of JSON.parse(localStorage.getItem(KEY)) || []) if (good(p) && (!p.from || RULES.look(p.from))) document.getElementById('my-idea').before(card(p)); } catch {}
-  return { fill, line, flash, twice, clip, copy, tell, bring, posted: () => [...kept.values()], has: id => kept.has(id) };
+  // this page's address with some of its parts changed, or taken out with null. The rest stays, like the language of the link.
+  const address = (parts, hash = location.hash) => { const q = new URLSearchParams(location.search); for (const [k, v] of Object.entries(parts)) v == null ? q.delete(k) : q.set(k, v); return location.pathname + `?${q}`.replace(/^\?$/, '') + hash; };
+  return { address, fill, line, flash, twice, clip, copy, tell, bring, posted: () => [...kept.values()], has: id => kept.has(id) };
 })();

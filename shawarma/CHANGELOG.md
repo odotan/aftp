@@ -1,5 +1,8 @@
 # Change log
 
+## 0.1.4 (2026-12-28)
+The language of the visit goes along with a link to another page of ours, from the shared language part.
+
 ## 0.1.3 (2026-12-28)
 New colors, warm bread: brown, dark brown and cream in place of red and yellow. Each color has the name of what it's for, in one line of style.css, so a change there reaches every screen and drawing. Places marked as döner or kebab are circles with an outline, on the plate and in the list.
 

@@ -141,7 +141,7 @@ const SCREENS = (() => {
     }
   }
   let sure = false, waking
-  const VERSION = '0.1.3'
+  const VERSION = '0.1.4'
   const credit = () => make('p', { className: 'credit' }, ...LANG.nodes('Places: © {osm} contributors, under the {odbl}. Reviews: {open}.', { osm: link('OpenStreetMap', 'https://www.openstreetmap.org/copyright', ''), odbl: link('ODbL', 'https://opendatacommons.org/licenses/odbl/', ''), open: link('Open Reviews', 'https://open-reviews.net/', '') }))
 
   async function send() {

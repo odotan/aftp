@@ -15,6 +15,7 @@ Two files that any website can take in: `lang.js` and `lang.css`. Copy them as t
 - `data-also="data-name data-line"` on the script names more attributes that hold words. `translate="no"` on an element leaves it as it is.
 - `LANG.change = code => ...` replaces what happens when someone picks another language. Otherwise it's kept, and the page loads again.
 - The menu takes the site's colors from `--lang-ink`, `--lang-paper` and `--lang-line`, and its form from `--lang-height` and `--lang-round`.
+- A link to another of our sites, or to another page of this one, takes the language of the visit along as `?lang=xx`. `OURS` in `lang.js` lists the sites. A link that already says a language is left alone.
 - `LANG.missing` holds the sentences that had no words in this language.
 
 A new language: add it to `ALL` in `lang.js`, and to `RIGHT` if it runs from right to left, and write its file.

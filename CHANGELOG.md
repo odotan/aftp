@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.73 (2026-12-28)
+
+- A link that names a language, like https://aftpeople.net/?lang=he#shawarma, now holds all the way: "Open the app", and every other link from here to a page of ours, opens in that language too, also in a new tab. The same goes for a language picked in the menu, when a link leads to another of our sites.
+- The language stays in the address while going from page to page, in the Generator, and when the page refreshes itself for a new version.
+
 ## 0.1.72 (2026-12-28)
 
 - **Shawarma** has new colors, warm bread: brown, dark brown and cream in place of red and yellow, in the app, on its page and on its tab. They're Rustic Parchment, a ready-made palette from Media.io.

@@ -11,7 +11,7 @@
 
   // ---- just refreshed: the plain address again, and the same place on the page ----
   if (visit.get(TRIED) === running) visit.drop(TRIED);
-  if (/[?&]v=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+  if (/[?&]v=/.test(location.search)) history.replaceState(null, '', PAGE.address({ v: null }));
   const place = visit.get(PLACE); visit.drop(PLACE);
   const inside = () => document.querySelector('.sheet.on .inside');
   if (place) requestAnimationFrame(() => { const el = inside(); if (el) el.scrollTop = +place; });
@@ -26,7 +26,7 @@
 
   // ---- the refresh ----
   let found = null, asking = false, rest = 0, seen = null, button = null;
-  function refresh() { visit.set(TRIED, found); visit.set(PLACE, inside()?.scrollTop || 0); location.replace(`${location.pathname}?v=${found}${location.hash}`); }
+  function refresh() { visit.set(TRIED, found); visit.set(PLACE, inside()?.scrollTop || 0); location.replace(PAGE.address({ v: found })); }
   function go() {
     if (!holds()) { refresh(); return; }
     if (!button) { button = Object.assign(document.createElement('button'), { type: 'button', className: 'button refresh', onclick: refresh }); document.body.append(button); }

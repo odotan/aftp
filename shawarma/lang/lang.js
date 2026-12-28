@@ -2,7 +2,7 @@
 // This file and lang.css are the same on every site; they are kept at github.com/ODOTAN/aftp/tree/main/lang, and README.md there says how a site takes them in.
 // The English words are the keys. xx.js, beside this file, holds them in another language. A sentence that isn't there stays English.
 const LANG = (() => {
-  const ALL = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский', he: 'עברית', ar: 'العربية', hi: 'हिन्दी', zh: '中文', ja: '日本語' }, RIGHT = ['he', 'ar'], KEY = 'lang';
+  const ALL = { en: 'English', es: 'Español', pt: 'Português', fr: 'Français', de: 'Deutsch', ru: 'Русский', he: 'עברית', ar: 'العربية', hi: 'हिन्दी', zh: '中文', ja: '日本語' }, RIGHT = ['he', 'ar'], KEY = 'lang', OURS = /^(aftpeople\.net|hiu\.sh|jonemo\.com|(\w+\.)?any\.network)$/;
   const at = document.currentScript, page = document.documentElement, NAMED = ['placeholder', 'aria-label', 'title', 'alt', 'data-title', ...(at.dataset.also || '').split(' ').filter(Boolean)];
   const known = code => { const c = String(code || '').toLowerCase().split(/[-_]/)[0], k = c === 'iw' ? 'he' : c; return Object.hasOwn(ALL, k) ? k : null; };
   const read = store => { try { return known(window[store].getItem(KEY)); } catch { return null; } }, write = (store, code) => { try { code ? window[store].setItem(KEY, code) : window[store].removeItem(KEY); } catch {} };
@@ -46,6 +46,15 @@ const LANG = (() => {
     new MutationObserver(list => { for (const m of list) { if (m.type === 'childList') m.addedNodes.forEach(all); else if (m.type === 'attributes') names(m.target); else letter(m.target); } }).observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: NAMED });
     all(root);
   }
+
+  // ---- a link to another page of ours takes the language along ----
+  // A new tab knows nothing of this visit, and another site knows nothing of what was picked here. What the browser itself asks for, every site finds alone.
+  function along(e) {
+    const a = e.target.closest?.('a[href]'); if (!a || a.getAttribute('href')[0] === '#' || !/^https?:$/.test(a.protocol)) return;
+    const here = a.host === location.host, code = read('sessionStorage') || !here && read('localStorage'); if (!code || !here && !OURS.test(a.host)) return;
+    const to = new URL(a.href); if (!to.searchParams.has('lang')) { to.searchParams.set('lang', code); a.href = to; }
+  }
+  for (const k of ['pointerdown', 'focusin', 'click']) addEventListener(k, along, true);
 
   // ---- the menu ----
   function change(code) {

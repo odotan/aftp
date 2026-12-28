@@ -48,7 +48,7 @@
   }
 
   // ---- a new one, the one before, and the address ----
-  const address = code => `${location.pathname}?idea=${code}#${ID}`, inLink = () => new URLSearchParams(location.search).get('idea');
+  const address = code => PAGE.address({ idea: code }, '#' + ID), inLink = () => new URLSearchParams(location.search).get('idea');
   function put(code) { was = [code, ...was.filter(c => c !== code)].slice(0, MOST); write(); }
   const place = () => { if (page && TABS.now === ID) history.replaceState(null, '', address(page.code)); };
   let fetched = Promise.resolve(), busy = false, ahead = [];      // ahead: the ones that somebody went back from
@@ -101,6 +101,6 @@
     if (!p) { await Promise.race([fetched, new Promise(done => setTimeout(done, 1500))]); for (let i = 0; i < 9 && !p; i++) p = IDEAS.make(IDEAS.invent(was, pool)); }
     if (p) { put(p.code); reveal(p, false); }
   }
-  addEventListener('front', e => { if (e.detail === ID) front(); else if (inLink()) history.replaceState(null, '', location.pathname + location.hash); });
+  addEventListener('front', e => { if (e.detail === ID) front(); else if (inLink()) history.replaceState(null, '', PAGE.address({ idea: null })); });
   if (TABS.now === ID) front(); else if (inLink()) TABS.open(ID);
 }
