@@ -40,6 +40,7 @@ const own = {
     return { id: r.id, no: r.no };
   },
   remove: (s, who, b) => s.remove(who, b.id),
+  mark: (s, who, b) => /^(like|add)$/.test(b.what) ? s.mark(who, String(b.id), b.what, b.on === true) : { error: 'No.' },
   out: (s, who, b, env, later, token) => s.signOut(token),
   leave: (s, who) => s.leave(who),
 };
@@ -58,7 +59,7 @@ export default {
       if (url.pathname === '/look') { const nonce = crypto.randomUUID(); return new Response(LOOK.replaceAll('NONCE', nonce), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`, ...SAFE } }); }
       if (url.pathname !== '/projects') return json({ error: 'There’s nothing here.' }, 404);
       // everyone gets the same list, and it's read again once a minute
-      const kept = await caches.default.match(url.origin + '/projects'), list = kept ? await kept.text() : JSON.stringify({ projects: await s.shown() });
+      const kept = await caches.default.match(url.origin + '/projects'), list = kept ? await kept.text() : JSON.stringify({ projects: await s.shown(), counts: await s.counts() });
       if (!kept) ctx.waitUntil(caches.default.put(url.origin + '/projects', new Response(list, { headers: { 'Cache-Control': 'max-age=60' } })));
       return new Response(list, { headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60', ...SAFE, ...cors } });
     }

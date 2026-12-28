@@ -62,14 +62,9 @@
 @keyframes wink { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .black i { animation: none; } }
 
-/* which desktop */
-.styles { display: inline-flex; gap: 6px; margin-top: 18px; padding: 5px; border-radius: 99px; background: rgb(255 255 255 / .16); }
-.styles button { min-height: 44px; padding: 0 20px; border-radius: 99px; font-weight: 700; font-size: 17px; }
-.styles [aria-pressed=true] { background: var(--white); color: var(--night); }
 .desktop .note { margin-top: 8px; font-size: 16px; text-wrap: balance; }
 @media (max-width: 860px), (max-height: 520px) {
   .picture.desktop { max-width: min(420px, 47vh); }
-  .styles { margin-top: 10px; } .styles button { min-height: 40px; padding: 0 18px; font-size: 16px; }
   .desktop .note { margin-top: 4px; font-size: 15px; }
 }
 @media (max-height: 520px) and (min-width: 561px) { .picture.desktop { width: 270px; max-width: none; } }

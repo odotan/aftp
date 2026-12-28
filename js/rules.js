@@ -4,6 +4,8 @@ globalThis.RULES = {
   fields: { name: { most: 40 }, what: { most: 600 }, can: { most: 400, title: 'What I can do' }, who: { most: 400, title: 'Who I’m looking for' }, pay: { most: 400, title: 'What people would pay for' } },
   colors: { blue: 'Blue', forest: 'Green', raspberry: 'Raspberry', madder: 'Brown', yellow: 'Yellow', plum: 'Plum', olive: 'Olive' },
   person: { most: 30 },
+  // the site's own projects, by their address. They can be liked and added like the posted ones.
+  ours: ['jonemo', 'any-network', 'hiu-sh', 'any-os', 'thanx', 'lost-and-found', 'prezzo', 'parking', 'generator'],
   // the code of an idea from the Generator, for its drawings: its shape, what it's about, and a number
   look: code => typeof code === 'string' && code.length <= 90 && /^[a-z]+(\.~?[a-z]+(-[a-z]+){0,2}){1,2}\.[a-z0-9]{4}$/.test(code) ? code : undefined,
   // plain text: no unseen signs that could turn words around or hide something

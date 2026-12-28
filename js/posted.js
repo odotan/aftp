@@ -17,6 +17,10 @@ const PAGE = (() => {
   const twice = (b, says, act) => { b.onclick = () => { if (!b.dataset.sure) { flash(b, says); b.dataset.sure = 1; return; } clearTimeout(b.timer); b.textContent = b.dataset.was; delete b.dataset.sure; act(b); }; };
   const copy = (b, p) => { b.onclick = async () => { try { await navigator.clipboard.writeText(text(p())); flash(b, 'Copied'); } catch { flash(b, 'This browser can’t copy it'); } }; };
 
+  // a few words over the foot of the page, for a moment
+  let told = null;
+  function tell(says) { told?.remove(); const p = told = make('p', says, { className: 'button refresh' }); p.setAttribute('role', 'status'); document.body.append(p); setTimeout(() => p.remove(), 3500); }
+
   const when = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   const state = p => `By ${p.by}`;
   const kept = new Map();                    // what each posted card says now
@@ -45,5 +49,5 @@ const PAGE = (() => {
   // the pens are here now: every card that waits for its looks gets them, and its mark on the tab and in the lists too
   addEventListener('looks', () => { for (const p of kept.values()) if (p.from) { const el = document.getElementById(p.id); fill(el, p); TABS.redraw(p.id); } });
   try { for (const p of JSON.parse(localStorage.getItem(KEY)) || []) if (good(p) && (!p.from || RULES.look(p.from))) document.getElementById('my-idea').before(card(p)); } catch {}
-  return { fill, line, flash, twice, copy, bring, posted: () => [...kept.values()], has: id => kept.has(id) };
+  return { fill, line, flash, twice, copy, tell, bring, posted: () => [...kept.values()], has: id => kept.has(id) };
 })();

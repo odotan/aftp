@@ -14,7 +14,8 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `js/posted.js`: how a posted project's page is made, and a visitor's own draft too. The words go in as plain text, never as code. The newest list is kept in the browser (`aftp-posted`), so that tabs are there at once.
 - `js/draft.js`: a visitor's own idea. The form on the last card makes a page with a tab, `#my-idea`, that only this browser shows (`aftp-idea`) until it's posted.
 - `js/account.js`: signing up and in, posting, and what's new. Every question to the server is in this file. It keeps in the browser that someone is signed in (`aftp-visit`) and how their projects stood last time (`aftp-seen`).
-- `js/rules.js`: what a project may hold (see Posting projects).
+- `js/likes.js`: how many people like each project and how many added its tab, and the like button at the foot of a project. One like for each account. A pin counts under Most added when someone who is signed in presses it. The numbers are also kept in the browser (`aftp-counts`, `aftp-liked`).
+- `js/rules.js`: what a project may hold (see Posting projects), and the list of the site's own projects that can be liked.
 - `js/looks.js`: a project that came from the Generator keeps the idea's code, and with it its logo, picture and colors. The words are always the ones that were posted.
 - `js/generator.js` and `css/generator.css`: the Generator, a tab that invents a project. The sign on its tab makes a new one; a reload keeps the same one. An idea is a short code, so `/?idea=CODE#generator` opens the same idea for anyone. The rest is fetched when the tab is first opened: `generator-things.js` and `generator-shapes.js` are the stock of words, `generator-ideas.js` makes the text, `generator-art.js` draws, `generator-icons.js` and `generator-colors.js` hold the icons and color schemes. It asks English Wikipedia and the Hacker News search for new things, with no key and nothing about the visitor. What comes back goes in as plain text, after a filter. Without them it uses its own stock.
 - `licenses/`: the Generator's icons are from [phosphor-icons/core](https://github.com/phosphor-icons/core) at commit `2b75f3a` (MIT) and [Templarian/MaterialDesign](https://github.com/Templarian/MaterialDesign) at commit `2424e74` (Apache 2.0). Its color schemes are top palettes of ColourLovers.com, by way of [mattdesl/nice-color-palettes](https://github.com/mattdesl/nice-color-palettes) at commit `f4e70f2` (MIT).
@@ -40,7 +41,7 @@ A small program that lets people post projects. It runs as a Cloudflare Worker a
 
 ## Adding a project
 
-Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="..." data-state="...">` to `index.html`, after the ones that are there and before Your idea. It's then in the list of all projects, and can be found and opened. `data-state` says in a few words how far it is. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. A project that gets a new name can keep its old `id` in `data-was`, so that old links still open it and a search still finds it.
+Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="..." data-state="...">` to `index.html`, after the ones that are there and before Your idea. It's then in the list of all projects, and can be found and opened. `data-state` says in a few words how far it is. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. A project that gets a new name can keep its old `id` in `data-was`, so that old links still open it and a search still finds it. Add its `id` to `ours` in `js/rules.js` too, so that people can like it.
 
 ## Tabs
 

@@ -20,12 +20,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.55">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.55">
-<link rel="stylesheet" href="css/inside.css?v=0.1.55">
-<link rel="stylesheet" href="css/any-os.css?v=0.1.55">
-<link rel="stylesheet" href="css/generator.css?v=0.1.55">
-<script src="js/font.js?v=0.1.55"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.56">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.56">
+<link rel="stylesheet" href="css/inside.css?v=0.1.56">
+<link rel="stylesheet" href="css/any-os.css?v=0.1.56">
+<link rel="stylesheet" href="css/generator.css?v=0.1.56">
+<script src="js/font.js?v=0.1.56"></script>
 </head>
 <body>
 
@@ -81,11 +81,12 @@
       <p class="lead">Press one to open it. The pinned ones have a tab at the top, and it’s there again on your next visit.</p>
       <form class="find wide" id="look" role="search">
         <input id="which" type="search" placeholder="Find a project" aria-label="Find a project" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <div class="styles" id="order" role="group" aria-label="Which ones first"><button type="button" data-by="" aria-pressed="true">Newest</button><button type="button" data-by="likes" aria-pressed="false">Most liked</button><button type="button" data-by="adds" aria-pressed="false">Most added</button></div>
         <ul class="list" id="list"></ul>
         <p class="note" id="many" aria-live="polite"></p>
       </form>
       <p class="go"><a class="button" href="#your-idea">Add yours</a> <a class="button quiet" href="#you">Your account</a></p>
-      <p class="note">Your pins are kept in this browser, on this device. Nobody else sees them.</p>
+      <p class="note">Your pins are kept in this browser. When you’re signed in, a project that you pin also counts under Most added. The page never shows who it was.</p>
     </div></div>
   </section>
 
@@ -142,8 +143,9 @@
       <ul class="points">
         <li><b>What’s kept when you sign up:</b> the name you pick, the open half of your passkey, a scrambled form of your paper code, and the day you signed up. Your face or finger never leaves your device.</li>
         <li><b>What’s kept when you post:</b> your words and when you posted them. They also go by e-mail to the person who looks at projects, as a name and a link.</li>
+        <li><b>What’s kept when you like or pin a project while you’re signed in:</b> which one it was. Everyone sees how many people did, and never who.</li>
         <li><b>What’s never asked:</b> your real name, your e-mail, your phone number.</li>
-        <li><b>In your browser:</b> your draft, your pins and that you’re signed in. No cookies.</li>
+        <li><b>In your browser:</b> your draft, your pins, your likes and that you’re signed in. No cookies.</li>
         <li><b>Where it is:</b> the pages are on GitHub, and what people post is on Cloudflare. Like every website, those two see your device’s internet address when it asks for a page. We don’t keep it.</li>
         <li><b>What comes from elsewhere:</b> Jonemo, the hiu.sh game and the Generator load from their own places when you open them. The Generator asks Wikipedia and Hacker News what’s new, and tells them nothing about you.</li>
         <li><b>Taking it back:</b> Your account has a button for each project, and one that removes everything at once. Cloudflare can keep older copies for up to 30 days. What others have read or copied by then can’t be called back.</li>
@@ -395,19 +397,20 @@
   </section>
 </main>
 <!-- Not shown: js/update.js reads it, to know when a newer version is online. -->
-<p hidden class="version">Version 0.1.55</p>
+<p hidden class="version">Version 0.1.56</p>
 
-<script src="js/drawings.js?v=0.1.55"></script>
-<script src="js/shade.js?v=0.1.55"></script>
-<script src="js/rules.js?v=0.1.55"></script>
-<script src="js/looks.js?v=0.1.55"></script>
-<script src="js/posted.js?v=0.1.55"></script>
-<script src="js/draft.js?v=0.1.55"></script>
-<script src="js/tabs.js?v=0.1.55"></script>
-<script src="js/inside.js?v=0.1.55"></script>
-<script src="js/account.js?v=0.1.55"></script>
-<script src="js/any-os.js?v=0.1.55"></script>
-<script src="js/generator.js?v=0.1.55"></script>
-<script src="js/update.js?v=0.1.55"></script>
+<script src="js/drawings.js?v=0.1.56"></script>
+<script src="js/shade.js?v=0.1.56"></script>
+<script src="js/rules.js?v=0.1.56"></script>
+<script src="js/looks.js?v=0.1.56"></script>
+<script src="js/posted.js?v=0.1.56"></script>
+<script src="js/likes.js?v=0.1.56"></script>
+<script src="js/draft.js?v=0.1.56"></script>
+<script src="js/tabs.js?v=0.1.56"></script>
+<script src="js/inside.js?v=0.1.56"></script>
+<script src="js/account.js?v=0.1.56"></script>
+<script src="js/any-os.js?v=0.1.56"></script>
+<script src="js/generator.js?v=0.1.56"></script>
+<script src="js/update.js?v=0.1.56"></script>
 </body>
 </html>

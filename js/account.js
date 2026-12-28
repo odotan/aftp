@@ -2,15 +2,15 @@
 {
   const $ = id => document.getElementById(id), API = 'https://api.aftpeople.net', VISIT = 'aftp-visit', SEEN = 'aftp-seen';
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } }, keep = (key, v) => { try { v === null ? localStorage.removeItem(key) : localStorage.setItem(key, v); } catch {} };
-  let token = read(VISIT), me = null, pending = false;      // pending: someone pressed Post, and signs up first
+  let token = read(VISIT), me = null, pending = null;       // pending: what someone pressed before they signed up. { post: true } or { like: a project's id }
 
   async function ask(what, body = {}) {
     try {
       const r = await (await fetch(`${API}/${what}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) })).json();
       if (r.out) visit(null); return r;
-    } catch { return { error: 'No connection. Your words are still in this browser. Try again in a moment.' }; }
+    } catch { return { error: 'No connection. Your words are still in this browser. Try again in a moment.', offline: true }; }
   }
-  function visit(t) { token = t; keep(VISIT, t); if (!t) me = null; draw(); }
+  function visit(t) { token = t; keep(VISIT, t); if (!t) { me = null; LIKES.bring(null, []); } draw(); }
 
   // ---- passkeys: the phone's or the computer's own way of knowing you ----
   const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), text = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -39,8 +39,8 @@
   function draw() {
     if (token && panel !== 'code') panel = 'in'; else if (!token && panel !== 'paper') panel = 'out';
     document.querySelectorAll('#you [data-when]').forEach(el => { el.hidden = !el.dataset.when.split(' ').includes(panel); });
-    $('you-title').textContent = panel === 'in' ? (me ? `Hello ${me.name}` : 'Your account') : panel === 'code' ? 'Write this down on paper' : panel === 'paper' ? 'Your paper code' : 'Who’s posting?';
-    $('you-done').textContent = pending ? 'I wrote it down. Post my project' : 'I wrote it down';
+    $('you-title').textContent = panel === 'in' ? (me ? `Hello ${me.name}` : 'Your account') : panel === 'code' ? 'Write this down on paper' : panel === 'paper' ? 'Your paper code' : pending?.like ? 'Who likes it?' : 'Who’s posting?';
+    $('you-done').textContent = pending ? `I wrote it down. ${pending.like ? 'Now like it' : 'Post my project'}` : 'I wrote it down';
     $('you-projects').replaceChildren(...(me?.projects || []).map(own));
     $('you-none').hidden = panel !== 'in' || !me || me.projects.length > 0;
   }
@@ -59,8 +59,9 @@
   async function come(r) {                   // someone is signed in now
     if (r.error) return r.error;
     if (r.paper) { $('you-code').textContent = r.paper; panel = 'code'; } else panel = 'in';
-    visit(r.token); sync(); if (!r.paper && pending) { post(); } return '';
+    visit(r.token); sync(); if (!r.paper) carryOn(); return '';
   }
+  function carryOn() { const p = pending; if (p?.like) { pending = null; TABS.open(p.like); mark(p.like, 'like', true); } else if (p) post(); }
   $('you-new').addEventListener('submit', e => { e.preventDefault(); const name = RULES.clean($('you-name').value, RULES.person.most, false);
     if (!name) { says('Pick a name first.'); $('you-name').focus(); return; } if (!can()) { says(CANT); return; }
     busy($('you-up'), async () => { const k = await make(name); return k.error || come(await ask('up', { ...k, name })); }); });
@@ -68,7 +69,7 @@
   $('you-lost').onclick = () => { panel = 'paper'; says(); draw(); $('you-paper').focus(); };
   $('you-back').onclick = () => { panel = 'out'; says(); draw(); };
   $('you-with-paper').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter || $('you-with-paper').querySelector('button'), async () => { const r = await ask('paper', { code: $('you-paper').value }); if (!r.error) $('you-paper').value = ''; return come(r); }); });
-  $('you-done').onclick = () => { $('you-code').textContent = ''; panel = 'in'; says(); draw(); if (pending) post(); };
+  $('you-done').onclick = () => { $('you-code').textContent = ''; panel = 'in'; says(); draw(); carryOn(); };
   $('you-key').onclick = e => { if (!can()) { says(CANT); return; } busy(e.currentTarget, async () => { const k = await make(me?.name || 'Me'); if (k.error) return k.error; const r = await ask('key', k); return r.error || 'This device can sign you in now.'; }); };
   $('you-out').onclick = async () => { await ask('out'); visit(null); says('You’re signed out.'); };
   PAGE.twice($('you-leave'), 'Press again: everything goes', async () => { const mine = me?.projects.map(p => p.id) || [], r = await ask('leave'); if (r.error) { says(r.error); return; } mine.forEach(id => gone.add(id)); if (DRAFT.id) DRAFT.lost(); visit(null); keep(SEEN, null); says('Your account and your projects are gone.'); sync(); });
@@ -76,18 +77,33 @@
   // ---- posting ----
   async function post() {
     const b = $('mine-post'), note = $('mine-says');
-    if (!DRAFT.any) { pending = false; return; }
-    const { error } = RULES.project(DRAFT.words); if (error) { pending = false; TABS.open('my-idea'); note.textContent = error; return; }
-    if (!token) { pending = true; panel = 'out'; says(); draw(); TABS.open('you'); return; }
-    pending = false; TABS.open('my-idea'); b.disabled = true; note.textContent = 'One moment.';
+    if (!DRAFT.any) { pending = null; return; }
+    const { error } = RULES.project(DRAFT.words); if (error) { pending = null; TABS.open('my-idea'); note.textContent = error; return; }
+    if (!token) { signUpFor({ post: true }); return; }
+    pending = null; TABS.open('my-idea'); b.disabled = true; note.textContent = 'One moment.';
     const r = await ask('post', { id: DRAFT.id, project: DRAFT.words }); b.disabled = false;
-    if (r.out) { pending = true; says('Sign in once more, and it’s posted.'); TABS.open('you'); return; }
+    if (r.out) { signUpFor({ post: true }, 'Sign in once more, and it’s posted.'); return; }
     if (r.gone) { DRAFT.lost(); note.textContent = 'It was removed, so this would be a new one. Press again to post it.'; return; }
     if (r.error) { note.textContent = r.error; return; }
     DRAFT.posted(r.id); sync();
   }
   $('mine-post').onclick = post;
   addEventListener('report', async ({ detail: { id, b } }) => { const r = await ask('report', { id }); PAGE.flash(b, r.error || 'Thanks. Someone will look at it.'); });
+
+  // ---- likes, and tabs that someone added ----
+  function signUpFor(what, words) { TABS.open('you'); pending = what; panel = 'out'; says(words); draw(); }
+  let marks = Promise.resolve();             // one after the other, so that two quick presses end as the last one says
+  function mark(id, what, on) {
+    const was = LIKES.of(id), n = what === 'like' && on !== was.on ? on ? 1 : -1 : 0; if (what === 'like') LIKES.put(id, { likes: Math.max(0, was.likes + n), adds: was.adds, on });
+    marks = marks.then(async () => {
+      const r = await ask('mark', { id, what, on });
+      if (!r.error) { LIKES.put(id, { likes: r.likes, adds: r.adds, on: what === 'like' ? r.on : undefined }); return; }
+      if (what !== 'like') return;
+      LIKES.put(id, was); if (r.out) signUpFor({ like: id }, 'Sign in once more, and you like it.'); else PAGE.tell(r.offline ? 'No connection. Try again in a moment.' : r.error);
+    });
+  }
+  addEventListener('like', ({ detail: { id, on } }) => { if (token) mark(id, 'like', on); else signUpFor({ like: id }); });
+  addEventListener('pinned', ({ detail: { id, on } }) => { if (token && LIKES.can(id)) mark(id, 'add', on); });
 
   // ---- what's new: everyone's projects, and how your own stand ----
   function news(list) {
@@ -102,8 +118,10 @@
   const wordsOf = p => Object.fromEntries([...Object.keys(RULES.fields), 'color', 'from'].map(k => [k, p[k]]));
   let running = null;
   const sync = () => running ??= (async () => {
+    const from = Date.now();
     const [all, mine] = await Promise.all([fetch(`${API}/projects`).then(r => r.ok ? r.json() : null).catch(() => null), token ? ask('me') : null]);
     if (mine && !mine.error) me = mine;
+    if (LIKES.at < from) LIKES.bring(mine?.counts ?? all?.counts, mine?.likes);      // a press in the meantime is newer
     let list = Array.isArray(all?.projects) ? all.projects : PAGE.posted();
     // your own are up to date, even while everyone's list is a minute old
     if (me) for (const p of me.projects) {
@@ -124,7 +142,7 @@
     draw(); asked = Date.now();
   })().finally(() => { running = null; });
   let asked = 0; const again = () => { if (!document.hidden && Date.now() - asked > 60e3) sync(); };
-  addEventListener('front', e => { if (e.detail === 'you' && !token) prepare(); if (/^(you|projects|my-idea|platform)$/.test(e.detail)) again(); });
+  addEventListener('front', e => { if (e.detail !== 'you' && pending?.like) { pending = null; draw(); } if (e.detail === 'you' && !token) prepare(); if (/^(you|projects|my-idea|platform)$/.test(e.detail)) again(); });
   document.addEventListener('visibilitychange', again);
   draw(); sync(); if (TABS.now === 'you' && !token) prepare();
 }

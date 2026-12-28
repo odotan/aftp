@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.56 (2026-12-28)
+
+- Every project has a heart at its foot. Press it to like the project, and press again to take that back. Each account has one like for a project.
+- Someone who isn't signed in yet is asked who they are first, and then the like goes through by itself.
+- All projects can show the newest, the most liked or the most added first. A project counts as added when someone who is signed in pins it.
+- On the first page, the most liked projects stand on top under Find a project.
+- Everyone sees how many people like or added a project, and never who. The privacy page says what is kept.
+
 ## 0.1.55 (2026-12-28)
 
 - The version number is gone from the corner of the pages.

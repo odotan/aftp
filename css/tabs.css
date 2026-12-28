@@ -97,12 +97,14 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .near .to { flex: 1 1 0; }
 .near .to:last-child:not(:first-child) { justify-content: flex-end; }
 .near svg + span { margin-left: 10px; }
+.near b { margin-left: 8px; }
+.near b:empty { display: none; }
 .near span + svg { margin-left: 10px; }
 .near span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .near svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--bright); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-/* the open tab's own pin */
-.own { flex: none; display: flex; margin: 0 22px; }
-.pin[aria-pressed=true] svg { fill: var(--bright); }
+/* the open tab's own like and pin */
+.own { flex: none; display: flex; gap: 26px; margin: 0 22px; }
+.own [aria-pressed=true] svg { fill: var(--bright); }
 
 /* a phone, upright or on its side */
 @media (max-width: 700px), (max-height: 520px) {
@@ -112,7 +114,8 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   .tab.platform { font-size: 13px; }
   .near button { font-size: 16px; }
   .own { gap: 0; margin: 0; }
-  .own button { width: 42px; justify-content: center; }
+  .own button { min-width: 42px; justify-content: center; }
+  .near b { margin-left: 5px; }
   .own span { display: none; }
 }
 /* on its side there's little height and a lot of width */

@@ -168,16 +168,18 @@ const TABS = (() => {
     const [x, y] = nav.querySelectorAll('.to');
     x.querySelector('span').textContent = a === first ? 'All projects' : a.name; x.onclick = () => a === first ? open('projects') : step(-1);
     if (b) { y.querySelector('span').textContent = b.name; y.onclick = () => step(1); }
-    if (p !== last) nav.querySelector('.pin').onclick = () => { pin(p.id); if (front === p && !run) p.el.querySelector('.pin').focus({ preventScroll: true }); };
+    if (LIKES.can(p.id)) nav.querySelector('.own').prepend(LIKES.button(p.id));
+    if (p !== last) nav.querySelector('.pin').onclick = () => { pin(p.id, true); if (front === p && !run) p.el.querySelector('.pin').focus({ preventScroll: true }); };
     const old = p.el.querySelector('.near'); old ? old.replaceWith(nav) : p.el.append(nav);
   }
   // Pins a project, or takes the pin out, and its tab comes or goes at once. Taken out on its own card, that leads to the list of all projects.
-  function pin(id) {
+  // pressed: someone did it by hand, so it counts under Most added (js/account.js).
+  function pin(id, pressed = false) {
     const p = byId.get(id); if (!projects.includes(p)) return;
     settle(); const on = !pins.includes(p);
     pins = on ? [...pins, p] : pins.filter(q => q !== p); keepPins();
     if (p !== front) turn(p, on); else if (on) foot(p); else open('projects');
-    dispatchEvent(new Event('pins'));
+    dispatchEvent(new Event('pins')); if (pressed) dispatchEvent(new CustomEvent('pinned', { detail: { id, on } }));
   }
   // A tab comes or goes while another card is in front: the row first scrolls to where that is, so it can be seen.
   function turn(p, on) {

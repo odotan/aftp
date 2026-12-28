@@ -19,33 +19,37 @@
   const learn = () => { all = TABS.projects.map(p => ({ p, name: plain(p.name), more: plain(`${p.name} ${p.line} ${p.was}`) })); };
   learn();
   const rank = (a, q) => a.name.startsWith(q) ? 0 : (' ' + a.name).includes(' ' + q) ? 1 : a.name.includes(q) ? 2 : a.more.includes(q) ? 3 : 9;
-  const matches = text => { const q = plain(text); return q ? all.map(a => [rank(a, q), a.p]).filter(h => h[0] < 9).sort((a, b) => a[0] - b[0]).map(h => h[1]) : all.map(a => a.p); };
-  function link(p) {                         // a project in a list: its mark, its name and one line
+  // by: likes, adds or nothing, which is the newest first. Those with the same number stay in that order.
+  const matches = (text, by) => { const q = plain(text), of = a => by ? LIKES.of(a.p.id)[by] : 0, list = all.map(a => ({ p: a.p, rank: q ? rank(a, q) : 0, n: of(a) })); return list.filter(h => h.rank < 9).sort((a, b) => a.rank - b.rank || b.n - a.n).map(h => h.p); };
+  function link(p, state = '') {             // a project in a list: its mark, its name, one line, and how far it is with how many like it
     const li = document.createElement('li');
     li.innerHTML = `<a><span class="mark project ${p.color}">${DRAW.mark[p.mark] || ''}</span><span class="words"><b></b><span></span></span></a>`;
     li.firstChild.href = '#' + p.id; li.querySelector('.mark').style.backgroundImage = SHADE.css(SHADE.on('card', [0, 0, 0]));      // the marks are small tabs, so they get the same shading
     li.querySelector('b').textContent = p.name; li.querySelector('.words span').textContent = p.line;
+    const says = [state, LIKES.says(p.id)].filter(Boolean).join(' · '); if (says) { const i = document.createElement('i'); i.textContent = says; li.querySelector('.words').append(i); }
     return li;
   }
   function tell(note, hits, most) { note.textContent = !hits.length ? 'No project by that name yet.' : hits.length > most ? `Showing ${most} of ${hits.length.toLocaleString('en-US')}. Type to narrow it down.` : ''; }
-  // the short list, on the first page
+  // the short list, on the first page: the ones that most people like
   function search() {
-    const hits = matches($('ask').value);
-    $('found').replaceChildren(...hits.slice(0, MOST).map(link)); if ($('ask').value.trim()) tell($('count'), hits, MOST); else $('count').textContent = '';
+    const hits = matches($('ask').value, 'likes');
+    $('found').replaceChildren(...hits.slice(0, MOST).map(p => link(p))); if ($('ask').value.trim()) tell($('count'), hits, MOST); else $('count').textContent = LIKES.of(hits[0].id).likes ? 'The most liked ones are on top.' : '';
     return hits;
   }
   // what people posted last, on the first page too
   function fresh() {
     const posted = TABS.projects.filter(p => p.since).slice(0, 3);
-    $('newest').replaceChildren(...posted.map(p => { const li = link(p), by = document.createElement('i'); by.textContent = p.state; li.querySelector('.words').append(by); return li; })); $('fresh').hidden = !posted.length;
+    $('newest').replaceChildren(...posted.map(p => link(p, p.state))); $('fresh').hidden = !posted.length;
   }
   fresh(); addEventListener('shade', fresh);
   // the page with all of them, each with how far it is and its pin
   const PAGE = 60, pinIcon = `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon.pin}</svg>`;
+  const order = $('order'); let by = '';
+  order.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; by = b.dataset.by; for (const o of order.children) o.setAttribute('aria-pressed', o === b); list(); });
   function list() {
-    const hits = matches($('which').value);
+    const hits = matches($('which').value, by);
     $('list').replaceChildren(...hits.slice(0, PAGE).map(p => {
-      const li = link(p), state = document.createElement('i'); state.textContent = p.state; if (p.state) li.querySelector('.words').append(state);
+      const li = link(p, p.state);
       if (TABS.canPin(p)) {
         const b = document.createElement('button'), on = TABS.isPinned(p); b.type = 'button'; b.className = 'pin'; b.dataset.id = p.id; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `Pin ${p.name}`);
         b.innerHTML = pinIcon + `<span>${on ? 'Pinned' : 'Pin'}</span>`; li.append(b);
@@ -53,13 +57,13 @@
       return li; }));
     tell($('many'), hits, PAGE); return hits;
   }
-  $('list').addEventListener('click', e => { const b = e.target.closest('.pin'); if (!b) return; TABS.pin(b.dataset.id); $('list').querySelector(`[data-id="${b.dataset.id}"]`)?.focus({ preventScroll: true }); });
+  $('list').addEventListener('click', e => { const b = e.target.closest('.pin'); if (!b) return; TABS.pin(b.dataset.id, true); $('list').querySelector(`[data-id="${b.dataset.id}"]`)?.focus({ preventScroll: true }); });
   for (const [form, input, fill] of [['find', 'ask', search], ['look', 'which', list]]) {
     $(input).addEventListener('input', fill); addEventListener('shade', fill);
     $(form).addEventListener('submit', e => { e.preventDefault(); const h = fill(); if ($(input).value.trim() && h[0]) { $(input).blur(); TABS.open(h[0].id); } });
     fill();
   }
-  addEventListener('pins', () => { learn(); search(); list(); fresh(); });
+  addEventListener('pins', () => { learn(); search(); list(); fresh(); }); addEventListener('likes', () => { search(); list(); fresh(); });
 
   $('rocket').innerHTML = DRAW.rocket();
 

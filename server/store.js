@@ -1,11 +1,12 @@
 // Where posted projects are kept: people, their passkeys and their projects, in one small database (SQLite, in a Durable Object).
 // This file is the only one that knows how. To keep them somewhere else, write these same functions for the other place.
 import { DurableObject } from 'cloudflare:workers';
+import '../js/rules.js';
 import { random, hash } from './passkey.js';
 
 const MINUTE = 60e3, DAY = 864e5;
 // so that nobody can fill it up
-export const MOST = { waiting: 3, postsADay: 6, allPostsADay: 40, peopleADay: 100, reportsADay: 10, asked: 2000, shown: 300 };
+export const MOST = { waiting: 3, postsADay: 6, allPostsADay: 40, peopleADay: 100, reportsADay: 10, marksADay: 300, asked: 2000, shown: 300 };
 const TOO_MANY = 'That’s a lot for one day. Your words are still in this browser. Try again tomorrow.';
 const LETTERS = 'ABCDEFGHJKMNPQRSTVWXYZ23456789';      // none that look alike on paper
 
@@ -22,6 +23,9 @@ export class Store extends DurableObject {
       // words: the newest ones. live: the ones that everyone sees. no: goes up with every change, so that a yes is only ever for the words that were looked at.
       'projects (id TEXT PRIMARY KEY, person TEXT NOT NULL, words TEXT NOT NULL, live TEXT, no INTEGER NOT NULL, waits INTEGER NOT NULL, said TEXT NOT NULL, mailed INTEGER NOT NULL, reports INTEGER NOT NULL, made INTEGER NOT NULL, shown INTEGER)',
       'looks (hash TEXT PRIMARY KEY, project TEXT NOT NULL)',
+      // what: like or add. counts: how many of each a project has, so that nobody has to count them for every visitor.
+      'marks (person TEXT NOT NULL, what TEXT NOT NULL, project TEXT NOT NULL, PRIMARY KEY (person, what, project))',
+      'counts (project TEXT PRIMARY KEY, likes INTEGER NOT NULL, adds INTEGER NOT NULL)',
       'days (day INTEGER, what TEXT, n INTEGER NOT NULL, PRIMARY KEY (day, what))',
     ]) this.sql(`CREATE TABLE IF NOT EXISTS ${t}`);
   }
@@ -77,7 +81,7 @@ export class Store extends DurableObject {
   // state: waiting, online, declined (everyone still sees the words from before, if there were any) or down
   mine(person) {
     const p = this.sql('SELECT name FROM people WHERE id = ?', person)[0]; if (!p) return { error: 'There’s no such account.' };
-    return { name: p.name, projects: this.sql('SELECT * FROM projects WHERE person = ? ORDER BY made DESC', person).map(r => ({ id: r.id, no: r.no, ...JSON.parse(r.words), online: r.live !== null, state: r.waits ? 'waiting' : r.said })) };
+    return { name: p.name, likes: this.sql("SELECT project FROM marks WHERE person = ? AND what = 'like'", person).map(r => r.project), counts: this.counts(), projects: this.sql('SELECT * FROM projects WHERE person = ? ORDER BY made DESC', person).map(r => ({ id: r.id, no: r.no, ...JSON.parse(r.words), online: r.live !== null, state: r.waits ? 'waiting' : r.said })) };
   }
   // a new project, or new words for one of theirs. Either way it waits for a look.
   async put(person, words, id) {
@@ -99,15 +103,33 @@ export class Store extends DurableObject {
     for (;;) { const end = [...crypto.getRandomValues(new Uint8Array(4))].map(n => LETTERS[n % 30].toLowerCase()).join(''), id = `${word.slice(0, 40)}-${end}`; if (!this.sql('SELECT 1 FROM projects WHERE id = ?', id).length) return id; }
   }
   remove(person, id) {
-    return this.all(() => { const gone = this.sql('DELETE FROM projects WHERE id = ? AND person = ? RETURNING id', String(id), person); for (const g of gone) this.sql('DELETE FROM looks WHERE project = ?', g.id); return gone.length ? { ok: true } : { error: 'This project isn’t there any more.' }; });
+    return this.all(() => { const gone = this.sql('DELETE FROM projects WHERE id = ? AND person = ? RETURNING id', String(id), person); for (const g of gone) this.forget(g.id); return gone.length ? { ok: true } : { error: 'This project isn’t there any more.' }; });
   }
   leave(person) {
     this.all(() => {
-      this.sql('DELETE FROM looks WHERE project IN (SELECT id FROM projects WHERE person = ?)', person); this.sql('DELETE FROM projects WHERE person = ?', person);
-      this.sql('DELETE FROM passkeys WHERE person = ?', person); this.sql('DELETE FROM visits WHERE person = ?', person); this.sql('DELETE FROM people WHERE id = ?', person); this.sql('DELETE FROM days WHERE what = ?', 'posts ' + person);
+      for (const r of this.sql('DELETE FROM marks WHERE person = ? RETURNING what, project', person)) this.tally(r.project, r.what, -1);
+      for (const r of this.sql('DELETE FROM projects WHERE person = ? RETURNING id', person)) this.forget(r.id);
+      this.sql('DELETE FROM passkeys WHERE person = ?', person); this.sql('DELETE FROM visits WHERE person = ?', person); this.sql('DELETE FROM people WHERE id = ?', person); this.sql('DELETE FROM days WHERE what IN (?, ?)', 'posts ' + person, 'marks ' + person);
     });
     return { ok: true };
   }
+
+  // what else is kept about a project that's gone
+  forget(id) { this.sql('DELETE FROM looks WHERE project = ?', id); this.sql('DELETE FROM marks WHERE project = ?', id); this.sql('DELETE FROM counts WHERE project = ?', id); }
+
+  // ---- likes, and tabs that people added: one of each for a person and a project ----
+  tally(id, what, by) { this.sql('INSERT INTO counts VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET likes = likes + excluded.likes, adds = adds + excluded.adds', id, what === 'like' ? by : 0, what === 'add' ? by : 0); }
+  mark(person, id, what, on) {
+    return this.all(() => {
+      if (!RULES.ours.includes(id) && !this.sql('SELECT 1 FROM projects WHERE id = ? AND live IS NOT NULL', id).length) return { error: 'This project isn’t there any more.' };
+      if (!this.count('marks ' + person, MOST.marksADay)) return { error: 'That’s a lot for one day. Try again tomorrow.' };
+      const changed = on ? this.sql('INSERT INTO marks VALUES (?, ?, ?) ON CONFLICT DO NOTHING RETURNING 1', person, what, id) : this.sql('DELETE FROM marks WHERE person = ? AND what = ? AND project = ? RETURNING 1', person, what, id);
+      if (changed.length) this.tally(id, what, on ? 1 : -1);
+      const n = this.sql('SELECT likes, adds FROM counts WHERE project = ?', id)[0]; return { likes: n?.likes ?? 0, adds: n?.adds ?? 0, on };
+    });
+  }
+  // id → [likes, adds], for the projects that everyone sees
+  counts() { return Object.fromEntries(this.sql('SELECT c.*, p.live IS NOT NULL AS live FROM counts c LEFT JOIN projects p ON p.id = c.project WHERE c.likes > 0 OR c.adds > 0').filter(r => r.live || RULES.ours.includes(r.project)).map(r => [r.project, [r.likes, r.adds]])); }
 
   // ---- what everyone sees ----
   shown() { return this.sql('SELECT p.id, p.live, p.shown, o.name FROM projects p JOIN people o ON o.id = p.person WHERE p.live IS NOT NULL ORDER BY p.shown DESC, p.id LIMIT ?', MOST.shown).map(r => ({ id: r.id, ...JSON.parse(r.live), by: r.name, since: r.shown })); }
