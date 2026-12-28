@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.83 (2026-12-28)
+
+- Everything the site itself writes in near-black is dark blue now: the name, the headlines, the words, the buttons, the signs and the forms. It's the blue of the ladder in the first page's picture, and it stands in one place in the style sheet.
+- The button for a random idea is yellow, from the same picture.
+
 ## 0.1.82 (2026-12-28)
 
 - The tabs stand in this order: ANY OS, Jonemo, hiu.sh, ANY network, Prezzo, Parking, Lost and Found, Get Shawarma, and the plus at the end. Tabs that were pinned before take it too.

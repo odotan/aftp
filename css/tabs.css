@@ -1,9 +1,9 @@
 /* Colors, type, the tabs and the deck of cards. Every card (the platform and each project) is the same size, with the same round corners,
-   whether it is in front or at the back. The platform is near-white with near-black ink, and every project has a color of its own.
+   whether it is in front or at the back. The platform is near-white with dark blue ink, and every project has a color of its own.
    What shows around the deck is the desk. Each card has its own, and the two are a pair from a color dictionary (see README.md). */
 :root {
-  /* from the old design's own swatches */
-  --night: #110D1C; --white: #FFFFFF;
+  /* night: the dark blue of the ladder in the first card's picture. The site itself writes in it: words, buttons, signs and lines. black: words on the lively cards, and the dark things in a drawing */
+  --night: #184667; --black: #110D1C; --white: #FFFFFF;
   --paper: #F8F8F8; --field: #F0F0F0;
   --sky: #26B9FC;   --green: #1CC580; --amber: #F8BF4C; --coral: #FF6162;
   --aqua: #00F6FF;  --pink: #FF64FE;
@@ -40,7 +40,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 10px; }
 
 /* sheet: the card's own color. desk: what shows around the deck when it's in front. soft: smaller text. rule: thin lines. bright: marks and arrows */
-.platform { --sheet: var(--paper); --desk: #070707; --ink: var(--night); --soft: #4A4753; --rule: rgb(17 13 28 / .135); --bright: var(--sky); }
+.platform { --sheet: var(--paper); --desk: #070707; --ink: var(--night); --soft: var(--night); --rule: rgb(24 70 103 / .2); --bright: var(--sky); }
 /* every project has its own color. A desk never looks like any of the tabs: README.md says how to add a pair. */
 .project { --ink: var(--white); }
 .project.violet { --sheet: var(--violet); --desk: #E0B3B6; --soft: #F1EDFF; --rule: #8E7DC4; --bright: #FFE9B8; }
@@ -48,11 +48,11 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .project.jonemo { --sheet: var(--jonemo); --desk: #1C2840; --ink: #1C2840; --soft: #1C2840; --rule: #8393B5; --bright: #1C2840; }
 .project.forest { --sheet: var(--forest); --desk: #EBD3A2; --soft: #D3E5E0; --rule: #3A7A72; --bright: #6BE3AA; }
 .project.raspberry { --sheet: var(--raspberry); --desk: #96D1AA; --soft: #FCE8EF; --rule: #DB7499; --bright: #C4F0D3; }
-.project.yellow { --sheet: var(--yellow); --desk: #F9C1CE; --ink: var(--night); --soft: #3A3600; --rule: #A89F00; --bright: #A3123F; }
-.project.azure { --sheet: var(--azure); --desk: #17F9FF; --ink: var(--night); --soft: var(--night); --rule: #005BC5; --bright: #001449; }
+.project.yellow { --sheet: var(--yellow); --desk: #F9C1CE; --ink: var(--black); --soft: #3A3600; --rule: #A89F00; --bright: #A3123F; }
+.project.azure { --sheet: var(--azure); --desk: #17F9FF; --ink: var(--black); --soft: var(--black); --rule: #005BC5; --bright: #001449; }
 .project.plum { --sheet: var(--plum); --desk: #B5DECC; --soft: #F4DDEF; --rule: #8A4A7E; --bright: #FFB3E6; }
 .project.olive { --sheet: var(--olive); --desk: #FCC79B; --soft: #EFF3D8; --rule: #8C9C3A; --bright: #E8F58A; }
-.project.orange { --sheet: var(--orange); --desk: #9AD0D0; --ink: var(--night); --soft: #1C0800; --rule: #B4570A; --bright: #5A1E00; }
+.project.orange { --sheet: var(--orange); --desk: #9AD0D0; --ink: var(--black); --soft: #1C0800; --rule: #B4570A; --bright: #5A1E00; }
 .project.bread { --sheet: var(--bread); --desk: #3A2B21; --ink: #F5ECDD; --soft: var(--white); --rule: #C2A67E; --bright: #F5ECDD; }
 .project.petrol { --sheet: var(--petrol); --desk: #3BB2B8; --ink: #F2EFE9; --soft: #F2EFE9; --rule: #3BB2B8; --bright: #F28F3B; }
 .project.madder { --sheet: var(--madder); --desk: #FDC57E; --soft: #FBEADF; --rule: #A8644F; --bright: #FFD9A6; }
