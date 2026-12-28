@@ -86,7 +86,7 @@ const DRAW = (() => {
     + `<path d="M20 108V212M92 108V212M164 108V212M236 108V212M308 108V212M380 108V212" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>`
     + car(56, 160, 0, ink.sky) + car(128, 160, 180, ink.amber) + car(200, 160, 0, ink.coral) + car(272, 160, 180, '#FFFFFF') + car(344, 160, 0, ink.green)
     + `<path d="M108 268H190Q200 268 200 256V222" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/>` + car(56, 268, 90, ink.pink)
-    + `<path d="M112 22H288Q304 22 304 38V74Q304 90 288 90H214L200 108L186 90H112Q96 90 96 74V38Q96 22 112 22Z" fill="${ink.night}"/><text x="200" y="65" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">${LANG('Free in 10 min')}</text>`);
+    + `<path d="M112 22H288Q304 22 304 38V74Q304 90 288 90H214L200 108L186 90H112Q96 90 96 74V38Q96 22 112 22Z" fill="${ink.night}"/><text x="200" y="65" text-anchor="middle" font-size="${LANG.now === 'en' ? 26 : 24}" font-weight="700" fill="#FFFFFF">${LANG('Free in 10 min')}</text>`);
 
   // four dishes, seen from above
   const plateOf = inner => svg('0 0 120 120', `<circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#D9D6CC" stroke-width="3"/>${inner}`);

@@ -33,6 +33,20 @@ const LANG = (() => {
     root.querySelectorAll('[data-lang-menu]').forEach(menu); show();
   }
 
+  // ---- a page whose scripts keep writing new words into it, and that can't be changed to ask for them ----
+  // Every word that comes in is looked up, also in the sentences with {places}. What someone types or names is left alone: it isn't in the list, or stands in translate="no".
+  function watch(root = document.body) {
+    if (now === 'en') return;
+    const shapes = Object.keys(words).filter(k => /\{\w+\}/.test(k)).map(k => [new RegExp('^' + k.split(/\{\w+\}/).map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+?)') + '$'), k, k.match(/\{\w+\}/g).map(p => p.slice(1, -1))]), mine = new WeakMap();
+    const look = t => { if (Object.hasOwn(words, t)) return words[t]; for (const [is, k, names] of shapes) { const m = is.exec(t); if (m) return say(k, Object.fromEntries(names.map((n, i) => [n, Object.hasOwn(words, m[i + 1]) ? words[m[i + 1]] : m[i + 1]]))); } missing.add(t); return t; };
+    const off = n => (n.nodeType === 1 ? n : n.parentElement)?.closest('script, style, textarea, [translate=no], [contenteditable]:not([contenteditable=false])');
+    const letter = t => { const s = t.data.trim().replace(/\s+/g, ' '); if (mine.get(t) === t.data || !/\p{L}/u.test(s) || off(t)) return; const to = look(s); if (to !== s) t.data = t.data.match(/^\s*/)[0] + to + t.data.match(/\s*$/)[0]; mine.set(t, t.data); };
+    const names = e => { for (const k of NAMED) { const v = e.getAttribute(k); if (v && /\p{L}/u.test(v) && mine.get(e)?.[k] !== v && !e.closest('[translate=no]')) { const to = look(v); mine.set(e, { ...mine.get(e), [k]: to }); if (to !== v) e.setAttribute(k, to); } } };
+    const all = n => { if (n.nodeType === 3) letter(n); if (n.nodeType !== 1 || off(n) === n) return; names(n); n.childNodes.forEach(all); };
+    new MutationObserver(list => { for (const m of list) { if (m.type === 'childList') m.addedNodes.forEach(all); else if (m.type === 'attributes') names(m.target); else letter(m.target); } }).observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: NAMED });
+    all(root);
+  }
+
   // ---- the menu ----
   function change(code) {
     write('sessionStorage', null); write('localStorage', code);
@@ -48,7 +62,7 @@ const LANG = (() => {
 
   return Object.defineProperties(say, Object.getOwnPropertyDescriptors({
     words(w) { words = w; now = wanted; page.lang = now; page.dir = RIGHT.includes(now) ? 'rtl' : 'ltr'; },
-    page: put, menu, change, missing, all: ALL,
+    page: put, watch, menu, change, missing, all: ALL,
     get now() { return now; }, get rtl() { return RIGHT.includes(now); }, get local() { return now === 'en' ? 'en-US' : now; },
     // the same as say, but what goes in can also be a link or another element. Answers a list for append()
     nodes: (text, more) => find(text).split(/(\{\w+\})/).filter(Boolean).map(part => /^\{\w+\}$/.test(part) && more[part.slice(1, -1)] || part),

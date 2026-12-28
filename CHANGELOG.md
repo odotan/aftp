@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.66 (2026-12-28)
+
+- Jonemo and hiu.sh have the same eleven languages now, and inside this site they open in the one that is picked here.
+- The words in the speech bubbles of the cards' drawings are a little smaller in the longer languages, so they fit.
+- lang/lang.js can follow a page whose own scripts write its words (LANG.watch), as the desktops of ANY OS need.
+
 ## 0.1.65 (2026-12-28)
 
 - The site opens in the visitor's own language: English, Spanish, Portuguese, French, German, Russian, Hebrew, Arabic, Hindi, Chinese or Japanese. It reads it from the browser, and nothing is asked or sent anywhere for it.

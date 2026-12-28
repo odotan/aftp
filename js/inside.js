@@ -154,7 +154,7 @@
       if (e.detail !== card) return;
       removeEventListener('front', load);
       try { if (!(await fetch(from + needs, { method: 'HEAD' })).ok) return; } catch { return; }
-      const frame = Object.assign(document.createElement('iframe'), { src: from + path, title, allow });
+      const frame = Object.assign(document.createElement('iframe'), { src: `${from}${path}${path.includes('?') ? '&' : '?'}lang=${LANG.now}`, title, allow });
       ready(frame, from); box.append(frame);
     };
     addEventListener('front', load); load({ detail: TABS.now });
