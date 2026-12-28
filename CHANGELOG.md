@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.53 (2026-12-28)
+
+- The Generator has a big button, Make another one, at the top of every project it makes up, and again at the end.
+
 ## 0.1.52 (2026-12-28)
 
 - The page calls Jonemo by name everywhere.

@@ -31,6 +31,8 @@
   // an idea from a link can be about something that this browser hasn't heard of yet
   async function learn(code) { const names = IDEAS.missing(code); if (names.length) (await pages('&redirects=1&titles=' + encodeURIComponent(names.join('|')), false)).map(IDEAS.fresh).filter(Boolean).forEach(IDEAS.keep); }
 
+  const SIGN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.300-5.400M19.500 3.500v4.500h-4.500"/></svg>';
+
   // ---- the page. Words go in as plain text, never as code ----
   function el(tag, cls, ...inside) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inside.filter(x => x !== null && x !== undefined)); return e; }
   const art = (cls, svg) => { const e = el('div', cls); e.innerHTML = svg; return e; };      // only for drawings from js/generator-art.js, which makes every name safe
@@ -38,13 +40,15 @@
   const flash = (b, says) => { b.dataset.was ??= b.textContent; b.textContent = says; clearTimeout(b.timer); b.timer = setTimeout(() => { b.textContent = b.dataset.was; delete b.dataset.sure; }, 3200); };
   const doors = () => el('div', 'made-doors', button('Submit it', b => pass(b, false)), button('Edit it, then submit', b => pass(b, true), true));
 
+  const another = quiet => { const b = button('', () => next(), quiet); b.innerHTML = SIGN + '<span>Make another one</span>'; b.classList.add('made-another'); return b; };
+
   function show(p) {
     page = p; const C = LOOKS.paint(root, p); root.parentNode.style.setProperty('--made', '#' + C.page);
-    const back = was.indexOf(p.code) < was.length - 1 ? button('Go back one', () => before(), true) : null;
+    const back = was.indexOf(p.code) < was.length - 1 ? button('Back', () => before(), true) : null;
     const news = el('ul', 'made-news'); news.hidden = true;
     const stars = n => { const s = el('span', 'made-stars', '★'.repeat(n) + '☆'.repeat(5 - n)); s.setAttribute('aria-label', `${n} of 5 stars`); s.setAttribute('role', 'img'); return s; };
     root.replaceChildren(
-      el('div', 'made-top', el('p', '', 'A machine just made this up. None of it exists yet.'), back),
+      el('div', 'made-top', el('p', '', 'A machine just made this up. None of it exists yet.'), el('div', 'made-turns', another(), back)),
       el('header', 'made-head', art('made-logo', ART.logo(p, C)), el('p', 'made-name', p.name)),
       el('div', 'made-first', el('div', 'made-say', el('h2', 'big', p.head), el('p', 'made-lead', p.lead)), art('made-scene', ART.scene(p, C)), el('div', 'made-like', el('p', '', 'Does this one make sense?'), doors())),
       el('section', 'made-how', el('h3', '', 'How it works'), el('ol', '', ...p.how.map(([a, b]) => el('li', '', el('b', '', a), el('span', '', b))))),
@@ -52,7 +56,7 @@
       el('dl', 'made-facts', ...[['Who it’s for', p.who], ['What it costs', p.pay], [p.ask[0], p.ask[1]], ['What could go wrong', p.risk]].map(([a, b]) => el('div', '', el('dt', '', a), el('dd', '', b)))),
       el('section', 'made-today', el('h3', '', 'Why today'), news),
       el('section', 'made-reviews', el('h3', '', 'What people would say, if there were any'), ...p.reviews.map(([t, by, n]) => el('blockquote', '', stars(n), el('p', '', `“${t.replace(/^“([^“”]*)”$/, '$1').replace(/“/g, '‘').replace(/”/g, '’')}”`), el('cite', '', by)))),
-      el('section', 'made-end', art('made-shirt', ART.shirt(p, C)), el('div', '', el('h3', '', 'So far, only the T-shirt is ready'), el('p', '', p.state), el('p', '', el('b', '', 'Who’s needed: '), p.need), el('p', 'made-ask', 'If this one makes sense to you, it can become a real project.'), doors(), button('Send it to a friend', send, true))),
+      el('section', 'made-end', art('made-shirt', ART.shirt(p, C)), el('div', '', el('h3', '', 'So far, only the T-shirt is ready'), el('p', '', p.state), el('p', '', el('b', '', 'Who’s needed: '), p.need), el('p', 'made-ask', 'If this one makes sense to you, it can become a real project.'), doors(), el('div', 'made-doors', another(true), button('Send it to a friend', send, true)))),
       el('p', 'made-small', 'The words come from the Generator’s own stock and from the internet: names and short descriptions from ', link('Wikipedia', 'https://en.wikipedia.org/'), ' (', link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'), '), and the newest projects on ', link('Hacker News', 'https://news.ycombinator.com/shownew'), '. The colors are a scheme from ', link('ColourLovers', 'https://www.colourlovers.com/palettes'), '. The reviews are nobody’s.'));
     tellNews(p, news);
   }
@@ -106,7 +110,6 @@
   }
 
   // ---- the refresh sign on the tab: only there while the tab is open ----
-  const SIGN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.300-5.400M19.500 3.500v4.500h-4.500"/></svg>';
   function sign() {
     const name = document.querySelector(`.tab[href="#${ID}"] .words`); if (!name || name.querySelector('button')) return;
     const b = el('button', 'again'); b.type = 'button'; b.title = 'Make a new one'; b.setAttribute('aria-label', 'Make a new project'); b.innerHTML = SIGN;
