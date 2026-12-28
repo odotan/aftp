@@ -14,8 +14,8 @@ export const ours = [
  {
   "id": "any-os",
   "name": "ANY OS",
-  "says": "Any system, on the computer you have",
-  "what": "ANY OS opens Mac, Windows or Linux in a window on your computer. It also has a desktop of its own, in two styles you already know.",
+  "says": "Your own OS, on any device",
+  "what": "It opens in any browser, saves itself online and follows you to every device.",
   "code": "https://github.com/ODOTAN/ANY.network",
   "also": [
    "anyos"
@@ -51,10 +51,10 @@ export const ours = [
   ]
  },
  {
-  "id": "prezzo",
-  "name": "Prezzo",
-  "says": "A restaurant’s menu in pictures, to order from",
-  "what": "Prezzo is a menu that you use while you sit in the restaurant. Every dish has a picture. You tap what you want, and the kitchen gets your order right away."
+  "id": "shawarma",
+  "name": "Get Shawarma",
+  "says": "Places near you by distance, price and quality",
+  "what": "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews."
  },
  {
   "id": "parking",
@@ -69,9 +69,9 @@ export const ours = [
   "what": "Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you."
  },
  {
-  "id": "shawarma",
-  "name": "Get Shawarma",
-  "says": "Places near you by distance, price and quality",
-  "what": "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews."
+  "id": "prezzo",
+  "name": "Prezzo",
+  "says": "A restaurant’s menu in pictures, to order from",
+  "what": "Prezzo is a menu that you use while you sit in the restaurant. Every dish has a picture. You tap what you want, and the kitchen gets your order right away."
  }
 ];

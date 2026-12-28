@@ -20,13 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.86">
-<link rel="stylesheet" href="lang/lang.css?v=0.1.86">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.86">
-<link rel="stylesheet" href="css/inside.css?v=0.1.86">
-<link rel="stylesheet" href="css/generator.css?v=0.1.86">
-<script src="lang/lang.js?v=0.1.86" data-also="data-name data-line data-state"></script>
-<script src="js/font.js?v=0.1.86"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.87">
+<link rel="stylesheet" href="lang/lang.css?v=0.1.87">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.87">
+<link rel="stylesheet" href="css/inside.css?v=0.1.87">
+<link rel="stylesheet" href="css/generator.css?v=0.1.87">
+<script src="lang/lang.js?v=0.1.87" data-also="data-name data-line data-state"></script>
+<script src="js/font.js?v=0.1.87"></script>
 </head>
 <body>
 
@@ -41,7 +41,7 @@
           <h1><span>Have an idea?</span> Collaborate with talented people and AI to make it a reality.</h1>
           <p class="state" id="news" hidden></p>
           <p class="lead">Automatic for the People is a place to bring ideas to life together. Every project has its own page here.</p>
-          <p class="go"><a class="button loud" href="#generator" data-anew><span data-mark="again"></span>Generate a random idea</a></p>
+          <p class="go"><a class="button" href="#generator" data-anew><span data-mark="again"></span>Generate a random idea</a></p>
           <div class="find" id="fresh" hidden><h2>Just posted</h2><ul id="newest"></ul></div>
           <form class="find" id="find" role="search">
             <label for="ask">Find a project</label>
@@ -73,7 +73,7 @@
           <label>Strength <input type="range" id="strength"><output id="times" for="strength"></output></label>
         </div>
         <!-- js/update.js reads it too, to know when a newer version is online -->
-        <a href="https://github.com/ODOTAN/aftp/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="version">0.1.86</a>
+        <a href="https://github.com/ODOTAN/aftp/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="version">0.1.87</a>
       </div>
     </div>
   </section>
@@ -184,7 +184,7 @@
         <li><a href="#jonemo"><span class="mark project jonemo" data-mark="jonemo"></span><span class="words"><b>Jonemo</b><span>Your keys are yours, written down on paper and kept off the internet.</span></span></a></li>
         <li><a href="#any-network"><span class="mark project forest" data-mark="any"></span><span class="words"><b>ANY network</b><span>You find a person once and reach them anywhere, whichever app they use.</span></span></a></li>
         <li><a href="#hiu-sh"><span class="mark project raspberry" data-mark="hi"></span><span class="words"><b>hiu.sh</b><span>A game of saying hi. It’s also meant to be how things travel from one person to another, with no company in the middle.</span></span></a></li>
-        <li><a href="#any-os"><span class="mark project madder" data-mark="os"></span><span class="words"><b>ANY OS</b><span>Your own OS in any browser, the same on every device. One day also any system, on any computer.</span></span></a></li>
+        <li><a href="#any-os"><span class="mark project os" data-mark="os"></span><span class="words"><b>ANY OS</b><span>Your own OS in any browser, the same on every device. One day also any system, on any computer.</span></span></a></li>
         <li><a href="#thanx"><span class="mark project petrol" data-mark="thanx"></span><span class="words"><b>thanx</b><span>A way to try to bring Bitcoin to everyone.</span></span></a></li>
         <li><a href="#lost-and-found"><span class="mark project plum" data-mark="key"></span><span class="words"><b>Lost and Found</b><span>You have it before you lose something.</span></span></a></li>
         <li><a href="#prezzo"><span class="mark project olive" data-mark="plate"></span><span class="words"><b>Prezzo</b><span>A restaurant’s menu in pictures, to order from at the table.</span></span></a></li>
@@ -201,12 +201,12 @@
   <!-- A project is a section with a name, a mark, one line, how far it is (data-state) and a color. Add one here and it's in the list, and can be found and opened.
        data-start: its tab is there for people who haven't pinned anything yet. data-away: put away for now, so nobody finds it, and its links open the first page. Without that word it's back.
        They stand in this order on the bar. -->
-  <section class="sheet project madder" id="any-os" data-name="ANY OS" data-mark="os" data-state="You can use it now" data-line="Your own OS, on any device" data-start>
-    <div class="inside"><div class="first">
+  <section class="sheet project os" id="any-os" data-name="ANY OS" data-mark="os" data-state="You can use it now" data-line="Your own OS, on any device" data-start>
+    <div class="inside"><div class="works">
       <div class="say">
         <h2 class="big">Your own OS, on any device</h2>
         <p class="lead">It opens in any browser, saves itself online and follows you to every device.</p>
-        <p class="go open-it"><button type="button" class="button" data-opens="/os/">Open my OS</button></p>
+        <div class="whole" data-from="https://any.network" data-path="/os/" data-own="https://os.any.network" data-allow="fullscreen; clipboard-read; clipboard-write; autoplay"></div>
         <p class="note">It’s free. The first time, you get 12 words to write on paper: they are your login.</p>
         <dl class="ways">
           <div><dt>Two styles, one OS</dt><dd>One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.</dd></div>
@@ -217,18 +217,16 @@
         </dl>
         <p class="state">Your OS in the browser works now. The rest is in the making.</p>
       </div>
-      <div class="picture desktop">
-        <button type="button" class="screens" data-opens="/os/" aria-label="Open my OS"><img src="pictures/any-os-computer.webp" width="1200" height="760" alt=""><img src="pictures/any-os-phone.webp" width="360" height="779" alt=""></button>
-      </div>
     </div></div>
-    <div class="whole" inert data-from="https://any.network" data-own="https://os.any.network" data-allow="fullscreen; clipboard-read; clipboard-write; autoplay"></div>
   </section>
 
   <section class="sheet project jonemo" id="jonemo" data-name="Jonemo" data-was="puck-wallet" data-mark="jonemo" data-state="In the making" data-line="A little round wallet that never goes online" data-start>
-    <div class="inside"><div class="first">
+    <div class="inside"><div class="works">
       <div class="say">
         <h2 class="big">A little round wallet that never goes online</h2>
-        <p class="lead">Jonemo keeps the keys to your coins away from the internet. Your phone prepares a payment, and Jonemo checks it, shows it to you and signs it. <a href="https://jonemo.com" target="_blank" rel="noopener">Open Jonemo on its own page</a></p>
+        <p class="lead">Jonemo keeps the keys to your coins away from the internet. Your phone prepares a payment, and Jonemo checks it, shows it to you and signs it.</p>
+        <div class="whole" data-from="https://jonemo.com" data-path="/" data-own="https://jonemo.com" data-allow="camera; microphone; clipboard-write; fullscreen; web-share; autoplay; screen-wake-lock; accelerometer; gyroscope"></div>
+        <p class="note">This is the real Jonemo, from jonemo.com. Your browser keeps the two apart: a wallet in one doesn’t show in the other.</p>
         <dl class="ways">
           <div><dt>Your wallet is a poem</dt><dd>It turns your keys into a short poem that you write down on paper, by hand or with a printer.</dd></div>
           <div><dt>It listens, then shows</dt><dd>The payment goes in as sound and comes back as a QR code. No cable, no Wi-Fi.</dd></div>
@@ -237,31 +235,28 @@
         </dl>
         <p class="state">In the making.</p>
       </div>
-      <div class="picture">
-        <div id="jonemo-picture"></div>
-        <div class="real" id="jonemo-real" data-from="https://jonemo.com" data-card="jonemo" data-title="Jonemo" data-allow="camera; microphone; clipboard-write; fullscreen; web-share; autoplay; screen-wake-lock; accelerometer; gyroscope"></div>
-        <p class="note with-real">This is the real Jonemo, from jonemo.com. Your browser keeps the two apart: a wallet in one doesn’t show in the other.</p>
-      </div>
     </div></div>
   </section>
 
   <section class="sheet project raspberry" id="hiu-sh" data-name="hiu.sh" data-mark="hi" data-state="You can play it now" data-line="A game of saying hi" data-start>
-    <div class="inside"><div class="first">
+    <div class="inside"><div class="works">
       <div class="say">
         <h2 class="big">The last one to say hi is winning</h2>
         <p class="lead">hiu.sh is a game you play with people you know. Press a person’s hexagon to say hi. It goes down, lights up and starts counting points for you.</p>
+        <div class="game">
+          <div class="picture">
+            <div class="comb" id="hi" role="group" aria-label="People to say hi to, an example"></div>
+            <p class="note" id="hi-says" aria-live="polite">These people are only examples. Press one to say hi.</p>
+          </div>
+          <div class="whole" data-from="https://hiu.sh" data-path="/?in" data-own="https://hiu.sh" data-allow="camera; clipboard-write"></div>
+        </div>
         <dl class="ways">
           <div><dt>One hi at a time</dt><dd>You can’t press again until they say hi back.</dd></div>
           <div><dt>Their hi stops your count</dt><dd>You keep the points, and now the count runs for them.</dd></div>
           <div><dt>It counts in blocks</dt><dd>Fast at first, with Solana’s blocks, then with Ethereum’s, then with Bitcoin’s, up to 150.</dd></div>
           <div><dt>Open code</dt><dd><a class="open-code" href="https://github.com/ODOTAN/hiu.sh" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
         </dl>
-        <p class="state"><a href="https://hiu.sh" target="_blank" rel="noopener">Play it at hiu.sh, right in your browser</a>.</p>
-      </div>
-      <div class="picture">
-        <div class="comb" id="hi" role="group" aria-label="People to say hi to, an example"></div>
-        <p class="note" id="hi-says" aria-live="polite">These people are only examples. Press one to say hi.</p>
-        <div class="real" id="hi-real" data-from="https://hiu.sh" data-path="/?in" data-needs="/js/doors.js" data-card="hiu-sh" data-title="The hiu.sh game" data-allow="camera; clipboard-write"></div>
+        <p class="state">You can play it now.</p>
       </div>
     </div></div>
   </section>
@@ -286,41 +281,22 @@
     </div></div>
   </section>
 
-  <section class="sheet project petrol" id="thanx" data-away data-name="thanx" data-mark="thanx" data-state="An idea" data-line="A way to try to bring Bitcoin to everyone" data-start>
-    <div class="inside"><div class="first">
+  <!-- The app itself is in shawarma/ -->
+  <section class="sheet project bread" id="shawarma" data-name="Get Shawarma" data-mark="spit" data-state="You can use it now" data-line="Places near you by distance, price and quality" data-start>
+    <div class="inside"><div class="works">
       <div class="say">
-        <h2 class="big">A way to try to bring Bitcoin to everyone</h2>
-        <p class="lead">thanx is an app that tries for mass adoption of Bitcoin. What it will be, and what it might become, is still open.</p>
+        <h2 class="big">The shawarma around you, and what it costs</h2>
+        <p class="who">Prices updated by the people who eat it</p>
+        <p class="lead">This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.</p>
+        <div class="whole tall" data-path="shawarma/?part" data-own="shawarma/" data-allow="geolocation; camera; web-share; clipboard-write"></div>
         <dl class="ways">
-          <div><dt>It began as a messenger</dt><dd>A Bitcoin messenger, to make Bitcoin easy to get, easy to use and easy to accept.</dd></div>
-          <div><dt>Easy wasn’t enough</dt><dd>That alone doesn’t get everyone to use it. What would is the question here.</dd></div>
-          <div><dt>Say thanks in the amount</dt><dd>The last four digits of a payment, from 0 to 9999, can show how happy you are. It’s a kind of tip.</dd></div>
+          <div><dt>Prices from people who ate there</dt><dd>Photograph the menu, check what was read, and everyone sees the prices. Or type what you paid.</dd></div>
+          <div><dt>Send them to a friend</dt><dd>Your prices and marks go into a link, and your friend adds them with one tap.</dd></div>
+          <div><dt>Places from an open map</dt><dd>They come from OpenStreetMap, which anyone can correct. You can add one that’s missing.</dd></div>
+          <div><dt>No account</dt><dd>A shared price has no name with it. The rest stays on your phone until you send it.</dd></div>
+          <div><dt>Open code</dt><dd><a href="https://github.com/ODOTAN/aftp/tree/main/shawarma" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
         </dl>
-        <p class="state">An idea. Nobody is building it yet.</p>
-      </div>
-      <div class="picture wide">
-        <ul class="form offers" id="offers" aria-label="Three payments, an example"></ul>
-        <p class="note says" id="thanx-says" aria-live="polite">These payments are only examples. Press a heart and look at the last four digits.</p>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="sheet project olive" id="prezzo" data-name="Prezzo" data-mark="plate" data-state="An idea, on hold" data-line="A restaurant’s menu in pictures, to order from" data-start>
-    <div class="inside"><div class="first">
-      <div class="say">
-        <h2 class="big">See the food, then tap to order</h2>
-        <p class="lead">Prezzo is a menu that you use while you sit in the restaurant. Every dish has a picture. You tap what you want, and the kitchen gets your order right away.</p>
-        <dl class="ways">
-          <div><dt>Call the waiter</dt><dd>One button, for when you need something that isn’t on the menu.</dd></div>
-          <div><dt>Pictures from people who ate there</dt><dd>Take one of your plate, and the restaurant can choose it for the menu.</dd></div>
-          <div><dt>Before you come, or at home</dt><dd>Book a table and order ahead, pick it up or have it delivered.</dd></div>
-          <div><dt>Free for restaurants</dt><dd>Putting a menu online costs them nothing.</dd></div>
-        </dl>
-        <p class="state">An idea. It was started once, and it’s on hold for now.</p>
-      </div>
-      <div class="picture wide">
-        <div class="dishes" id="dishes" role="group" aria-label="A menu in pictures, an example"></div>
-        <p class="note says" id="prezzo-says" aria-live="polite">This menu is only an example. Tap a dish to order it.</p>
+        <p class="state">You can use it now. It’s the first version.</p>
       </div>
     </div></div>
   </section>
@@ -358,26 +334,43 @@
     </div></div>
   </section>
 
-  <!-- The app itself is in shawarma/ -->
-  <section class="sheet project bread" id="shawarma" data-name="Get Shawarma" data-mark="spit" data-state="You can use it now" data-line="Places near you by distance, price and quality" data-start>
+  <section class="sheet project olive" id="prezzo" data-name="Prezzo" data-mark="plate" data-state="An idea, on hold" data-line="A restaurant’s menu in pictures, to order from" data-start>
     <div class="inside"><div class="first">
       <div class="say">
-        <h2 class="big">The shawarma around you, and what it costs</h2>
-        <p class="who">Prices updated by the people who eat it</p>
-        <p class="lead">This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.</p>
-        <p class="go open-it"><button type="button" class="button" data-opens="shawarma/">Open the app</button></p>
+        <h2 class="big">See the food, then tap to order</h2>
+        <p class="lead">Prezzo is a menu that you use while you sit in the restaurant. Every dish has a picture. You tap what you want, and the kitchen gets your order right away.</p>
         <dl class="ways">
-          <div><dt>Prices from people who ate there</dt><dd>Photograph the menu, check what was read, and everyone sees the prices. Or type what you paid.</dd></div>
-          <div><dt>Send them to a friend</dt><dd>Your prices and marks go into a link, and your friend adds them with one tap.</dd></div>
-          <div><dt>Places from an open map</dt><dd>They come from OpenStreetMap, which anyone can correct. You can add one that’s missing.</dd></div>
-          <div><dt>No account</dt><dd>A shared price has no name with it. The rest stays on your phone until you send it.</dd></div>
-          <div><dt>Open code</dt><dd><a href="https://github.com/ODOTAN/aftp/tree/main/shawarma" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
+          <div><dt>Call the waiter</dt><dd>One button, for when you need something that isn’t on the menu.</dd></div>
+          <div><dt>Pictures from people who ate there</dt><dd>Take one of your plate, and the restaurant can choose it for the menu.</dd></div>
+          <div><dt>Before you come, or at home</dt><dd>Book a table and order ahead, pick it up or have it delivered.</dd></div>
+          <div><dt>Free for restaurants</dt><dd>Putting a menu online costs them nothing.</dd></div>
         </dl>
-        <p class="state">You can use it now. It’s the first version.</p>
+        <p class="state">An idea. It was started once, and it’s on hold for now.</p>
       </div>
-      <div class="picture"><button type="button" id="spit" data-opens="shawarma/" aria-label="Open the app"></button></div>
+      <div class="picture wide">
+        <div class="dishes" id="dishes" role="group" aria-label="A menu in pictures, an example"></div>
+        <p class="note says" id="prezzo-says" aria-live="polite">This menu is only an example. Tap a dish to order it.</p>
+      </div>
     </div></div>
-    <div class="whole" inert data-own="shawarma/" data-allow="geolocation; camera; web-share; clipboard-write"></div>
+  </section>
+
+  <section class="sheet project petrol" id="thanx" data-away data-name="thanx" data-mark="thanx" data-state="An idea" data-line="A way to try to bring Bitcoin to everyone" data-start>
+    <div class="inside"><div class="first">
+      <div class="say">
+        <h2 class="big">A way to try to bring Bitcoin to everyone</h2>
+        <p class="lead">thanx is an app that tries for mass adoption of Bitcoin. What it will be, and what it might become, is still open.</p>
+        <dl class="ways">
+          <div><dt>It began as a messenger</dt><dd>A Bitcoin messenger, to make Bitcoin easy to get, easy to use and easy to accept.</dd></div>
+          <div><dt>Easy wasn’t enough</dt><dd>That alone doesn’t get everyone to use it. What would is the question here.</dd></div>
+          <div><dt>Say thanks in the amount</dt><dd>The last four digits of a payment, from 0 to 9999, can show how happy you are. It’s a kind of tip.</dd></div>
+        </dl>
+        <p class="state">An idea. Nobody is building it yet.</p>
+      </div>
+      <div class="picture wide">
+        <ul class="form offers" id="offers" aria-label="Three payments, an example"></ul>
+        <p class="note says" id="thanx-says" aria-live="polite">These payments are only examples. Press a heart and look at the last four digits.</p>
+      </div>
+    </div></div>
   </section>
 
   <!-- A visitor's own idea, as a page. js/draft.js fills it from the form on the next card. It has a tab only while there is a draft. -->
@@ -436,22 +429,23 @@
   </section>
 </main>
 <script>LANG.page();</script>
-<script src="js/drawings.js?v=0.1.86"></script>
-<script src="js/shade.js?v=0.1.86"></script>
-<script src="js/rules.js?v=0.1.86"></script>
-<script src="js/looks.js?v=0.1.86"></script>
-<script src="js/work.js?v=0.1.86"></script>
-<script src="js/talk.js?v=0.1.86"></script>
-<script src="js/build.js?v=0.1.86"></script>
-<script src="js/posted.js?v=0.1.86"></script>
-<script src="js/likes.js?v=0.1.86"></script>
-<script src="js/aside.js?v=0.1.86"></script>
-<script src="js/draft.js?v=0.1.86"></script>
-<script src="js/tabs.js?v=0.1.86"></script>
-<script src="js/inside.js?v=0.1.86"></script>
-<script src="js/app.js?v=0.1.86"></script>
-<script src="js/account.js?v=0.1.86"></script>
-<script src="js/generator.js?v=0.1.86"></script>
-<script src="js/update.js?v=0.1.86"></script>
+<script src="js/drawings.js?v=0.1.87"></script>
+<script src="js/shade.js?v=0.1.87"></script>
+<script src="js/rules.js?v=0.1.87"></script>
+<script src="js/looks.js?v=0.1.87"></script>
+<script src="js/work.js?v=0.1.87"></script>
+<script src="js/talk.js?v=0.1.87"></script>
+<script src="js/build.js?v=0.1.87"></script>
+<script src="js/posted.js?v=0.1.87"></script>
+<script src="js/likes.js?v=0.1.87"></script>
+<script src="js/aside.js?v=0.1.87"></script>
+<script src="js/draft.js?v=0.1.87"></script>
+<script src="js/tabs.js?v=0.1.87"></script>
+<script src="js/carry.js?v=0.1.87"></script>
+<script src="js/inside.js?v=0.1.87"></script>
+<script src="js/app.js?v=0.1.87"></script>
+<script src="js/account.js?v=0.1.87"></script>
+<script src="js/generator.js?v=0.1.87"></script>
+<script src="js/update.js?v=0.1.87"></script>
 </body>
 </html>

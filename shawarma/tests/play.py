@@ -57,6 +57,10 @@ STEPS = [
   ('add', "B('Show what').click();return ''", ''),
   ('add2', "B('Add a place').click();$('#name').value='My <b>corner</b>';$('#name').form.requestSubmit();return ''", ''),
   ('added', "return title()+' '+document.querySelectorAll('h1 b').length", 'My <b>corner</b> 0'),
+  ('part', "window.heard=[];addEventListener('message',e=>{heard.push(e.data);if(e.data.height)$('iframe').style.height=e.data.height+'px'});document.body.innerHTML='<iframe src=\"/?lang=en&part\"></iframe>';$('iframe').style.cssText='flex:none;border:0;width:100%;height:50px';return ''", ''),
+  ('part2', "const d=$('iframe').contentDocument,s=e=>getComputedStyle(e);window.d=d;return [d.documentElement.scrollHeight===$('iframe').clientHeight,s(d.body).backgroundColor,s(d.querySelector('main')).overflowY,d.querySelector('nav').getBoundingClientRect().top,heard.some(m=>m.top)].join('|')", 'true|rgba(0, 0, 0, 0)|visible|0|true'),
+  ('part3', "d.querySelectorAll('.row')[2].click();heard.length=0;d.querySelector('.back').click();return ''", ''),
+  ('part4', "return heard.some(m=>m.to>200)", 'true'),
 ]
 view = WebKit2.WebView.new_with_context(WebKit2.WebContext.new_ephemeral()); window = Gtk.OffscreenWindow(); window.add(view); view.set_size_request(375, 780); window.show_all()
 view.get_settings().set_enable_write_console_messages_to_stdout(True); bad = 0

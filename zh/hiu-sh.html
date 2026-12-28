@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://aftpeople.net/zh/hiu-sh">
 <meta property="og:title" content="最后打招呼的人领先">
 <meta property="og:description" content="hiu.sh 是一个和熟人一起玩的游戏。按一下某人的六边形，就是打招呼。它会按下去、亮起来，开始为你计分。">
-<meta property="og:image" content="https://aftpeople.net/pictures/link.png?v=0fe3ef46">
+<meta property="og:image" content="https://aftpeople.net/pictures/link.png?v=832f51f2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <script>
 // The language holds for this visit, so the address can stay without it. A browser that keeps nothing gets it in the address.
 document.documentElement.className = 'js';
-let kept = false; try { sessionStorage.setItem('lang', 'zh'); kept = sessionStorage.getItem('lang') === 'zh'; } catch {}
+let kept = false; try { sessionStorage.setItem('lang', 'zh'); kept = sessionStorage.getItem('lang') === 'zh'; sessionStorage.setItem('aftp-to', 'app'); } catch {}
 location.replace('/' + (kept ? '' : '?lang=zh') + '#hiu-sh');
 </script>
 </head>

@@ -69,20 +69,6 @@
 
   $('rocket').innerHTML = DRAW.rocket();
 
-  // ---- Jonemo looks around, and at your finger or mouse ----
-  const pic = $('jonemo-picture');
-  pic.innerHTML = DRAW.jonemo();
-  if (!calm.matches) {
-    const pupils = pic.querySelectorAll('.pupil'), eyes = pic.querySelectorAll('.eye'), here = () => TABS.now === 'jonemo' && !document.hidden;
-    const look = (x, y) => pupils.forEach(p => { p.style.transition = 'transform .25s'; p.style.transform = `translate(${x}px, ${y}px)`; });
-    let seen = 0;
-    addEventListener('pointermove', e => { if (!here()) return; const r = pic.getBoundingClientRect();
-      const dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height * .2, d = Math.hypot(dx, dy) || 1, k = Math.min(.36, d / 500);
-      seen = Date.now(); look(dx / d * k, dy / d * k); }, { passive: true });
-    setInterval(() => { if (here() && Date.now() - seen > 4000) look((Math.random() - .5) * .6, (Math.random() - .5) * .4); }, 2600);
-    setInterval(() => { if (here()) eyes.forEach(e => e.animate?.([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.06)' }, { transform: 'scaleY(1)' }], { duration: 190 })); }, 4300);
-  }
-
   // ---- a flower: one hexagon in the middle and six around it. This is where each one stands, the middle first. ----
   const at = [[34.5, 31.3], [18, 2.4], [51, 2.4], [67.5, 31.3], [51, 60.3], [18, 60.3], [1.5, 31.3]];
   const place = i => `left:${at[i][0]}%;top:${at[i][1]}%`;
@@ -140,9 +126,6 @@
   // ---- Parking ----
   $('street').innerHTML = DRAW.street();
 
-  // ---- Shawarma ----
-  $('spit').innerHTML = DRAW.spit();
-
   // ---- Prezzo: a menu in pictures ----
   $('dishes').innerHTML = [['noodles', 'Noodle soup'], ['pizza', 'Pizza'], ['salad', 'Green salad'], ['cake', 'Cherry cake']].map(([k, name]) => `<button type="button" class="dish">${DRAW.dish[k]}<span>${LANG(name)}</span></button>`).join('') + `<button type="button" class="waiter">${LANG('Call the waiter')}</button>`;
   let ordered = 0;
@@ -151,26 +134,12 @@
     $('prezzo-says').textContent = b.matches('.waiter') ? LANG('The waiter is on the way to your table.') : LANG(++ordered === 1 ? '{dish} is ordered. That’s one dish for your table.' : '{dish} is ordered. That’s {n} dishes for your table.', { dish: b.textContent, n: ordered });
   });
 
-  // ---- the real thing, from the project's own site, in a frame that loads when its card is opened for the first time ----
-  // This page can't look inside the frame. data-needs is a file that says the site is there and ready: without it, the drawing or the example stays.
-  function real(box, ready) {
-    const { from, path = '/', needs = '/', card, title, allow } = box.dataset;
-    const load = async e => {
-      if (e.detail !== card) return;
-      removeEventListener('front', load);
-      try { if (!(await fetch(from + needs, { method: 'HEAD' })).ok) return; } catch { return; }
-      const frame = Object.assign(document.createElement('iframe'), { src: `${from}${path}${path.includes('?') ? '&' : '?'}lang=${LANG.now}`, title, allow });
-      ready(frame, from); box.append(frame);
-    };
-    addEventListener('front', load); load({ detail: TABS.now });
-  }
-  const playing = (box, on) => box.parentElement.classList.toggle('playing', on);
-  // Jonemo takes the place of its drawing as soon as it has loaded
-  real($('jonemo-real'), frame => frame.addEventListener('load', () => playing($('jonemo-real'), true), { once: true }));
-  // hiu.sh says which of its two screens is showing. "door": only its button, which asks at hiu.sh who you are. "play": your own game,
-  // and then it takes the place of the example. It never says who you are.
-  real($('hi-real'), (frame, from) => addEventListener('message', m => {
-    if (m.origin !== from || m.source !== frame.contentWindow || !/^(door|play)$/.test(m.data?.hiush)) return;
-    $('hi-real').className = 'real ' + m.data.hiush; playing($('hi-real'), m.data.hiush === 'play');
+  // ---- the apps at work in their cards (js/app.js) ----
+  const app = (id, ready) => { const whole = $(id).querySelector('.whole'); whole.addEventListener('frame', e => ready(e.detail, whole)); };
+  app('jonemo', (frame, whole) => CARRY.on(whole.lastChild, frame, 'jonemo'));
+  // hiu.sh says which of its two screens is showing. "door": only its button, which asks at hiu.sh who you are, so the example stays above it. "play": your own game, in place of the example. It never says who you are.
+  app('hiu-sh', (frame, whole) => addEventListener('message', m => {
+    if (m.origin !== whole.dataset.from || m.source !== frame.contentWindow || !/^(door|play)$/.test(m.data?.hiush)) return;
+    whole.parentElement.classList.toggle('playing', m.data.hiush === 'play');
   }));
 }

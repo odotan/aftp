@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.10 (2026-12-28)
+The app can be a part of the page around it.
+- Opened with ?part, it has no background, no headline and no scroller of its own, and it tells the page around it how tall it is. The site shows it that way, further down in its tab.
+- A link with your prices always opens the app by itself, wherever you sent it from.
+
 ## 0.1.9 (2026-12-28)
 A town that nobody looked at before shows up more often at the first try.
 - The map refuses a question that comes right after another one. The site's server now waits a few seconds and asks again, up to three times, and rests for minutes after that, not for an hour.

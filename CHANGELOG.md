@@ -1,5 +1,17 @@
 # Change log
 
+## 0.1.87 (2026-12-28)
+
+- **Get Shawarma**, **ANY OS**, **Jonemo** and **hiu.sh** are at work in their tabs. Each tab starts with a short description, then comes the app itself, and the rest of the page follows below it. There's no button to open them any more.
+- Get Shawarma is a part of the page: it shows the tab's own color, shading and font, it's as high as its list, and there's one thing to scroll. On a computer the map stands beside the list. The app itself is 0.1.10.
+- The other three stand in a piece that's a bit lower than the screen, so the page can always be scrolled past them. The sign above it makes the app fill the tab, and Back returns to the page.
+- The short links go straight to the app.
+- Jonemo falls in from above the page, in front of the tabs, and floats about the window when nobody has touched the page for a while.
+- ANY OS has its own two blues in place of the brown, and Jonemo and ANY OS have a light blue-green background.
+- The tabs stand in a new order, so that no two neighbors look alike: ANY OS, Jonemo, hiu.sh, ANY network, Get Shawarma, Parking, Lost and Found, Prezzo, and the plus.
+- The words on the button for a random idea are white.
+- "Asked for" and "Being worked on" only show when there's something in them, and the link to ask for something on GitHub is gone.
+
 ## 0.1.86 (2026-12-28)
 
 - **Get Shawarma** 0.1.9: a town that nobody looked at before shows up more often at the first try. The map refuses a question that comes right after another one, so the site's server waits a few seconds and asks again, and a refusal holds it up for minutes, not for an hour.

@@ -1,6 +1,6 @@
 // Writes the short links: node tools/links.mjs
 // aftpeople.net/he/shawarma opens the Shawarma page in Hebrew, whatever the phone's language is. Every project has one in every language, and so has the first page: aftpeople.net/he/
-// Apps that show a preview of a link read only the page's own code, and nothing after a # reaches them. So each link is a small page with its title and words in that language, and it opens the real page at once.
+// Apps that show a preview of a link read only the page's own code, and nothing after a # reaches them. So each link is a small page with its title and words in that language, and it opens the real page at once, at the app if the project has one.
 // The words come from index.html and lang/. Run it after either has changed. A picture in pictures/link-ID-xx.png is used for that project in that language, then pictures/link-ID.png, then pictures/link.png.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'fs';
 import { createHash } from 'crypto';
@@ -13,7 +13,7 @@ for (const [, id, more, inside] of page.matchAll(/<section class="sheet project 
   if (id === 'my-idea') continue;
   if (/\bdata-away\b/.test(more)) { pages.push({ ...pages[0], file: id }); continue; }      // put away for now: its old links open the first page
   const of = k => new RegExp(`data-${k}="([^"]*)"`).exec(more)[1], big = plain(/<h2 class="big"[^>]*>([\s\S]*?)<\/h2>/.exec(inside)?.[1]);
-  pages.push({ id, title: big || of('name'), words: big ? plain(/<p class="lead"[^>]*>([^<]*)/.exec(inside)[1]) : of('line') });
+  pages.push({ id, title: big || of('name'), words: big ? plain(/<p class="lead"[^>]*>([^<]*)/.exec(inside)[1]) : of('line'), app: /class="whole/.test(inside) });
 }
 const pictureOf = (id, code) => { const f = [`link-${id}-${code}.png`, `link-${id}.png`, 'link.png'].find(f => existsSync(at('pictures/' + f))); return `${SITE}pictures/${f}?v=${createHash('sha256').update(readFileSync(at('pictures/' + f))).digest('hex').slice(0, 8)}`; };
 
@@ -22,7 +22,7 @@ for (const code of CODES) {
   let words = {}; if (code !== 'en') new Function('LANG', file(`lang/${code}.js`))({ words: w => { words = w; } });
   const say = t => { if (code !== 'en' && !Object.hasOwn(words, t) && t !== 'Automatic for the People') throw new Error(`${code}: ${t}`); return safe(words[t] ?? t); };
   if (existsSync(at(code))) for (const f of readdirSync(at(code))) rmSync(at(`${code}/${f}`)); else mkdirSync(at(code));
-  for (const { id, title, words, file = id || 'index' } of pages) {
+  for (const { id, title, words, app, file = id || 'index' } of pages) {
     const to = id ? '#' + id : '';
     writeFileSync(at(`${code}/${file}.html`), `<!DOCTYPE html>
 <html lang="${code}"${RIGHT.includes(code) ? ' dir="rtl"' : ''}>
@@ -46,7 +46,7 @@ for (const code of CODES) {
 <script>
 // The language holds for this visit, so the address can stay without it. A browser that keeps nothing gets it in the address.
 document.documentElement.className = 'js';
-let kept = false; try { sessionStorage.setItem('lang', '${code}'); kept = sessionStorage.getItem('lang') === '${code}'; } catch {}
+let kept = false; try { sessionStorage.setItem('lang', '${code}'); kept = sessionStorage.getItem('lang') === '${code}';${app ? " sessionStorage.setItem('aftp-to', 'app');" : ''} } catch {}
 location.replace('/' + (kept ? '' : '?lang=${code}') + '${to}');
 </script>
 </head>

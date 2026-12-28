@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://aftpeople.net/fr/jonemo">
 <meta property="og:title" content="Un petit portefeuille rond qui ne va jamais en ligne">
 <meta property="og:description" content="Jonemo garde les clés de tes cryptos loin d’internet. Ton téléphone prépare un paiement, puis Jonemo le vérifie, te le montre et le signe.">
-<meta property="og:image" content="https://aftpeople.net/pictures/link.png?v=0fe3ef46">
+<meta property="og:image" content="https://aftpeople.net/pictures/link.png?v=832f51f2">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <script>
 // The language holds for this visit, so the address can stay without it. A browser that keeps nothing gets it in the address.
 document.documentElement.className = 'js';
-let kept = false; try { sessionStorage.setItem('lang', 'fr'); kept = sessionStorage.getItem('lang') === 'fr'; } catch {}
+let kept = false; try { sessionStorage.setItem('lang', 'fr'); kept = sessionStorage.getItem('lang') === 'fr'; sessionStorage.setItem('aftp-to', 'app'); } catch {}
 location.replace('/' + (kept ? '' : '?lang=fr') + '#jonemo');
 </script>
 </head>

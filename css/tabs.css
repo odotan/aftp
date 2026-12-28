@@ -8,7 +8,7 @@
   --sky: #26B9FC;   --green: #1CC580; --amber: #F8BF4C; --coral: #FF6162;
   --aqua: #00F6FF;  --pink: #FF64FE;
   /* the projects' cards */
-  --violet: #6450A1; --blue: #006EB8; --forest: #005236; --raspberry: #B71F57; --madder: #762C19; --yellow: #FFF200; --azure: #00B4FC; --plum: #36082E; --olive: #4C5C00; --orange: #FF8A2B; --bread: #806044; --petrol: #1F3C44; --jonemo: #C8D3EA;
+  --violet: #6450A1; --blue: #006EB8; --forest: #005236; --raspberry: #B71F57; --madder: #762C19; --yellow: #FFF200; --azure: #00B4FC; --plum: #36082E; --olive: #4C5C00; --orange: #FF8A2B; --bread: #806044; --petrol: #1F3C44; --jonemo: #C8D3EA; --os: #1C2840;
   /* the shading: how much white at the top left and black at the bottom right, first at 1x, close to the wallet app's own, then at 5x, the strongest.
      Small text stays easy to read at every strength. Light and dark colors have their own numbers, and so has the desk, which has no text. */
   --shade-light-card: .35 .10 / .35 .25;
@@ -45,7 +45,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .project { --ink: var(--white); }
 .project.violet { --sheet: var(--violet); --desk: #E0B3B6; --soft: #F1EDFF; --rule: #8E7DC4; --bright: #FFE9B8; }
 .project.blue { --sheet: var(--blue); --desk: #CDB380; --soft: #F7FBFF; --rule: #4C9BD3; --bright: #C9F6FF; }
-.project.jonemo { --sheet: var(--jonemo); --desk: #1C2840; --ink: #1C2840; --soft: #1C2840; --rule: #8393B5; --bright: #1C2840; }
+.project.jonemo { --sheet: var(--jonemo); --desk: #8FD0D8; --ink: #1C2840; --soft: #1C2840; --rule: #8393B5; --bright: #1C2840; }
 .project.forest { --sheet: var(--forest); --desk: #EBD3A2; --soft: #D3E5E0; --rule: #3A7A72; --bright: #6BE3AA; }
 .project.raspberry { --sheet: var(--raspberry); --desk: #96D1AA; --soft: #FCE8EF; --rule: #DB7499; --bright: #C4F0D3; }
 .project.yellow { --sheet: var(--yellow); --desk: #F9C1CE; --ink: var(--black); --soft: #3A3600; --rule: #A89F00; --bright: #A3123F; }
@@ -55,6 +55,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .project.orange { --sheet: var(--orange); --desk: #9AD0D0; --ink: var(--black); --soft: #1C0800; --rule: #B4570A; --bright: #5A1E00; }
 .project.bread { --sheet: var(--bread); --desk: #3A2B21; --ink: #F5ECDD; --soft: var(--white); --rule: #C2A67E; --bright: #F5ECDD; }
 .project.petrol { --sheet: var(--petrol); --desk: #3BB2B8; --ink: #F2EFE9; --soft: #F2EFE9; --rule: #3BB2B8; --bright: #F28F3B; }
+.project.os { --sheet: var(--os); --desk: #8FD0D8; --ink: #C8D3EA; --soft: #C8D3EA; --rule: #4F5E80; --bright: #C8D3EA; }
 .project.madder { --sheet: var(--madder); --desk: #FDC57E; --soft: #FBEADF; --rule: #A8644F; --bright: #FFD9A6; }
 
 /* the tabs. js/tabs.js says where each one stands: the open card's tab is wide and shows its name, the others are small and show their mark. */

@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `lang/`: the site in eleven languages, and the menu to pick one. See Languages.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
 - `js/tabs.js`: opening, swiping and the arrow keys, the address of every card, and the language globe in its corner. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
-- `js/app.js`: a project's app, inside its own card. A button with `data-opens` fills the card with that page of the project's own site, and the card's empty box with class `whole` says where the site is and what it may ask for. Every project's app opens this way. Browsers keep what such a frame saves apart from the site's own address, so ANY OS brings its login over by itself (ODOTAN/ANY.network, `os/js/bring.js`).
+- `js/app.js`: a project's app, at work inside its own card, between a short description and the rest of the page. The empty box with class `whole` stands where it belongs, and says where its site is and what it may ask for. An app that says how high it is (`postMessage`: `height`, `to`, `top`) has class `tall`: then it's a part of the page, see-through, with no scroller of its own, and one of this site takes the card's font. Every other one is a bit lower than the card, and its sign makes it fill the card. Browsers keep what such a frame saves apart from the site's own address, so ANY OS brings its login over by itself (ODOTAN/ANY.network, `os/js/bring.js`). `js/carry.js`: Jonemo's circle outside its frame, when it falls in and when it floats.
 - `js/posted.js`: how a posted project's page is made, and a visitor's own draft too. The words go in as plain text, never as code. The newest list is kept in the browser (`aftp-posted`), so that tabs are there at once.
 - `js/aside.js`: a visitor's own projects that nobody else can see, because they were taken down or never taken. They have no tab, and wait in a small part of the last card (`aftp-aside`), to change, post again or delete.
 - `js/draft.js`: a visitor's own idea. The form on the last card makes a page with a tab, `#my-idea`, that only this browser shows (`aftp-idea`) until it's posted.
@@ -76,13 +76,14 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Card | Color | Background | Combination |
 | --- | --- | --- | --- |
 | Your idea (`violet`) | Blue Violet `#6450A1` | Cameo Pink `#E0B3B6` | 116 |
-| Jonemo (`jonemo`) | Base light blue `#C8D3EA` | Base blue `#1C2840` | Jonemo's own |
+| Jonemo (`jonemo`) | Base light blue `#C8D3EA` | `#8FD0D8` | Jonemo's own |
 | Posted projects (`blue`) | Blue `#006EB8` | `#CDB380` | none |
 | Generator (`azure`) | Azure `#00B4FC` | `#17F9FF` | see `css/tabs.css` |
 | Posted projects (`yellow`) | Yellow `#FFF200` | `#F9C1CE` | see `css/tabs.css` |
 | ANY network (`forest`) | `#005236` | Ivory Buff `#EBD3A2` | 94, its green a little greener |
 | hiu.sh (`raspberry`) | Pomegranate Purple `#B71F57` | Cobalt Green `#96D1AA` | 271 |
-| ANY OS (`madder`) | Madder Brown `#762C19` | Cinnamon Buff `#FDC57E` | 323 |
+| ANY OS (`os`) | Base blue `#1C2840` | `#8FD0D8` | the OS's own two blues |
+| Posted projects (`madder`) | Madder Brown `#762C19` | Cinnamon Buff `#FDC57E` | 323 |
 | thanx (`petrol`) | `#1F3C44` | `#3BB2B8` | Terracotta Surf |
 | Lost and Found (`plum`) | `#36082E` | Turquoise Green `#B5DECC` | none |
 | Prezzo (`olive`) | `#4C5C00` | Light Pinkish Cinnamon `#FCC79B` | none |

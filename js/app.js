@@ -1,21 +1,38 @@
-// A project's app, inside its own card. Every project that has one opens it in the same way.
-// A button with data-opens fills its card with that page of the project's own site, under one thin bar that leads back. The card's empty box with class "whole" says the rest:
-// data-from, the site, or nothing for this one; data-own, the address where the app fills a whole window; data-allow, what it may ask the browser for.
-// The page stays loaded when it's closed and while another card is in front, so nothing in it is lost. There's no sandbox: ANY OS opens a small window for its login.
-// It's a page like the others: the browser's back button closes it, and so does a press on the card's own tab.
+// A project's app, at work inside its own card. Every project that has one shows it in the same way: a short description, the app, and then the rest of the page.
+// The card's empty box with class "whole" stands where the app belongs. data-from: the site, or nothing for this one; data-path: its page there; data-own: the address where the app fills a whole window; data-allow: what it may ask the browser for.
+// The app loads when its card is opened for the first time, and stays loaded, so nothing in it is lost. There's no sandbox: ANY OS opens a small window for its login. The box gets an event, "frame", before the page loads.
+// An app that can say how high it is has class "tall": then it's a part of the page, there's one thing to scroll, and it's see-through. Every other one is a bit lower than the card, so that the page can be scrolled past it. Its sign makes it fill the card, under a bar that leads back,
+// and a button with data-opens does the same with another page of the project's site. That's a page like the others: the browser's back button closes it, and so does a press on the card's own tab.
+// A short link (tools/links.mjs) goes straight to the app.
+const straight = () => { try { const to = sessionStorage.getItem('aftp-to'); sessionStorage.removeItem('aftp-to'); return to === 'app'; } catch { return false; } };
 for (const whole of document.querySelectorAll('.whole')) {
-  const sheet = whole.closest('.sheet'), inside = sheet.querySelector('.inside'), { from = '', own, allow } = whole.dataset, first = sheet.querySelector('[data-opens]').dataset.opens;
-  whole.innerHTML = `<div class="bar"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5L4 12L11 19"/></svg><span>${LANG('Back')}</span></button><a target="_blank" rel="noopener" translate="no" dir="ltr"></a></div><div class="real"></div>`;
-  const [back, link] = whole.firstChild.children, box = whole.lastChild; link.href = own; link.textContent = link.href.replace(/^https?:\/\/|\/$/g, '');
-  let shown = '', by = null;
-  function fill(path) {
-    if (path !== shown) { shown = path; box.replaceChildren(Object.assign(document.createElement('iframe'), { src: `${from}${path}?lang=${LANG.now}`, title: sheet.dataset.name, allow })); }
-    link.hidden = path !== first; sheet.classList.add('filled'); whole.inert = false; inside.inert = true; box.firstChild.focus();
+  const sheet = whole.closest('.sheet'), inside = sheet.querySelector('.inside'), { from = '', path: first, own, allow } = whole.dataset, tall = whole.matches('.tall');
+  const sign = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  whole.innerHTML = `<div class="bar"><button type="button" class="back">${sign('M20 12H4M11 5L4 12L11 19')}<span>${LANG('Back')}</span></button><a target="_blank" rel="noopener" translate="no" dir="ltr"></a><button type="button" class="big-one" aria-label="${LANG('Make it bigger')}" title="${LANG('Make it bigger')}">${sign('M14 4H20V10M20 4L13.500 10.500M10 20H4V14M4 20L10.500 13.500')}</button></div><div class="real"></div>`;
+  const [back, link, bigger] = whole.firstChild.children, box = whole.lastChild; link.href = own; link.textContent = link.href.replace(/^https?:\/\/|\/$/g, '');
+  let shown = null, by = null, place = 0;
+  function show(path) {
+    if (path === shown) return; shown = path;
+    const frame = Object.assign(document.createElement('iframe'), { src: `${from}${path}${path.includes('?') ? '&' : '?'}lang=${LANG.now}`, title: sheet.dataset.name, allow });
+    if (tall && !from) frame.onload = () => {
+      const page = frame.contentDocument, dress = () => page.documentElement.style.setProperty('--font', getComputedStyle(document.documentElement).getPropertyValue('--font'));
+      page.head.append(Object.assign(page.createElement('link'), { rel: 'stylesheet', href: new URL('css/fonts.css', location).href })); dress(); addEventListener('font', dress);
+    };
+    whole.dispatchEvent(new CustomEvent('frame', { detail: frame })); box.replaceChildren(frame);
   }
-  function clear() { if (!sheet.classList.contains('filled')) return; sheet.classList.remove('filled'); whole.inert = true; inside.inert = false; by?.focus({ preventScroll: true }); }
-  const leave = () => { clear(); if (history.state?.whole) history.back(); };
-  back.onclick = leave; addEventListener('again', e => { if (e.detail === sheet.id) leave(); });
-  sheet.addEventListener('click', e => { const b = e.target.closest('[data-opens]'); if (!b) return; by = b; history.pushState({ whole: b.dataset.opens }, ''); fill(b.dataset.opens); });
+  // what a tall app tells: height, how high it is; to, which line of it to bring to the top of the view; top, back up to where it begins, if that's out of view
+  if (tall) addEventListener('message', e => {
+    if (e.source !== box.firstChild?.contentWindow || e.origin !== new URL(from || '/', location).origin || !e.data) return; const { height, to, top } = e.data, y = box.getBoundingClientRect().top - inside.getBoundingClientRect().top;
+    if (height > 0) box.style.height = height + 'px'; if (Number.isFinite(to)) inside.scrollTop += y + to; if (top && y < 0) inside.scrollTop += y - 12;
+  });
+  const open = () => sheet.classList.contains('filled');
+  function fill(path) { show(path); link.hidden = path !== first; if (!open()) { place = inside.scrollTop; sheet.classList.add('filled'); inside.scrollTop = 0; } box.firstChild.focus({ preventScroll: true }); }
+  function clear() { if (!open()) return; sheet.classList.remove('filled'); inside.scrollTop = place; by?.focus({ preventScroll: true }); }
+  const leave = () => { clear(); if (history.state?.whole) history.back(); }, enter = (path, e) => { by = e.currentTarget; history.pushState({ whole: path }, ''); fill(path); };
+  back.onclick = leave; bigger.onclick = e => enter(first, e); for (const b of sheet.querySelectorAll('[data-opens]')) b.onclick = e => enter(b.dataset.opens, e);
+  addEventListener('again', e => { if (e.detail === sheet.id) leave(); });
   const look = () => { if (location.hash !== '#' + sheet.id) return; const path = history.state?.whole; if (path) fill(path); else clear(); };
-  addEventListener('popstate', look); look();
+  addEventListener('popstate', look);
+  const load = e => { if (e.detail !== sheet.id) return; removeEventListener('front', load); if (shown === null) show(first); if (straight()) inside.scrollTop = whole.offsetTop - 12; };
+  addEventListener('front', load); load({ detail: TABS.now }); look();
 }

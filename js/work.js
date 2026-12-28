@@ -23,15 +23,17 @@ const WORK = (() => {
   }
 
   const link = (text, href) => make('a', text, { href, ...(href.startsWith('https:') ? { target: '_blank', rel: 'noopener nofollow ugc' } : {}) });
-  function row(title, ...lines) { const div = make('div', ''), dd = make('dd', ''); lines.filter(Boolean).forEach(line => { const p = make('p', ''); p.append(...line); dd.append(p); }); div.append(make('dt', title), dd); return div; }
+  // a row with nothing in it isn't there
+  function row(title, ...lines) { if (!lines.some(Boolean)) return null; const div = make('div', ''), dd = make('dd', ''); lines.filter(Boolean).forEach(line => { const p = make('p', ''); p.append(...line); dd.append(p); }); div.append(make('dt', title), dd); return div; }
   const some = (list, line, more) => [...list.slice(0, 3).map(line), list.length > 3 && [link(LANG('{n} more', { n: LANG.number(list.length - 3) }), more)]];
   function draw(card, code, w) {
     const repo = code.slice(19);
     const part = make('dl', '', { className: 'ways work' });
-    part.append(
-      row(LANG('Asked for'), ...some(w.wanted, i => [link(i.says, `${code}/issues/${i.no}`)], `${code}/issues`), w.others && [link(LANG('{n} more from others', { n: LANG.number(w.others) }), `${code}/issues`)], !w.wanted.length && !w.others && [LANG('Nothing right now.') + ' ', link(LANG('Ask for something'), `${code}/issues/new`)]),
-      row(LANG('Being worked on'), ...some(w.doing, i => [link(i.says, i.change ? `try/#${repo}/${i.no}` : `${code}/issues/${i.no}`), ' · ', LANG('By {name}', { name: i.by })], `${code}/pulls`), w.offered && [link(LANG.many(w.offered, '{n} offered change waits for a look', '{n} offered changes wait for a look'), `try/#${repo}`)], !w.doing.length && !w.offered && [LANG('Nothing right now.')]),
-      row(LANG('Went in last'), ...(w.last.length ? w.last.map(c => [make('span', c.says, { dir: 'auto' }), ' · ', LANG('By {name}', { name: c.by }), ' · ', c.day]) : [[LANG('Nothing yet.')]])));
+    const rows = [
+      row(LANG('Asked for'), ...some(w.wanted, i => [link(i.says, `${code}/issues/${i.no}`)], `${code}/issues`), w.others && [link(LANG('{n} more from others', { n: LANG.number(w.others) }), `${code}/issues`)]),
+      row(LANG('Being worked on'), ...some(w.doing, i => [link(i.says, i.change ? `try/#${repo}/${i.no}` : `${code}/issues/${i.no}`), ' · ', LANG('By {name}', { name: i.by })], `${code}/pulls`), w.offered && [link(LANG.many(w.offered, '{n} offered change waits for a look', '{n} offered changes wait for a look'), `try/#${repo}`)]),
+      row(LANG('Went in last'), ...w.last.map(c => [make('span', c.says, { dir: 'auto' }), ' · ', LANG('By {name}', { name: c.by }), ' · ', c.day]))].filter(Boolean);
+    part.append(...rows); part.hidden = !rows.length;
     card.querySelector('.work')?.remove(); card.querySelector('.build').prepend(part);
   }
 

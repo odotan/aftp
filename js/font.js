@@ -15,7 +15,7 @@ const FONT = (() => {
       try { localStorage.setItem(KEY, name); } catch {}
       try { await Promise.all([400, 700].map(w => document.fonts.load(`${w} 20px "${name}"`))); } catch {}
       if (now !== name) return;                                 // another one was chosen meanwhile
-      set(name); dispatchEvent(new Event('resize'));            // the tabs measure their names again
+      set(name); dispatchEvent(new Event('resize')); dispatchEvent(new Event('font'));      // the tabs measure their names again, and an app inside its card takes the font too (js/app.js)
     });
   }
   return { box };

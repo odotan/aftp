@@ -42,12 +42,12 @@ Please help me build it:
     card.querySelector('.build').append(part, tried);
   }
 
-  // what one of the site's own pages says, with the address after each link that leads away from here
+  // what one of the site's own pages says, with the address after each link that leads away from here, and the address of its app
   function read(card) {
-    const say = card.querySelector('.say').cloneNode(true); for (const e of say.querySelectorAll('.build, [data-opens]')) e.remove();
+    const say = card.querySelector('.say').cloneNode(true), app = card.querySelector('.whole')?.dataset.own; for (const e of say.querySelectorAll('.build, [data-opens]')) e.remove();
     say.querySelectorAll('a[href^="http"]').forEach(a => a.append(` (${a.href})`));
     say.querySelectorAll('dt').forEach(t => t.append(':'));
-    return [...say.querySelectorAll('.big, .lead, .ways > div, .state')].map(e => [...(e.matches('div') ? e.children : [e])].map(c => c.textContent.trim().replace(/\s+/g, ' ')).join(' ')).join('\n\n');
+    return [...say.querySelectorAll('.big, .lead, .ways > div, .state')].map(e => [...(e.matches('div') ? e.children : [e])].map(c => c.textContent.trim().replace(/\s+/g, ' ')).join(' ')).concat(app ? `It runs at ${new URL(app, location.origin + location.pathname)}` : []).join('\n\n');
   }
   for (const id of RULES.ours) {
     const card = document.getElementById(id), code = card.querySelector('a.open-code')?.href; if (!card.querySelector('.say')) continue;

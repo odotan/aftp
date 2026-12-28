@@ -26,12 +26,6 @@ const DRAW = (() => {
     idea: svg('0 0 32 32', '<path d="M16 5V27M5 16H27" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'),
   };
 
-  // Jonemo, in his own colors, until the real one has loaded: name, color, ink, place and size of each circle, in parts of his radius
-  const marbles = [['Create|a wallet', '#EAC8CF', '#411A23', -.6, .35, .3], ['I have a|wallet', '#411A23', '#EAC8CF', .6, .35, .3]];
-  const jonemo = () => svg('0 0 400 400', `<circle cx="200" cy="200" r="196" fill="#1C2840"/>` + eyes(200, 190, 28, ink.white, '#1C2840') + '<path d="M172 246Q200 266 228 246" fill="none" stroke="#C8D3EA" stroke-width="7" stroke-linecap="round"/>'
-    + marbles.map(([t, c, i, x, y, r]) => { const X = 200 + x * 196, Y = 200 + y * 196, R = r * 196, l = t.split('|');
-      return `<circle cx="${X}" cy="${Y}" r="${R}" fill="${c}"/>` + l.map((q, n) => `<text x="${X}" y="${Y + 5.500 + (n - .5) * 19}" text-anchor="middle" font-size="16.500" font-weight="700" fill="${i}">${q}</text>`).join(''); }).join(''));
-
   const hex = `<svg class="hex" viewBox="-3 -3 99 113.3" aria-hidden="true"><path d="${hexPath}"/></svg>`;
   const icon = {
     tag: '<path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16v4ZM13.500 6.500l4 4"/>',
@@ -104,5 +98,5 @@ const DRAW = (() => {
   };
   // the mark of a project that has no drawing: the first letter of its name
   const letter = name => { const c = ([...name.trim()][0] || '?').toUpperCase().replace(/[&<>"']/g, k => `&#${k.charCodeAt(0)};`); return svg('0 0 32 32', `<text x="16" y="25.500" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor">${c}</text>`); };
-  return { letter, mark, jonemo, hex, icon, rocket, map, street, spit, dish };
+  return { letter, mark, hex, icon, rocket, map, street, spit, dish };
 })();
