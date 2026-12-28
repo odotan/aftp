@@ -1,3 +1,4 @@
+// Two ways to take part, at the end of a project's words: Build it with your AI, and Offer a change.
 // Build it with your AI: a button at the end of every project's words. It copies a starting text, which people paste into an AI of their own.
 // This site asks no AI anything. It runs before js/posted.js, which puts the button on the posted projects; the site's own ones get theirs here.
 const BUILD = (() => {
@@ -23,6 +24,23 @@ Please help me build it:
     card.querySelector('.say').append(part);
   }
 
+  // Offer a change: a short guide that folds open, on every project with open code. The change goes in on GitHub, and only when the project's owner says yes.
+  function offer(card, code) {               // code: its address from RULES.code, or nothing
+    card.querySelector('.offer')?.remove(); if (!code) return;
+    const part = document.createElement('details'); part.className = 'offer';
+    part.innerHTML = `<summary class="button light">Offer a change</summary>
+      <p>Anyone can offer one. Nothing changes until the person behind the project says yes.</p>
+      <ol>
+        <li><b>Make your own copy.</b> Open <a>its copy page on GitHub</a>, sign in and press Create fork. An account there is free.</li>
+        <li><b>Change your copy.</b> Build it with your AI gives your AI a text to start with. You can also do it by hand.</li>
+        <li><b>Try it.</b> See if it works, and make sure that no password or key is in it.</li>
+        <li><b>Send it in.</b> On your copy’s page, press Contribute and open a pull request. Say what’s different and how to try it.</li>
+      </ol>
+      <p>Then the person behind the project looks at it. You see the answer <a>in the list of changes</a>.</p>`;
+    [`${code}/fork`, `${code}/pulls`].forEach((href, i) => Object.assign(part.querySelectorAll('a')[i], { href, target: '_blank', rel: 'noopener nofollow ugc' }));
+    card.querySelector('.build').append(part);
+  }
+
   // what one of the site's own pages says, with the address after each link that leads away from here
   function read(card) {
     const say = card.querySelector('.say').cloneNode(true); say.querySelector('.build').remove();
@@ -30,6 +48,9 @@ Please help me build it:
     say.querySelectorAll('dt').forEach(t => t.append(':'));
     return [...say.querySelectorAll('.big, .lead, .ways > div, .state')].map(e => [...(e.matches('div') ? e.children : [e])].map(c => c.textContent.trim().replace(/\s+/g, ' ')).join(' ')).join('\n\n');
   }
-  for (const id of RULES.ours) { const card = document.getElementById(id); if (card.querySelector('.say')) add(card, () => ({ name: card.dataset.name, text: read(card), code: card.querySelector('a.open-code')?.href })); }
-  return { add };
+  for (const id of RULES.ours) {
+    const card = document.getElementById(id), code = card.querySelector('a.open-code')?.href; if (!card.querySelector('.say')) continue;
+    add(card, () => ({ name: card.dataset.name, text: read(card), code })); offer(card, code);
+  }
+  return { add, offer };
 })();

@@ -11,6 +11,7 @@ const PAGE = (() => {
     card.querySelector('.ways').replaceChildren(...words.filter(k => RULES.fields[k].title && p[k]).map(k => { const div = document.createElement('div'); div.append(make('dt', RULES.fields[k].title), make('dd', p[k])); return div; }));
     const code = RULES.code(p.code);
     if (code) { const div = document.createElement('div'), dd = make('dd', ''); dd.append(make('a', 'See it on GitHub', { href: code, target: '_blank', rel: 'noopener nofollow ugc' })); div.append(make('dt', 'Open code'), dd); card.querySelector('.ways').append(div); }
+    if (card.querySelector('.build')) BUILD.offer(card, code);
     LOOKS.dress(card, p);
   }
   const text = p => [p.name, p.what, ...words.filter(k => RULES.fields[k].title && p[k]).map(k => `${RULES.fields[k].title}: ${p[k]}`), RULES.code(p.code) && `Open code: ${RULES.code(p.code)}`].filter(Boolean).join('\n\n');

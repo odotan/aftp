@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.61 (2026-12-28)
+
+- Every project with open code has a new button, Offer a change. It folds open a short guide in four steps: make your own copy, change it, try it, send it in.
+- Nothing in a project changes until the person behind it says yes. The guide links to the list where the answers are.
+- Projects that people post get it too, as soon as they name their open code.
+
 ## 0.1.60 (2026-12-28)
 
 - The Generator's tab is azure instead of yellow while another card is open, and so is its box on the page for new ideas. The color is from a ready scheme on ColourLovers.com.
