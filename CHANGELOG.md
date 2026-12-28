@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.68 (2026-12-28)
+
+- The language globe sits right in the first page's top corner: it shares its center with the round corner, so the space around it is the same on every side. That holds on phones and computers, and mirrored in Hebrew and Arabic.
+
 ## 0.1.67 (2026-12-28)
 
 - The language menu at the top of the first page is now a small globe in the corner. A press opens the same list of eleven languages. Before, it was a wide box beside the drawing.

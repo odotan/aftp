@@ -109,9 +109,9 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 
 [dir=rtl] .looks select { background-position: left 12px center; }
 [dir=rtl] .looks input { background-position: 100% 50%; }
-/* the language menu, at the top end of the first page */
-.tongue { display: flex; justify-content: flex-end; height: 0; padding-top: 6px; margin-inline-end: -11px; }
-.tongue .lang { z-index: 1; height: 44px; }
+/* the language menu, in the first page's top corner: the globe and the round corner have one center. Measured from the start, so a scroll bar can't move it */
+.tongue { position: absolute; z-index: 1; top: calc(var(--round) - 22px); inset-inline-start: calc(100vw - var(--clear-l) - var(--clear-r) - 2 * var(--edge) - var(--round) - 22px); }
+.tongue .lang { display: flex; height: 44px; }
 
 .picture { position: relative; width: 100%; max-width: min(500px, calc(100vh - 260px)); margin: 0 auto; text-align: center; }
 .picture svg { display: block; width: 100%; height: auto; }
