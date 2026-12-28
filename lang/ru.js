@@ -462,6 +462,8 @@ LANG.words({
 "This is how your page looks.": "Вот так выглядит твоя страница.",
 "Only you can see it. Post it, and someone looks at it before everyone can.": "Её видишь только ты. Опубликуй, и сначала её кто-нибудь посмотрит, а потом увидят все.",
 "Post it for everyone": "Показать всем",
+"Post it again": "Опубликовать снова",
+"Only you can see this": "Это видно только тебе",
 "It’s posted.": "Опубликовано.",
 "Someone looks at it before everyone can see it. When that’s done, this page tells you.": "Сначала проект кто-нибудь посмотрит, а потом его увидят все. Когда это случится, ты узнаешь на этой странице.",
 "This change isn’t posted yet.": "Это изменение ещё не опубликовано.",

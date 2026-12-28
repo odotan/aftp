@@ -345,7 +345,8 @@ const TABS = (() => {
   document.addEventListener('click', e => {
     const a = e.target.closest?.('a[href^="#"], .tab'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); if (e.detail) a.blur();      // a tap leaves no ring behind
-    open(a.getAttribute('href').split('#')[1]);
+    const id = a.getAttribute('href').split('#')[1], here = a.matches('.tab') && !run && front.id === id;
+    open(id); if (here) dispatchEvent(new CustomEvent('again', { detail: id }));      // a press on the tab that is open already
   });
   const fromAddress = () => { const id = location.hash.slice(1); const p = byId.get(id) || cards.find(p => id && p.was === id);
     if (p && addressOf(p.id) !== '#' + id) history.replaceState(null, '', addressOf(p.id));      // a link from before the project was renamed, or one to the first card by its id

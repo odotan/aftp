@@ -462,6 +462,8 @@ LANG.words({
 "This is how your page looks.": "आपका पेज ऐसा दिखता है।",
 "Only you can see it. Post it, and someone looks at it before everyone can.": "इसे सिर्फ़ आप देख सकते हैं। पोस्ट कीजिए, फिर सबको दिखने से पहले कोई इसे देखेगा।",
 "Post it for everyone": "सबके लिए पोस्ट करें",
+"Post it again": "फिर से पोस्ट करें",
+"Only you can see this": "यह सिर्फ़ आपको दिखता है",
 "It’s posted.": "यह पोस्ट हो गया।",
 "Someone looks at it before everyone can see it. When that’s done, this page tells you.": "सबको दिखने से पहले कोई इसे देखता है। जब वह हो जाएगा, यह पेज आपको बता देगा।",
 "This change isn’t posted yet.": "यह बदलाव अभी पोस्ट नहीं हुआ है।",

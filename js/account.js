@@ -51,7 +51,7 @@
     const button = (words, act) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = LANG(words); act(x); row.append(x); };
     if (p.online && PAGE.has(p.id)) button('Open', x => { x.onclick = () => TABS.open(p.id); });
     button('Change it', x => { x.onclick = () => DRAFT.take(p); });
-    button('Remove', x => PAGE.twice(x, LANG('Press again to remove it'), async () => { const r = await ask('remove', { id: p.id }); if (r.error) { says(r.error); return; } if (DRAFT.id === p.id) DRAFT.lost(); gone.add(p.id); me.projects = me.projects.filter(q => q !== p); draw(); sync(); }));
+    button('Remove', x => PAGE.twice(x, LANG('Press again to remove it'), async () => { const r = await ask('remove', { id: p.id }); if (r.error) { says(r.error); return; } if (DRAFT.id === p.id) DRAFT.clear(); ASIDE.take(p.id); gone.add(p.id); me.projects = me.projects.filter(q => q !== p); draw(); sync(); }));
     li.append(b, how, row); return li;
   }
   const gone = new Set();                    // removed here a moment ago: everyone's list can still have it for a minute
@@ -71,8 +71,8 @@
   $('you-with-paper').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter || $('you-with-paper').querySelector('button'), async () => { const r = await ask('paper', { code: $('you-paper').value }); if (!r.error) $('you-paper').value = ''; return come(r); }); });
   $('you-done').onclick = () => { $('you-code').textContent = ''; panel = 'in'; says(); draw(); carryOn(); };
   $('you-key').onclick = e => { if (!can()) { says(CANT); return; } busy(e.currentTarget, async () => { const k = await make(me?.name || 'Me'); if (k.error) return k.error; const r = await ask('key', k); return r.error || LANG('This device can sign you in now.'); }); };
-  $('you-out').onclick = async () => { await ask('out'); visit(null); says(LANG('You’re signed out.')); };
-  PAGE.twice($('you-leave'), LANG('Press again: everything goes'), async () => { const mine = me?.projects.map(p => p.id) || [], r = await ask('leave'); if (r.error) { says(r.error); return; } mine.forEach(id => gone.add(id)); if (DRAFT.id) DRAFT.lost(); visit(null); keep(SEEN, null); says(LANG('Your account and your projects are gone.')); sync(); });
+  $('you-out').onclick = async () => { await ask('out'); ASIDE.clear(); visit(null); says(LANG('You’re signed out.')); };
+  PAGE.twice($('you-leave'), LANG('Press again: everything goes'), async () => { const mine = me?.projects.map(p => p.id) || [], r = await ask('leave'); if (r.error) { says(r.error); return; } mine.forEach(id => gone.add(id)); if (DRAFT.id) DRAFT.clear(); ASIDE.clear(); visit(null); keep(SEEN, null); says(LANG('Your account and your projects are gone.')); sync(); });
 
   // ---- posting ----
   async function post() {
@@ -85,9 +85,9 @@
     if (r.out) { signUpFor({ post: true }, LANG('Sign in once more, and it’s posted.')); return; }
     if (r.gone) { DRAFT.lost(); note.textContent = LANG('It was removed, so this would be a new one. Press again to post it.'); return; }
     if (r.error) { note.textContent = r.error; return; }
-    DRAFT.posted(r.id); sync();
+    DRAFT.posted(r.id, me?.name); sync();
   }
-  $('mine-post').onclick = post;
+  $('mine-post').onclick = post; addEventListener('post', post);
   addEventListener('report', async ({ detail: { id, b } }) => { const r = await ask('report', { id }); PAGE.flash(b, r.error || LANG('Thanks. Someone will look at it.')); });
 
   // ---- likes, and tabs that someone added ----
@@ -118,7 +118,8 @@
   const wordsOf = p => Object.fromEntries([...Object.keys(RULES.fields), 'color', 'from', 'code'].map(k => [k, p[k]]));
   let running = null;
   const sync = () => running ??= (async () => {
-    const from = Date.now();
+    const from = Date.now(), had = DRAFT.id;
+    if (token) for (const id of ASIDE.deleted) await ask('remove', { id });
     const [all, mine] = await Promise.all([fetch(`${API}/projects`).then(r => r.ok ? r.json() : null).catch(() => null), token ? ask('me') : null]);
     if (mine && !mine.error) me = mine;
     if (LIKES.at < from) LIKES.bring(mine?.counts ?? all?.counts, mine?.likes);      // a press in the meantime is newer
@@ -134,15 +135,15 @@
     PAGE.bring(list.filter(p => p && !gone.has(p.id)));
     if (me && mine && !mine.error) {
       const d = me.projects.find(p => p.id === DRAFT.id);
-      if (DRAFT.id && !d) DRAFT.lost();
-      else if (d && d.state !== 'online') DRAFT.stands(d.state);
+      if (DRAFT.id && !d) { if (DRAFT.id === had) (DRAFT.by ?? me.name) === me.name ? DRAFT.clear() : DRAFT.lost(); }      // removed from somewhere else, so it goes here too. One that somebody else posted from this browser keeps its words.
+      else if (d && d.state !== 'online') DRAFT.stands(d.state, d.online, me.name);
       else if (d && JSON.stringify(DRAFT.words) === JSON.stringify(wordsOf(d))) { const here = TABS.now === 'my-idea'; DRAFT.clear(); if (here) TABS.open(d.id); }      // it has its own page now
-      news(me.projects);
+      ASIDE.bring(me.projects, DRAFT.id); news(me.projects);
     }
     draw(); asked = Date.now();
   })().finally(() => { running = null; });
   let asked = 0; const again = () => { if (!document.hidden && Date.now() - asked > 60e3) sync(); };
-  addEventListener('front', e => { if (e.detail !== 'you' && pending?.like) { pending = null; draw(); } if (e.detail === 'you' && !token) prepare(); if (/^(you|projects|my-idea|platform)$/.test(e.detail)) again(); });
-  document.addEventListener('visibilitychange', again);
+  addEventListener('front', e => { if (e.detail !== 'you' && pending?.like) { pending = null; draw(); } if (e.detail === 'you' && !token) prepare(); if (/^(you|projects|my-idea|your-idea|platform)$/.test(e.detail)) again(); });
+  document.addEventListener('visibilitychange', again); addEventListener('deleted', async () => { await running; sync(); });
   draw(); sync(); if (TABS.now === 'you' && !token) prepare();
 }

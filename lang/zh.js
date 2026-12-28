@@ -462,6 +462,8 @@ LANG.words({
 "This is how your page looks.": "你的页面就是这个样子。",
 "Only you can see it. Post it, and someone looks at it before everyone can.": "只有你能看到它。发布后，会先有人看过，然后大家才能看到。",
 "Post it for everyone": "发布给大家",
+"Post it again": "再次发布",
+"Only you can see this": "只有你能看到这些",
 "It’s posted.": "已发布。",
 "Someone looks at it before everyone can see it. When that’s done, this page tells you.": "会先有人看过，然后大家才能看到。看完后，这个页面会告诉你。",
 "This change isn’t posted yet.": "这个修改还没有发布。",

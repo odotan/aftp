@@ -20,14 +20,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.73">
-<link rel="stylesheet" href="lang/lang.css?v=0.1.73">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.73">
-<link rel="stylesheet" href="css/inside.css?v=0.1.73">
-<link rel="stylesheet" href="css/any-os.css?v=0.1.73">
-<link rel="stylesheet" href="css/generator.css?v=0.1.73">
-<script src="lang/lang.js?v=0.1.73" data-also="data-name data-line data-state"></script>
-<script src="js/font.js?v=0.1.73"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.74">
+<link rel="stylesheet" href="lang/lang.css?v=0.1.74">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.74">
+<link rel="stylesheet" href="css/inside.css?v=0.1.74">
+<link rel="stylesheet" href="css/any-os.css?v=0.1.74">
+<link rel="stylesheet" href="css/generator.css?v=0.1.74">
+<script src="lang/lang.js?v=0.1.74" data-also="data-name data-line data-state"></script>
+<script src="js/font.js?v=0.1.74"></script>
 </head>
 <body>
 
@@ -42,7 +42,7 @@
           <h1><span>Have an idea?</span> Collaborate with talented people and AI to make it a reality.</h1>
           <p class="state" id="news" hidden></p>
           <p class="lead">Automatic for the People is a place to bring ideas to life together. Every project has its own page here.</p>
-          <p class="go"><a class="button" href="#generator" data-anew><span data-mark="dice"></span>Generate a random idea</a></p>
+          <p class="go"><a class="button" href="#generator" data-anew><span data-mark="again"></span>Generate a random idea</a></p>
           <div class="find" id="fresh" hidden><h2>Just posted</h2><ul id="newest"></ul></div>
           <form class="find" id="find" role="search">
             <label for="ask">Find a project</label>
@@ -374,7 +374,7 @@
   </section>
 
   <!-- The Generator: js/generator.js fills it with an invented project. The refresh sign on its tab makes a new one. -->
-  <section class="sheet project azure" id="generator" data-name="Generator" data-mark="dice" data-state="Press the sign on its tab" data-line="It invents a slightly ridiculous project, over and over" data-start>
+  <section class="sheet project azure" id="generator" data-name="Generator" data-mark="again" data-state="Press the sign on its tab" data-line="It invents a slightly ridiculous project, over and over" data-start>
     <div class="inside"><div class="first" id="generated"><p class="lead">Thinking of something…</p></div></div>
   </section>
 
@@ -408,9 +408,11 @@
         <p class="lead">You don’t have to type. Press the microphone on your phone’s keyboard and say it.</p>
         <p class="state">First you see it as a page, and only you can. Then you decide whether to post it for everyone.</p>
         <p class="go"><a class="button light" href="#rules">Read the house rules</a></p>
+        <!-- js/aside.js -->
+        <div class="aside" id="aside" hidden><h3>Only you can see this</h3><ul class="mine" id="aside-list"></ul></div>
       </div>
       <div class="picture wide"><form class="form" id="idea" autocomplete="off">
-        <div class="dice"><span data-mark="dice"></span><p><b>No idea yet?</b> Get a funny one, with its own logo and picture. Post it as it is, or change it first.</p><button type="button" class="button" data-anew>Make one up for me</button></div>
+        <div class="made-up"><span data-mark="again"></span><p><b>No idea yet?</b> Get a funny one, with its own logo and picture. Post it as it is, or change it first.</p><button type="button" class="button" data-anew>Make one up for me</button></div>
         <label><span class="sign" data-icon="tag" style="--c:var(--pink)"></span><span>What’s it called?</span><input name="name" enterkeyhint="next"></label>
         <label><span class="sign" data-icon="bulb" style="--c:var(--sky)"></span><span>What should exist?</span><textarea name="what" rows="2"></textarea></label>
         <label><span class="sign" data-icon="hand" style="--c:var(--green)"></span><span>What can you do yourself?</span><textarea name="can" rows="1"></textarea></label>
@@ -427,24 +429,25 @@
   </section>
 </main>
 <!-- Not shown: js/update.js reads it, to know when a newer version is online. -->
-<p hidden class="version">Version 0.1.73</p>
+<p hidden class="version">Version 0.1.74</p>
 
 <script>LANG.page();</script>
-<script src="js/drawings.js?v=0.1.73"></script>
-<script src="js/shade.js?v=0.1.73"></script>
-<script src="js/rules.js?v=0.1.73"></script>
-<script src="js/looks.js?v=0.1.73"></script>
-<script src="js/work.js?v=0.1.73"></script>
-<script src="js/talk.js?v=0.1.73"></script>
-<script src="js/build.js?v=0.1.73"></script>
-<script src="js/posted.js?v=0.1.73"></script>
-<script src="js/likes.js?v=0.1.73"></script>
-<script src="js/draft.js?v=0.1.73"></script>
-<script src="js/tabs.js?v=0.1.73"></script>
-<script src="js/inside.js?v=0.1.73"></script>
-<script src="js/account.js?v=0.1.73"></script>
-<script src="js/any-os.js?v=0.1.73"></script>
-<script src="js/generator.js?v=0.1.73"></script>
-<script src="js/update.js?v=0.1.73"></script>
+<script src="js/drawings.js?v=0.1.74"></script>
+<script src="js/shade.js?v=0.1.74"></script>
+<script src="js/rules.js?v=0.1.74"></script>
+<script src="js/looks.js?v=0.1.74"></script>
+<script src="js/work.js?v=0.1.74"></script>
+<script src="js/talk.js?v=0.1.74"></script>
+<script src="js/build.js?v=0.1.74"></script>
+<script src="js/posted.js?v=0.1.74"></script>
+<script src="js/likes.js?v=0.1.74"></script>
+<script src="js/aside.js?v=0.1.74"></script>
+<script src="js/draft.js?v=0.1.74"></script>
+<script src="js/tabs.js?v=0.1.74"></script>
+<script src="js/inside.js?v=0.1.74"></script>
+<script src="js/account.js?v=0.1.74"></script>
+<script src="js/any-os.js?v=0.1.74"></script>
+<script src="js/generator.js?v=0.1.74"></script>
+<script src="js/update.js?v=0.1.74"></script>
 </body>
 </html>

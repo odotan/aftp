@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.74 (2026-12-28)
+
+- **The Generator** has one sign now, the refresh sign, on its tab, on its buttons and in the lists. The die is gone, and so is the second, small sign on its tab. A press on its tab opens it, and every press after that turns the sign and makes a new idea. The words in its drawings also stand right in Hebrew and Arabic now.
+- **A project that was taken down** has no tab any more in the browser it was made in. It waits at the foot of the last card, under "Only you can see this", where its maker can change it, post it again or delete it. One that was never taken waits there too.
+- Posted again, it needs a yes before everyone sees it, like the first time.
+- Whoever removes their own project has it removed from this browser too, and from their other browsers at the next visit. Drafts that were never posted stay as they were.
+
 ## 0.1.73 (2026-12-28)
 
 - A link that names a language, like https://aftpeople.net/?lang=he#shawarma, now holds all the way: "Open the app", and every other link from here to a page of ours, opens in that language too, also in a new tab. The same goes for a language picked in the menu, when a link leads to another of our sites.

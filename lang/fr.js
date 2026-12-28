@@ -462,6 +462,8 @@ LANG.words({
 "This is how your page looks.": "Voilà à quoi ressemble ta page.",
 "Only you can see it. Post it, and someone looks at it before everyone can.": "Personne d’autre ne peut la voir. Publie-la, et quelqu’un la regardera avant qu’elle soit visible pour tous.",
 "Post it for everyone": "Publier pour tout le monde",
+"Post it again": "Publier à nouveau",
+"Only you can see this": "Personne d’autre ne peut voir ceci",
 "It’s posted.": "C’est publié.",
 "Someone looks at it before everyone can see it. When that’s done, this page tells you.": "Quelqu’un la regarde avant qu’elle soit visible pour tous. Quand ce sera fait, cette page te le dira.",
 "This change isn’t posted yet.": "Ce changement n’est pas encore publié.",

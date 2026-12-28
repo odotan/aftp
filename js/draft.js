@@ -2,7 +2,8 @@
 // It runs before js/tabs.js, so that a draft that was kept has its card, and its tab, from the start.
 const DRAFT = (() => {
   const $ = id => document.getElementById(id), KEY = 'aftp-idea', form = $('idea'), says = $('idea-says'), card = $('my-idea'), FIELDS = Object.keys(RULES.fields);
-  // Besides the words, a posted one keeps: id, its address; sent, the words that were posted; and state, as the server calls it
+  // Besides the words, a posted one keeps: id, its address; sent, the words that were posted; state, as the server calls it; online, when everyone sees an earlier version; and by, whose it is
+  const about = ({ id, sent, state, online, by }) => ({ id, sent, state, online, by });
   const read = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); return d && typeof d === 'object' ? d : {}; } catch { return {}; } };
   let kept = read();
 
@@ -25,21 +26,21 @@ const DRAFT = (() => {
   addEventListener('front', e => { if (e.detail === 'your-idea') growAll(); }); growAll();
 
   const now = () => ({ ...Object.fromEntries([...FIELDS, 'color'].map(k => [k, form.elements[k].value.trim()])), from: form.elements.from.value || undefined, code: form.elements.code.value.trim() || undefined }), same = p => JSON.stringify(p);
-  function keep(more = {}) { const { id, sent, state } = kept; kept = { ...now(), id, sent, state, ...more }; try { localStorage.setItem(KEY, JSON.stringify(kept)); return true; } catch { return false; } }
+  function keep(more = {}) { kept = { ...now(), ...about(kept), ...more }; try { localStorage.setItem(KEY, JSON.stringify(kept)); return true; } catch { return false; } }
 
   // ---- the page, and what its box says and offers ----
   const BOX = {
     draft: ['This is how your page looks.', 'Only you can see it. Post it, and someone looks at it before everyone can.', 'Post it for everyone'],
     waiting: ['It’s posted.', 'Someone looks at it before everyone can see it. When that’s done, this page tells you.'],
     changed: ['This change isn’t posted yet.', 'Someone looks at it before everyone sees the new words.', 'Post the change'],
-    declined: ['This one wasn’t taken.', 'Nobody else can see these words. You can change them and post it again.'],
-    down: ['This page was taken down.', 'Nobody else can see it. You can change it and post it again.'],
+    declined: ['This one wasn’t taken.', 'Nobody else can see these words. You can change them and post it again.', 'Post it again'],
+    down: ['This page was taken down.', 'Nobody else can see it. You can change it and post it again.', 'Post it again'],
   };
-  const state = () => !kept.id ? 'draft' : kept.sent !== same(now()) ? 'changed' : BOX[kept.state] ? kept.state : 'waiting';
+  const state = () => !kept.id ? 'draft' : ASIDE.out(kept) ? kept.state : kept.sent !== same(now()) ? 'changed' : BOX[kept.state] ? kept.state : 'waiting';
   function box() {
     const [title, text, post] = BOX[state()].map(words => LANG(words));
     $('mine-title').textContent = title; $('mine-text').textContent = text; $('mine-post').hidden = $('mine-rules').hidden = !post; if (post) $('mine-post').textContent = post;
-    $('mine-new').hidden = !kept.id; $('mine-delete').hidden = !!kept.id; $('mine-says').textContent = '';
+    $('mine-new').hidden = !kept.id; $('mine-delete').hidden = !!kept.id && !ASIDE.out(kept); $('mine-says').textContent = '';
   }
   function show(front = true, again = false) {
     PAGE.fill(card, kept); if (again) { TABS.redraw('my-idea'); return; } box();
@@ -55,19 +56,29 @@ const DRAFT = (() => {
     document.activeElement?.blur(); show(); TABS.open('my-idea');
   });
 
-  function clear() { try { localStorage.removeItem(KEY); } catch {} kept = {}; write(kept); growAll(); says.textContent = ''; TABS.change('my-idea', { off: true }); }
+  // One that nobody else can see goes back to its own part of the last card. Its words are never lost here.
+  function clear() { if (ASIDE.out(kept)) ASIDE.put({ ...kept, sent: undefined }); try { localStorage.removeItem(KEY); } catch {} kept = {}; write(kept); growAll(); says.textContent = ''; TABS.change('my-idea', { off: true }); }
   $('mine-change').onclick = () => TABS.open('your-idea');
-  $('mine-new').onclick = () => { clear(); TABS.open('your-idea'); };
+  $('mine-new').onclick = () => { TABS.open('your-idea'); clear(); };
   PAGE.copy($('mine-copy'), () => kept);
-  PAGE.twice($('mine-delete'), LANG('Press again to delete it'), clear);
-  if (kept.name) { const { id, sent, state } = kept; kept = { ...now(), id, sent, state }; show(); }
+  PAGE.twice($('mine-delete'), LANG('Press again to delete it'), () => { if (kept.id) ASIDE.drop(kept.id); clear(); });
+  if (kept.name) { kept = { ...now(), ...about(kept) }; if (ASIDE.out(kept)) { ASIDE.put({ ...kept, sent: undefined }); kept = {}; try { localStorage.removeItem(KEY); } catch {} write(kept); } else show(); }
   return {
-    get id() { return kept.id; }, get words() { return now(); }, get any() { return !!kept.name; }, clear,
-    // after it was posted, and whenever the server says how it stands
-    posted(id) { keep({ id, sent: same(now()), state: 'waiting' }); show(); },
-    stands(state) { if (kept.state === state) return; keep({ state }); box(); },
-    lost() { keep({ id: undefined, sent: undefined, state: undefined }); box(); },      // it isn't on the server any more, but its words are still here
+    get id() { return kept.id; }, get by() { return kept.by; }, get words() { return now(); }, get any() { return !!kept.name; }, clear, show,
+    get alone() { return !!kept.name && !ASIDE.out(kept) && kept.sent !== same(now()); },      // its words are nowhere else
+    // after it was posted, and whenever the server says how it stands. Once nobody else can see it, it has no tab any more, unless someone is writing in it right now
+    posted(id, by) { keep({ id, sent: same(now()), state: 'waiting', by }); show(); },
+    stands(state, online, by) {
+      if (kept.state === state && !!kept.online === online) return; keep({ state, online, by });
+      if (!ASIDE.out(kept) || form.contains(document.activeElement)) { box(); return; }
+      if (TABS.now === 'my-idea') TABS.open('your-idea'); clear();
+    },
+    lost() { keep({ id: undefined, sent: undefined, state: undefined, online: undefined, by: undefined }); box(); },      // it isn't on the server any more, but its words are still here
     // one that was posted before goes back into the form
-    take(p) { write(p); keep({ id: p.id, sent: undefined, state: p.state }); keep({ sent: same(now()) }); growAll(); says.textContent = ''; show(); TABS.open('your-idea'); },
+    take(p) {
+      if (ASIDE.out(kept) && kept.id !== p.id) ASIDE.put({ ...kept, sent: undefined }); ASIDE.take(p.id);
+      write(p); keep({ ...about(p), sent: undefined }); keep({ sent: same(now()) }); growAll(); says.textContent = '';
+      if (ASIDE.out(kept)) TABS.change('my-idea', { off: true }); else show(); TABS.open('your-idea');
+    },
   };
 })();

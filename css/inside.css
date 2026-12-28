@@ -174,10 +174,10 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .form input:not([type]):focus, .form textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 2px 0 var(--violet); }
 .form fieldset { margin: 18px 0 0; padding: 0; border: 0; }
 .form legend { padding: 0; font-weight: 700; }
-.dice { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; align-items: center; margin: 8px 0 6px; padding: 16px; border-radius: 18px; background: var(--azure); }
-.dice span { color: #001449; }
-.dice .button { grid-column: 1 / -1; margin-top: 14px; }
-.form .dice svg { display: block; width: 46px; stroke: none; }
+.made-up { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; align-items: center; margin: 8px 0 6px; padding: 16px; border-radius: 18px; background: var(--azure); }
+.made-up span { color: #001449; }
+.made-up .button { grid-column: 1 / -1; margin-top: 14px; }
+.form .made-up svg { display: block; width: 46px; stroke: none; }
 .keeps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 20px; font-size: 16px; }
 .keeps span { flex: none; width: 52px; height: 52px; }
 .keeps p { flex: 1; }
@@ -233,6 +233,10 @@ p.button.refresh { bottom: calc(var(--clear-b) + var(--edge) + var(--bar) + 10px
 .mine li { padding: 16px 0; border-top: 2px solid var(--rule); }
 .mine b { display: block; font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; }
 .mine span { display: block; margin-top: 2px; color: var(--soft); }
+.aside { margin-top: 34px; }
+.say:has(.aside:not([hidden])) { align-self: start; }
+.aside h3 { font-size: 17px; font-weight: 700; }
+.aside .mine { margin-top: 10px; }
 .acts { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 4px; }
 .acts button { min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .points { margin-top: 18px; font-size: 19px; line-height: 1.5; }

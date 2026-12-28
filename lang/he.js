@@ -462,6 +462,8 @@ LANG.words({
 "This is how your page looks.": "ככה העמוד שלכם נראה.",
 "Only you can see it. Post it, and someone looks at it before everyone can.": "רק אתם רואים אותו. כשתפרסמו, מישהו יעבור עליו לפני שכולם יראו.",
 "Post it for everyone": "לפרסם לכולם",
+"Post it again": "לפרסם שוב",
+"Only you can see this": "רק אתם רואים את זה",
 "It’s posted.": "זה פורסם.",
 "Someone looks at it before everyone can see it. When that’s done, this page tells you.": "מישהו עובר על זה לפני שכולם יכולים לראות. כשזה יקרה, תראו את זה בעמוד הזה.",
 "This change isn’t posted yet.": "השינוי הזה עוד לא פורסם.",

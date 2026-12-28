@@ -462,6 +462,8 @@ LANG.words({
 "This is how your page looks.": "あなたのページはこんなふうに見えます。",
 "Only you can see it. Post it, and someone looks at it before everyone can.": "今はあなただけに見えています。投稿すると、人が目を通してから、みんなに公開されます。",
 "Post it for everyone": "みんなに公開する",
+"Post it again": "もう一度公開する",
+"Only you can see this": "あなただけに見えています",
 "It’s posted.": "投稿しました。",
 "Someone looks at it before everyone can see it. When that’s done, this page tells you.": "みんなに公開される前に、人が目を通します。終わったら、このページでお知らせします。",
 "This change isn’t posted yet.": "この変更はまだ投稿されていません。",

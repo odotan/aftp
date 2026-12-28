@@ -462,6 +462,8 @@ LANG.words({
 "This is how your page looks.": "هكذا تبدو صفحتكم.",
 "Only you can see it. Post it, and someone looks at it before everyone can.": "لا يراها أحد غيركم. انشروها، فيطّلع عليها أحدنا قبل أن يراها الجميع.",
 "Post it for everyone": "نشر للجميع",
+"Post it again": "نشر مرة أخرى",
+"Only you can see this": "لا يرى هذا أحد غيركم",
 "It’s posted.": "تم النشر.",
 "Someone looks at it before everyone can see it. When that’s done, this page tells you.": "يطّلع أحدنا على المشروع قبل أن يراه الجميع. وعندما ينتهي ذلك، تخبركم هذه الصفحة.",
 "This change isn’t posted yet.": "لم يُنشر هذا التغيير بعد.",

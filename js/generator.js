@@ -1,4 +1,4 @@
-// The Generator: a tab that invents a project. The refresh sign on its tab makes a new one, and nothing else does: the same idea is there after a reload and on the next visit.
+// The Generator: a tab that invents a project. A press on its tab, while it's in front, makes a new one, and so does the button on its page. The same idea is there after a reload and on the next visit.
 // Its page is made like every other project's: one background, a few words and a picture. Only the colors change with the idea.
 // This file is the page and its buttons. js/looks.js fetches the rest when somebody opens the tab: things, shapes, icons and colors are the stock, ideas makes the text, and art draws.
 {
@@ -22,8 +22,6 @@
   // an idea from a link can be about something that this browser hasn't heard of yet
   async function learn(code) { const names = IDEAS.missing(code); if (names.length) (await pages('&redirects=1&titles=' + encodeURIComponent(names.join('|')))).map(IDEAS.fresh).filter(Boolean).forEach(IDEAS.keep); }
 
-  const SIGN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.300-5.400M19.500 3.500v4.500h-4.500"/></svg>';
-
   // ---- the page. Words go in as plain text, never as code ----
   function el(tag, cls, ...inside) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inside.filter(x => x !== null && x !== undefined)); return e; }
   const button = (text, act) => { const b = el('button', '', text); b.type = 'button'; b.onclick = () => act(b); return b; };
@@ -37,7 +35,7 @@
   }
   function show(p) {
     page = p; const C = ART.colors(p.look), more = button(LANG('Generate another idea'), next), back = was.indexOf(p.code) < was.length - 1 ? button(LANG('Back'), before) : null;
-    more.className = 'button more-ideas'; more.insertAdjacentHTML('afterbegin', `<span data-mark="dice">${DRAW.mark.dice}</span>`);
+    more.className = 'button more-ideas'; more.insertAdjacentHTML('afterbegin', `<span data-mark="again">${DRAW.mark.again}</span>`);
     root.replaceChildren(
       el('div', 'say',
         el('p', 'brand', LOOKS.drawing('logo', ART.logo(p, C)), p.name), ...[el('h2', 'big', p.head), el('p', 'lead', p.lead), el('p', 'state', p.state)].map(e => Object.assign(e, { lang: 'en', dir: 'ltr' })),
@@ -80,14 +78,18 @@
     if (edit) { form.dispatchEvent(new Event('input')); TABS.open('your-idea'); } else form.requestSubmit();
   }
 
-  // ---- the refresh sign on the tab: only there while the tab is open ----
-  function sign() {
-    const name = document.querySelector(`.tab[href="#${ID}"] .words`); if (!name || name.querySelector('button')) return;
-    const b = el('button', 'again'); b.type = 'button'; b.title = LANG('Make a new one'); b.setAttribute('aria-label', LANG('Make a new project')); b.innerHTML = SIGN;
-    b.onclick = e => { e.preventDefault(); e.stopPropagation(); if (TABS.now !== ID) { TABS.open(ID); return; } if (!calm.matches) b.firstChild.animate([{ transform: 'none' }, { transform: 'rotate(360deg)' }], { duration: 520, easing: 'cubic-bezier(.3, .1, .2, 1)' }); next(); };
-    name.append(b);
+  // ---- its tab: the first press opens it, and every press after that turns the sign and makes a new idea ----
+  const tab = () => document.querySelector(`.tab[href="#${ID}"]`);
+  function name() {
+    const a = tab(), on = TABS.now === ID; if (!a) return;
+    a.title = LANG(on ? 'Make a new one' : 'Generator'); on ? a.setAttribute('aria-label', `${LANG('Generator')}. ${LANG('Make a new project')}`) : a.removeAttribute('aria-label');
   }
-  new MutationObserver(sign).observe(document.querySelector('.tabs .lane'), { childList: true }); sign();
+  new MutationObserver(name).observe(document.querySelector('.tabs .lane'), { childList: true }); addEventListener('front', name); name();
+  addEventListener('again', e => {
+    if (e.detail !== ID) return;
+    if (!calm.matches) tab().querySelector('svg').animate([{ transform: 'none' }, { transform: 'rotate(360deg)' }], { duration: 520, easing: 'cubic-bezier(.3, .1, .2, 1)' });
+    page ? next() : front();
+  });
 
   // ---- start: the first time that the tab is in front ----
   const start = () => ready ??= LOOKS.load().then(() => { fetched = fetchNews(); }).catch(e => { ready = null; throw e; });
