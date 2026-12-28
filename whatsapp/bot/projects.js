@@ -77,7 +77,7 @@ export const ours = [
  },
  {
   "id": "shawarma",
-  "name": "Shawarma",
+  "name": "Get Shawarma",
   "says": "Places near you by distance, price and quality",
   "what": "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews."
  }

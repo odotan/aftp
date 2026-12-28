@@ -1,4 +1,4 @@
-# Shawarma near you
+# Get Shawarma
 
 A page that finds the shawarma places around you and sorts them by distance, price, quality and reviews. No account, nothing to install.
 
@@ -12,6 +12,8 @@ It's online at https://aftpeople.net/shawarma/. This folder is the whole app and
 
 ## Where things come from
 - **Places:** OpenStreetMap, through Overpass at private.coffee. An answer is kept on the phone for a week.
+- **Towns while someone types:** GeoNames, CC BY 4.0, in `towns/`: one list for each script, made by `tools/towns.py`. A list is fetched when its first letter is typed, and nothing that's typed is sent. A street, or a town that isn't in a list, is asked at OpenStreetMap's search, and only when someone presses the button.
+- **Made-up prices:** where nobody has added a price, the app shows one to try it with. Each is marked as not real, stands below all real ones, and is never kept, sent or shared. `TESTS` in `screens.js` takes them all away.
 - **Reviews:** Open Reviews (Mangrove). Only reviews whose signature fits their words are shown.
 - **Prices and marks:** what people add on their own phone. "Send my prices" puts them into a link; whoever opens it gets them. The newest price counts, and one over 60 days old is red.
 - **Quality** is the average of your own marks and those of friends who sent you theirs. **Reviews** is the average of the open reviews.

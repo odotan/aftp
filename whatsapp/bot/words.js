@@ -23,7 +23,7 @@ export const words = {
   "Parking": "موقف سيارة",
   "Spots that are about to be free": "مواقف ستفرغ قريبًا",
   "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free.": "حيث يصعب إيجاد موقف، يختفي المكان الفارغ خلال دقيقة. وعندما يبلّغ أحد عن موقف وتقودون إليه، تجدونه مشغولًا. لذلك يعرض لكم هذا التطبيق المواقف التي ستفرغ قريبًا.",
-  "Shawarma": "شاورما",
+  "Get Shawarma": "Get شاورما",
   "Places near you by distance, price and quality": "أماكن قريبة حسب المسافة والسعر والجودة",
   "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "يجد هذا التطبيق أماكن الشاورما القريبة ويرتبها حسب المسافة والسعر والجودة والتقييمات."
  },
@@ -49,7 +49,7 @@ export const words = {
   "Parking": "Parken",
   "Spots that are about to be free": "Parkplätze, die gleich frei werden",
   "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free.": "Wo Parkplätze knapp sind, ist ein freier in einer Minute weg. Wenn jemand einen meldet und du hinfährst, ist er schon besetzt. Darum zeigt dir diese App die Plätze, die gleich frei werden.",
-  "Shawarma": "Schawarma",
+  "Get Shawarma": "Get Schawarma",
   "Places near you by distance, price and quality": "Läden in deiner Nähe nach Entfernung, Preis und Qualität",
   "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "Diese App findet die Schawarma-Läden in deiner Nähe und sortiert sie nach Entfernung, Preis, Qualität und Kritiken."
  },
@@ -75,7 +75,7 @@ export const words = {
   "Parking": "Estacionamiento",
   "Spots that are about to be free": "Lugares que están a punto de quedar libres",
   "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free.": "Donde cuesta estacionar, un lugar libre desaparece en un minuto. Cuando alguien avisa de uno y vas hacia allí, ya está ocupado. Por eso esta app te muestra los lugares que están a punto de quedar libres.",
-  "Shawarma": "Shawarma",
+  "Get Shawarma": "Get Shawarma",
   "Places near you by distance, price and quality": "Sitios cerca de ti por distancia, precio y calidad",
   "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "Esta app encuentra los sitios de shawarma cerca de ti y los ordena por distancia, precio, calidad y reseñas."
  },
@@ -101,7 +101,7 @@ export const words = {
   "Parking": "Parking",
   "Spots that are about to be free": "Des places qui vont bientôt se libérer",
   "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free.": "Là où il est difficile de se garer, une place libre part en une minute. Si quelqu’un en signale une et que tu y vas, elle est déjà prise. Alors cette appli te montre les places qui vont bientôt se libérer.",
-  "Shawarma": "Shawarma",
+  "Get Shawarma": "Get Shawarma",
   "Places near you by distance, price and quality": "Les lieux près de toi, par distance, prix et qualité",
   "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "Cette appli trouve les shawarmas près de toi et les trie par distance, prix, qualité et avis."
  },
@@ -127,7 +127,7 @@ export const words = {
   "Parking": "חניה",
   "Spots that are about to be free": "חניות שעומדות להתפנות",
   "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free.": "איפה שקשה למצוא חניה, מקום פנוי נעלם תוך דקה. עד שמישהו מדווח עליו ואתם נוסעים לשם, הוא כבר תפוס. לכן האפליקציה הזאת מראה לכם את המקומות שעומדים להתפנות.",
-  "Shawarma": "שווארמה",
+  "Get Shawarma": "גט שווארמה",
   "Places near you by distance, price and quality": "מקומות בסביבה לפי מרחק, מחיר ואיכות",
   "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "האפליקציה הזאת מוצאת את מקומות השווארמה שבסביבה ומסדרת אותם לפי מרחק, מחיר, איכות וביקורות."
  },
@@ -153,7 +153,7 @@ export const words = {
   "Parking": "पार्किंग",
   "Spots that are about to be free": "जो जगहें खाली होने वाली हैं",
   "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free.": "जहाँ पार्किंग मुश्किल से मिलती है, वहाँ खाली जगह एक मिनट में भर जाती है। कोई बताता है, आप वहाँ पहुँचते हैं, और तब तक वह भर चुकी होती है। इसलिए यह ऐप वे जगहें दिखाता है जो बस खाली होने वाली हैं।",
-  "Shawarma": "शवरमा",
+  "Get Shawarma": "Get शवरमा",
   "Places near you by distance, price and quality": "आसपास की जगहें: दूरी, दाम और स्वाद के हिसाब से",
   "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "यह ऐप आपके पास की शवरमा की जगहें ढूँढता है और उन्हें दूरी, दाम, स्वाद और रिव्यू के हिसाब से लगाता है।"
  },
@@ -179,7 +179,7 @@ export const words = {
   "Parking": "駐車場",
   "Spots that are about to be free": "もうすぐ空く場所",
   "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free.": "車をとめにくい場所では、空きは1分でなくなります。誰かが知らせてくれても、着いたころにはもう埋まっています。だからこのアプリは、もうすぐ空く場所を教えてくれます。",
-  "Shawarma": "シャワルマ",
+  "Get Shawarma": "Get シャワルマ",
   "Places near you by distance, price and quality": "近くのお店を距離、値段、おいしさの順で",
   "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "このアプリは近くのシャワルマのお店を見つけて、距離、値段、おいしさ、レビューの順に並べます。"
  },
@@ -205,7 +205,7 @@ export const words = {
   "Parking": "Estacionamento",
   "Spots that are about to be free": "Vagas que estão quase livres",
   "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free.": "Onde é difícil estacionar, uma vaga livre some em um minuto. Quando alguém avisa e você vai até lá, já ocuparam. Por isso este app mostra as vagas que estão quase livres.",
-  "Shawarma": "Shawarma",
+  "Get Shawarma": "Get Shawarma",
   "Places near you by distance, price and quality": "Lugares perto de você por distância, preço e qualidade",
   "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "Este app encontra os lugares de shawarma perto de você e ordena por distância, preço, qualidade e opiniões."
  },
@@ -231,7 +231,7 @@ export const words = {
   "Parking": "Парковка",
   "Spots that are about to be free": "Места, которые скоро освободятся",
   "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free.": "Там, где с парковкой трудно, свободное место исчезает за минуту. Кто-то о нём сообщает, ты едешь, а оно уже занято. Поэтому это приложение показывает места, которые вот-вот освободятся.",
-  "Shawarma": "Шаурма",
+  "Get Shawarma": "Get Шаурма",
   "Places near you by distance, price and quality": "Места рядом: по расстоянию, цене и качеству",
   "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "Это приложение находит места с шаурмой рядом с тобой и сортирует их по расстоянию, цене, качеству и отзывам."
  },
@@ -257,7 +257,7 @@ export const words = {
   "Parking": "停车",
   "Spots that are about to be free": "即将空出来的车位",
   "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free.": "在停车难的地方，空车位一分钟就没了。等有人说有空位，你开过去时已经被占了。所以这个应用显示的是即将空出来的车位。",
-  "Shawarma": "沙威玛",
+  "Get Shawarma": "Get 沙威玛",
   "Places near you by distance, price and quality": "按距离、价格和品质找附近的店",
   "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "这个应用会找出你附近的沙威玛店，并按距离、价格、品质和评价排列。"
  }

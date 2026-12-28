@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.80 (2026-12-28)
+
+- **Get Shawarma** is the name of the shawarma app now, on the site, on the home screen and in the WhatsApp bot. Its addresses stay the same, so links that were already sent keep working.
+- **Get Shawarma** 0.1.7: towns to pick from while you type, in every language. The list comes with the app, so a town that's on it stays on your phone. A street, or a town that isn't on it, goes to OpenStreetMap when you press the button. The privacy page says so.
+- Where nobody has added a price yet, a made-up one stands there to try the app with. Each is marked as not real, stands below every real one, and is never kept or shared. A real one takes its place at once.
+- Inside a tab of the site, the app leaves out its own name, the language and the home screen tip.
+- The preview of its link carries the name, in each language.
+
 ## 0.1.79 (2026-12-28)
 
 - The last page, with the plus, has two ways to begin, side by side: write your own idea, or make a random one. The Generator has no tab of its own any more. It opens from there and from the first page, a way back stands at its foot, and its address and links go on working.

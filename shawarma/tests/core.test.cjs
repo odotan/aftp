@@ -32,6 +32,18 @@ test('the four ways to sort', () => {
   is.equal(order(run('price', { cur: 'ILS' })), 'n3,n2,n1,n4')
   is.equal(order(run('far', { like: false })), 'n1,n2,n3'); is.equal(order(run('price', { form: 'plate' })), 'n1,n2,n3,n4')
 })
+test('a made-up price stands below every real one, and only where there is none', () => {
+  const found = CORE.places({ elements: [1, 2, 3].map(i => node(i, i * 100, 0, { name: 'Shawarma ' + i })) }), mine = CORE.fresh(); CORE.price(mine, found[2], 'pita', 999, 'ILS')
+  const run = more => CORE.board({ found, mine, here: HERE, r: 3000, sort: 'price', form: 'pita', cur: 'ILS', like: true, tests: true, ...more }), b = run()
+  is.equal(b.known, 1); is.equal(b.rows[0].place.id, 'n3'); is.equal(b.rows[0].test, null); is.ok(b.rows[1].test.amount <= b.rows[2].test.amount); is.ok(b.rows.slice(1).every(x => x.price === null || x.price === undefined))
+  is.deepEqual(CORE.sample('n1', 'pita', 'ILS'), CORE.sample('n1', 'pita', 'ILS')); is.equal(CORE.sample('n1', 'pita', 'JPY'), null); is.ok(run({ tests: false }).rows.every(x => !x.test)); is.equal(mine.prices.length, 1)
+})
+test('towns to pick from, in every script', () => {
+  const lists = {}, dir = path.join(__dirname, '../towns'); for (const f of fs.readdirSync(dir)) new Function('SOURCES', fs.readFileSync(path.join(dir, f), 'utf8'))({ list: (s, t) => { lists[s] = CORE.towns(t) } })
+  const first = (text, land) => CORE.suggest(lists[CORE.script(text)], text, land)[0], near = (t, lat, lon) => t && Math.abs(t.lat - lat) < .2 && Math.abs(t.lon - lon) < .2
+  for (const [text, land, lat, lon] of [['תל א', 'IL', 32.08, 34.78], ['תל-אביב', 'IL', 32.08, 34.78], ['באר ש', 'IL', 31.25, 34.79], ['tel a', 'IL', 32.08, 34.78], ['munch', 'DE', 48.14, 11.58], ['são p', 'BR', -23.55, -46.63], ['القاه', 'EG', 30.04, 31.24], ['моск', 'RU', 55.75, 37.62], ['दिल्', 'IN', 28.65, 77.2], ['東京', 'JP', 35.69, 139.69], ['北京', 'CN', 39.9, 116.4]]) is.ok(near(first(text, land), lat, lon), text + ' ' + JSON.stringify(first(text, land)))
+  is.equal(CORE.script('12'), null); is.deepEqual(CORE.suggest(lists.he, ' ', 'IL'), []); is.ok(CORE.suggest(lists.latin, 'a', 'IL').length === 6); is.ok(first('Eilat', 'IL').exact); is.ok(!first('Eila', 'IL').exact)
+})
 test('the newest price counts, whoever wrote it', () => {
   const p = { id: 'n1', name: 'S', ...HERE, kind: 'shawarma' }, mine = CORE.fresh(), other = CORE.fresh()
   CORE.price(mine, p, 'pita', 8, 'EUR', '2026-01-01'); CORE.price(other, p, 'pita', 9, 'EUR', '2026-02-01'); CORE.mark(other, p, 4)

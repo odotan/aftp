@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.7 (2026-12-28)
+The app has a name, Get Shawarma.
+- Towns to pick from while someone types, in every language's letters: a list that comes with the app, so what's typed stays on the phone. Towns in the phone's own country go first.
+- Where nobody has added a price, a made-up one stands there to try the app with. Each is marked as not real, it stands below every real one, and a real one takes its place at once. One switch takes them away.
+- Inside a tab of the site, the app leaves out what the site already shows: its name, the language and the home screen tip.
+
 ## 0.1.6 (2026-12-28)
 Prices that everyone sees, and prices from a photo of the menu. Both are written and tested, and stay behind a switch (`?menu` in the address) until the reading was tried on real menus.
 - A photo of the menu is made smaller on the phone, read by an open model, and dropped. Whoever took it checks the list, and then it can be shared.

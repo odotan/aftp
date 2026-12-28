@@ -25,6 +25,15 @@ const SOURCES = (() => {
   // Asked only when someone presses Search, never while they type.
   const town = async text => { const [t] = await get(`${TOWNS}?${new URLSearchParams({ q: text, format: 'jsonv2', limit: 1, addressdetails: 1, 'accept-language': LANG.now })}`); return t ? { lat: +t.lat, lon: +t.lon, name: String(t.name || text).slice(0, 60), country: /^[a-z]{2}$/.test(t.address?.country_code) ? t.address.country_code.toUpperCase() : null } : null }
 
+  // Towns to pick from while someone types stand in towns/, one list for each script. Nothing is sent for them, and a list is fetched when its first letter is typed.
+  const lists = {}, coming = {}
+  const list = (script, text) => { lists[script] = CORE.towns(text) }
+  const towns = async text => {
+    const s = CORE.script(text); if (!s) return []
+    if (!lists[s]) await (coming[s] ||= new Promise((yes, no) => document.head.append(Object.assign(document.createElement('script'), { src: `towns/${s}.js`, onload: yes, onerror: () => { coming[s] = null; no(new Error('towns')) } }))))
+    return lists[s] || []
+  }
+
   // Prices that everyone shares, on the site's own server (server/prices.js). A refusal comes back as { error: 'one word' }.
   const shared = (here, r) => get(`${SHARED}prices?${new URLSearchParams({ at: CORE.cells(here, r).sort().join(';') })}`)
   const tell = async (what, body, wait = 30e3) => { const r = await fetch(SHARED + what, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(wait) }); return await r.json() }
@@ -35,5 +44,5 @@ const SOURCES = (() => {
     return { photo, got: await tell('read', { photo }, 90e3) }
   }
 
-  return { position, places, reviews, signed, town, shared, tell, read }
+  return { position, places, reviews, signed, town, towns, list, shared, tell, read }
 })()

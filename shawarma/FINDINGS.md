@@ -16,6 +16,7 @@ How to ask OpenStreetMap from a phone:
 - overpass.private.coffee: "Feel free to use our service in any project, there is no rate limit in place", with word in advance for a large scale project. So this one is used. If many people come: tell them first, or make our own cut-out.
 - Overpass sends the header that lets a web page ask it (its author's own answer).
 - Nominatim (a typed town): at most 1 request a second for all users together, no search while typing, results kept, credit shown. Fits a search on pressing a button; not many users.
+- So the suggestions while someone types come from a list in the app, made from GeoNames (CC BY 4.0): towns from 15,000 people everywhere and smaller ones in some countries, in seven scripts.
 - Shawarma places aren't written one way on the map: `cuisine=shawarma` isn't in the wiki, which points to kebab. So the app looks in the name and in the cuisine, in several scripts. A shawarma place whose entry says neither is missed.
 
 ## Reviews and stars
@@ -25,6 +26,9 @@ How to ask OpenStreetMap from a phone:
 ## Prices
 - OpenStreetMap stores no menu prices; `website:menu` is only a link.
 - Delivery apps show prices, but Wolt's terms, for one, call scraping "strictly forbidden", and delivery prices can differ from those at the counter.
+- Wolt, in its terms for one of its countries, also forbids to "collect, use, copy, or transfer any information obtained from the Wolt Service" without its consent. A large restaurant guide there forbids copying and robots. Two more delivery apps' terms couldn't be opened, so nothing is taken from them either.
+- Google Places has no prices of dishes, and Google's terms forbid collecting and keeping what its maps show.
+- A place's own website often has its menu with prices, meant to be seen by anyone. That's the one free source, one place at a time.
 - Open Prices (Open Food Facts) collects prices with a photo as proof, but for products in shops; nothing on its page covers restaurant dishes.
 - So: people write what they paid. In 0.1.0 it stays on the phone and travels to friends in a link.
 

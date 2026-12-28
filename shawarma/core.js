@@ -70,6 +70,9 @@ const CORE = (() => {
     const all = shelf(shared, place).filter(x => x.form === form), newest = Math.max(...all.map(x => Date.parse(x.day))), menu = all.find(x => newest - Date.parse(x.day) <= 14 * DAY), own = prices(mine, place, form)[0]
     return !menu || own && own.day >= menu.day ? own || null : menu
   }
+  // A made-up price, the same one each time for a place, only to try the app where nobody has added a real one. It's never kept, sent or shared.
+  const TRY = { ILS: [44, 54, 68, 1], USD: [10, 12, 17, 1], EUR: [7, 8.5, 14, .5], GBP: [8, 9, 14, .5] }
+  function sample(place, form, cur) { const t = TRY[cur]; if (!t) return null; let h = 7; for (const c of place) h = (h * 31 + c.charCodeAt(0)) % 9973; return { form, amount: t[FORMS.indexOf(form)] + (h % 9 - 4) * t[3], cur } }
   // What was read from a photo stands on the phone at once, before everyone's copy is new again.
   const join = (shared, place, cur, items) => ({ ...shared, [place]: [...(shared?.[place] || []).filter(o => o && !items.some(x => x.dish === o[0] && x.form === o[1])), ...items.map(x => [x.dish, x.form, x.amount, cur, today(), 1])] })
 
@@ -83,18 +86,29 @@ const CORE = (() => {
   }
 
   // ---- the list, sorted ----
-  function board({ found, mine, shared, reviews = {}, here, r, sort, form, cur, like }) {
+  function board({ found, mine, shared, reviews = {}, here, r, sort, form, cur, like, tests }) {
     const own = Object.entries(mine.places).filter(([k]) => k[0] === 'x').map(([k, p]) => ({ id: k, ...p })), sent = Object.values(mine.from).flatMap(l => Object.entries(l.places).filter(([k]) => k[0] === 'x').map(([k, p]) => ({ id: k, ...p })))
     const rows = [...found, ...own, ...sent].filter((p, i, all) => all.findIndex(o => o.id === p.id) === i).map(place => {
       const last = best(mine, shared, place.id, form), m = marks(mine, place.id), rs = (reviews[place.id] || []).map(x => x.stars).filter(s => s != null)
-      return { place, far: metres(here, place), price: last, quality: mean(m), marks: m.length, reviews: mean(rs), count: (reviews[place.id] || []).length }
+      return { place, far: metres(here, place), price: last, test: tests && !last ? sample(place.id, form, cur) : null, quality: mean(m), marks: m.length, reviews: mean(rs), count: (reviews[place.id] || []).length }
     }).filter(x => x.far <= r && (like || x.place.kind !== 'like'))
     // prices are compared in the money that most of them are in
     const used = c => rows.filter(x => x.price?.cur === c).length, money = [cur, ...rows.map(x => x.price?.cur).filter(Boolean)].reduce((a, b) => used(b) > used(a) ? b : a)
     const has = { far: () => true, price: x => x.price?.cur === money, quality: x => x.quality != null, reviews: x => x.reviews != null }[sort]
     const by = { far: () => 0, price: (a, b) => a.price.amount - b.price.amount, quality: (a, b) => b.quality - a.quality, reviews: (a, b) => b.reviews - a.reviews || b.count - a.count }[sort]
     const near = (a, b) => a.far - b.far
-    return { rows: [...rows.filter(has).sort((a, b) => by(a, b) || near(a, b)), ...rows.filter(x => !has(x)).sort(near)], known: rows.filter(has).length }
+    return { rows: [...rows.filter(has).sort((a, b) => by(a, b) || near(a, b)), ...rows.filter(x => !has(x)).sort((a, b) => sort === 'price' && a.test && b.test && a.test.amount - b.test.amount || near(a, b))], known: rows.filter(has).length }
+  }
+
+  // ---- towns, while someone types ----
+  const letters = s => s.normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05bd\u05bf-\u05c7\u064b-\u0652]/g, '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/['’‘`ʼʻ"׳״]/g, '').replace(/[\s.()\u05be–-]+/g, ' ').trim()
+  const script = s => /[\u0590-\u05ff]/.test(s) ? 'he' : /[\u0600-\u06ff]/.test(s) ? 'ar' : /[\u0400-\u04ff]/.test(s) ? 'ru' : /[\u0900-\u097f]/.test(s) ? 'hi' : /[\u3040-\u30ff]/.test(s) ? 'ja' : /[\u4e00-\u9fff]/.test(s) ? 'zh' : /[a-z]/i.test(s) ? 'latin' : null
+  const towns = text => text.split('\n').map(l => { const [n, lat, lon, country] = l.split('|'), names = n.split(';'); return { names, keys: names.map(letters), lat: +lat, lon: +lon, country } })
+  // Names that begin with what was typed, then those with a word that does. Towns in the same country go first, and big ones before small ones.
+  function suggest(list, text, country, most = 6) {
+    const q = letters(text); if (!q) return []; const found = []
+    list.forEach((t, i) => { let k = t.keys.findIndex(x => x.startsWith(q)), late = 0; if (k < 0) { k = t.keys.findIndex(x => x.includes(' ' + q)); late = 1 } if (k >= 0) found.push({ name: t.names[k], lat: t.lat, lon: t.lon, country: t.country, exact: t.keys[k] === q, rank: (t.country === country ? 0 : 2) + late, i }) })
+    return found.sort((a, b) => a.rank - b.rank || a.i - b.i).slice(0, most)
   }
 
   // ---- a list that travels inside a link ----
@@ -130,6 +144,6 @@ const CORE = (() => {
   const clock = (zone = Intl.DateTimeFormat().resolvedOptions().timeZone) => Object.values(MONEY).join(' ').split(' ').find(c => { try { const l = new Intl.Locale('und-' + c); return (l.getTimeZones?.() || l.timeZones || []).includes(zone) } catch { return false } }) || null
   const money = languages => { for (const l of languages) { const c = /-([A-Z]{2})\b/.exec(l)?.[1]; const m = c && Object.keys(MONEY).find(k => MONEY[k].split(' ').includes(c)); if (m) return m } return null }
 
-  return { FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, shelf, best, join, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
+  return { FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, shelf, best, sample, join, script, towns, suggest, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
 })()
 if (typeof module !== 'undefined') module.exports = CORE

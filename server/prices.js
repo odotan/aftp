@@ -1,4 +1,4 @@
-// Shared prices for the Shawarma app: someone photographs a menu, a model reads it, and what they checked is there for everyone who looks at that place.
+// Shared prices for Get Shawarma: someone photographs a menu, a model reads it, and what they checked is there for everyone who looks at that place.
 // Kept: place, dish, price, currency and day. Never the photo, a name, an address, or where someone was.
 import { DurableObject } from 'cloudflare:workers';
 import '../js/rules.js';

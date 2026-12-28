@@ -1,6 +1,10 @@
 const SCREENS = (() => {
   // Shared prices and the photo of a menu stand behind this until they were tried on the real server: ?menu opens them.
   const OPEN = /[?&]menu\b/.test(location.search)
+  // Made-up prices where there's no real one, each marked as not real. false takes them all away.
+  const TESTS = true
+  // On the site the app runs inside its own tab, which already says its name and the language.
+  const INSIDE = window.top !== window
   const page = document.getElementById('page'), tabs = document.getElementById('tabs'), KEY = 'shawarma', FAR = [1000, 3000, 10000], MANY = 40
   const read = (key, or) => { try { return JSON.parse(localStorage.getItem(key)) ?? or } catch { return or } }, write = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); return true } catch { return false } }
   let mine = read(KEY + '.mine', null) || CORE.fresh(), last = read(KEY + '.last', null), pause = read(KEY + '.rest', null), view = { r: 3000, sort: 'far', form: 'pita', like: true, ...read(KEY + '.view', {}) }
@@ -13,7 +17,7 @@ const SCREENS = (() => {
   const button = (text, onclick, className = '') => make('button', { type: 'button', textContent: text, onclick, className })
   const link = (text, href, className = 'button quiet') => make('a', { textContent: text, href, className, target: '_blank', rel: 'noopener noreferrer' })
   const panel = (...kids) => make('section', { className: 'panel' }, ...kids), fill = (...kids) => make('section', { className: 'panel fill' }, ...kids)
-  const top = (title, text) => make('header', { className: 'top' }, say('h1', title), text && say('p', text))
+  const top = (title, text) => make('header', { className: 'top' }, title && say('h1', title), text && say('p', text))
   const pick = (list, now, name, onpick, label, className = '') => make('div', { className: 'pick ' + className, role: 'group', 'aria-label': label }, list.map(k => { const b = button(name(k), () => onpick(k)); b.setAttribute('aria-pressed', k === now); return b }))
   const drawing = html => { const box = document.createElement('div'); box.innerHTML = html; return box.firstElementChild }
 
@@ -67,7 +71,7 @@ const SCREENS = (() => {
     if (last && CORE.metres(last.asked, here) <= last.r) { last.here = { lat: here.lat, lon: here.lon, name: here.name, country: here.country }; state = 'ready'; note = LANG('The map didn’t answer') } else state = 'failed'
     draw()
   }
-  const rows = () => CORE.board({ found: last?.found || [], mine, shared: last?.shared, reviews: last?.reviews, here: last.here, r: view.r, sort: view.sort, form: view.form, cur: cur(), like: view.like })
+  const rows = () => CORE.board({ found: last?.found || [], mine, shared: last?.shared, reviews: last?.reviews, here: last.here, r: view.r, sort: view.sort, form: view.form, cur: cur(), like: view.like, tests: TESTS })
   const place = id => last?.found.find(p => p.id === id) || [mine, ...Object.values(mine.from)].map(l => l.places[id] && { id, ...l.places[id] }).find(Boolean)
   const show = id => { if (open === 'near') scroll = page.scrollTop; shown = id; go('place') }
   const set = (k, v) => { view[k] = v; write(KEY + '.view', view); k === 'r' && last?.here ? look(last.here) : draw(true) }
@@ -75,20 +79,28 @@ const SCREENS = (() => {
   const coins = now => { const all = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('currency') : [now]; return make('select', { id: 'coin' }, [...new Set([now, ...all])].map(c => new Option(c, c, false, c === now))) }
 
   // ---- the pages ----
-  const search = () => { const box = make('input', { id: 'town', type: 'search', autocomplete: 'off', enterKeyHint: 'search', maxLength: 100, 'aria-label': LANG('A town or a street'), placeholder: LANG('A town or a street') })
-    return make('form', { className: 'field', onsubmit: async e => { e.preventDefault(); const text = box.value.trim(); if (!text) return; state = 'waiting'; draw(); try { const t = await SOURCES.town(text); if (t) return look(t); state = 'nowhere' } catch { state = 'failed' } draw() } }, box, make('button', { textContent: LANG('Look there'), className: 'quiet' })) }
+  const nation = c => { try { return new Intl.DisplayNames([LANG.now], { type: 'region' }).of(c) } catch { return c } }
+  const search = () => { const box = make('input', { id: 'town', type: 'search', autocomplete: 'off', enterKeyHint: 'search', maxLength: 100, 'aria-label': LANG('A town or a street'), placeholder: LANG('A town or a street') }), found = make('div', { className: 'found', role: 'group', 'aria-label': LANG('Towns') }), suggested = async text => { try { return CORE.suggest(await SOURCES.towns(text), text, home) } catch { return [] } }
+    const go = ({ lat, lon, name, country }) => look({ lat, lon, name, country })
+    box.oninput = async () => {
+      const text = box.value.trim(), list = await suggested(text); if (text !== box.value.trim()) return
+      found.replaceChildren(...list.map(t => make('button', { type: 'button', onclick: () => go(t) }, make('b', { textContent: t.name, dir: 'auto', translate: false }), say('span', nation(t.country), 'small')))); if (list.length) page.scrollTop += box.getBoundingClientRect().top - 12 // so that a phone's keyboard doesn't cover the list
+    }
+    return make('form', { className: 'field', onsubmit: async e => { e.preventDefault(); const text = box.value.trim(); if (!text) return; const [first] = await suggested(text); if (first?.exact) return go(first); state = 'waiting'; draw(); try { const t = await SOURCES.town(text); if (t) return look(t); state = 'nowhere' } catch { state = 'failed' } draw() } }, box, found, make('button', { textContent: LANG('Look there'), className: 'quiet' })) }
 
+  const testing = () => say('p', LANG('Prices marked “not real” are made up, to try the app. A real one takes its place as soon as someone adds it.'), 'test small')
   const line = (x, i) => {
-    const right = { price: x.price && [cash(x.price.amount, x.price.cur), ago(x.price.day)], far: [far(x.far), x.price && cash(x.price.amount, x.price.cur)], quality: x.quality && [LANG('{n} of 5', { n: score(x.quality) }), LANG.many(x.marks, '{n} mark', '{n} marks')], reviews: x.reviews && [LANG('{n} of 5', { n: score(x.reviews) }), LANG.many(x.count, '{n} review', '{n} reviews')] }[view.sort]
+    const paid = x.price && [cash(x.price.amount, x.price.cur), ago(x.price.day)] || x.test && [cash(x.test.amount, x.test.cur), LANG('not real')], right = { price: paid, far: [far(x.far), paid && (x.test ? `${paid[0]} ${paid[1]}` : paid[0])], quality: x.quality && [LANG('{n} of 5', { n: score(x.quality) }), LANG.many(x.marks, '{n} mark', '{n} marks')], reviews: x.reviews && [LANG('{n} of 5', { n: score(x.reviews) }), LANG.many(x.count, '{n} review', '{n} reviews')] }[view.sort]
     const under = [view.sort !== 'far' && far(x.far), x.place.kind === 'like' && LANG('Döner or kebab'), view.sort !== 'quality' && x.quality && LANG('Quality {n}', { n: score(x.quality) }), view.sort !== 'reviews' && x.reviews && LANG('Reviews {n}', { n: score(x.reviews) })].filter(Boolean)
     return make('button', { type: 'button', className: 'row', onclick: () => show(x.place.id) }, say('span', i < 9 ? String(i + 1) : '·', 'n' + (x.place.kind === 'like' ? ' like' : '')),
       make('span', {}, make('b', { textContent: name(x.place) }), under.length ? make('span', { className: 'small facts' }, under.map(t => say('span', t))) : null),
-      right ? make('span', { className: 'big' }, right[0], right[1] && make('small', { textContent: right[1] })) : say('span', { price: LANG('Add its price'), quality: LANG('Mark it') }[view.sort] || '', 'none'))
+      right ? make('span', { className: view.sort === 'price' && x.test ? 'big made' : 'big' }, right[0], right[1] && make('small', { textContent: right[1] })) : say('span', { price: LANG('Add its price'), quality: LANG('Mark it') }[view.sort] || '', 'none'))
   }
+  const tried = p => { const l = CORE.FORMS.map(f => CORE.sample(p.id, f, cur())).filter(Boolean); return l.length ? [make('div', {}, l.map(x => make('div', { className: 'price made' }, say('span', FORM[x.form]()), make('b', { textContent: cash(x.amount, x.cur) }), say('span', LANG('not real'), 'small')))), testing()] : [] }
   const pages = {
     near() {
       if (gift) return [top(LANG('Someone sent you prices')), panel(say('p', LANG.many(gift.prices.length, 'It holds {n} price, and the places it belongs to.', 'It holds {n} prices, and the places they belong to.')), button(LANG('Add them'), () => { CORE.take(mine, gift); mine.cur ||= gift.prices[0]?.cur || null; gift = null; save(); draw() }), button(LANG('No thanks'), () => { gift = null; draw() }, 'quiet')), plate([])]
-      if (state === 'start') return [top(LANG('Shawarma near you'), OPEN ? LANG('Prices updated by the people who eat it.') : LANG('By distance, price, quality and reviews.')), plate([]), fill(button(LANG('Show what’s around me'), () => find()), say('p', LANG('Your phone asks if the page may see where you are. The map is asked about a spot rounded to about 100 m.'), 'small'), search())]
+      if (state === 'start') return [top(INSIDE ? '' : LANG('Get Shawarma'), OPEN ? LANG('Prices updated by the people who eat it.') : LANG('By distance, price, quality and reviews.')), plate([]), fill(button(LANG('Show what’s around me'), () => find()), say('p', LANG('Your phone asks if the page may see where you are. The map is asked about a spot rounded to about 100 m.'), 'small'), search())]
       if (state === 'waiting') return [top(LANG('Looking around you')), plate([], true), fill(say('p', LANG('This can take half a minute.')))]
       const wait = state === 'failed' && pause ? pause.until - Date.now() : 0; clearTimeout(waking); if (wait > 0 && wait < 7200e3) waking = setTimeout(() => state === 'failed' && open === 'near' && draw(true), wait + 500)
       const again = (title, text) => [top(title), plate([]), fill(say('p', text), wait > 0 ? null : button(LANG('Try again'), () => find()), search())]
@@ -102,7 +114,7 @@ const SCREENS = (() => {
       return [make('header', { className: 'top bar' }, say('h1', last.here.name || LANG('Around you')), make('span', {}, size)), plate(all.slice(0, MANY)),
         make('div', { className: 'tools' }, pick(CORE.SORTS, view.sort, k => SORT[k](), k => set('sort', k), LANG('Sort by')), view.sort === 'price' ? pick(CORE.FORMS, view.form, k => FORM[k](), k => set('form', k), LANG('What you eat'), 'forms') : null,
           view.sort === 'quality' ? say('p', LANG('Your own marks, and those of friends who sent you theirs.'), 'small') : null, view.sort === 'reviews' ? say('p', LANG('From Open Reviews, which anyone may read and write. There are few so far.'), 'small') : null),
-        fill(note ? say('h2', note) : null, all.length ? make('div', { className: 'rows' }, lines) : say('p', LANG('No shawarma on the map within {far}.', { far: far(view.r) })),
+        fill(note ? say('h2', note) : null, all.some(x => x.test) && /far|price/.test(view.sort) ? testing() : null, all.length ? make('div', { className: 'rows' }, lines) : say('p', LANG('No shawarma on the map within {far}.', { far: far(view.r) })),
           !more && all.length > MANY ? button(LANG('Show all {n}', { n: LANG.number(all.length) }), () => { more = true; draw(true) }, 'quiet') : null,
           !all.length && view.r < 10000 ? button(LANG('Look within {far}', { far: far(10000) }), () => set('r', 10000)) : null,
           make('label', { className: 'check' }, make('input', { type: 'checkbox', checked: view.like, onchange() { set('like', this.checked) } }), LANG('Döner and kebab places too')),
@@ -125,7 +137,7 @@ const SCREENS = (() => {
       const to = `${p.lat},${p.lon}`, ways = /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? `https://maps.apple.com/?daddr=${to}&dirflg=w` : /Android/.test(navigator.userAgent) ? `geo:${to}?q=${to}(${encodeURIComponent(p.name)})` : `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=18/${p.lat}/${p.lon}`
       const menu = p.menu && safe(p.menu), web = p.web && safe(p.web)
       return [make('header', { className: 'top' }, button(LANG('Back'), () => { go('near'); page.scrollTop = scroll }, 'back'), say('h1', name(p)), say('p', [at && far(CORE.metres(at, p)), p.kind === 'like' && LANG('Döner or kebab')].filter(Boolean).join(' · '))),
-        panel(say('h2', LANG('Prices')), told ? say('p', told, 'told') : null, list.length ? make('div', {}, list.map(priced).flat()) : say('p', LANG('Nobody has told you a price here yet.')), !more && all.length > 8 ? button(LANG('Show all {n}', { n: LANG.number(all.length) }), () => { more = true; draw(true) }, 'quiet') : null,
+        panel(say('h2', LANG('Prices')), told ? say('p', told, 'told') : null, list.length ? make('div', {}, list.map(priced).flat()) : [say('p', LANG('Nobody has told you a price here yet.')), ...(TESTS ? tried(p) : [])], !more && all.length > 8 ? button(LANG('Show all {n}', { n: LANG.number(all.length) }), () => { more = true; draw(true) }, 'quiet') : null,
           OPEN && onMap ? last?.reads === false ? say('p', LANG('That’s enough menus for today. Tomorrow it reads again.'), 'small') : [shoot(LANG('Photograph the menu'), p), say('p', LANG('The prices are read from the photo. You check them, and then everyone sees them.'), 'small')] : null),
         make('form', { className: 'panel warm', onsubmit(e) { e.preventDefault(); const n = CORE.amount(much.value, coin.value); if (!n) { note = LANG('Write the price as a number, like 32 or 32.50.'); return draw(true) } CORE.price(mine, p, form.value, n, coin.value); view.form = form.value; view.open = open.checked; write(KEY + '.view', view); note = ''; save(); draw(true)
           if (OPEN && onMap && open.checked) SOURCES.tell('add', { place: p.id, cur: coin.value, items: [{ form: form.value, amount: n }] }).then(r => { if (!r.ok) throw 0; last.shared = CORE.join(last.shared, p.id, coin.value, [{ dish: '', form: form.value, amount: n }]); thank(r) }, () => { throw 0 }).catch(() => { told = LANG('It couldn’t be shared now. It’s kept on this phone.') }).then(() => shown === p.id && draw(true)) } },
@@ -161,19 +173,19 @@ const SCREENS = (() => {
       const list = [...mine.prices].sort((a, b) => a.day < b.day ? 1 : -1), friends = Object.keys(mine.from).length
       const paste = make('input', { id: 'paste', autocomplete: 'off', 'aria-label': LANG('Got a link from a friend?'), placeholder: LANG('Paste it here'), dir: 'ltr' }), home = navigator.standalone || matchMedia('(display-mode: standalone)').matches
       return [top(LANG('My prices'), OPEN ? LANG('What you wrote yourself. It stays on this phone unless you share it.') : LANG('Kept on this phone. Nobody sees them until you send them.')),
-        home ? null : make('section', { className: 'panel warm' }, say('h2', LANG('Put it on your home screen first')), say('p', LANG('In the browser’s menu, pick Add to Home Screen, and add your prices there. In the browser alone, an iPhone can clear them after a week without a visit.'))),
+        home || INSIDE ? null : make('section', { className: 'panel warm' }, say('h2', LANG('Put it on your home screen first')), say('p', LANG('In the browser’s menu, pick Add to Home Screen, and add your prices there. In the browser alone, an iPhone can clear them after a week without a visit.'))),
         panel(list.length ? make('div', { className: 'rows' }, list.slice(0, 100).map(x => { const p = place(x.place) || { name: '' }; return make('button', { type: 'button', className: 'row', style: 'grid-template-columns: 1fr auto', onclick: () => show(x.place) }, make('span', {}, make('b', { textContent: name(p) }), say('span', `${FORM[x.form]()} · ${ago(x.day)}`, 'small')), say('span', cash(x.amount, x.cur), 'big')) })) : say('p', LANG('Open a place and write what you paid. The list by price grows from there.')),
           list.length || Object.keys(mine.marks).length ? button(LANG('Send my prices to a friend'), send) : null, note ? say('p', note) : null,
           list.length ? say('p', LANG('The link holds your prices, your marks and those places, so whoever has it can see where you ate.'), 'small') : null, friends ? make('div', { className: 'field' }, say('p', LANG.many(friends, 'You also have the prices of {n} friend.', 'You also have the prices of {n} friends.')), button(LANG('Take friends’ prices off'), () => { mine.from = {}; save(); draw() }, 'quiet')) : null),
         panel(say('h2', LANG('Got a link from a friend?')), make('form', { className: 'field', onsubmit: e => { e.preventDefault(); receive(paste.value.trim()) || (note = LANG('That isn’t a link with prices.'), draw(true)) } }, paste, make('button', { textContent: LANG('Add their prices'), className: 'quiet' }))),
-        fill(say('h2', LANG('Language')), make('div', { 'data-lang-menu': '' }),
-          say('h2', LANG('What leaves this phone')), say('p', OPEN ? LANG('To find places, a spot rounded to about 100 m goes to private.coffee, a free copy of OpenStreetMap, and to Open Reviews. A town you type goes to OpenStreetMap. Shared prices come from our own server, which hears only which squares of about 25 km you look at. A price you share goes there with its place and day. The photo of a menu goes to Cloudflare to be read, and is dropped right after. There’s no account and no name.') : LANG('To find places, a spot rounded to about 100 m goes to private.coffee, a free copy of OpenStreetMap, and to Open Reviews. A town you type goes to OpenStreetMap. Nothing else, and there’s no account.'), 'small'), credit(),
+        fill(...(INSIDE ? [] : [say('h2', LANG('Language')), make('div', { 'data-lang-menu': '' })]),
+          say('h2', LANG('What leaves this phone')), say('p', OPEN ? LANG('To find places, a spot rounded to about 100 m goes to private.coffee, a free copy of OpenStreetMap, and to Open Reviews. A street you type goes to OpenStreetMap, and so does a town that isn’t in our list. Shared prices come from our own server, which hears only which squares of about 25 km you look at. A price you share goes there with its place and day. The photo of a menu goes to Cloudflare to be read, and is dropped right after. There’s no account and no name.') : LANG('To find places, a spot rounded to about 100 m goes to private.coffee, a free copy of OpenStreetMap, and to Open Reviews. A street you type goes to OpenStreetMap, and so does a town that isn’t in our list. Nothing else, and there’s no account.'), 'small'), credit(),
           button(sure ? LANG('Yes, forget everything') : LANG('Forget everything'), () => { if (!sure) { sure = true; return draw(true) } sure = false; mine = CORE.fresh(); last = pause = null; state = 'start'; try { for (const k of ['mine', 'last', 'view', 'rest']) localStorage.removeItem(`${KEY}.${k}`) } catch {} go('near') }, 'quiet'), make('p', { className: 'small' }, LANG('Version {n}', { n: VERSION }), ' · ', link('Automatic for the People', 'https://aftpeople.net/#shawarma', '')))]
     }
   }
   let sure = false, waking
-  const VERSION = '0.1.6'
-  const credit = () => make('p', { className: 'credit' }, ...LANG.nodes('Places: © {osm} contributors, under the {odbl}. Reviews: {open}.', { osm: link('OpenStreetMap', 'https://www.openstreetmap.org/copyright', ''), odbl: link('ODbL', 'https://opendatacommons.org/licenses/odbl/', ''), open: link('Open Reviews', 'https://open-reviews.net/', '') }))
+  const VERSION = '0.1.7'
+  const credit = () => make('p', { className: 'credit' }, ...LANG.nodes('Places: © {osm} contributors, under the {odbl}. Reviews: {open}. Towns: {geo}.', { osm: link('OpenStreetMap', 'https://www.openstreetmap.org/copyright', ''), odbl: link('ODbL', 'https://opendatacommons.org/licenses/odbl/', ''), open: link('Open Reviews', 'https://open-reviews.net/', ''), geo: link('GeoNames', 'https://www.geonames.org/', '') }))
 
   // ---- the photo of a menu ----
   const shoot = (text, p) => make('label', { className: 'button shoot' }, text, make('input', { type: 'file', accept: 'image/*', onchange() { if (this.files[0]) take(this.files[0], p) } }))
@@ -194,7 +206,7 @@ const SCREENS = (() => {
 
   async function send() {
     const url = location.href.split('#')[0] + '#from=' + CORE.pack(mine)
-    try { if (navigator.share) return await navigator.share({ title: LANG('Shawarma near you'), url }) } catch (e) { if (e.name === 'AbortError') return }
+    try { if (navigator.share) return await navigator.share({ title: LANG('Get Shawarma'), url }) } catch (e) { if (e.name === 'AbortError') return }
     try { await navigator.clipboard.writeText(url); note = LANG('The link is copied. Paste it into a message.') } catch { note = url }
     draw(true)
   }
@@ -209,7 +221,7 @@ const SCREENS = (() => {
     page.scrollTop = stay ? y : 0
   }
   addEventListener('hashchange', arrive)
-  document.title = LANG('Shawarma near you')
+  document.title = LANG('Get Shawarma')
   draw(); arrive()
   return { draw, go, show, find, set, get mine() { return mine }, state(to) { ({ mine = mine, last = last, state = state, gift = gift, board = null } = to); view = { ...view, ...to.view }; open = to.open || 'near'; shown = to.shown || shown; draw() } }
 })()
