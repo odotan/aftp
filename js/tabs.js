@@ -122,18 +122,12 @@ const TABS = (() => {
   const curve = ({ at, lean }) => { const w = S * lean, a = at - w / 2; return `H${a}C${a + w * .55} ${E} ${a + w * .45} ${T} ${a + w} ${T}`; };
   // They are painted from the last to the first. Each one starts a little under the tab before it, so what shows of it is what lies between its two sides.
   // They all reach down behind the front card's round corners.
-  // Two neighbors that are nearly as bright as each other get a thin line between them: the closer they are, the clearer it is.
-  const bright = c => c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
-  function line(i, next) {
-    const [x, y] = [i.color, next.color].map(bright).sort((a, b) => b - a), much = 1 - part((x + .05) / (y + .05), 1.3, 1.6);
-    return much ? `<path d="M${i.at} ${E}${curve(i)}" fill="none" stroke="${x > .4 ? '#110D1C' : '#FFFFFF'}" stroke-opacity="${much * (x > .4 ? .3 : .45)}" stroke-width="1.5"/>` : '';
-  }
   function strips(list) {
     let from = 0;
-    return list.map(([p, i], n) => {
+    return list.map(([p, i]) => {
       const start = from; if (i.seen === 1) from = i.at - S / 2;
       if (i.at < -S || i.x > W + S) return '';      // scrolled out of view
-      return paint(p, `M${start} ${E}${p === last ? `H${W}` : curve(i)}V${T + R}H${start}`, i, i.seen) + (p !== last && i.seen === 1 ? line(i, list[n + 1][1]) : '');
+      return paint(p, `M${start} ${E}${p === last ? `H${W}` : curve(i)}V${T + R}H${start}`, i, i.seen);
     }).reverse().join('');
   }
   const body = (l, left, right, seen) => paint(l.p, `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, l.items.get(tabFor(l.p)), seen);

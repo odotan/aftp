@@ -44,7 +44,7 @@ Please help me build it:
 
   // what one of the site's own pages says, with the address after each link that leads away from here
   function read(card) {
-    const say = card.querySelector('.say').cloneNode(true); say.querySelector('.build').remove();
+    const say = card.querySelector('.say').cloneNode(true); for (const e of say.querySelectorAll('.build, [data-opens]')) e.remove();
     say.querySelectorAll('a[href^="http"]').forEach(a => a.append(` (${a.href})`));
     say.querySelectorAll('dt').forEach(t => t.append(':'));
     return [...say.querySelectorAll('.big, .lead, .ways > div, .state')].map(e => [...(e.matches('div') ? e.children : [e])].map(c => c.textContent.trim().replace(/\s+/g, ' ')).join(' ')).join('\n\n');

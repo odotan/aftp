@@ -40,7 +40,7 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 [hidden] { display: none !important; }
 .button { display: inline-flex; align-items: center; min-height: 54px; padding: 8px 26px; border-radius: 18px; background: var(--night); color: var(--white); font-weight: 700; font-size: 19px; line-height: 1.25; }
 /* the one that stands out on its card */
-.button.loud { background: var(--amber); color: var(--night); }
+.button.loud { background: var(--sky); color: var(--night); }
 .button [data-mark] { width: 28px; margin-inline: -6px 12px; }
 .button [data-mark] svg { display: block; width: 100%; height: auto; }
 /* two ways to begin, one as good as the other */
@@ -56,7 +56,8 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .work p + p { margin-top: 4px; }
 /* a project's own button, in the card's two colors */
 .build { margin-top: 22px; }
-.build .button { background: var(--ink); color: var(--sheet); }
+:is(.build, .open-it) .button { background: var(--ink); color: var(--sheet); }
+.open-it + .note { margin-top: 10px; }
 .build .note { margin-top: 10px; }
 .offer { margin-top: 18px; }
 .offer summary { list-style: none; cursor: pointer; }
@@ -166,6 +167,26 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .picture.playing { max-width: none; }
 #hi-real.door { height: 104px; }
 #hi-real.play { height: clamp(360px, 62vh, 640px); border-radius: var(--round); }
+/* the real thing on the whole card, with one bar to go back. It keeps its size while it's closed, so nothing in it moves. */
+.whole { position: absolute; top: var(--tab-h); left: var(--edge); right: var(--edge); bottom: var(--edge); display: flex; flex-direction: column; overflow: hidden; border-radius: 0 0 var(--round) var(--round); }
+.sheet:not(.filled) > .whole { visibility: hidden; }
+.sheet:not(.filled) > .whole iframe { transform: translateX(-300vw); }
+.filled > :is(.inside, .near) { visibility: hidden; }
+.whole .real { flex: 1; height: auto; }
+.bar { flex: none; display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 calc(var(--side) - var(--edge)); font-size: 17px; font-weight: 700; }
+.bar > * { display: flex; align-items: center; gap: 10px; height: 100%; }
+.bar a { color: var(--soft); font-weight: 400; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.bar svg { width: 24px; height: 24px; fill: none; stroke: var(--bright); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+[dir=rtl] .bar svg { transform: scaleX(-1); }
+#spit { display: block; width: 100%; }
+/* ANY OS, on a computer and on a phone */
+.picture.desktop { max-width: min(640px, calc((100vh - 300px) * 1.42)); }
+@media (min-width: 861px) { .picture.desktop { position: sticky; top: clamp(10px, 6vh, 90px); align-self: start; } }
+.screens { display: block; position: relative; width: 100%; padding: 0 5% 7% 0; transition: transform .2s; }
+.screens img { display: block; width: 100%; height: auto; border: clamp(4px, .55vw, 8px) solid var(--black); border-radius: clamp(12px, 1.5vw, 22px); }
+.screens img + img { position: absolute; right: 0; bottom: 0; width: 23%; box-shadow: 0 10px 34px rgb(0 0 0 / .45); }
+@media (hover: hover) { .screens:hover { transform: translateY(-4px); } }
+.ways button { font-weight: 700; color: var(--bright); text-decoration: underline; text-underline-offset: 3px; }
 /* Jonemo has its full size from the start, unseen, because it measures itself while it loads */
 #jonemo-real:not(:empty) { width: 100%; max-width: min(680px, calc(100vh - 306px)); height: auto; aspect-ratio: 1; margin: 0 auto; }
 :not(.playing) > #jonemo-real:not(:empty) { position: absolute; opacity: 0; pointer-events: none; }
@@ -288,6 +309,8 @@ p.button.refresh { bottom: calc(var(--clear-b) + var(--edge) + var(--bar) + 10px
   #hi-says { margin-top: 24px; }
 }
 /* a phone on its side: the words on the left and the drawing beside them, both small enough to see at once */
+@media (max-width: 700px), (max-height: 520px) { .bar { height: 40px; font-size: 16px; } }
+@media (max-width: 860px) { .picture.desktop { max-width: min(420px, 47vh); } }
 @media (max-height: 520px) and (min-width: 561px) {
   :root { --art: clamp(176px, calc(100vh - 134px), 300px); }
   h1, .big { font-size: 28px; line-height: 1.1; }

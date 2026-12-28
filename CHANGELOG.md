@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.84 (2026-12-28)
+
+- **Get Shawarma** and **ANY OS** open inside their own tab. The button, or the picture, fills the card with the app, and the tabs stay above it. Back closes it, and so do the browser's own back button and a press on the tab. The app stays as it was left, also while another tab is in front. The small link at the top opens it in a window of its own, for whoever wants that.
+- ANY OS's tab shows the real thing, with its two looks, in place of the drawing that could only be looked at.
+- Every project with an app uses the same part for this, `js/app.js`.
+- The thin light line between some of the tabs is gone. All edges look the same.
+- The site's own colors are the two of its logo, dark blue and light blue: the button for a random idea and the signs in the form.
+
 ## 0.1.83 (2026-12-28)
 
 - Everything the site itself writes in near-black is dark blue now: the name, the headlines, the words, the buttons, the signs and the forms. It's the blue of the ladder in the first page's picture, and it stands in one place in the style sheet.

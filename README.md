@@ -2,16 +2,17 @@
 
 The website of Automatic for the People, a place to bring ideas to life together: https://aftpeople.net
 
-It's a first draft. Its pages take no money and make no coins. Jonemo and the hiu.sh game run from their own sites, inside their tabs.
+It's a first draft. Its pages take no money and make no coins. Jonemo, ANY OS and the hiu.sh game run from their own sites, inside their tabs.
 
 ## How it's put together
 
-Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. Six things come from other places: the projects that people posted from api.aftpeople.net (see Posting projects), and, each when its card is opened, Jonemo from jonemo.com, the hiu.sh game from hiu.sh, new things from Wikipedia for the Generator, the work on a project from GitHub when its card is opened, and offered changes from GitHub and jsDelivr on the page for trying them.
+Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. Seven things come from other places: the projects that people posted from api.aftpeople.net (see Posting projects), and, each when its card is opened, Jonemo from jonemo.com, the hiu.sh game from hiu.sh, ANY OS from any.network, new things from Wikipedia for the Generator, the work on a project from GitHub when its card is opened, and offered changes from GitHub and jsDelivr on the page for trying them.
 
 - `index.html`: every page. They’re cards in one deck, all the same size.
 - `lang/`: the site in eleven languages, and the menu to pick one. See Languages.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
 - `js/tabs.js`: opening, swiping and the arrow keys, the address of every card, and the language globe in its corner. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
+- `js/app.js`: a project's app, inside its own card. A button with `data-opens` fills the card with that page of the project's own site, and the card's empty box with class `whole` says where the site is and what it may ask for. Every project's app opens this way. Browsers keep what such a frame saves apart from the site's own address, so ANY OS brings its login over by itself (ODOTAN/ANY.network, `os/js/bring.js`).
 - `js/posted.js`: how a posted project's page is made, and a visitor's own draft too. The words go in as plain text, never as code. The newest list is kept in the browser (`aftp-posted`), so that tabs are there at once.
 - `js/aside.js`: a visitor's own projects that nobody else can see, because they were taken down or never taken. They have no tab, and wait in a small part of the last card (`aftp-aside`), to change, post again or delete.
 - `js/draft.js`: a visitor's own idea. The form on the last card makes a page with a tab, `#my-idea`, that only this browser shows (`aftp-idea`) until it's posted.
@@ -26,7 +27,6 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `js/generator.js` and `css/generator.css`: the Generator, a page that invents a project. It has no tab: a button on the last card, or on the first one, leads to it (`data-loose` in `index.html`). The sign on its button makes the next one; a reload keeps the same one. An idea is a short code, so `/?idea=CODE#generator` opens the same idea for anyone. The rest is fetched when the tab is first opened: `generator-things.js` and `generator-shapes.js` are the stock of words, `generator-ideas.js` makes the text, `generator-art.js` draws, `generator-icons.js` and `generator-colors.js` hold the icons and color schemes. Its page is made like every other project's, with one background. Each idea brings its own color scheme, and while the card is open its tab has those colors too (`TABS.wear`); otherwise the tab is azure. It asks English Wikipedia for new things, with no key and nothing about the visitor. What comes back goes in as plain text, after a filter. Without it the Generator uses its own stock.
 - `licenses/`: the Generator's icons are from [phosphor-icons/core](https://github.com/phosphor-icons/core) at commit `2b75f3a` (MIT) and [Templarian/MaterialDesign](https://github.com/Templarian/MaterialDesign) at commit `2424e74` (Apache 2.0). Its color schemes are top palettes of ColourLovers.com, by way of [mattdesl/nice-color-palettes](https://github.com/mattdesl/nice-color-palettes) at commit `f4e70f2` (MIT).
 - `js/update.js`: the page refreshes itself when a newer version is online, and never over words that someone typed.
-- `css/any-os.css` and `js/any-os.js`: the small ANY OS desktop on its card, in its two styles. `pictures/` holds its backgrounds and icons, drawn by the real desktops.
 - `css/fonts.css` and `js/font.js`: the fonts, and the box that changes them.
 - `js/shade.js`: the shading of the cards, the tabs and the background, and the box that changes it.
 - `shawarma/`: Get Shawarma, an app and a page of its own at `/shawarma/`, with its own words in eleven languages. It asks OpenStreetMap (at private.coffee) and Open Reviews for places and reviews, and keeps prices on the phone. Prices that everyone shares are in `server/prices.js`. See its own README.

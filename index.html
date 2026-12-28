@@ -20,14 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.83">
-<link rel="stylesheet" href="lang/lang.css?v=0.1.83">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.83">
-<link rel="stylesheet" href="css/inside.css?v=0.1.83">
-<link rel="stylesheet" href="css/any-os.css?v=0.1.83">
-<link rel="stylesheet" href="css/generator.css?v=0.1.83">
-<script src="lang/lang.js?v=0.1.83" data-also="data-name data-line data-state"></script>
-<script src="js/font.js?v=0.1.83"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.84">
+<link rel="stylesheet" href="lang/lang.css?v=0.1.84">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.84">
+<link rel="stylesheet" href="css/inside.css?v=0.1.84">
+<link rel="stylesheet" href="css/generator.css?v=0.1.84">
+<script src="lang/lang.js?v=0.1.84" data-also="data-name data-line data-state"></script>
+<script src="js/font.js?v=0.1.84"></script>
 </head>
 <body>
 
@@ -67,14 +66,14 @@
       </dl>
       <p class="go"><a class="button quiet" href="#vision">What this is, and why</a></p>
       <div class="note foot">
-        <p>First draft. These pages take no money and make no coins. Jonemo and the hiu.sh game run from their own sites, inside their tabs.</p>
+        <p>First draft. These pages take no money and make no coins. Jonemo, ANY OS and the hiu.sh game run from their own sites, inside their tabs.</p>
         <div class="looks">
           <label>Font <select id="font"></select></label>
           <label>Shading <select id="shade"></select></label>
           <label>Strength <input type="range" id="strength"><output id="times" for="strength"></output></label>
         </div>
         <!-- js/update.js reads it too, to know when a newer version is online -->
-        <a href="https://github.com/ODOTAN/aftp/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="version">0.1.83</a>
+        <a href="https://github.com/ODOTAN/aftp/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="version">0.1.84</a>
       </div>
     </div>
   </section>
@@ -152,7 +151,7 @@
         <li><b>What’s never asked:</b> your real name, your e-mail, your phone number.</li>
         <li><b>In your browser:</b> your draft, your pins, your likes, the language you picked and that you’re signed in. No cookies.</li>
         <li><b>Where it is:</b> the pages are on GitHub, and what people post is on Cloudflare. Like every website, those two see your device’s internet address when it asks for a page. We don’t keep it.</li>
-        <li><b>What comes from elsewhere:</b> Jonemo, the hiu.sh game and the Generator load from their own places when you open them. The Generator asks Wikipedia for new things, and tells it nothing about you. The page of a project with open code asks GitHub what its people are working on, and a change that you try comes from GitHub and jsDelivr.</li>
+        <li><b>What comes from elsewhere:</b> Jonemo, ANY OS, the hiu.sh game and the Generator load from their own places when you open them. The Generator asks Wikipedia for new things, and tells it nothing about you. The page of a project with open code asks GitHub what its people are working on, and a change that you try comes from GitHub and jsDelivr.</li>
         <li><b>In the Get Shawarma app:</b> when you look for places, a spot rounded to about 100 m goes to private.coffee, a free copy of OpenStreetMap, and to Open Reviews. A street you type goes to OpenStreetMap, and so does a town that isn’t in our list. Your prices stay on your phone until you send them.</li>
         <li class="when-talk" hidden><b>If you talk on WhatsApp:</b> a small program answers, and it keeps nothing: not your number and not what you write. WhatsApp itself belongs to Meta and works by its own rules. In a project’s group, everyone can see your phone number.</li>
         <li><b>Taking it back:</b> Your account has a button for each project, and one that removes everything at once. Cloudflare can keep older copies for up to 30 days. What others have read or copied by then can’t be called back.</li>
@@ -185,7 +184,7 @@
         <li><a href="#jonemo"><span class="mark project jonemo" data-mark="jonemo"></span><span class="words"><b>Jonemo</b><span>Your keys are yours, written down on paper and kept off the internet.</span></span></a></li>
         <li><a href="#any-network"><span class="mark project forest" data-mark="any"></span><span class="words"><b>ANY network</b><span>You find a person once and reach them anywhere, whichever app they use.</span></span></a></li>
         <li><a href="#hiu-sh"><span class="mark project raspberry" data-mark="hi"></span><span class="words"><b>hiu.sh</b><span>A game of saying hi. It’s also meant to be how things travel from one person to another, with no company in the middle.</span></span></a></li>
-        <li><a href="#any-os"><span class="mark project madder" data-mark="os"></span><span class="words"><b>ANY OS</b><span>Any system on any computer. One day I want to sign in from any browser and find my own desktop there.</span></span></a></li>
+        <li><a href="#any-os"><span class="mark project madder" data-mark="os"></span><span class="words"><b>ANY OS</b><span>Your own OS in any browser, the same on every device. One day also any system, on any computer.</span></span></a></li>
         <li><a href="#thanx"><span class="mark project petrol" data-mark="thanx"></span><span class="words"><b>thanx</b><span>A way to try to bring Bitcoin to everyone.</span></span></a></li>
         <li><a href="#lost-and-found"><span class="mark project plum" data-mark="key"></span><span class="words"><b>Lost and Found</b><span>You have it before you lose something.</span></span></a></li>
         <li><a href="#prezzo"><span class="mark project olive" data-mark="plate"></span><span class="words"><b>Prezzo</b><span>A restaurant’s menu in pictures, to order from at the table.</span></span></a></li>
@@ -201,26 +200,28 @@
 
   <!-- A project is a section with a name, a mark, one line, how far it is (data-state) and a color. Add one here and it's in the list, and can be found and opened.
        data-start: its tab is there for people who haven't pinned anything yet. data-away: put away for now, so nobody finds it, and its links open the first page. Without that word it's back.
-       They stand in this order on the bar. js/tabs.js draws a thin line between two neighbors that are nearly as bright as each other. -->
-  <section class="sheet project madder" id="any-os" data-name="ANY OS" data-mark="os" data-state="In the making" data-line="Any system, on the computer you have" data-start>
+       They stand in this order on the bar. -->
+  <section class="sheet project madder" id="any-os" data-name="ANY OS" data-mark="os" data-state="You can use it now" data-line="Your own OS, on any device" data-start>
     <div class="inside"><div class="first">
       <div class="say">
-        <h2 class="big">Any system, on the computer you have</h2>
-        <p class="lead">ANY OS opens Mac, Windows or Linux in a window on your computer. It also has a desktop of its own, in two styles you already know. <a href="https://os.any.network" target="_blank" rel="noopener">Try it at os.any.network</a></p>
+        <h2 class="big">Your own OS, on any device</h2>
+        <p class="lead">It opens in any browser, saves itself online and follows you to every device.</p>
+        <p class="go open-it"><button type="button" class="button" data-opens="/os/">Open my OS</button></p>
+        <p class="note">It’s free. The first time, you get 12 words to write on paper: they are your login.</p>
         <dl class="ways">
-          <div><dt>Two styles, one desktop</dt><dd>One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.</dd></div>
-          <div><dt>Any system in a window</dt><dd>Linux already runs in it. Windows and macOS are still being added.</dd></div>
-          <div><dt>Real macOS only on Apple computers</dt><dd>That’s all Apple allows. Anywhere else you get the desktop that works like a Mac.</dd></div>
+          <div><dt>Two styles, one OS</dt><dd>One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.</dd></div>
+          <div><dt>Any system in a window</dt><dd>Linux already runs in it. Windows and macOS are still being added. <button type="button" data-opens="/os/preview/">Try the preview</button></dd></div>
+          <div><dt>Your OS without a browser</dt><dd>It will run on PCs and Macs, with Linux underneath.</dd></div>
+          <div><dt>Real macOS only on Apple computers</dt><dd>That’s all Apple allows. Anywhere else you get the style that works like a Mac.</dd></div>
           <div><dt>Open code</dt><dd><a class="open-code" href="https://github.com/ODOTAN/ANY.network" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
         </dl>
-        <p class="state">In the making. Both desktops already run in a browser. The one that starts your whole computer is being built.</p>
+        <p class="state">Your OS in the browser works now. The rest is in the making.</p>
       </div>
       <div class="picture desktop">
-        <div class="monitor"><div class="screen" id="os-screen" role="group" aria-label="A small ANY OS desktop to try"></div></div>
-        <div class="styles" id="os-style" role="group" aria-label="Style of the desktop"><button type="button" data-style="mac">Like a Mac</button><button type="button" data-style="windows">Like Windows</button></div>
-        <p class="note">A small piece of the real desktops. Press an app.</p>
+        <button type="button" class="screens" data-opens="/os/" aria-label="Open my OS"><img src="pictures/any-os-computer.webp" width="1200" height="760" alt=""><img src="pictures/any-os-phone.webp" width="360" height="779" alt=""></button>
       </div>
     </div></div>
+    <div class="whole" inert data-from="https://any.network" data-own="https://os.any.network" data-allow="fullscreen; clipboard-read; clipboard-write; autoplay"></div>
   </section>
 
   <section class="sheet project jonemo" id="jonemo" data-name="Jonemo" data-was="puck-wallet" data-mark="jonemo" data-state="In the making" data-line="A little round wallet that never goes online" data-start>
@@ -357,12 +358,13 @@
     </div></div>
   </section>
 
-  <!-- The app itself is in shawarma/, a page of its own. -->
+  <!-- The app itself is in shawarma/ -->
   <section class="sheet project bread" id="shawarma" data-name="Get Shawarma" data-mark="spit" data-state="You can use it now" data-line="Places near you by distance, price and quality" data-start>
     <div class="inside"><div class="first">
       <div class="say">
         <h2 class="big">The shawarma around you, and what it costs</h2>
-        <p class="lead">This app finds the shawarma places near you and sorts them by distance, price, quality and reviews. <a href="shawarma/" target="_blank" rel="noopener">Open the app</a></p>
+        <p class="lead">This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.</p>
+        <p class="go open-it"><button type="button" class="button" data-opens="shawarma/">Open the app</button></p>
         <dl class="ways">
           <div><dt>Prices from people who ate there</dt><dd>We know of no open list of shawarma prices, so you write down what you paid.</dd></div>
           <div><dt>Send them to a friend</dt><dd>Your prices and marks go into a link, and your friend adds them with one tap.</dd></div>
@@ -372,8 +374,9 @@
         </dl>
         <p class="state">You can use it now. It’s the first version.</p>
       </div>
-      <div class="picture"><div id="spit" role="img" aria-label="A drawing of a plate that’s also a map: you’re in the middle, with numbered shawarma places around you"></div></div>
+      <div class="picture"><button type="button" id="spit" data-opens="shawarma/" aria-label="Open the app"></button></div>
     </div></div>
+    <div class="whole" inert data-own="shawarma/" data-allow="geolocation; camera; web-share; clipboard-write"></div>
   </section>
 
   <!-- A visitor's own idea, as a page. js/draft.js fills it from the form on the next card. It has a tab only while there is a draft. -->
@@ -416,12 +419,12 @@
         <div class="aside" id="aside" hidden><h3>Only you can see this</h3><ul class="mine" id="aside-list"></ul></div>
       </div>
       <div class="picture wide"><form class="form" id="idea" autocomplete="off">
-        <label><span class="sign" data-icon="tag" style="--c:var(--pink)"></span><span>What’s it called?</span><input name="name" enterkeyhint="next"></label>
+        <label><span class="sign" data-icon="tag" style="--c:var(--sky)"></span><span>What’s it called?</span><input name="name" enterkeyhint="next"></label>
         <label><span class="sign" data-icon="bulb" style="--c:var(--sky)"></span><span>What should exist?</span><textarea name="what" rows="2"></textarea></label>
-        <label><span class="sign" data-icon="hand" style="--c:var(--green)"></span><span>What can you do yourself?</span><textarea name="can" rows="1"></textarea></label>
-        <label><span class="sign" data-icon="people" style="--c:var(--amber)"></span><span>Who are you looking for?</span><textarea name="who" rows="1"></textarea></label>
-        <label><span class="sign" data-icon="heart" style="--c:var(--coral)"></span><span>What would people pay for?</span><textarea name="pay" rows="1"></textarea></label>
-        <label><span class="sign" data-icon="code" style="--c:var(--violet)"></span><span>Is its code open already?</span><input name="code" maxlength="200" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="github.com/name/project"></label>
+        <label><span class="sign" data-icon="hand" style="--c:var(--sky)"></span><span>What can you do yourself?</span><textarea name="can" rows="1"></textarea></label>
+        <label><span class="sign" data-icon="people" style="--c:var(--sky)"></span><span>Who are you looking for?</span><textarea name="who" rows="1"></textarea></label>
+        <label><span class="sign" data-icon="heart" style="--c:var(--sky)"></span><span>What would people pay for?</span><textarea name="pay" rows="1"></textarea></label>
+        <label><span class="sign" data-icon="code" style="--c:var(--sky)"></span><span>Is its code open already?</span><input name="code" maxlength="200" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="github.com/name/project"></label>
         <input type="hidden" name="from">
         <div class="keeps" id="idea-look" hidden><span></span><p>It keeps the Generator’s logo and picture.</p><button type="button">Take them off</button></div>
         <fieldset><legend>Its color</legend><div id="idea-colors"></div></fieldset>
@@ -432,22 +435,22 @@
   </section>
 </main>
 <script>LANG.page();</script>
-<script src="js/drawings.js?v=0.1.83"></script>
-<script src="js/shade.js?v=0.1.83"></script>
-<script src="js/rules.js?v=0.1.83"></script>
-<script src="js/looks.js?v=0.1.83"></script>
-<script src="js/work.js?v=0.1.83"></script>
-<script src="js/talk.js?v=0.1.83"></script>
-<script src="js/build.js?v=0.1.83"></script>
-<script src="js/posted.js?v=0.1.83"></script>
-<script src="js/likes.js?v=0.1.83"></script>
-<script src="js/aside.js?v=0.1.83"></script>
-<script src="js/draft.js?v=0.1.83"></script>
-<script src="js/tabs.js?v=0.1.83"></script>
-<script src="js/inside.js?v=0.1.83"></script>
-<script src="js/account.js?v=0.1.83"></script>
-<script src="js/any-os.js?v=0.1.83"></script>
-<script src="js/generator.js?v=0.1.83"></script>
-<script src="js/update.js?v=0.1.83"></script>
+<script src="js/drawings.js?v=0.1.84"></script>
+<script src="js/shade.js?v=0.1.84"></script>
+<script src="js/rules.js?v=0.1.84"></script>
+<script src="js/looks.js?v=0.1.84"></script>
+<script src="js/work.js?v=0.1.84"></script>
+<script src="js/talk.js?v=0.1.84"></script>
+<script src="js/build.js?v=0.1.84"></script>
+<script src="js/posted.js?v=0.1.84"></script>
+<script src="js/likes.js?v=0.1.84"></script>
+<script src="js/aside.js?v=0.1.84"></script>
+<script src="js/draft.js?v=0.1.84"></script>
+<script src="js/tabs.js?v=0.1.84"></script>
+<script src="js/inside.js?v=0.1.84"></script>
+<script src="js/app.js?v=0.1.84"></script>
+<script src="js/account.js?v=0.1.84"></script>
+<script src="js/generator.js?v=0.1.84"></script>
+<script src="js/update.js?v=0.1.84"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync } from 'fs';
 const at = f => new URL('../' + f, import.meta.url), file = f => readFileSync(at(f), 'utf8'), dir = d => readdirSync(at(d));
 // names, and what stays as it is in every language
-const SAME = new Set(['Automatic for the People', 'Jonemo', 'ANY network', 'hiu.sh', 'ANY OS', 'thanx', 'Prezzo', 'BTC', 'github.com/name/project', 'Wikipedia', 'CC BY-SA 4.0', 'ColourLovers', 'NotAllowedError']);
+const SAME = new Set(['Automatic for the People', 'Jonemo', 'ANY network', 'hiu.sh', 'ANY OS', 'os.any.network', 'thanx', 'Prezzo', 'BTC', 'github.com/name/project', 'Wikipedia', 'CC BY-SA 4.0', 'ColourLovers', 'NotAllowedError']);
 const all = new Set(), add = t => { t = t?.replace(/\s+/g, ' ').trim(); if (t && /\p{L}/u.test(t) && !SAME.has(t)) all.add(t); };
 const plain = t => t.replace(/&amp;/g, '&').replace(/&nbsp;/g, '\u00A0');
 for (const f of ['index.html', 'try/index.html', 'open/index.html', 'talk/index.html']) {
@@ -25,7 +25,7 @@ for (const f of [...dir('js').map(f => 'js/' + f), 'try/try.js', 'open/open.js',
 }
 // words that wait in a list until they are shown
 const lists = [['js/inside.js', /\['(?:call|mail|chat|meet|photos|video|noodles|pizza|salad|cake)'[^\]]*\]/g], ['js/inside.js', /\['(?:Maya|Leo|Ella)', '[^\]]*\]/g], ['js/inside.js', /people = \[[^\]]*\]/g], ['js/draft.js', /const BOX = \{[\s\S]*?\n  \};/g], ['js/account.js', /const HOW = .*/g], ['js/account.js', /button\('[^']*'/g],
-  ['js/any-os.js', /const (?:FILES|TEXT|SAID|todo) = .*/g], ['js/any-os.js', /\['(?:Welcome|Files|Notes|Calculator|Terminal)'/g], ['js/any-os.js', /\['File'[^\]]*\]/g], ['js/rules.js', /title: '[^']*'|colors: \{[^}]*\}|noCode: '[^']*'|error: '[^']*'/g], ['try/try.js', /const CLOSE = \[[\s\S]*?\n  \];/g], ['server/store.js', /error: '[^']*'|error: `[^`]*`|TOO_MANY = '[^']*'/g], ['server/worker.js', /error: '[^']*'/g]];
+  ['js/rules.js', /title: '[^']*'|colors: \{[^}]*\}|noCode: '[^']*'|error: '[^']*'/g], ['try/try.js', /const CLOSE = \[[\s\S]*?\n  \];/g], ['server/store.js', /error: '[^']*'|error: `[^`]*`|TOO_MANY = '[^']*'/g], ['server/worker.js', /error: '[^']*'/g]];
 for (const [f, what] of lists) for (const m of file(f).matchAll(what)) for (const s of m[0].replace(/`/g, "'").replace('${MOST.waiting}', '3').matchAll(text)) if (/^\p{Lu}[^A-Z#]|^\p{L}+ |^3 /u.test(s[1]) && !/^(what|SELECT)/.test(s[1])) add(s[1]);
 for (const t of ['waiting', 'online', 'declined', 'down', 'No.']) all.delete(t);
 if (process.argv[2] === '--list') { console.log([...all].join('\n')); process.exit(); }
