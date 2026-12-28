@@ -14,6 +14,8 @@ const TABS = (() => {
   const byId = new Map(cards.map(p => [p.id, p])), first = cards[0], last = cards[cards.length - 1], projects = cards.filter(p => p !== first && p !== last && !p.loose);
   let front = first;                         // the one whose card is in front
   const tabFor = p => p.loose ? first : p;   // the card whose tab is lit while p is in front
+  // The first card's address is the site's own, with nothing after it. Every other card has its id after a #.
+  const addressOf = id => id === first.id ? location.pathname + location.search : '#' + id, addressed = () => location.hash.slice(1) || first.id;
 
   // ---- which projects have a tab ----
   // Pinned means that it has a tab, on every visit, on this device. A project that isn't pinned can be opened too: it's a guest on the bar, and its tab goes when someone leaves it.
@@ -39,7 +41,7 @@ const TABS = (() => {
   function tabOf(p) {
     let a = tabs.get(p);
     if (a) return a;
-    a = document.createElement('a'); a.className = 'tab ' + (p === first ? '' : 'project ') + p.color; a.href = '#' + p.id; a.title = p.name;
+    a = document.createElement('a'); a.className = 'tab ' + (p === first ? '' : 'project ') + p.color; a.href = p === first ? './' : '#' + p.id; a.title = p.name;
     a.innerHTML = `<span class="mark">${DRAW.mark[p.mark] || ''}</span><span class="words"></span>`; a.lastChild.append(...(p === first ? TWO_LINES(p.name) : [p.name]));
     const next = [...tabs.keys()].filter(q => q.i > p.i).sort((x, y) => x.i - y.i)[0];
     lane.insertBefore(a, next ? tabs.get(next) : null); tabs.set(p, a);
@@ -159,6 +161,12 @@ const TABS = (() => {
     if (!same) { a.p.el.style.opacity = 1 - part(g, 0, .45); b.p.el.style.opacity = part(g, .5, 1); }      // never two texts at once
   }
 
+  // ---- the language menu, in the top corner of every card that was opened ----
+  function globe(p) {
+    const inside = p.el.querySelector('.inside'); if (inside.querySelector('.tongue')) return;
+    const place = Object.assign(document.createElement('div'), { className: 'tongue' }); place.dataset.langMenu = 'small'; LANG.menu(place); inside.prepend(place);
+  }
+
   // ---- the foot of every project: the tab before it, its pin, and the tab after it ----
   const arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M20 12H4M11 5L4 12L11 19' : 'M4 12H20M13 5L20 12L13 19'}"/></svg>`, icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg>`;
   function foot(p) {
@@ -271,7 +279,7 @@ const TABS = (() => {
     a ??= layout(front, offset);
     const now = row, then = row = row.filter(q => q !== front || q === first || q === last || pins.includes(q));      // a guest's tab goes, but only once the change is made
     const b = layout(p), to = p.el;
-    foot(p); row = now;
+    foot(p); globe(p); row = now;
     to.style.opacity = 0; to.inert = true; to.classList.add('on'); to.querySelector('.inside').scrollTop = 0;
     return { a, b, then, g: 0, all: [...new Set([...a.items.keys(), ...b.items.keys()])].sort((x, y) => x.i - y.i) };
   }
@@ -280,7 +288,7 @@ const TABS = (() => {
   function finish(c, go, ms, curveOf) {
     const from = c.g, to = go ? 1 : 0;
     going = (go ? c.b : c.a).p.id;
-    if (location.hash !== '#' + going) history.pushState(null, '', '#' + going);
+    if (addressed() !== going) history.pushState(null, '', addressOf(going));
     move(ms, t => show(c, mix(from, to, t)), () => { if (go) { front = c.b.p; row = c.then; } rest(); }, curveOf);
   }
   function open(id) {
@@ -335,12 +343,12 @@ const TABS = (() => {
     if (e.key === 'ArrowRight') step(WAY); else if (e.key === 'ArrowLeft') step(-WAY);
   });
   document.addEventListener('click', e => {
-    const a = e.target.closest?.('a[href^="#"]'); if (!a) return;
+    const a = e.target.closest?.('a[href^="#"], .tab'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); if (e.detail) a.blur();      // a tap leaves no ring behind
-    open(a.getAttribute('href').slice(1));
+    open(a.getAttribute('href').split('#')[1]);
   });
   const fromAddress = () => { const id = location.hash.slice(1); const p = byId.get(id) || cards.find(p => id && p.was === id);
-    if (p && p.id !== id) history.replaceState(null, '', '#' + p.id);      // a link from before the project was renamed
+    if (p && addressOf(p.id) !== '#' + id) history.replaceState(null, '', addressOf(p.id));      // a link from before the project was renamed, or one to the first card by its id
     return (p || first).id; };
   addEventListener('popstate', () => open(fromAddress())); addEventListener('hashchange', () => open(fromAddress()));
 
@@ -349,8 +357,8 @@ const TABS = (() => {
   const asked = location.hash.slice(1);
   front = byId.get(fromAddress()); if (front.off) front = last; if (!front.loose) add(front);
   cards.forEach(p => { p.el.inert = true; });
-  history.replaceState(null, '', '#' + front.id);
-  fit(); new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) fit(); }).observe(box); addEventListener('shade', fit); document.fonts?.ready.then(fit);
+  history.replaceState(null, '', addressOf(front.id));
+  globe(front); fit(); new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) fit(); }).observe(box); addEventListener('shade', fit); document.fonts?.ready.then(fit);
   setTimeout(hint, 1500);
   return { get projects() { return [...projects.filter(p => !p.off).sort((a, b) => (b.since || 1e15) - (a.since || 1e15)), last]; }, change, wear, redraw, join, open, step, pin, isPinned: p => pins.includes(typeof p === 'string' ? byId.get(p) : p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
 })();

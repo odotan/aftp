@@ -11,7 +11,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `index.html`: every page. They’re cards in one deck, all the same size.
 - `lang/`: the site in eleven languages, and the menu to pick one. See Languages.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
-- `js/tabs.js`: opening, swiping and the arrow keys. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
+- `js/tabs.js`: opening, swiping and the arrow keys, the address of every card, and the language globe in its corner. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
 - `js/posted.js`: how a posted project's page is made, and a visitor's own draft too. The words go in as plain text, never as code. The newest list is kept in the browser (`aftp-posted`), so that tabs are there at once.
 - `js/draft.js`: a visitor's own idea. The form on the last card makes a page with a tab, `#my-idea`, that only this browser shows (`aftp-idea`) until it's posted.
 - `js/account.js`: signing up and in, posting, and what's new. Every question to the server is in this file. It keeps in the browser that someone is signed in (`aftp-visit`) and how their projects stood last time (`aftp-seen`).

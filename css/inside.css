@@ -109,9 +109,10 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 
 [dir=rtl] .looks select { background-position: left 12px center; }
 [dir=rtl] .looks input { background-position: 100% 50%; }
-/* the language menu, in the first page's top corner: the globe and the round corner have one center. Measured from the start, so a scroll bar can't move it */
+/* the language menu, in the top corner of every card (js/tabs.js): the globe and the round corner have one center. Measured from the start, so a scroll bar can't move it */
 .tongue { position: absolute; z-index: 1; top: calc(var(--round) - 22px); inset-inline-start: calc(100vw - var(--clear-l) - var(--clear-r) - 2 * var(--edge) - var(--round) - 22px); }
 .tongue .lang { display: flex; height: 44px; }
+.sheet:has([data-hold]:not([hidden])) .tongue { display: none; }      /* another language loads the page again, and the paper code would be lost */
 
 .picture { position: relative; width: 100%; max-width: min(500px, calc(100vh - 260px)); margin: 0 auto; text-align: center; }
 .picture svg { display: block; width: 100%; height: auto; }
@@ -239,6 +240,8 @@ p.button.refresh { bottom: calc(var(--clear-b) + var(--edge) + var(--bar) + 10px
 #news { color: var(--ink); }
 #news a { text-decoration: underline; text-underline-offset: 3px; }
 
+/* beside the words, a drawing ends before the globe */
+@media (min-width: 861px) { .first { padding-inline-end: max(0px, 62px - var(--side)); } }
 /* on a low window the drawing starts at the top and stays there while the words scroll */
 @media (min-width: 861px) and (max-height: 860px) {
   .first { align-items: start; }
@@ -263,6 +266,8 @@ p.button.refresh { bottom: calc(var(--clear-b) + var(--edge) + var(--bar) + 10px
   .cell .icon { width: 28px; height: 28px; }
   .press { --deep: 7px; font-size: 16px; gap: 0; }
   .picture.wide { max-width: 400px; }
+  .project:not(.written) > .inside .picture:is(.wide, .desktop, .playing) { margin-top: 30px; }      /* a square one starts under the globe */
+  :is(.all, .letter) > h1, .written .big { padding-inline-end: 22px; }
   .form { width: 100%; }
   #reach, #hi-says, .picture .says { margin-top: 10px; font-size: 15px; }
   .dishes { max-width: 340px; padding: 12px; gap: 8px; font-size: 15px; }
@@ -277,8 +282,9 @@ p.button.refresh { bottom: calc(var(--clear-b) + var(--edge) + var(--bar) + 10px
   :root { --art: clamp(176px, calc(100vh - 134px), 300px); }
   h1, .big { font-size: 28px; line-height: 1.1; }
   .lead { margin-top: 10px; font-size: 17px; }
-  .first { grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: start; padding: 12px 0; }
+  .first { grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; align-items: start; padding: 12px 0; padding-inline-end: 12px; }
   .picture { position: static; order: 0; width: var(--art); }
+  .project:not(.written) > .inside .picture:is(.wide, .desktop, .playing) { margin-top: 0; }
   .picture.wide { width: 300px; }
   .form { padding: 4px 18px 16px; font-size: 16px; }
   .form li, .form label:has(.sign) { grid-template-columns: 34px minmax(0, 1fr); padding-top: 10px; }

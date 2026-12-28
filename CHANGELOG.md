@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.70 (2026-12-28)
+
+- The language globe is in the top corner of every page now: all projects, the lists, the rules and what people post. It takes the page's own color. Drawings and apps that reached the corner make room for it.
+- The first page's address is just aftpeople.net, with no #platform after it. Old links with #platform still open it. Every project keeps its own #, and back and forward work as before.
+- The globe is hidden while a paper code is being written down, because another language loads the page again.
+
 ## 0.1.69 (2026-12-28)
 
 - **Shawarma**, a new project and an app that already works, at /shawarma/. It finds the shawarma places around the phone, or around a town that someone types, and sorts them by distance, price, quality and reviews.
