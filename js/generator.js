@@ -1,6 +1,6 @@
-// The Generator: a tab that invents a project. A press on its tab, while it's in front, makes a new one, and so does the button on its page. The same idea is there after a reload and on the next visit.
+// The Generator: a page that invents a project. It has no tab of its own: a button on the last card, or on the first one, makes an idea, and the button on its page makes the next. The same idea is there after a reload.
 // Its page is made like every other project's: one background, a few words and a picture. Only the colors change with the idea.
-// This file is the page and its buttons. js/looks.js fetches the rest when somebody opens the tab: things, shapes, icons and colors are the stock, ideas makes the text, and art draws.
+// This file is the page and its buttons. js/looks.js fetches the rest when somebody opens it: things, shapes, icons and colors are the stock, ideas makes the text, and art draws.
 {
   const $ = id => document.getElementById(id), ID = 'generator', sheet = $(ID), root = $('generated'), KEEP = 'aftp-generator', MOST = 60;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -34,7 +34,7 @@
     return { '--sheet': '#' + C.page, '--desk': '#' + C.desk, '--ink': ink, '--soft': ink, '--rule': ink + '40', '--bright': ART.contrast(C.loud, C.page) >= 5.5 ? '#' + C.loud : ink };
   }
   function show(p) {
-    page = p; const C = ART.colors(p.look), more = button(LANG('Generate another idea'), next), back = was.indexOf(p.code) < was.length - 1 ? button(LANG('Back'), before) : null;
+    page = p; const C = ART.colors(p.look), more = button(LANG('Generate another idea'), next), back = was.indexOf(p.code) < was.length - 1 ? button(LANG('The one before'), before) : null;
     more.className = 'button more-ideas'; more.insertAdjacentHTML('afterbegin', `<span data-mark="again">${DRAW.mark.again}</span>`);
     root.replaceChildren(
       el('div', 'say',
@@ -75,29 +75,16 @@
     const say = { name: p.name, what: `${p.head.replace(/[.?!]$/, '')}.\n${p.lead}`, can: '', who: '', pay: '' };
     for (const [k, v] of Object.entries(say)) { form.elements[k].value = v; form.elements[k].dispatchEvent(new Event('input', { bubbles: true })); }
     form.elements.color.value = nearest(ART.colors(p.look).page); form.elements.from.value = p.code; form.elements.code.value = '';
-    if (edit) { form.dispatchEvent(new Event('input')); TABS.open('your-idea'); } else form.requestSubmit();
+    if (edit) { form.dispatchEvent(new Event('input')); addEventListener('front', () => form.scrollIntoView({ block: 'start' }), { once: true }); TABS.open('your-idea'); } else form.requestSubmit();
   }
 
-  // ---- its tab: the first press opens it, and every press after that turns the sign and makes a new idea ----
-  const tab = () => document.querySelector(`.tab[href="#${ID}"]`);
-  function name() {
-    const a = tab(), on = TABS.now === ID; if (!a) return;
-    a.title = LANG(on ? 'Make a new one' : 'Generator'); on ? a.setAttribute('aria-label', `${LANG('Generator')}. ${LANG('Make a new project')}`) : a.removeAttribute('aria-label');
-  }
-  new MutationObserver(name).observe(document.querySelector('.tabs .lane'), { childList: true }); addEventListener('front', name); name();
-  addEventListener('again', e => {
-    if (e.detail !== ID) return;
-    if (!calm.matches) tab().querySelector('svg').animate([{ transform: 'none' }, { transform: 'rotate(360deg)' }], { duration: 520, easing: 'cubic-bezier(.3, .1, .2, 1)' });
-    page ? next() : front();
-  });
-
-  // ---- start: the first time that the tab is in front ----
+  // ---- start: the first time that its page is in front ----
   const start = () => ready ??= LOOKS.load().then(() => { fetched = fetchNews(); }).catch(e => { ready = null; throw e; });
   let anew = false;                          // someone asked for one on the last card, so it has to be a new one
   for (const b of document.querySelectorAll('[data-anew]')) b.onclick = e => { e.preventDefault(); e.stopPropagation(); anew = true; TABS.open(ID); };
   async function front() {
     const wanted = anew ? null : inLink(), old = anew ? null : was[0]; if (anew && page) { anew = false; next(); return; } if (!anew && page && (!wanted || wanted === page.code)) { place(); return; }
-    try { await start(); } catch { root.replaceChildren(el('p', 'lead', LANG('The Generator didn’t load. Are you online? Press the sign on its tab to try again.'))); return; }
+    try { await start(); } catch { const b = button(LANG('Try again'), front); b.className = 'button more-ideas'; root.replaceChildren(el('div', 'say', el('p', 'lead', LANG('The Generator didn’t load. Are you online?')), b)); return; }
     let p = null; anew = false;
     for (const code of [wanted, old]) if (!p && code) { await learn(code).catch(() => {}); p = IDEAS.make(code); }
     if (!p) { await Promise.race([fetched, new Promise(done => setTimeout(done, 1500))]); for (let i = 0; i < 9 && !p; i++) p = IDEAS.make(IDEAS.invent(was, pool)); }

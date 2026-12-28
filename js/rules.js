@@ -5,7 +5,7 @@ globalThis.RULES = {
   colors: { blue: 'Blue', forest: 'Green', raspberry: 'Raspberry', madder: 'Brown', yellow: 'Yellow', plum: 'Plum', olive: 'Olive' },
   person: { most: 30 },
   // the site's own projects, by their address. They can be liked and added like the posted ones.
-  ours: ['jonemo', 'any-network', 'hiu-sh', 'any-os', 'thanx', 'lost-and-found', 'prezzo', 'parking', 'shawarma', 'generator'],
+  ours: ['jonemo', 'any-network', 'hiu-sh', 'any-os', 'thanx', 'lost-and-found', 'prezzo', 'parking', 'shawarma'],
   // the code of an idea from the Generator, for its drawings: its shape, what it's about, and a number
   look: code => typeof code === 'string' && code.length <= 90 && /^[a-z]+(\.~?[a-z]+(-[a-z]+){0,2}){1,2}\.[a-z0-9]{4}$/.test(code) ? code : undefined,
   // The address of a project's open code: a public one on GitHub, written in any usual way. Answers it in one form, https://github.com/WHO/WHAT, or nothing.

@@ -20,6 +20,8 @@ const DRAFT = (() => {
   addEventListener('looks', () => { if (kept.name && kept.from) { show(false, true); } });
   write(kept);
 
+  $('own-words').onclick = () => { form.elements.name.focus({ preventScroll: true }); form.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+
   // every box grows with what's in it
   const grow = el => { if (el.tagName !== 'TEXTAREA') return; el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
   const growAll = () => FIELDS.forEach(k => grow(form.elements[k]));

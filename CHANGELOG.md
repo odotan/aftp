@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.79 (2026-12-28)
+
+- The last page, with the plus, has two ways to begin, side by side: write your own idea, or make a random one. The Generator has no tab of its own any more. It opens from there and from the first page, a way back stands at its foot, and its address and links go on working.
+- The tabs stand in another order. ANY network's dark green comes after the white first tab, and Jonemo's light blue is no longer beside it. No two neighbors are nearly as bright as each other.
+- When some tabs are taken out and two close ones meet, a thin line shows between them.
+- Tabs that were pinned before take the new order too. Projects that people posted stay in the order they were pinned in.
+
 ## 0.1.78 (2026-12-28)
 
 - **Shawarma**: a page for trying out how a menu is read, at /shawarma/tests/read.html. It shows what the server reads from a photo, just as it comes, and shares nothing.

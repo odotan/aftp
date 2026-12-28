@@ -41,6 +41,12 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .button { display: inline-flex; align-items: center; min-height: 54px; padding: 8px 26px; border-radius: 18px; background: var(--night); color: var(--white); font-weight: 700; font-size: 19px; line-height: 1.25; }
 .button [data-mark] { width: 28px; margin-inline: -6px 12px; }
 .button [data-mark] svg { display: block; width: 100%; height: auto; }
+/* two ways to begin, one as good as the other */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 520px; margin-top: 24px; }
+.two button { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 124px; padding: 16px 12px; border-radius: 22px; background: var(--ink); color: var(--sheet); font-weight: 700; font-size: 19px; line-height: 1.2; text-wrap: balance; }
+.two span { width: 38px; height: 38px; }
+.two svg { display: block; width: 100%; height: 100%; }
+.two .sign svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 .note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 /* the work on a project with open code */
@@ -174,10 +180,6 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .form input:not([type]):focus, .form textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 2px 0 var(--violet); }
 .form fieldset { margin: 18px 0 0; padding: 0; border: 0; }
 .form legend { padding: 0; font-weight: 700; }
-.made-up { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; align-items: center; margin: 8px 0 6px; padding: 16px; border-radius: 18px; background: var(--azure); }
-.made-up span { color: #001449; }
-.made-up .button { grid-column: 1 / -1; margin-top: 14px; }
-.form .made-up svg { display: block; width: 46px; stroke: none; }
 .keeps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 20px; font-size: 16px; }
 .keeps span { flex: none; width: 52px; height: 52px; }
 .keeps p { flex: 1; }
@@ -263,15 +265,15 @@ p.button.refresh { bottom: calc(var(--clear-b) + var(--edge) + var(--bar) + 10px
   .list .mark { width: 52px; height: 52px; padding: 9px; border-radius: 16px; }
   /* color first: the drawing comes before the words, and leaves room for the headline under it */
   .picture { order: -1; }
-  .written .picture { order: 0; }
+  :is(.written, #your-idea) .picture { order: 0; }
   .picture, .comb { max-width: var(--art); }
   .comb { font-size: 15px; }
   .cell { font-size: 14px; gap: 1px; }
   .cell .icon { width: 28px; height: 28px; }
   .press { --deep: 7px; font-size: 16px; gap: 0; }
   .picture.wide { max-width: 400px; }
-  .project:not(.written) > .inside .picture:is(.wide, .desktop, .playing) { margin-top: 30px; }      /* a square one starts under the globe */
-  :is(.all, .letter) > h1, .written .big { padding-inline-end: 22px; }
+  .project:not(.written, #your-idea) > .inside .picture:is(.wide, .desktop, .playing) { margin-top: 30px; }      /* a square one starts under the globe */
+  :is(.all, .letter) > h1, :is(.written, #your-idea) .big { padding-inline-end: 22px; }
   .form { width: 100%; }
   #reach, #hi-says, .picture .says { margin-top: 10px; font-size: 15px; }
   .dishes { max-width: 340px; padding: 12px; gap: 8px; font-size: 15px; }

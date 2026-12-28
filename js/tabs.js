@@ -7,13 +7,13 @@ const TABS = (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const WAY = LANG.rtl ? -1 : 1;             // from right to left, the whole deck is a mirror image: everything here is still worked out from left to right, and turned around where it's drawn or touched
   // The first card is the platform's and the last one is the plus. Their tabs are always on the bar, and the open projects are between them.
-  // A loose card, like the list of all projects, has no tab of its own: it belongs to the platform's.
+  // A loose card has no tab of its own. It belongs to another card's: the list of all projects to the platform's, and the Generator to the plus's, which its data-loose says.
   const cardOf = el => ({ el, i: 0, id: el.id, name: el.dataset.name, was: el.dataset.was || '', mark: el.dataset.mark, line: el.dataset.line || '', state: el.dataset.state || '',
-    loose: 'loose' in el.dataset, off: 'off' in el.dataset, starts: 'start' in el.dataset, since: Number(el.dataset.since) || 0, color: [...el.classList].find(c => !/^(sheet|project|written)$/.test(c)) });
+    loose: 'loose' in el.dataset && (el.dataset.loose || 'platform'), off: 'off' in el.dataset, starts: 'start' in el.dataset, since: Number(el.dataset.since) || 0, color: [...el.classList].find(c => !/^(sheet|project|written)$/.test(c)) });
   const cards = [...document.querySelectorAll('.sheet')].map(cardOf);
   const byId = new Map(cards.map(p => [p.id, p])), first = cards[0], last = cards[cards.length - 1], projects = cards.filter(p => p !== first && p !== last && !p.loose);
   let front = first;                         // the one whose card is in front
-  const tabFor = p => p.loose ? first : p;   // the card whose tab is lit while p is in front
+  const tabFor = p => p.loose ? byId.get(p.loose) : p;   // the card whose tab is lit while p is in front
   // The first card's address is the site's own, with nothing after it. Every other card has its id after a #.
   const addressOf = id => id === first.id ? location.pathname + location.search : '#' + id, addressed = () => location.hash.slice(1) || first.id;
 
@@ -24,7 +24,8 @@ const TABS = (() => {
   const read = key => { try { const l = JSON.parse(localStorage.getItem(key)); return Array.isArray(l) ? l.map(id => byId.get(id)).filter(p => projects.includes(p) && !p.off) : null; } catch { return null; } };
   const write = (key, list) => { try { localStorage.setItem(key, JSON.stringify(list.map(p => p.id))); } catch {} };
   const starts = projects.filter(p => p.starts), knew = read(KNOWN) || starts;
-  let pins = read(PINS); pins = pins ? [...pins, ...starts.filter(p => !knew.includes(p) && !pins.includes(p))] : starts;
+  // The site's own ones stand in its own order, and the others in the order they were pinned in
+  let pins = read(PINS); pins = pins ? [...starts.filter(p => pins.includes(p) || !knew.includes(p)), ...pins.filter(p => !starts.includes(p))] : starts;
   const keepPins = () => { write(PINS, pins); write(KNOWN, starts); };
   let row = [];                              // the tabs, from left to right. i says where one stands, and one that goes keeps its number until it's gone
   first.i = 0; last.i = Infinity;
@@ -121,12 +122,18 @@ const TABS = (() => {
   const curve = ({ at, lean }) => { const w = S * lean, a = at - w / 2; return `H${a}C${a + w * .55} ${E} ${a + w * .45} ${T} ${a + w} ${T}`; };
   // They are painted from the last to the first. Each one starts a little under the tab before it, so what shows of it is what lies between its two sides.
   // They all reach down behind the front card's round corners.
+  // Two neighbors that are nearly as bright as each other get a thin line between them: the closer they are, the clearer it is.
+  const bright = c => c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+  function line(i, next) {
+    const [x, y] = [i.color, next.color].map(bright).sort((a, b) => b - a), much = 1 - part((x + .05) / (y + .05), 1.3, 1.6);
+    return much ? `<path d="M${i.at} ${E}${curve(i)}" fill="none" stroke="${x > .4 ? '#110D1C' : '#FFFFFF'}" stroke-opacity="${much * (x > .4 ? .3 : .45)}" stroke-width="1.5"/>` : '';
+  }
   function strips(list) {
     let from = 0;
-    return list.map(([p, i]) => {
+    return list.map(([p, i], n) => {
       const start = from; if (i.seen === 1) from = i.at - S / 2;
       if (i.at < -S || i.x > W + S) return '';      // scrolled out of view
-      return paint(p, `M${start} ${E}${p === last ? `H${W}` : curve(i)}V${T + R}H${start}`, i, i.seen);
+      return paint(p, `M${start} ${E}${p === last ? `H${W}` : curve(i)}V${T + R}H${start}`, i, i.seen) + (p !== last && i.seen === 1 ? line(i, list[n + 1][1]) : '');
     }).reverse().join('');
   }
   const body = (l, left, right, seen) => paint(l.p, `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, l.items.get(tabFor(l.p)), seen);
@@ -143,14 +150,14 @@ const TABS = (() => {
   // one moment of a change from layout a to layout b. g: how far along it is, from 0 to 1.
   function show({ a, b, all }, g) {
     const still = calm.matches && a !== b, same = a.p === b.p, at = still ? Math.round(g) : g;
-    const list = k => all.map(p => [p, { ...between(placeOf(a, p), placeOf(b, p), k), color: tint(p, (tabFor(a.p) === p) * (1 - k) + (tabFor(b.p) === p) * k) }]), tops = k => strips(list(k)), left = mix(a.left, b.left, at), right = mix(a.right, b.right, at);
+    const list = k => all.map(p => [p, { ...between(placeOf(a, p), placeOf(b, p), k), color: worn(p, a.p).map((v, i) => mix(v, worn(p, b.p)[i], k)) }]), tops = k => strips(list(k)), left = mix(a.left, b.left, at), right = mix(a.right, b.right, at);
     shades = 0;
     deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + dim + body(a, left, right, 1) + (same ? '' : body(b, left, right, g));
     desk(a, b, g);
     for (const [p, i] of list(at)) {
       const was = placeOf(a, p).name, is = placeOf(b, p).name;      // how wide its name was before the change, and how wide it is after it
       const el = tabOf(p), [mark, words] = el.children, s = el.style, name = is || was;
-      if (p.own) for (const k in p.own) tabFor(at < .5 ? a.p : b.p) === p ? s.setProperty(k, p.own[k]) : s.removeProperty(k);
+      const top = at < .5 ? a.p : b.p, own = tabFor(top) === p ? top.own : null; for (const k of OWN) own ? s.setProperty(k, own[k]) : s.removeProperty(k);
       s.width = i.wide + 'px'; s.transform = `translateX(${i.x * WAY}px)`; s.opacity = still ? i.seen * Math.abs(2 * g - 1) : i.seen;
       mark.style.transform = `translateX(${(i.mark - i.x) * WAY}px) scale(${i.size / BIG})`;
       words.style.transform = `translateX(${(i.mark - i.x) * WAY}px)`; words.style.maxWidth = name + 'px';
@@ -171,15 +178,15 @@ const TABS = (() => {
   const arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M20 12H4M11 5L4 12L11 19' : 'M4 12H20M13 5L20 12L13 19'}"/></svg>`, icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg>`;
   function foot(p) {
     if (tabFor(p) === first) return;
-    const at = row.indexOf(p), a = row[at - 1], b = row[at + 1], nav = document.createElement('nav'), pinned = pins.includes(p);
+    const at = row.indexOf(p), a = p.loose ? tabFor(p) : row[at - 1], b = p.loose ? null : row[at + 1], nav = document.createElement('nav'), pinned = pins.includes(p);
     nav.className = 'near'; nav.setAttribute('aria-label', LANG('Tabs'));
-    nav.innerHTML = `<button type="button" class="to">${arrow(-1)}<span></span></button>` + (p === last ? '' : `<div class="own"><button type="button" class="pin" aria-pressed="${pinned}" title="${LANG(pinned ? 'Take its tab away' : 'Keep its tab')}">${icon('pin')}<span>${LANG(pinned ? 'Pinned' : 'Pin')}</span></button></div>`)
+    nav.innerHTML = `<button type="button" class="to">${arrow(-1)}<span></span></button>` + (p === last || p.loose ? '' : `<div class="own"><button type="button" class="pin" aria-pressed="${pinned}" title="${LANG(pinned ? 'Take its tab away' : 'Keep its tab')}">${icon('pin')}<span>${LANG(pinned ? 'Pinned' : 'Pin')}</span></button></div>`)
       + (b ? `<button type="button" class="to"><span></span>${arrow(1)}</button>` : '');
     const [x, y] = nav.querySelectorAll('.to');
     x.querySelector('span').textContent = a === first ? LANG('All projects') : a.name; x.onclick = () => a === first ? open('projects') : step(-1);
     if (b) { y.querySelector('span').textContent = b.name; y.onclick = () => step(1); }
-    if (LIKES.can(p.id)) nav.querySelector('.own').prepend(LIKES.button(p.id));
-    if (p !== last) nav.querySelector('.pin').onclick = () => { pin(p.id, true); if (front === p && !run) p.el.querySelector('.pin').focus({ preventScroll: true }); };
+    const own = nav.querySelector('.own'); if (own && LIKES.can(p.id)) own.prepend(LIKES.button(p.id));
+    if (own) nav.querySelector('.pin').onclick = () => { pin(p.id, true); if (front === p && !run) p.el.querySelector('.pin').focus({ preventScroll: true }); };
     const old = p.el.querySelector('.near'); old ? old.replaceWith(nav) : p.el.append(nav);
   }
   // Pins a project, or takes the pin out, and its tab comes or goes at once. Taken out on its own card, that leads to the list of all projects.
@@ -214,8 +221,8 @@ const TABS = (() => {
     tabs.get(p)?.remove(); tabs.delete(p);
     if (tab && !pins.includes(p)) pin(id); else { if (tab) add(p); fit(); dispatchEvent(new Event('pins')); }
   }
-  // A card that brings its own colors: own holds them, as in css/tabs.css. While it's open, its tab has them too. Otherwise the tab has the color of its class, which stands apart from every background.
-  const tint = (p, open) => p.own ? p.rest.map((v, i) => mix(v, colorOf(p.el, '--sheet')[i], open)) : null;
+  // The open tab has its card's color. A card can bring its own ones: own holds them, as in css/tabs.css, and rest is the color of its class, which its tab has while another card is open.
+  const OWN = ['--sheet', '--desk', '--ink', '--soft', '--rule', '--bright'], worn = (p, open) => tabFor(open) === p ? colorOf(open.el, '--sheet') : p.rest ?? colorOf(p.el, '--sheet');
   function wear(id, own) {
     const p = byId.get(id), names = ['--sheet', '--desk'], from = names.map(k => colorOf(p.el, k)); if (JSON.stringify(own) === JSON.stringify(p.own)) return;
     settle(); p.rest ??= from[0]; p.own = own; for (const k in own) p.el.style.setProperty(k, own[k]);
@@ -300,7 +307,7 @@ const TABS = (() => {
     if (!p.loose) add(p);
     finish(begin(p, a), true, 440, ease);
   }
-  const beside = dir => front.loose && dir < 0 ? first : row[row.indexOf(tabFor(front)) + dir];
+  const beside = dir => front.loose && dir < 0 ? tabFor(front) : row[row.indexOf(tabFor(front)) + dir];
   function step(dir) {
     settle();
     const p = beside(dir);
