@@ -26,7 +26,7 @@ Please help me build it:
 
   // Offer a change: a short guide that folds open, on every project with open code. The change goes in on GitHub, and only when the project's owner says yes. Try offered changes opens try/, which shows a change before that yes.
   function offer(card, code) {               // code: its address from RULES.code, or nothing
-    card.querySelectorAll('.offer, .offered').forEach(e => e.remove()); if (!code) return;
+    WORK.on(card, code); card.querySelectorAll('.offer, .offered').forEach(e => e.remove()); if (!code) return;
     const part = document.createElement('details'); part.className = 'offer';
     part.innerHTML = `<summary class="button light">Offer a change</summary>
       <p>Anyone can offer one. Nothing changes until the person behind the project says yes.</p>

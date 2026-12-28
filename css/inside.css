@@ -43,6 +43,9 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .button [data-mark] svg { display: block; width: 100%; height: auto; }
 .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 .note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* the work on a project with open code */
+.work { margin: 0 0 24px; }
+.work p + p { margin-top: 4px; }
 /* a project's own button, in the card's two colors */
 .build { margin-top: 22px; }
 .build .button { background: var(--ink); color: var(--sheet); }

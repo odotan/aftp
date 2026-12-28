@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.64 (2026-12-28)
+
+- **Every project with open code shows the work on its page**: what's asked for, what's being worked on and by whom, and what went in last. An offered change opens on the page where it can be tried. Ask for something leads to GitHub.
+- It comes from GitHub's open data when the page is opened, with no key and at no cost. Without an answer the page is as it was before.
+- Anybody can write on GitHub, so a title only shows when the project's own people wrote it or gave it to someone. The rest is counted.
+- The privacy page says that these pages ask GitHub, and that trying a change loads it from GitHub and jsDelivr.
+
 ## 0.1.63 (2026-12-28)
 
 - A change that nobody has tried yet took long to open, as its files came one after the other. They're now asked for all at once, and the page says that the first time takes longest.
