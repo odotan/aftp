@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.54 (2026-12-28)
+
+- Jonemo's page now comes without a background of its own, so he stands right on the card. The corners don't have to fade out any more, and his version number shows again.
+
 ## 0.1.53 (2026-12-28)
 
 - The Generator has a big button, Make another one, at the top of every project it makes up, and again at the end.

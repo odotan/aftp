@@ -123,8 +123,6 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 /* Jonemo has its full size from the start, unseen, because it measures itself while it loads */
 #jonemo-real:not(:empty) { width: 100%; max-width: min(680px, calc(100vh - 306px)); height: auto; aspect-ratio: 1; margin: 0 auto; }
 :not(.playing) > #jonemo-real:not(:empty) { position: absolute; opacity: 0; pointer-events: none; }
-/* the card has Jonemo's own colors. His page has them too, but with a shading of its own: its corners fade out, so that no square shows around him. */
-#jonemo-real { -webkit-mask: radial-gradient(circle closest-side, #000 101%, transparent 106%); mask: radial-gradient(circle closest-side, #000 101%, transparent 106%); }
 .with-real { max-width: 34em; margin: 14px auto 0; }
 /* a form on white paper: a question and a line to write on, each with a colored sign */
 .form { width: 94%; max-width: 440px; margin: 0 auto; padding: 14px 24px 24px; background: var(--paper); color: var(--night); border-radius: 22px; text-align: left; font-size: 18px; line-height: 1.3; }
