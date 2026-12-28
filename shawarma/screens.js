@@ -21,7 +21,9 @@ const SCREENS = (() => {
   const score = n => LANG.number(Math.round(n * 10) / 10)
   const name = p => p.names?.[LANG.now] || p.name || LANG('No name on the map')
   const FORM = { pita: () => LANG('In a pita'), roll: () => LANG('Rolled up'), plate: () => LANG('On a plate') }, SORT = { far: () => LANG('Distance'), price: () => LANG('Price'), quality: () => LANG('Quality'), reviews: () => LANG('Reviews') }
-  const cur = () => mine.cur || CORE.money(navigator.languages || []) || 'USD'
+  // A currency that was picked holds for that language in that country. One that was only filled in is never kept.
+  const home = CORE.clock(), land = () => last?.here?.country || home, spot = () => `${LANG.now} ${land() || ''}`
+  const cur = () => CORE.currency({ picked: view.money?.[spot()], lang: LANG.now, country: land(), languages: navigator.languages })
   const safe = url => { try { const u = new URL(/^https?:/i.test(url) ? url : 'https://' + url); return /^https?:$/.test(u.protocol) ? u.href : null } catch { return null } }
 
   // ---- drawings: the plate is the map, the spit is you ----
@@ -55,11 +57,11 @@ const SCREENS = (() => {
       try { last = { t: Date.now(), asked: here, r, found: await SOURCES.places(here, r), reviews: {} }; pause = null; write(KEY + '.rest', pause) } catch (e) { if (navigator.onLine !== false) { pause = CORE.rest(pause, e.text); write(KEY + '.rest', pause) } return quiet(here) }
       SOURCES.reviews(here, r).then(list => { last.reviews = CORE.reviewed(list, last.found); write(KEY + '.last', last); if (open === 'near' && state === 'ready') draw(true) }).catch(() => { last.silent = true })
     }
-    last.here = { lat: here.lat, lon: here.lon, name: here.name }; state = 'ready'; more = false; write(KEY + '.last', last); draw()
+    last.here = { lat: here.lat, lon: here.lon, name: here.name, country: here.country }; state = 'ready'; more = false; write(KEY + '.last', last); draw()
   }
   // No answer: what was found before is shown if it's about here, and nothing is asked again before the wait is over.
   function quiet(here) {
-    if (last && CORE.metres(last.asked, here) <= last.r) { last.here = { lat: here.lat, lon: here.lon, name: here.name }; state = 'ready'; note = LANG('The map didn’t answer') } else state = 'failed'
+    if (last && CORE.metres(last.asked, here) <= last.r) { last.here = { lat: here.lat, lon: here.lon, name: here.name, country: here.country }; state = 'ready'; note = LANG('The map didn’t answer') } else state = 'failed'
     draw()
   }
   const rows = () => CORE.board({ found: last?.found || [], mine, reviews: last?.reviews, here: last.here, r: view.r, sort: view.sort, form: view.form, cur: cur(), like: view.like })
@@ -107,7 +109,7 @@ const SCREENS = (() => {
       const at = last?.here, reviews = last?.reviews?.[p.id] || [], my = mine.marks[p.id], them = CORE.marks(mine, p.id)
       const list = CORE.FORMS.map(f => [f, CORE.prices(mine, p.id, f)[0]]).filter(([, x]) => x)
       const form = make('select', { id: 'form' }, CORE.FORMS.map(f => new Option(FORM[f](), f, false, f === view.form))), much = make('input', { id: 'much', inputMode: 'decimal', autocomplete: 'off', maxLength: 12, dir: 'ltr' })
-      const all = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('currency') : [cur()], coin = make('select', { id: 'coin' }, [...new Set([cur(), ...all])].map(c => new Option(c, c, false, c === cur())))
+      const all = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('currency') : [cur()], coin = make('select', { id: 'coin' }, [...new Set([cur(), ...all])].map(c => new Option(c, c, false, c === cur()))); coin.onchange = () => { view.money = { ...view.money, [spot()]: coin.value }; write(KEY + '.view', view) }
       const to = `${p.lat},${p.lon}`, ways = /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? `https://maps.apple.com/?daddr=${to}&dirflg=w` : /Android/.test(navigator.userAgent) ? `geo:${to}?q=${to}(${encodeURIComponent(p.name)})` : `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=18/${p.lat}/${p.lon}`
       const menu = p.menu && safe(p.menu), web = p.web && safe(p.web)
       return [make('header', { className: 'top' }, button(LANG('Back'), () => { go('near'); page.scrollTop = scroll }, 'back'), say('h1', name(p)), say('p', [at && far(CORE.metres(at, p)), p.kind === 'like' && LANG('Döner or kebab')].filter(Boolean).join(' · '))),
@@ -141,7 +143,7 @@ const SCREENS = (() => {
     }
   }
   let sure = false, waking
-  const VERSION = '0.1.4'
+  const VERSION = '0.1.5'
   const credit = () => make('p', { className: 'credit' }, ...LANG.nodes('Places: © {osm} contributors, under the {odbl}. Reviews: {open}.', { osm: link('OpenStreetMap', 'https://www.openstreetmap.org/copyright', ''), odbl: link('ODbL', 'https://opendatacommons.org/licenses/odbl/', ''), open: link('Open Reviews', 'https://open-reviews.net/', '') }))
 
   async function send() {

@@ -29,6 +29,7 @@ test('the four ways to sort', () => {
   const run = (sort, more) => CORE.board({ found, mine, reviews: { n4: [{ stars: 4 }], n1: [{ stars: null, text: 'x' }] }, here: HERE, r: 3000, sort, form: 'pita', cur: 'EUR', like: true, ...more })
   const order = b => b.rows.map(x => x.place.id).join()
   is.equal(order(run('far')), 'n1,n2,n3,n4'); is.equal(order(run('price')), 'n3,n2,n1,n4'); is.equal(run('price').known, 2); is.equal(order(run('quality')), 'n2,n4,n1,n3'); is.equal(order(run('reviews')), 'n4,n1,n2,n3'); is.equal(run('reviews').known, 1)
+  is.equal(order(run('price', { cur: 'ILS' })), 'n3,n2,n1,n4')
   is.equal(order(run('far', { like: false })), 'n1,n2,n3'); is.equal(order(run('price', { form: 'plate' })), 'n1,n2,n3,n4')
 })
 test('the newest price counts, whoever wrote it', () => {
@@ -37,6 +38,14 @@ test('the newest price counts, whoever wrote it', () => {
   CORE.take(mine, CORE.unpack(CORE.pack(other))); is.equal(CORE.prices(mine, 'n1', 'pita')[0].amount, 9); is.equal(CORE.prices(mine, 'n1', 'pita')[0].friend, true); is.deepEqual(CORE.marks(mine, 'n1'), [4])
   CORE.take(mine, CORE.unpack(CORE.pack(other))); is.equal(CORE.prices(mine, 'n1').length, 2)
   CORE.price(mine, p, 'pita', 8.5, 'EUR', '2026-01-01'); is.equal(CORE.prices(mine, 'n1').length, 2)
+})
+test('the currency to start with, in every language', () => {
+  const of = (lang, country, languages = ['en-US'], picked) => CORE.currency({ lang, country, languages, picked })
+  for (const c of [null, 'IL', 'US', 'NL']) is.equal(of('he', c), 'ILS'); is.equal(of('ja', 'US'), 'JPY'); is.equal(of('hi', 'US'), 'INR')
+  for (const l of ['en', 'es', 'pt', 'fr', 'de', 'ru', 'ar', 'zh']) { is.equal(of(l, 'IL'), 'ILS', l); is.equal(of(l, 'NL'), 'EUR', l); is.equal(of(l, null, ['nl-NL']), 'EUR', l); is.equal(of(l, 'IL', [], 'EUR'), 'EUR', l) }
+  is.deepEqual(['en', 'es', 'pt', 'fr', 'de', 'ru', 'ar', 'zh'].map(l => of(l, null, ['x'])), ['USD', 'EUR', 'BRL', 'EUR', 'EUR', 'RUB', 'USD', 'CNY']); is.equal(of('he', 'IL', [], 'USD'), 'USD')
+  for (const [z, c] of [['Asia/Jerusalem', 'IL'], ['Europe/Berlin', 'DE'], ['Asia/Dubai', 'AE'], ['America/New_York', 'US'], ['Nowhere/Here', null]]) is.equal(CORE.clock(z), c, z)
+  const m = CORE.fresh(); CORE.price(m, { id: 'n1', name: 'S', ...HERE, kind: 'shawarma' }, 'pita', 7, 'USD'); is.equal(m.cur, undefined)
 })
 test('the map is left alone after a busy answer, longer each time', () => {
   const min = r => (r.until - 0) / 60e3; let r = CORE.rest(null, '', 0); is.equal(min(r), 1); r = CORE.rest(r, '', 60e3); is.equal(min(r), 6); r = CORE.rest(r, '', 360e3); is.equal(min(r), 26); r = CORE.rest(r, '', 26 * 60e3); is.equal(min(r), 86); is.equal(min(CORE.rest(r, '', 86 * 60e3)), 146)

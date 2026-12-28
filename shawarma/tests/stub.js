@@ -5,7 +5,7 @@
   Object.defineProperty(navigator, 'geolocation', { value: { getCurrentPosition: (yes, no) => window.refuse ? no({ code: 1 }) : setTimeout(() => yes({ coords: HERE }), 20) } })
   window.fetch = async (url, o = {}) => {
     asked.push(String(url) + ' ' + (o.body || '')); if (window.broken) return { ok: false, status: 504, text: async () => 'busy' }
-    const json = /overpass/.test(url) ? { elements: T.map(([type, id, x, y, tags]) => ({ type, id, tags: { amenity: 'fast_food', ...tags }, ...(type === 'node' ? far(x, y) : { center: far(x, y) }) })) } : /mangrove/.test(url) ? { reviews: [{ jwt: 'not.signed.x' }] } : [{ lat: '48.2', lon: '16.37', name: 'Vienna' }]
+    const json = /overpass/.test(url) ? { elements: T.map(([type, id, x, y, tags]) => ({ type, id, tags: { amenity: 'fast_food', ...tags }, ...(type === 'node' ? far(x, y) : { center: far(x, y) }) })) } : /mangrove/.test(url) ? { reviews: [{ jwt: 'not.signed.x' }] } : [{ lat: '48.2', lon: '16.37', name: 'Vienna', address: { country_code: 'at' } }]
     return { ok: true, text: async () => JSON.stringify(json) }
   }
 }

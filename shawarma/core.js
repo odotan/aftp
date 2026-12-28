@@ -48,7 +48,7 @@ const CORE = (() => {
 
   // ---- what people add themselves ----
   const id = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(36).padStart(2, '0')).join('')
-  const fresh = () => ({ v: 1, me: id(), cur: null, places: {}, prices: [], marks: {}, from: {} })
+  const fresh = () => ({ v: 1, me: id(), places: {}, prices: [], marks: {}, from: {} })
   const today = (t = Date.now()) => new Date(t).toISOString().slice(0, 10)
   const age = (d, t = Date.now()) => Math.max(0, Math.round((Date.parse(today(t)) - Date.parse(d)) / DAY))
   const lists = mine => [mine, ...Object.values(mine.from)]
@@ -56,7 +56,7 @@ const CORE = (() => {
   const marks = (mine, place) => lists(mine).map(l => l.marks[place]).filter(Boolean)
   const mean = list => list.length ? list.reduce((a, b) => a + b, 0) / list.length : null
   const keep = p => ({ name: p.name, lat: p.lat, lon: p.lon, kind: p.kind })
-  function price(mine, place, form, amount, cur, day = today()) { mine.cur = cur; mine.places[place.id] = keep(place); mine.prices = mine.prices.filter(p => !(p.place === place.id && p.form === form && p.day === day)); mine.prices.push({ place: place.id, form, amount, cur, day }); return mine }
+  function price(mine, place, form, amount, cur, day = today()) { mine.places[place.id] = keep(place); mine.prices = mine.prices.filter(p => !(p.place === place.id && p.form === form && p.day === day)); mine.prices.push({ place: place.id, form, amount, cur, day }); return mine }
   function mark(mine, place, n) { if (n) { mine.places[place.id] = keep(place); mine.marks[place.id] = n } else delete mine.marks[place.id]; return mine }
 
   // 32, 32.5, 32,50, and the same in Arabic and Persian digits. Some currencies have three digits after the point.
@@ -75,7 +75,9 @@ const CORE = (() => {
       const last = prices(mine, place.id, form)[0] || null, m = marks(mine, place.id), rs = (reviews[place.id] || []).map(x => x.stars).filter(s => s != null)
       return { place, far: metres(here, place), price: last, quality: mean(m), marks: m.length, reviews: mean(rs), count: (reviews[place.id] || []).length }
     }).filter(x => x.far <= r && (like || x.place.kind !== 'like'))
-    const has = { far: () => true, price: x => x.price?.cur === cur, quality: x => x.quality != null, reviews: x => x.reviews != null }[sort]
+    // prices are compared in the money that most of them are in
+    const used = c => rows.filter(x => x.price?.cur === c).length, money = [cur, ...rows.map(x => x.price?.cur).filter(Boolean)].reduce((a, b) => used(b) > used(a) ? b : a)
+    const has = { far: () => true, price: x => x.price?.cur === money, quality: x => x.quality != null, reviews: x => x.reviews != null }[sort]
     const by = { far: () => 0, price: (a, b) => a.price.amount - b.price.amount, quality: (a, b) => b.quality - a.quality, reviews: (a, b) => b.reviews - a.reviews || b.count - a.count }[sort]
     const near = (a, b) => a.far - b.far
     return { rows: [...rows.filter(has).sort((a, b) => by(a, b) || near(a, b)), ...rows.filter(x => !has(x)).sort(near)], known: rows.filter(has).length }
@@ -105,9 +107,15 @@ const CORE = (() => {
   }
   const take = (mine, { who, ...rest }) => { mine.from[who] = rest; return mine }
 
-  const MONEY = { USD: 'US EC SV PR', EUR: 'AT BE HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES ME', GBP: 'GB', ILS: 'IL PS', TRY: 'TR', JOD: 'JO', EGP: 'EG', AED: 'AE', SAR: 'SA', LBP: 'LB', IQD: 'IQ', KWD: 'KW', QAR: 'QA', BHD: 'BH', OMR: 'OM', MAD: 'MA', TND: 'TN', DZD: 'DZ', RUB: 'RU', UAH: 'UA', GEL: 'GE', AMD: 'AM', AZN: 'AZ', KZT: 'KZ', PLN: 'PL', CZK: 'CZ', HUF: 'HU', RON: 'RO', BGN: 'BG', SEK: 'SE', NOK: 'NO', DKK: 'DK', CHF: 'CH LI', CAD: 'CA', AUD: 'AU', NZD: 'NZ', INR: 'IN', CNY: 'CN', JPY: 'JP', KRW: 'KR', BRL: 'BR', MXN: 'MX', ARS: 'AR', CLP: 'CL', COP: 'CO', ZAR: 'ZA', NGN: 'NG', KES: 'KE', THB: 'TH', PHP: 'PH', IDR: 'ID', MYR: 'MY', SGP: 'SG' }
+  const MONEY = { USD: 'US EC SV PR PA', EUR: 'AT BE BG HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES ME XK MC SM VA AD', GBP: 'GB', ILS: 'IL PS', TRY: 'TR', JOD: 'JO', EGP: 'EG', AED: 'AE', SAR: 'SA', LBP: 'LB', IQD: 'IQ', KWD: 'KW', QAR: 'QA', BHD: 'BH', OMR: 'OM', MAD: 'MA', TND: 'TN', DZD: 'DZ', RUB: 'RU', UAH: 'UA', GEL: 'GE', AMD: 'AM', AZN: 'AZ', KZT: 'KZ', PLN: 'PL', CZK: 'CZ', HUF: 'HU', RON: 'RO', SEK: 'SE', NOK: 'NO', DKK: 'DK', CHF: 'CH LI', CAD: 'CA', AUD: 'AU', NZD: 'NZ', INR: 'IN', CNY: 'CN', JPY: 'JP', KRW: 'KR', BRL: 'BR', MXN: 'MX', ARS: 'AR', CLP: 'CL', COP: 'CO', ZAR: 'ZA', NGN: 'NG', KES: 'KE', THB: 'TH', PHP: 'PH', IDR: 'ID', MYR: 'MY', SGP: 'SG', VND: 'VN', TWD: 'TW', HKD: 'HK', PKR: 'PK', BDT: 'BD', LKR: 'LK', NPR: 'NP', UZS: 'UZ', KGS: 'KG', BYN: 'BY', MDL: 'MD', RSD: 'RS', BAM: 'BA', MKD: 'MK', ALL: 'AL', ISK: 'IS', PEN: 'PE', UYU: 'UY', PYG: 'PY', BOB: 'BO', CRC: 'CR', GTQ: 'GT', HNL: 'HN', NIO: 'NI', DOP: 'DO', CUP: 'CU', VES: 'VE', SYP: 'SY', YER: 'YE', LYD: 'LY', SDG: 'SD', MRU: 'MR', IRR: 'IR', GHS: 'GH', ETB: 'ET', TZS: 'TZ', UGX: 'UG', XOF: 'SN CI ML BF BJ TG NE', XAF: 'CM GA CG TD' }
+  const TONGUE = { he: 'ILS', ja: 'JPY', hi: 'INR' }, MOSTLY = { de: 'EUR', fr: 'EUR', es: 'EUR', pt: 'BRL', ru: 'RUB', zh: 'CNY' }
+  const coin = country => Object.keys(MONEY).find(k => country && MONEY[k].split(' ').includes(country)) || null
+  // The currency to start with: what was picked before, then the language's own when it belongs to one country, then that of the place, then the phone's region.
+  const currency = ({ picked, lang, country, languages = [] }) => picked || TONGUE[lang] || coin(country) || money(languages) || MOSTLY[lang] || 'USD'
+  // The country that the phone's clock is set to. It's asked nowhere else.
+  const clock = (zone = Intl.DateTimeFormat().resolvedOptions().timeZone) => Object.values(MONEY).join(' ').split(' ').find(c => { try { const l = new Intl.Locale('und-' + c); return (l.getTimeZones?.() || l.timeZones || []).includes(zone) } catch { return false } }) || null
   const money = languages => { for (const l of languages) { const c = /-([A-Z]{2})\b/.exec(l)?.[1]; const m = c && Object.keys(MONEY).find(k => MONEY[k].split(' ').includes(c)); if (m) return m } return null }
 
-  return { FORMS, SORTS, DAY, metres, kind, round, query, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, digits, amount, board, pack, unpack, take, money }
+  return { FORMS, SORTS, DAY, metres, kind, round, query, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, digits, amount, board, pack, unpack, take, money, currency, clock }
 })()
 if (typeof module !== 'undefined') module.exports = CORE
