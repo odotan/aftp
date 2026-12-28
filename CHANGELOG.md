@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.32 (2026-12-28)
+
+- In some browsers Jonemo stopped with an error inside its tab, because it measured its circle while the frame had no height yet. The frame has its full size from the start now, and shows as soon as Jonemo is ready.
+
 ## 0.1.31 (2026-12-28)
 
 - Jonemo's card shows the real Jonemo, from jonemo.com, in place of the drawing. You can use it right there, on a computer and on a phone. It loads when its tab is opened for the first time, and the drawing stays until it's ready, or if jonemo.com can't be reached.
