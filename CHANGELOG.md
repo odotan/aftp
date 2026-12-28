@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.43 (2026-12-28)
+
+- Pinned now simply means that a project has a tab. Pin or unpin it, on its own page or in the list of all projects, and its tab comes or goes at once. A row that’s longer than the screen first moves to where that tab is, so you can see it happen.
+- The Close button is gone. A project that isn’t pinned can still be opened, and has a tab only while it’s open.
+
 ## 0.1.42 (2026-12-28)
 
 - As soon as a newer version is online, the page refreshes itself, and stays where you were on it.

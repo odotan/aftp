@@ -38,7 +38,7 @@ Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="
 
 ## Tabs
 
-A project has a tab once someone opens it. It stays until they close it or their visit ends, and a pinned one is there again next time. Pins are kept in the visitor's own browser (`aftp-pins`), and so are the open tabs, for as long as the visit lasts (`aftp-open`). Someone who hasn't pinned anything yet sees the projects with `data-start`.
+A pinned project has a tab, on every visit. Pinning and unpinning works at once, on the project's own page and in the list of all projects. A project that isn't pinned has a tab only while it's open. Pins are kept in the visitor's own browser (`aftp-pins`). Someone who hasn't pinned anything yet sees the projects with `data-start`.
 
 The platform's tab is the first one, in the top left corner, and Your idea, the plus, is the last section, so its tab always fills the top right corner. The open card's tab is wide, with its mark and name on its left. The ones before it are small on its left, the ones after it small on its right, and they show only their mark. The platform's tab keeps its name while another one is open, where there's room. A tab never gets narrower than `--strip`: when they don't all fit, the row scrolls sideways, and goes dark under an arrow where there's more.
 

@@ -1,6 +1,6 @@
 // The tabs and the deck of cards, like a set of paper dividers: the platform and every project are equal. All the cards are the same size, and one of them is in front.
 // Changing the front card never moves the page: only the edges of the tabs glide, while the chosen card comes up through the one in front.
-// There can be thousands of projects. Only the ones that someone opened or pinned have a tab, and a tab never gets narrower than a finger can press: a row that is too long scrolls sideways.
+// There can be thousands of projects. Only the pinned ones have a tab, and the one that is open. A tab never gets narrower than a finger can press: a row that is too long scrolls sideways.
 const TABS = (() => {
   const $ = id => document.getElementById(id);
   const box = $('sheets'), bar = document.querySelector('.tabs');
@@ -14,18 +14,19 @@ const TABS = (() => {
   const tabFor = p => p.loose ? first : p;   // the card whose tab is lit while p is in front
 
   // ---- which projects have a tab ----
-  // Pinned ones are there again on every visit, on this device. The others stay until this visit ends or someone closes them. Before anyone changes a pin, the projects with data-start are the pinned ones.
-  const PINS = 'aftp-pins', OPEN = 'aftp-open', KNOWN = 'aftp-known';      // KNOWN: the projects with data-start when a pin was last changed. A newer one still gets its tab.
-  const read = (where, key) => { try { const l = JSON.parse(where.getItem(key)); return Array.isArray(l) ? l.map(id => byId.get(id)).filter(p => projects.includes(p) && !p.off) : null; } catch { return null; } };
-  const write = (where, key, list) => { try { where.setItem(key, JSON.stringify(list.map(p => p.id))); } catch {} };
-  const starts = projects.filter(p => p.starts), knew = read(localStorage, KNOWN) || starts;
-  let pins = read(localStorage, PINS); pins = pins ? [...pins, ...starts.filter(p => !knew.includes(p) && !pins.includes(p))] : starts;
-  const keepPins = () => { write(localStorage, PINS, pins); write(localStorage, KNOWN, starts); };
-  let row = [];                              // the tabs, from left to right. i says where one stands, and a closed one keeps its number until it's gone
+  // Pinned means that it has a tab, on every visit, on this device. A project that isn't pinned can be opened too: it's a guest on the bar, and its tab goes when someone leaves it.
+  // Before anyone changes a pin, the projects with data-start are the pinned ones.
+  const PINS = 'aftp-pins', KNOWN = 'aftp-known';      // KNOWN: the projects with data-start when a pin was last changed. A newer one still gets its tab.
+  const read = key => { try { const l = JSON.parse(localStorage.getItem(key)); return Array.isArray(l) ? l.map(id => byId.get(id)).filter(p => projects.includes(p) && !p.off) : null; } catch { return null; } };
+  const write = (key, list) => { try { localStorage.setItem(key, JSON.stringify(list.map(p => p.id))); } catch {} };
+  const starts = projects.filter(p => p.starts), knew = read(KNOWN) || starts;
+  let pins = read(PINS); pins = pins ? [...pins, ...starts.filter(p => !knew.includes(p) && !pins.includes(p))] : starts;
+  const keepPins = () => { write(PINS, pins); write(KNOWN, starts); };
+  let row = [];                              // the tabs, from left to right. i says where one stands, and one that goes keeps its number until it's gone
   first.i = 0; last.i = Infinity;
-  const add = p => { if (row.includes(p)) return; p.i = Math.max(...row.slice(0, -1).map(q => q.i)) + 1; row.splice(-1, 0, p); write(sessionStorage, OPEN, row.slice(1, -1)); };
-  const drop = p => { row = row.filter(q => q !== p); write(sessionStorage, OPEN, row.slice(1, -1)); };
-  row = [first, last]; for (const p of new Set([...(read(sessionStorage, OPEN) || []), ...pins])) add(p);
+  const add = p => { if (row.includes(p)) return; p.i = Math.max(...row.slice(0, -1).map(q => q.i)) + 1; row.splice(-1, 0, p); };
+  const drop = p => { row = row.filter(q => q !== p); };
+  row = [first, last]; pins.forEach(add);
 
   // ---- the tabs themselves ----
   // The row can be longer than the bar. The bar is what a finger scrolls, and the tabs lie on a sheet that stays in place on it: this file moves them, together with their drawings.
@@ -137,10 +138,10 @@ const TABS = (() => {
 
   // one moment of a change from layout a to layout b. g: how far along it is, from 0 to 1.
   function show({ a, b, all }, g) {
-    const still = calm.matches && a !== b, at = still ? Math.round(g) : g;
+    const still = calm.matches && a !== b, same = a.p === b.p, at = still ? Math.round(g) : g;
     const list = k => all.map(p => [p, between(placeOf(a, p), placeOf(b, p), k)]), tops = k => strips(list(k)), left = mix(a.left, b.left, at), right = mix(a.right, b.right, at);
     shades = 0;
-    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + dim + body(a, left, right, 1) + (a === b ? '' : body(b, left, right, g));
+    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + dim + body(a, left, right, 1) + (same ? '' : body(b, left, right, g));
     desk(a, b, g);
     for (const [p, i] of list(at)) {
       const was = placeOf(a, p).name, is = placeOf(b, p).name;      // how wide its name was before the change, and how wide it is after it
@@ -152,44 +153,53 @@ const TABS = (() => {
       const over = i.mark + BIG + SPACE + name - i.at + 4;      // a name never leaves its own tab
       words.style.clipPath = over > 0 ? `inset(0 ${over}px 0 0)` : '';
     }
-    if (a !== b) { a.p.el.style.opacity = 1 - part(g, 0, .45); b.p.el.style.opacity = part(g, .5, 1); }      // never two texts at once
+    if (!same) { a.p.el.style.opacity = 1 - part(g, 0, .45); b.p.el.style.opacity = part(g, .5, 1); }      // never two texts at once
   }
 
-  // ---- the foot of every project: the tab before it, its pin and its X, and the tab after it ----
+  // ---- the foot of every project: the tab before it, its pin, and the tab after it ----
   const arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M20 12H4M11 5L4 12L11 19' : 'M4 12H20M13 5L20 12L13 19'}"/></svg>`, icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg>`;
   function foot(p) {
     if (tabFor(p) === first) return;
     const at = row.indexOf(p), a = row[at - 1], b = row[at + 1], nav = document.createElement('nav'), pinned = pins.includes(p);
     nav.className = 'near'; nav.setAttribute('aria-label', 'Tabs');
-    nav.innerHTML = `<button type="button" class="to">${arrow(-1)}<span></span></button>` + (p === last ? '' : `<div class="own"><button type="button" class="pin" aria-pressed="${pinned}" title="${pinned ? 'This tab is here on every visit' : 'Keep this tab for your next visit'}">${icon('pin')}<span>${pinned ? 'Pinned' : 'Pin this tab'}</span></button><button type="button" class="shut" title="Close this tab">${icon('x')}<span>Close</span></button></div>`)
+    nav.innerHTML = `<button type="button" class="to">${arrow(-1)}<span></span></button>` + (p === last ? '' : `<div class="own"><button type="button" class="pin" aria-pressed="${pinned}" title="${pinned ? 'Take its tab away' : 'Keep its tab'}">${icon('pin')}<span>${pinned ? 'Pinned' : 'Pin'}</span></button></div>`)
       + (b ? `<button type="button" class="to"><span></span>${arrow(1)}</button>` : '');
     const [x, y] = nav.querySelectorAll('.to');
     x.querySelector('span').textContent = a === first ? 'All projects' : a.name; x.onclick = () => a === first ? open('projects') : step(-1);
     if (b) { y.querySelector('span').textContent = b.name; y.onclick = () => step(1); }
-    if (p !== last) { nav.querySelector('.pin').onclick = () => { pin(p.id); p.el.querySelector('.pin').focus({ preventScroll: true }); }; nav.querySelector('.shut').onclick = () => shut(p.id); }
+    if (p !== last) nav.querySelector('.pin').onclick = () => { pin(p.id); if (front === p && !run) p.el.querySelector('.pin').focus({ preventScroll: true }); };
     const old = p.el.querySelector('.near'); old ? old.replaceWith(nav) : p.el.append(nav);
   }
-  function pin(id) {                         // pins a project, or takes the pin out. A pinned one always has a tab.
+  // Pins a project, or takes the pin out, and its tab comes or goes at once. Taken out on its own card, that leads to the list of all projects.
+  function pin(id) {
     const p = byId.get(id); if (!projects.includes(p)) return;
-    settle(); pins = pins.includes(p) ? pins.filter(q => q !== p) : [...pins, p]; keepPins();
-    add(p); fit(); dispatchEvent(new Event('pins'));
+    settle(); const on = !pins.includes(p);
+    pins = on ? [...pins, p] : pins.filter(q => q !== p); keepPins();
+    if (p !== front) turn(p, on); else if (on) foot(p); else open('projects');
+    dispatchEvent(new Event('pins'));
+  }
+  // A tab comes or goes while another card is in front: the row first scrolls to where that is, so it can be seen.
+  function turn(p, on) {
+    if (on === row.includes(p)) return;
+    measure(); if (on) p.i = Math.max(...row.slice(0, -1).map(q => q.i)) + 1;
+    const spot = l => { const x = placeOf(l, p).x + l.to; return x - l.to > E + STRIP && x - l.to < W - E - 2 * STRIP ? l.to : Math.max(0, Math.min(l.far, x - (W - STRIP) / 2)); };
+    const from = layout(front, offset), a = layout(front, spot(from)), all = [...new Set([...row, p])].sort((x, y) => x.i - y.i), half = Math.abs(a.to - from.to) > 1 ? .45 : 0;
+    if (on) add(p); else drop(p);
+    const b = layout(front, spot(layout(front, a.to)));
+    foot(front);
+    move(half ? 800 : 440, t => {
+      const [x, y, g] = t < half ? [from, a, ease(t / half)] : [a, b, ease((t - half) / (1 - half))];
+      offset = mix(x.to, y.to, g); most = mix(x.far, y.far, g); ends(); show({ a: x, b: y, all }, g);
+    }, () => rest(b.to), t => t);
   }
   // js/draft.js fills a card while the page is open: it gets its name, line and color, or is switched off.
   function change(id, { name, line = '', color, off = false }) {
     const p = byId.get(id); settle();
-    if (off) { p.off = true; shut(id); dispatchEvent(new Event('pins')); return; }
+    if (off) { p.off = true; if (pins.includes(p)) pin(id); else if (p === front) open('projects'); dispatchEvent(new Event('pins')); return; }
     p.el.classList.replace(p.color, color); Object.assign(p, { name, line, color, off });
     for (const k of known.keys()) if (k.startsWith(id + '-')) known.delete(k);
     tabs.get(p)?.remove(); tabs.delete(p);
     if (!pins.includes(p)) pin(id); else { add(p); fit(); dispatchEvent(new Event('pins')); }
-  }
-  function shut(id) {                        // closes a tab, and goes to the list of all projects
-    const p = byId.get(id); if (!projects.includes(p) || !row.includes(p)) return;
-    settle(); measure();
-    const a = layout(front, offset), wasFront = p === front;
-    drop(p); if (pins.includes(p)) { pins = pins.filter(q => q !== p); keepPins(); }
-    dispatchEvent(new Event('pins'));
-    if (wasFront) finish(begin(byId.get('projects') || first, a), true, 440, ease); else fit();
   }
 
   // ---- one clock for everything that moves. A new change first finishes the one before. ----
@@ -204,8 +214,8 @@ const TABS = (() => {
   const settle = () => { run?.finish(); if (drag) { drag = null; rest(); } };
 
   // ---- the front card, once nothing moves ----
-  function rest() {
-    const l = layout(front), top = front.el, mine = tabFor(front);
+  function rest(from = null) {               // from: how far the row is scrolled, or nothing to bring the open tab into view
+    const l = layout(front, from), top = front.el, mine = tabFor(front);
     offset = l.to; most = l.far; ends(); length.style.width = W + most + 'px'; lane.style.width = W + 'px'; if (Math.abs(bar.scrollLeft - offset) > 1) bar.scrollLeft = offset;
     for (const el of box.querySelectorAll('.sheet.on')) { el.style.opacity = ''; if (el !== top) { el.classList.remove('on'); el.inert = true; } }
     top.classList.add('on'); top.inert = false; dispatchEvent(new CustomEvent('front', { detail: top.id }));
@@ -237,10 +247,12 @@ const TABS = (() => {
   // ---- changing the front card ----
   function begin(p, a) {                     // p: the card to bring up. a: how the row was, when its tabs have changed since
     measure();
-    a ??= layout(front, offset); const b = layout(p), to = p.el;
-    foot(p);
+    a ??= layout(front, offset);
+    const now = row, then = row = row.filter(q => q !== front || q === first || q === last || pins.includes(q));      // a guest's tab goes, but only once the change is made
+    const b = layout(p), to = p.el;
+    foot(p); row = now;
     to.style.opacity = 0; to.inert = true; to.classList.add('on'); to.querySelector('.inside').scrollTop = 0;
-    return { a, b, g: 0, all: [...new Set([...a.items.keys(), ...b.items.keys()])].sort((x, y) => x.i - y.i) };
+    return { a, b, then, g: 0, all: [...new Set([...a.items.keys(), ...b.items.keys()])].sort((x, y) => x.i - y.i) };
   }
   // every change goes through here: tabs, edges, arrows, keys, swipes, the list and the browser's back button
   let going = null;                          // the page that a running change ends on
@@ -248,7 +260,7 @@ const TABS = (() => {
     const from = c.g, to = go ? 1 : 0;
     going = (go ? c.b : c.a).p.id;
     if (location.hash !== '#' + going) history.pushState(null, '', '#' + going);
-    move(ms, t => show(c, mix(from, to, t)), () => { if (go) front = c.b.p; rest(); }, curveOf);
+    move(ms, t => show(c, mix(from, to, t)), () => { if (go) { front = c.b.p; row = c.then; } rest(); }, curveOf);
   }
   function open(id) {
     let p = byId.get(id) || first; if (p.off) p = last;
@@ -318,5 +330,5 @@ const TABS = (() => {
   history.replaceState(null, '', '#' + front.id);
   fit(); new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) fit(); }).observe(box); addEventListener('shade', fit); document.fonts?.ready.then(fit);
   setTimeout(hint, 1500);
-  return { get projects() { return [...projects.filter(p => !p.off), last]; }, change, open, step, pin, shut, isPinned: p => pins.includes(p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
+  return { get projects() { return [...projects.filter(p => !p.off), last]; }, change, open, step, pin, isPinned: p => pins.includes(p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
 })();
