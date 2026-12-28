@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.47">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.47">
-<link rel="stylesheet" href="css/inside.css?v=0.1.47">
-<link rel="stylesheet" href="css/any-os.css?v=0.1.47">
-<script src="js/font.js?v=0.1.47"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.48">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.48">
+<link rel="stylesheet" href="css/inside.css?v=0.1.48">
+<link rel="stylesheet" href="css/any-os.css?v=0.1.48">
+<script src="js/font.js?v=0.1.48"></script>
 </head>
 <body>
 
@@ -37,6 +37,7 @@
       <div class="first">
         <div class="say">
           <h1><span>Have an idea?</span> Collaborate with talented people and AI to make it a reality.</h1>
+          <p class="state" id="news" hidden></p>
           <p class="lead">Automatic for the People is a place to bring ideas to life together. Every project has its own page here.</p>
           <form class="find" id="find" role="search">
             <label for="ask">Find a project</label>
@@ -44,7 +45,7 @@
             <ul id="found"></ul>
             <p class="note" id="count" aria-live="polite"></p>
           </form>
-          <p class="go"><a class="button" href="#projects">See all projects</a></p>
+          <p class="go"><a class="button" href="#projects">See all projects</a> <a class="button quiet" href="#rules">House rules and privacy</a></p>
         </div>
         <div class="picture" id="rocket"></div>
       </div>
@@ -61,7 +62,7 @@
       </dl>
       <p class="go"><a class="button quiet" href="#vision">What this is, and why</a></p>
       <div class="note foot">
-        <p>First draft. These pages take no money, make no coins and sign nobody up. Jonemo and the hiu.sh game run from their own sites, inside their tabs.</p>
+        <p>First draft. These pages take no money and make no coins. Jonemo and the hiu.sh game run from their own sites, inside their tabs.</p>
         <div class="looks">
           <label>Font <select id="font"></select></label>
           <label>Shading <select id="shade"></select></label>
@@ -81,7 +82,69 @@
         <ul class="list" id="list"></ul>
         <p class="note" id="many" aria-live="polite"></p>
       </form>
+      <p class="go"><a class="button" href="#your-idea">Add yours</a> <a class="button quiet" href="#you">Your account</a></p>
       <p class="note">Your pins are kept in this browser, on this device. Nobody else sees them.</p>
+    </div></div>
+  </section>
+
+  <!-- Who someone is here, and what they posted. js/account.js fills it, and shows the parts that go with where they are. Loose cards, like the list. -->
+  <section class="sheet platform" id="you" data-loose data-name="Your account" aria-label="Your account">
+    <div class="inside"><div class="all account">
+      <h1 id="you-title">Who’s posting?</h1>
+      <div data-when="out">
+        <p class="lead">Pick a name that everyone may see next to your projects. It doesn’t have to be your real one. Then your phone or computer knows you by your face, your finger or its own code. That’s called a passkey. There’s no password, and nobody asks for your e-mail.</p>
+        <form class="find" id="you-new">
+          <label for="you-name">Your name here</label>
+          <input id="you-name" type="text" maxlength="30" autocomplete="off" enterkeyhint="done">
+          <p class="go"><button class="button" id="you-up">Sign up</button></p>
+        </form>
+        <h2>You’ve been here before?</h2>
+        <p class="go"><button type="button" class="button quiet" id="you-in">Sign in</button> <button type="button" class="button quiet" id="you-lost">I have a paper code</button></p>
+      </div>
+      <form class="find" id="you-with-paper" data-when="paper" hidden>
+        <label for="you-paper">The code that you wrote down</label>
+        <input id="you-paper" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+        <p class="note">It works once. After it you get a new one.</p>
+        <p class="go"><button class="button">Sign in</button> <button type="button" class="button quiet" id="you-back">Go back</button></p>
+      </form>
+      <div data-when="code" data-hold hidden>
+        <p class="lead">If this device is ever lost, this code lets you back in. Nobody can show it to you again.</p>
+        <p class="code" id="you-code"></p>
+        <p class="go"><button type="button" class="button" id="you-done">I wrote it down</button></p>
+      </div>
+      <p class="says" id="you-says" aria-live="polite"></p>
+      <div data-when="in" hidden>
+        <p class="lead" id="you-none" hidden>You haven’t posted a project yet. <a href="#your-idea">Write one down</a></p>
+        <ul class="mine" id="you-projects"></ul>
+        <p class="go"><button type="button" class="button quiet" id="you-key">Add a passkey on this device</button> <button type="button" class="button quiet" id="you-out">Sign out</button> <button type="button" class="button quiet" id="you-leave">Remove my account</button></p>
+      </div>
+      <p class="go"><a class="button quiet" href="#rules">House rules and privacy</a></p>
+    </div></div>
+  </section>
+
+  <section class="sheet platform" id="rules" data-loose data-name="House rules and privacy" aria-label="House rules and privacy">
+    <div class="inside"><div class="letter">
+      <h1>House rules</h1>
+      <p class="lead">Anyone can post a project. Someone looks at each one before everyone can see it.</p>
+      <ul class="points">
+        <li><b>Post an idea of your own.</b> Something you’d like to exist, in your own words.</li>
+        <li><b>It’s open.</b> What you post here, everyone can read. Anyone may make it, with you or without you.</li>
+        <li><b>Be kind.</b> Nothing that hurts, threatens or cheats people, and nothing that’s against the law.</li>
+        <li><b>No selling yet.</b> No ads, no asking for money and no coins to buy.</li>
+        <li><b>Keep private things private.</b> No addresses, phone numbers or anything about somebody else. Never put in a password, a private key or a wallet’s words. Nobody here will ever ask you for them.</li>
+      </ul>
+      <p>A project that doesn’t fit can be declined, or taken down later. If you see one that’s wrong, press “Something’s wrong with it” on its page.</p>
+
+      <h2>Privacy</h2>
+      <p>You can look around without an account. This place has no ads and doesn’t follow anyone.</p>
+      <ul class="points">
+        <li><b>What’s kept when you sign up:</b> the name you pick, the open half of your passkey, a scrambled form of your paper code, and the day you signed up. Your face or finger never leaves your device.</li>
+        <li><b>What’s kept when you post:</b> your words and when you posted them. They also go by e-mail to the person who looks at projects, as a name and a link.</li>
+        <li><b>What’s never asked:</b> your real name, your e-mail, your phone number.</li>
+        <li><b>In your browser:</b> your draft, your pins and that you’re signed in. No cookies.</li>
+        <li><b>Where it is:</b> the pages are on GitHub, and what people post is on Cloudflare. Like every website, those two see your device’s internet address when it asks for a page. We don’t keep it.</li>
+        <li><b>Taking it back:</b> Your account has a button for each project, and one that removes everything at once. Cloudflare can keep older copies for up to 30 days. What others have read or copied by then can’t be called back.</li>
+      </ul>
     </div></div>
   </section>
 
@@ -99,7 +162,7 @@
 
       <h2>Anyone can make them</h2>
       <p>Anybody can take part, and I don’t even need to be a part of it. Maybe you’ll want me to, or maybe I’ll want to. Maybe it will happen with me, and maybe with somebody else.</p>
-      <p>And you can post an idea of your own, say what you’d like to have, and get people to work on it. That part isn’t open yet.</p>
+      <p>And you can post an idea of your own, say what you’d like to have, and get people to work on it. <a href="#your-idea">Write one down</a></p>
 
       <h2>I found a magic brush</h2>
       <p>There are things I’ve always had in my mind and could never have made before. Now there’s a paintbrush that can paint anything I want, and what I paint becomes real, working software. I say it out loud to the computer, we talk about it, and we make it together.</p>
@@ -277,19 +340,22 @@
   </section>
 
   <!-- A visitor's own idea, as a page. js/draft.js fills it from the form on the next card. It has a tab only while there is a draft. -->
-  <section class="sheet project forest" id="my-idea" data-name="My idea" data-mark="mine" data-state="Your draft. Only you can see it." data-off>
+  <section class="sheet project written forest" id="my-idea" data-name="My idea" data-mark="mine" data-state="Your draft" data-off>
     <div class="inside"><div class="first">
       <div class="say">
-        <h2 class="big" id="mine-name"></h2>
-        <p class="lead" id="mine-what"></p>
-        <dl class="ways" id="mine-ways"></dl>
-        <p class="state">A draft, kept in this browser. Only you can see it.</p>
+        <h2 class="big"></h2>
+        <p class="lead"></p>
+        <dl class="ways"></dl>
       </div>
       <div class="picture wide"><div class="form own-idea">
-        <p><b>This is how your page would look.</b> You can’t post it yet. When you can, this draft will be here.</p>
-        <button type="button" class="button" id="mine-change">Change it</button>
-        <button type="button" class="button" id="mine-copy">Copy the text</button>
+        <p><b id="mine-title"></b> <span id="mine-text"></span></p>
+        <button type="button" class="button" id="mine-post"></button>
+        <p class="note" id="mine-says" aria-live="polite"></p>
+        <button type="button" class="button quiet" id="mine-change">Change it</button>
+        <button type="button" class="button quiet" id="mine-copy">Copy the text</button>
+        <button type="button" class="button quiet" id="mine-new">Start another one</button>
         <button type="button" class="button quiet" id="mine-delete">Delete it</button>
+        <div id="mine-rules"><p class="note">When you post it, the house rules go for you too.</p><a class="button quiet" href="#rules">Read the house rules</a></div>
       </div></div>
     </div></div>
   </section>
@@ -301,14 +367,15 @@
         <h2 class="big">This one is empty. It could be yours.</h2>
         <p class="lead">Put in what you wish existed, and what you can and can’t do yourself. People who like it can join and make it with you.</p>
         <p class="lead">You don’t have to type. Press the microphone on your phone’s keyboard and say it.</p>
-        <p class="state">Posting isn’t open yet. What you write makes a page that only you can see, and stays in this browser.</p>
+        <p class="state">First you see it as a page, and only you can. Then you decide whether to post it for everyone.</p>
+        <p class="go"><a class="button light" href="#rules">Read the house rules</a></p>
       </div>
       <div class="picture wide"><form class="form" id="idea" autocomplete="off">
-        <label><span class="sign" data-icon="tag" style="--c:var(--pink)"></span><span>What’s it called?</span><input name="name" maxlength="40" enterkeyhint="next"></label>
-        <label><span class="sign" data-icon="bulb" style="--c:var(--sky)"></span><span>What should exist?</span><textarea name="what" rows="2" maxlength="600"></textarea></label>
-        <label><span class="sign" data-icon="hand" style="--c:var(--green)"></span><span>What can you do yourself?</span><textarea name="can" rows="1" maxlength="400"></textarea></label>
-        <label><span class="sign" data-icon="people" style="--c:var(--amber)"></span><span>Who are you looking for?</span><textarea name="who" rows="1" maxlength="400"></textarea></label>
-        <label><span class="sign" data-icon="heart" style="--c:var(--coral)"></span><span>What would people pay for?</span><textarea name="pay" rows="1" maxlength="400"></textarea></label>
+        <label><span class="sign" data-icon="tag" style="--c:var(--pink)"></span><span>What’s it called?</span><input name="name" enterkeyhint="next"></label>
+        <label><span class="sign" data-icon="bulb" style="--c:var(--sky)"></span><span>What should exist?</span><textarea name="what" rows="2"></textarea></label>
+        <label><span class="sign" data-icon="hand" style="--c:var(--green)"></span><span>What can you do yourself?</span><textarea name="can" rows="1"></textarea></label>
+        <label><span class="sign" data-icon="people" style="--c:var(--amber)"></span><span>Who are you looking for?</span><textarea name="who" rows="1"></textarea></label>
+        <label><span class="sign" data-icon="heart" style="--c:var(--coral)"></span><span>What would people pay for?</span><textarea name="pay" rows="1"></textarea></label>
         <fieldset><legend>Its color</legend><div id="idea-colors"></div></fieldset>
         <button class="button">See it as a page</button>
         <p class="note" id="idea-says" aria-live="polite"></p>
@@ -316,16 +383,18 @@
     </div></div>
   </section>
 </main>
-
 <!-- On the platform’s own pages only, on the dark edge under the page. -->
-<p class="version">Version 0.1.47</p>
+<p class="version">Version 0.1.48</p>
 
-<script src="js/drawings.js?v=0.1.47"></script>
-<script src="js/shade.js?v=0.1.47"></script>
-<script src="js/draft.js?v=0.1.47"></script>
-<script src="js/tabs.js?v=0.1.47"></script>
-<script src="js/inside.js?v=0.1.47"></script>
-<script src="js/any-os.js?v=0.1.47"></script>
-<script src="js/update.js?v=0.1.47"></script>
+<script src="js/drawings.js?v=0.1.48"></script>
+<script src="js/shade.js?v=0.1.48"></script>
+<script src="js/rules.js?v=0.1.48"></script>
+<script src="js/posted.js?v=0.1.48"></script>
+<script src="js/draft.js?v=0.1.48"></script>
+<script src="js/tabs.js?v=0.1.48"></script>
+<script src="js/inside.js?v=0.1.48"></script>
+<script src="js/account.js?v=0.1.48"></script>
+<script src="js/any-os.js?v=0.1.48"></script>
+<script src="js/update.js?v=0.1.48"></script>
 </body>
 </html>

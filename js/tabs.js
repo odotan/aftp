@@ -7,8 +7,9 @@ const TABS = (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   // The first card is the platform's and the last one is the plus. Their tabs are always on the bar, and the open projects are between them.
   // A loose card, like the list of all projects, has no tab of its own: it belongs to the platform's.
-  const cards = [...document.querySelectorAll('.sheet')].map(el => ({ el, i: 0, id: el.id, name: el.dataset.name, was: el.dataset.was || '', mark: el.dataset.mark, line: el.dataset.line || '', state: el.dataset.state || '',
-    loose: 'loose' in el.dataset, off: 'off' in el.dataset, starts: 'start' in el.dataset, color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') }));
+  const cardOf = el => ({ el, i: 0, id: el.id, name: el.dataset.name, was: el.dataset.was || '', mark: el.dataset.mark, line: el.dataset.line || '', state: el.dataset.state || '',
+    loose: 'loose' in el.dataset, off: 'off' in el.dataset, starts: 'start' in el.dataset, since: Number(el.dataset.since) || 0, color: [...el.classList].find(c => !/^(sheet|project|written)$/.test(c)) });
+  const cards = [...document.querySelectorAll('.sheet')].map(cardOf);
   const byId = new Map(cards.map(p => [p.id, p])), first = cards[0], last = cards[cards.length - 1], projects = cards.filter(p => p !== first && p !== last && !p.loose);
   let front = first;                         // the one whose card is in front
   const tabFor = p => p.loose ? first : p;   // the card whose tab is lit while p is in front
@@ -192,14 +193,19 @@ const TABS = (() => {
       offset = mix(x.to, y.to, g); most = mix(x.far, y.far, g); ends(); show({ a: x, b: y, all }, g);
     }, () => rest(b.to), t => t);
   }
-  // js/draft.js fills a card while the page is open: it gets its name, line and color, or is switched off.
-  function change(id, { name, line = '', color, off = false }) {
+  // js/draft.js and js/posted.js fill a card while the page is open: it gets its name, line and color, or is switched off. tab: it also gets a pinned tab.
+  function change(id, { name, line = '', color, off = false, tab = true }) {
     const p = byId.get(id); settle();
-    if (off) { p.off = true; if (pins.includes(p)) pin(id); else if (p === front) open('projects'); dispatchEvent(new Event('pins')); return; }
+    if (off) { if (p.off) return; p.off = true; if (pins.includes(p)) pin(id); else if (p === front) open('projects'); dispatchEvent(new Event('pins')); return; }
     p.el.classList.replace(p.color, color); Object.assign(p, { name, line, color, off });
     for (const k of known.keys()) if (k.startsWith(id + '-')) known.delete(k);
     tabs.get(p)?.remove(); tabs.delete(p);
-    if (!pins.includes(p)) pin(id); else { add(p); fit(); dispatchEvent(new Event('pins')); }
+    if (tab && !pins.includes(p)) pin(id); else { if (tab) add(p); fit(); dispatchEvent(new Event('pins')); }
+  }
+  // a project that was posted since the page was loaded. A link straight to it opens it as soon as it's here.
+  function join(el) {
+    const p = cardOf(el); last.el.before(el); el.inert = true; cards.splice(-1, 0, p); projects.push(p); byId.set(p.id, p); dispatchEvent(new Event('pins'));
+    if (p.id === asked && front === first) open(p.id);
   }
 
   // ---- one clock for everything that moves. A new change first finishes the one before. ----
@@ -325,10 +331,11 @@ const TABS = (() => {
 
   // ---- start, and fit again whenever the cards get another size, as when a phone is turned ----
   function fit() { settle(); measure(); deck.setAttribute('viewBox', `0 0 ${W} ${H}`); foot(front); rest(); }
+  const asked = location.hash.slice(1);
   front = byId.get(fromAddress()); if (front.off) front = last; if (!front.loose) add(front);
   cards.forEach(p => { p.el.inert = true; });
   history.replaceState(null, '', '#' + front.id);
   fit(); new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) fit(); }).observe(box); addEventListener('shade', fit); document.fonts?.ready.then(fit);
   setTimeout(hint, 1500);
-  return { get projects() { return [...projects.filter(p => !p.off), last]; }, change, open, step, pin, isPinned: p => pins.includes(p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
+  return { get projects() { return [...projects.filter(p => !p.off).sort((a, b) => (b.since || 1e15) - (a.since || 1e15)), last]; }, change, join, open, step, pin, isPinned: p => pins.includes(typeof p === 'string' ? byId.get(p) : p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
 })();

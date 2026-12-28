@@ -1,6 +1,6 @@
 // The page refreshes itself as soon as a newer version is online, the same way as Jonemo's.
 // While it's open and in front, it asks every 5 seconds, and whenever someone comes back to it, whether index.html has changed, and reads the new version number from it.
-// It never refreshes over something that would be lost: words that someone typed, or a real project in a frame that someone has used. Then a button offers it instead.
+// It never refreshes over something that would be lost: words that someone typed, a paper code that is still being written down (data-hold), or a real project in a frame that someone has used. Then a button offers it instead.
 {
   const RUNNING = /\d+(\.\d+)+/, EVERY = 5000, REST = 11;         // REST: how many checks to leave out after one that got no answer
   const numberIn = text => RUNNING.exec(/class="version">([^<]*)/.exec(text)?.[1] || '')?.[0];
@@ -22,7 +22,7 @@
   learn(); addEventListener('submit', () => setTimeout(learn));  // what was sent is kept, so it's no longer in the way
   let used = false;                          // a tap inside a frame never reaches this page: it only loses the focus to it
   addEventListener('blur', () => setTimeout(() => { if (document.activeElement?.tagName === 'IFRAME') used = true; }));
-  const holds = () => used || boxes().some(b => b.value.trim() && (b.type === 'search' ? b === document.activeElement : b.value !== (words.get(b) ?? '')));
+  const holds = () => used || !!document.querySelector('[data-hold]:not([hidden]), #you button:disabled') || boxes().some(b => b.value.trim() && (b.type === 'search' ? b === document.activeElement : b.value !== (words.get(b) ?? '')));
 
   // ---- the refresh ----
   let found = null, asking = false, rest = 0, seen = null, button = null;

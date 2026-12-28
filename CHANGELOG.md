@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.48 (2026-12-28)
+
+- You can post a project now. Write it down under the plus, see it as a page, and post it for everyone. Someone looks at each one before everyone can see it.
+- You sign up with a name that you pick and a passkey, so your face, your finger or your device’s own code lets you in. There’s no password, and nobody asks for your e-mail. A paper code lets you back in if your device is ever lost.
+- Your account shows how your projects stand. You can change one, take it down, or remove everything at once.
+- The house rules and what’s kept about you are on a page of their own, with a button on the first page.
+- Every posted project has a button that says that something’s wrong with it.
+
 ## 0.1.47 (2026-12-28)
 
 - thanx’s page says what it’s for: an app that tries for mass adoption of Bitcoin. It isn’t a marketplace, and what it becomes is still open.

@@ -2,16 +2,19 @@
 
 The website of Automatic for the People, a place to bring ideas to life together: https://aftpeople.net
 
-It's a first draft. Its pages take no money, make no coins and sign nobody up. Jonemo and the hiu.sh game run from their own sites, inside their tabs.
+It's a first draft. Its pages take no money and make no coins. Jonemo and the hiu.sh game run from their own sites, inside their tabs.
 
 ## How it's put together
 
-Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. Only two things are loaded from other sites, each when its card is opened: Jonemo from jonemo.com, and the hiu.sh game from hiu.sh.
+Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. Three things come from other places: the projects that people posted from api.aftpeople.net (see Posting projects), and, each when its card is opened, Jonemo from jonemo.com and the hiu.sh game from hiu.sh.
 
 - `index.html`: every page. They’re cards in one deck, all the same size.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
 - `js/tabs.js`: opening, swiping and the arrow keys. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
-- `js/draft.js`: a visitor's own idea. The form on the last card makes a page with a tab, `#my-idea`, that only this browser shows (`aftp-idea`). Nothing is sent, and the words go in as plain text.
+- `js/posted.js`: how a posted project's page is made, and a visitor's own draft too. The words go in as plain text, never as code. The newest list is kept in the browser (`aftp-posted`), so that tabs are there at once.
+- `js/draft.js`: a visitor's own idea. The form on the last card makes a page with a tab, `#my-idea`, that only this browser shows (`aftp-idea`) until it's posted.
+- `js/account.js`: signing up and in, posting, and what's new. Every question to the server is in this file. It keeps in the browser that someone is signed in (`aftp-visit`) and how their projects stood last time (`aftp-seen`).
+- `js/rules.js`: what a project may hold (see Posting projects).
 - `js/update.js`: the page refreshes itself when a newer version is online, and never over words that someone typed.
 - `css/any-os.css` and `js/any-os.js`: the small ANY OS desktop on its card, in its two styles. `pictures/` holds its backgrounds and icons, drawn by the real desktops.
 - `css/fonts.css` and `js/font.js`: the fonts, and the box that changes them.
@@ -21,9 +24,9 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `link-preview.png`: the picture that shows when someone sends the link. When it changes, change the version after it in `index.html` too, so that apps fetch the new one.
 - `CNAME`: the domain that GitHub Pages serves the site on.
 
-## Posting projects (`server/`, not switched on yet)
+## Posting projects (`server/`)
 
-A small program that lets people post projects, for a Cloudflare Worker at api.aftpeople.net. The site doesn't use it yet.
+A small program that lets people post projects. It runs as a Cloudflare Worker at api.aftpeople.net.
 
 - `server/worker.js`: what can be asked, and the one place that sends an e-mail. It can only go to the address in the secret `MAIL_TO`, which is typed into Cloudflare and never stands here. Nobody who posts is asked for an e-mail address.
 - `server/store.js`: where the projects are kept, a small SQLite database in one Durable Object. It's the only file that knows how, so they can move somewhere else later, such as to a place with no company in the middle.
@@ -42,7 +45,7 @@ A pinned project has a tab, on every visit. Pinning and unpinning works at once,
 
 The platform's tab is the first one, in the top left corner, and Your idea, the plus, is the last section, so its tab always fills the top right corner. The open card's tab is wide, with its mark and name on its left. The ones before it are small on its left, the ones after it small on its right, and they show only their mark. The platform's tab keeps its name while another one is open, where there's room. A tab never gets narrower than `--strip`: when they don't all fit, the row scrolls sideways, and goes dark under an arrow where there's more.
 
-A section with `data-loose` has no tab of its own. It belongs to the platform's, like the list of all projects (`#projects`) and the page What this is (`#vision`).
+A section with `data-loose` has no tab of its own. It belongs to the platform's, like the list of all projects (`#projects`), What this is (`#vision`), Your account (`#you`) and the house rules (`#rules`).
 
 ## Colors
 

@@ -1,32 +1,42 @@
-// A visitor's own idea: the form on the last card, and the page it makes. Everything stays in the visitor's browser, and nothing is sent.
+// A visitor's own idea: the form on the last card, and the page it makes. It stays in the visitor's browser until they post it (js/account.js).
 // It runs before js/tabs.js, so that a draft that was kept has its card, and its tab, from the start.
-{
-  const $ = id => document.getElementById(id), KEY = 'aftp-idea', form = $('idea'), says = $('idea-says');
-  const COLORS = { blue: 'Blue', forest: 'Green', raspberry: 'Raspberry', madder: 'Brown', yellow: 'Yellow', plum: 'Plum', olive: 'Olive' }, FIELDS = ['name', 'what', 'can', 'who', 'pay'];
+const DRAFT = (() => {
+  const $ = id => document.getElementById(id), KEY = 'aftp-idea', form = $('idea'), says = $('idea-says'), card = $('my-idea'), FIELDS = Object.keys(RULES.fields);
+  // Besides the words, a posted one keeps: id, its address; sent, the words that were posted; and state, as the server calls it
   const read = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); return d && typeof d === 'object' ? d : {}; } catch { return {}; } };
   let kept = read();
 
-  $('idea-colors').innerHTML = Object.entries(COLORS).map(([k, name]) => `<label title="${name}"><input type="radio" name="color" value="${k}" aria-label="${name}"><span class="project ${k}"></span></label>`).join('');
-  for (const k of FIELDS) form.elements[k].value = typeof kept[k] === 'string' ? kept[k] : '';
-  form.elements.color.value = Object.hasOwn(COLORS, kept.color) ? kept.color : 'forest';
+  $('idea-colors').innerHTML = Object.entries(RULES.colors).map(([k, name]) => `<label title="${name}"><input type="radio" name="color" value="${k}" aria-label="${name}"><span class="project ${k}"></span></label>`).join('');
+  for (const k of FIELDS) form.elements[k].maxLength = RULES.fields[k].most;
+  function write(p) { for (const k of FIELDS) form.elements[k].value = typeof p[k] === 'string' ? p[k] : ''; form.elements.color.value = Object.hasOwn(RULES.colors, p.color) ? p.color : 'forest'; }
+  write(kept);
 
   // every box grows with what's in it
   const grow = el => { if (el.tagName !== 'TEXTAREA') return; el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
   const growAll = () => FIELDS.forEach(k => grow(form.elements[k]));
   addEventListener('front', e => { if (e.detail === 'your-idea') growAll(); }); growAll();
 
-  const now = () => Object.fromEntries([...FIELDS, 'color'].map(k => [k, form.elements[k].value.trim()]));
-  function keep() { kept = now(); try { localStorage.setItem(KEY, JSON.stringify(kept)); return true; } catch { return false; } }
-  // the page: the words go in as plain text, never as code
-  function show() {
-    const d = kept, ways = $('mine-ways');
-    DRAW.mark.mine = DRAW.letter(d.name);
-    $('mine-name').textContent = d.name; $('mine-what').textContent = d.what; $('mine-what').hidden = !d.what;
-    ways.replaceChildren(...[['What I can do', d.can], ['Who I’m looking for', d.who], ['What people would pay for', d.pay]].filter(([, text]) => text).map(([title, text]) => {
-      const div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = title; dd.textContent = text; div.append(dt, dd); return div; }));
-    const line = d.what.split(/[.!?]\s|\n/)[0].slice(0, 90);
-    if (typeof TABS !== 'undefined') { TABS.change('my-idea', { name: d.name, line, color: d.color }); return; }
-    const card = $('my-idea'); delete card.dataset.off; Object.assign(card.dataset, { name: d.name, line }); card.className = 'sheet project ' + d.color;      // the page is just loading: js/tabs.js reads the card after this
+  const now = () => Object.fromEntries([...FIELDS, 'color'].map(k => [k, form.elements[k].value.trim()])), same = p => JSON.stringify(p);
+  function keep(more = {}) { const { id, sent, state } = kept; kept = { ...now(), id, sent, state, ...more }; try { localStorage.setItem(KEY, JSON.stringify(kept)); return true; } catch { return false; } }
+
+  // ---- the page, and what its box says and offers ----
+  const BOX = {
+    draft: ['This is how your page looks.', 'Only you can see it. Post it, and someone looks at it before everyone can.', 'Post it for everyone'],
+    waiting: ['It’s posted.', 'Someone looks at it before everyone can see it. When that’s done, this page tells you.'],
+    changed: ['This change isn’t posted yet.', 'Someone looks at it before everyone sees the new words.', 'Post the change'],
+    declined: ['This one wasn’t taken.', 'Nobody else can see these words. You can change them and post it again.'],
+    down: ['This page was taken down.', 'Nobody else can see it. You can change it and post it again.'],
+  };
+  const state = () => !kept.id ? 'draft' : kept.sent !== same(now()) ? 'changed' : BOX[kept.state] ? kept.state : 'waiting';
+  function box() {
+    const [title, text, post] = BOX[state()];
+    $('mine-title').textContent = title; $('mine-text').textContent = text; $('mine-post').hidden = $('mine-rules').hidden = !post; if (post) $('mine-post').textContent = post;
+    $('mine-new').hidden = !kept.id; $('mine-delete').hidden = !!kept.id; $('mine-says').textContent = '';
+  }
+  function show(front = true) {
+    PAGE.fill(card, kept); box();
+    if (typeof TABS !== 'undefined') { TABS.change('my-idea', { name: kept.name, line: PAGE.line(kept), color: kept.color, tab: front }); return; }
+    delete card.dataset.off; Object.assign(card.dataset, { name: kept.name, line: PAGE.line(kept) }); card.className = 'sheet project written ' + kept.color;      // the page is just loading: js/tabs.js reads the card after this
   }
   form.addEventListener('input', e => { grow(e.target); says.textContent = keep() ? 'Kept in this browser.' : 'This browser doesn’t let the page keep it. Copy your words before you leave.'; });
   form.addEventListener('submit', e => {
@@ -35,17 +45,19 @@
     document.activeElement?.blur(); show(); TABS.open('my-idea');
   });
 
+  function clear() { try { localStorage.removeItem(KEY); } catch {} kept = {}; write(kept); growAll(); says.textContent = ''; TABS.change('my-idea', { off: true }); }
   $('mine-change').onclick = () => TABS.open('your-idea');
-  const text = () => [kept.name, kept.what, kept.can && `What I can do: ${kept.can}`, kept.who && `Who I’m looking for: ${kept.who}`, kept.pay && `What people would pay for: ${kept.pay}`].filter(Boolean).join('\n\n');
-  const flash = (b, words) => { b.dataset.was ??= b.textContent; b.textContent = words; clearTimeout(b.timer); b.timer = setTimeout(() => { b.textContent = b.dataset.was; delete b.dataset.sure; }, 2600); };
-  $('mine-copy').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(text()); flash(b, 'Copied'); } catch { flash(b, 'This browser can’t copy it'); } };
-  // two presses, so nobody loses a draft by accident
-  $('mine-delete').onclick = e => {
-    const b = e.currentTarget;
-    if (!b.dataset.sure) { flash(b, 'Press again to delete it'); b.dataset.sure = 1; return; }
-    try { localStorage.removeItem(KEY); } catch {}
-    form.reset(); form.elements.color.value = 'forest'; kept = {}; growAll(); says.textContent = '';
-    TABS.change('my-idea', { off: true });
+  $('mine-new').onclick = () => { clear(); TABS.open('your-idea'); };
+  PAGE.copy($('mine-copy'), () => kept);
+  PAGE.twice($('mine-delete'), 'Press again to delete it', clear);
+  if (kept.name) { const { id, sent, state } = kept; kept = { ...now(), id, sent, state }; show(); }
+  return {
+    get id() { return kept.id; }, get words() { return now(); }, get any() { return !!kept.name; }, clear,
+    // after it was posted, and whenever the server says how it stands
+    posted(id) { keep({ id, sent: same(now()), state: 'waiting' }); show(); },
+    stands(state) { if (kept.state === state) return; keep({ state }); box(); },
+    lost() { keep({ id: undefined, sent: undefined, state: undefined }); box(); },      // it isn't on the server any more, but its words are still here
+    // one that was posted before goes back into the form
+    take(p) { write(p); keep({ id: p.id, sent: undefined, state: p.state }); keep({ sent: same(now()) }); growAll(); says.textContent = ''; show(); TABS.open('your-idea'); },
   };
-  if (kept.name) { kept = now(); show(); }
-}
+})();
