@@ -512,6 +512,7 @@ LANG.words({
 "Any phrase becomes a wallet": "कोई भी वाक्य वॉलेट बन जाता है",
 "Write a poem, or let it make one. Cards turns it into 12 words, and into an address for each coin.": "एक कविता लिखिए, या इसी से बनवा लीजिए। Cards उसे 12 शब्दों में और हर कॉइन के एक पते में बदल देता है।",
 "This is how Jonemo started. Cards is the square way in and Jonemo the round one, to the same wallet.": "Jonemo की शुरुआत ऐसे ही हुई थी। Cards चौकोर रास्ता है और Jonemo गोल, दोनों एक ही वॉलेट तक ले जाते हैं।",
+"Jonemo is what the Cards app grew into. Cards is the square way in, to the same wallet.": "Cards ऐप ही आगे बढ़कर Jonemo बना। Cards उसी वॉलेट तक जाने का चौकोर रास्ता है।",
 "Your phrase never leaves your browser and is kept nowhere. Write it down on paper.": "आपका वाक्य कभी आपके ब्राउज़र से बाहर नहीं जाता और कहीं सेव नहीं होता। उसे काग़ज़ पर लिख लीजिए।",
 "Same phrase, same wallet": "वही वाक्य, वही वॉलेट",
 "The 12 words are the standard kind (BIP39), so other wallets open them too.": "ये 12 शब्द आम तरीके (BIP39) के हैं, इसलिए दूसरे वॉलेट भी इन्हें खोल लेते हैं।",

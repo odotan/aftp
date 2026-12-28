@@ -165,7 +165,8 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .works .lead { max-width: 44em; }
 .works .say > :is(.ways, .state, .build) { max-width: 760px; }
 .whole { --app: max(240px, 100vh - 236px); margin: 24px 0 32px; }
-.whole + .note { max-width: 44em; }
+.whole ~ .note { max-width: 44em; }
+.whole ~ .note a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .whole .real { height: var(--app); overflow: hidden; border-radius: var(--round); }
 .whole iframe { display: block; width: 100%; height: 100%; border: 0; }
 .sheet:not(.on) .whole iframe { transform: translateX(-300vw); }      /* out of view, so the browser lets it rest */

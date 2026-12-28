@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.95 (2026-12-28)
+
+- **Jonemo's** page says that he's what the Cards app grew into, and the name leads to the Cards page. It stands with the words below him, so all of him still shows without scrolling. It's in every language.
+
 ## 0.1.94 (2026-12-28)
 
 - **A new version** says so and counts down 30 seconds, with a button to refresh now and one to cancel. Cancel leaves the page alone until the next version. After the refresh the same page is in front, at the same place.

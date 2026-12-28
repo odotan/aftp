@@ -512,6 +512,7 @@ LANG.words({
 "Any phrase becomes a wallet": "أي عبارة تصبح محفظة",
 "Write a poem, or let it make one. Cards turns it into 12 words, and into an address for each coin.": "اكتبوا قصيدة، أو دعوه يؤلف واحدة. يحوّلها Cards إلى 12 كلمة، وإلى عنوان لكل عملة.",
 "This is how Jonemo started. Cards is the square way in and Jonemo the round one, to the same wallet.": "هكذا بدأ Jonemo. إن Cards هو المدخل المربع وJonemo هو المدخل المستدير، إلى المحفظة نفسها.",
+"Jonemo is what the Cards app grew into. Cards is the square way in, to the same wallet.": "Jonemo هو ما تطوّر إليه تطبيق Cards. إن Cards هو المدخل المربع إلى المحفظة نفسها.",
 "Your phrase never leaves your browser and is kept nowhere. Write it down on paper.": "عبارتكم لا تغادر المتصفح أبدًا ولا تُحفظ في أي مكان. اكتبوها على ورقة.",
 "Same phrase, same wallet": "العبارة نفسها، المحفظة نفسها",
 "The 12 words are the standard kind (BIP39), so other wallets open them too.": "الكلمات الـ12 من النوع المعتاد (BIP39)، لذلك تفتحها محافظ أخرى أيضًا.",

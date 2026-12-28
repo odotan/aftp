@@ -512,6 +512,7 @@ LANG.words({
 "Any phrase becomes a wallet": "どんな言葉もウォレットになります",
 "Write a poem, or let it make one. Cards turns it into 12 words, and into an address for each coin.": "詩を書くか、作ってもらいましょう。Cardsがそれを12語と、コインごとのアドレスに変えます。",
 "This is how Jonemo started. Cards is the square way in and Jonemo the round one, to the same wallet.": "Jonemoの始まりはこれでした。Cardsは四角い入り口、Jonemoは丸い入り口で、どちらも同じウォレットにつながります。",
+"Jonemo is what the Cards app grew into. Cards is the square way in, to the same wallet.": "Cardsアプリが育ってJonemoになりました。Cardsは四角い入り口で、同じウォレットにつながります。",
 "Your phrase never leaves your browser and is kept nowhere. Write it down on paper.": "あなたの言葉がブラウザの外に出ることはなく、どこにも保存されません。紙に書いておいてください。",
 "Same phrase, same wallet": "同じ言葉なら、同じウォレット",
 "The 12 words are the standard kind (BIP39), so other wallets open them too.": "12語は標準の形式（BIP39）なので、ほかのウォレットでも開けます。",

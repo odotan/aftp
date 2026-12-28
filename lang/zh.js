@@ -512,6 +512,7 @@ LANG.words({
 "Any phrase becomes a wallet": "任何一句话都能变成钱包",
 "Write a poem, or let it make one. Cards turns it into 12 words, and into an address for each coin.": "写一首诗，或者让它写一首。Cards 会把它变成 12 个词，并为每种币生成一个地址。",
 "This is how Jonemo started. Cards is the square way in and Jonemo the round one, to the same wallet.": "Jonemo 就是这样开始的。Cards 是方形的入口，Jonemo 是圆形的入口，通向同一个钱包。",
+"Jonemo is what the Cards app grew into. Cards is the square way in, to the same wallet.": "Jonemo 是由 Cards 应用发展而来的。Cards 是方形的入口，通向同一个钱包。",
 "Your phrase never leaves your browser and is kept nowhere. Write it down on paper.": "你的句子永远不会离开浏览器，也不会保存在任何地方。请把它写在纸上。",
 "Same phrase, same wallet": "同一句话，同一个钱包",
 "The 12 words are the standard kind (BIP39), so other wallets open them too.": "这 12 个词是通用的标准（BIP39），所以别的钱包也能打开。",

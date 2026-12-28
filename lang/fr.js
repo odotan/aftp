@@ -512,6 +512,7 @@ LANG.words({
 "Any phrase becomes a wallet": "N’importe quelle phrase devient un portefeuille",
 "Write a poem, or let it make one. Cards turns it into 12 words, and into an address for each coin.": "Écris un poème, ou laisse Cards en faire un. Il le transforme en 12 mots, et en une adresse pour chaque monnaie.",
 "This is how Jonemo started. Cards is the square way in and Jonemo the round one, to the same wallet.": "C’est comme ça que Jonemo a commencé. Cards est l’entrée carrée et Jonemo l’entrée ronde, pour le même portefeuille.",
+"Jonemo is what the Cards app grew into. Cards is the square way in, to the same wallet.": "Jonemo, c’est ce qu’est devenue l’app Cards. Cards est l’entrée carrée, pour le même portefeuille.",
 "Your phrase never leaves your browser and is kept nowhere. Write it down on paper.": "Ta phrase ne quitte jamais ton navigateur et n’est gardée nulle part. Écris-la sur papier.",
 "Same phrase, same wallet": "Même phrase, même portefeuille",
 "The 12 words are the standard kind (BIP39), so other wallets open them too.": "Les 12 mots sont du type standard (BIP39), donc d’autres portefeuilles les ouvrent aussi.",

@@ -512,6 +512,7 @@ LANG.words({
 "Any phrase becomes a wallet": "Любая фраза становится кошельком",
 "Write a poem, or let it make one. Cards turns it into 12 words, and into an address for each coin.": "Напиши стихотворение или попроси придумать его. Cards превратит его в 12 слов и в адрес для каждой монеты.",
 "This is how Jonemo started. Cards is the square way in and Jonemo the round one, to the same wallet.": "Так начинался Jonemo. Cards — квадратный вход, а Jonemo — круглый, в один и тот же кошелёк.",
+"Jonemo is what the Cards app grew into. Cards is the square way in, to the same wallet.": "Jonemo — это то, во что выросло приложение Cards. Cards — квадратный вход в тот же кошелёк.",
 "Your phrase never leaves your browser and is kept nowhere. Write it down on paper.": "Твоя фраза никогда не покидает браузер и нигде не хранится. Запиши её на бумаге.",
 "Same phrase, same wallet": "Та же фраза, тот же кошелёк",
 "The 12 words are the standard kind (BIP39), so other wallets open them too.": "Эти 12 слов обычного вида (BIP39), поэтому их откроют и другие кошельки.",
