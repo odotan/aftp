@@ -6,9 +6,10 @@ const PAGE = (() => {
   const line = p => p.what.split(/[.!?]\s|\n/)[0].slice(0, 90);      // for the lists: the first sentence
   function fill(card, p) {
     DRAW.mark[card.dataset.mark] = DRAW.letter(p.name);
-    card.querySelector('.big').textContent = p.name;
+    const big = card.querySelector('.big'); big.textContent = p.name; big.hidden = false; DRAW.mark[card.dataset.mark] = LOOKS.logo(p) || DRAW.mark[card.dataset.mark];
     const lead = card.querySelector('.lead'); lead.textContent = p.what; lead.hidden = !p.what;
     card.querySelector('.ways').replaceChildren(...words.filter(k => RULES.fields[k].title && p[k]).map(k => { const div = document.createElement('div'); div.append(make('dt', RULES.fields[k].title), make('dd', p[k])); return div; }));
+    LOOKS.dress(card, p);
   }
   const text = p => [p.name, p.what, ...words.filter(k => RULES.fields[k].title && p[k]).map(k => `${RULES.fields[k].title}: ${p[k]}`)].filter(Boolean).join('\n\n');
   // a button that says something else for a moment, and one that needs two presses so that nothing goes by accident
@@ -32,7 +33,7 @@ const PAGE = (() => {
   const good = p => p && typeof p.id === 'string' && /^[a-z0-9-]{6,60}$/.test(p.id) && !document.getElementById(p.id)?.matches(':not([data-posted])') && typeof p.name === 'string' && typeof p.what === 'string' && typeof p.by === 'string' && Object.hasOwn(RULES.colors, p.color);
   // the newest list: new projects get a card, changed ones their new words, and those that are gone are taken away
   function bring(list) {
-    list = list.filter(good); const ids = new Set(list.map(p => p.id));
+    list = list.filter(good).map(p => ({ ...p, from: RULES.look(p.from) })); const ids = new Set(list.map(p => p.id));
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {}
     for (const id of [...kept.keys()]) if (!ids.has(id)) { kept.delete(id); TABS.change(id, { off: true }); }
     for (const p of list) {
@@ -41,6 +42,8 @@ const PAGE = (() => {
       fill(el, p); kept.set(p.id, p); TABS.change(p.id, { name: p.name, line: line(p), color: p.color, tab: false });
     }
   }
-  try { for (const p of JSON.parse(localStorage.getItem(KEY)) || []) if (good(p)) document.getElementById('my-idea').before(card(p)); } catch {}
+  // the pens are here now: every card that waits for its looks gets them, and its mark on the tab and in the lists too
+  addEventListener('looks', () => { for (const p of kept.values()) if (p.from) { const el = document.getElementById(p.id); fill(el, p); TABS.redraw(p.id); } });
+  try { for (const p of JSON.parse(localStorage.getItem(KEY)) || []) if (good(p) && (!p.from || RULES.look(p.from))) document.getElementById('my-idea').before(card(p)); } catch {}
   return { fill, line, flash, twice, copy, bring, posted: () => [...kept.values()], has: id => kept.has(id) };
 })();

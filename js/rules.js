@@ -4,6 +4,8 @@ globalThis.RULES = {
   fields: { name: { most: 40 }, what: { most: 600 }, can: { most: 400, title: 'What I can do' }, who: { most: 400, title: 'Who I’m looking for' }, pay: { most: 400, title: 'What people would pay for' } },
   colors: { blue: 'Blue', forest: 'Green', raspberry: 'Raspberry', madder: 'Brown', yellow: 'Yellow', plum: 'Plum', olive: 'Olive' },
   person: { most: 30 },
+  // the code of an idea from the Generator, for its drawings: its shape, what it's about, and a number
+  look: code => typeof code === 'string' && code.length <= 90 && /^[a-z]+(\.~?[a-z]+(-[a-z]+){0,2}){1,2}\.[a-z0-9]{4}$/.test(code) ? code : undefined,
   // plain text: no unseen signs that could turn words around or hide something
   clean(text, most, lines = true) {
     let t = typeof text === 'string' ? text.normalize('NFC') : '';
@@ -21,7 +23,7 @@ globalThis.RULES = {
   // Makes a project out of what someone wrote. Answers { project }, or { error } in words for the person.
   project(raw) {
     const p = Object.fromEntries(Object.entries(this.fields).map(([k, f]) => [k, this.clean(raw?.[k], f.most, k !== 'name')]));
-    p.color = Object.hasOwn(this.colors, raw?.color) ? raw.color : 'forest';
+    p.color = Object.hasOwn(this.colors, raw?.color) ? raw.color : 'forest'; const from = this.look(raw?.from); if (from) p.from = from;
     if (!p.name) return { error: 'Give it a name first.' };
     if (!p.what) return { error: 'Say what should exist first.' };
     if (this.secret(Object.values(p).join('\n'))) return { error: 'This looks like a wallet’s words or a private key. Never put those on a page. Take them out, and then post it.' };

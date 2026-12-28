@@ -6,7 +6,7 @@ It's a first draft. Its pages take no money and make no coins. Jonemo and the hi
 
 ## How it's put together
 
-Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. Three things come from other places: the projects that people posted from api.aftpeople.net (see Posting projects), and, each when its card is opened, Jonemo from jonemo.com and the hiu.sh game from hiu.sh.
+Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. Four things come from other places: the projects that people posted from api.aftpeople.net (see Posting projects), and, each when its card is opened, Jonemo from jonemo.com, the hiu.sh game from hiu.sh, and what's new from Wikipedia and Hacker News for the Generator.
 
 - `index.html`: every page. They’re cards in one deck, all the same size.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
@@ -15,6 +15,9 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `js/draft.js`: a visitor's own idea. The form on the last card makes a page with a tab, `#my-idea`, that only this browser shows (`aftp-idea`) until it's posted.
 - `js/account.js`: signing up and in, posting, and what's new. Every question to the server is in this file. It keeps in the browser that someone is signed in (`aftp-visit`) and how their projects stood last time (`aftp-seen`).
 - `js/rules.js`: what a project may hold (see Posting projects).
+- `js/looks.js`: a project that came from the Generator keeps the idea's code, and with it its logo, picture and colors. The words are always the ones that were posted.
+- `js/generator.js` and `css/generator.css`: the Generator, a tab that invents a project. The sign on its tab makes a new one; a reload keeps the same one. An idea is a short code, so `/?idea=CODE#generator` opens the same idea for anyone. The rest is fetched when the tab is first opened: `generator-things.js` and `generator-shapes.js` are the stock of words, `generator-ideas.js` makes the text, `generator-art.js` draws, `generator-icons.js` and `generator-colors.js` hold the icons and color schemes. It asks English Wikipedia and the Hacker News search for new things, with no key and nothing about the visitor. What comes back goes in as plain text, after a filter. Without them it uses its own stock.
+- `licenses/`: the Generator's icons are from [phosphor-icons/core](https://github.com/phosphor-icons/core) at commit `2b75f3a` (MIT) and [Templarian/MaterialDesign](https://github.com/Templarian/MaterialDesign) at commit `2424e74` (Apache 2.0). Its color schemes are top palettes of ColourLovers.com, by way of [mattdesl/nice-color-palettes](https://github.com/mattdesl/nice-color-palettes) at commit `f4e70f2` (MIT).
 - `js/update.js`: the page refreshes itself when a newer version is online, and never over words that someone typed.
 - `css/any-os.css` and `js/any-os.js`: the small ANY OS desktop on its card, in its two styles. `pictures/` holds its backgrounds and icons, drawn by the real desktops.
 - `css/fonts.css` and `js/font.js`: the fonts, and the box that changes them.

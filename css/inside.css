@@ -138,6 +138,15 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .form input:not([type]):focus, .form textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 2px 0 var(--violet); }
 .form fieldset { margin: 18px 0 0; padding: 0; border: 0; }
 .form legend { padding: 0; font-weight: 700; }
+.dice { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; align-items: center; margin: 8px 0 6px; padding: 16px; border-radius: 18px; background: var(--yellow); }
+.dice span { color: #A3123F; }
+.dice .button { grid-column: 1 / -1; margin-top: 14px; }
+.form .dice svg { display: block; width: 46px; stroke: none; }
+.keeps { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 20px; font-size: 16px; }
+.keeps span { flex: none; width: 52px; height: 52px; }
+.keeps p { flex: 1; }
+.form .keeps svg { display: block; width: 100%; stroke: none; }
+.keeps button { padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 #idea-colors { display: flex; gap: 0; margin: 4px -7px 0; }
 #idea-colors label { position: relative; flex: 1; max-width: 48px; height: 44px; padding: 7px 0; cursor: pointer; }
 #idea-colors input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }

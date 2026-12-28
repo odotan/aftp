@@ -8,7 +8,15 @@ const DRAFT = (() => {
 
   $('idea-colors').innerHTML = Object.entries(RULES.colors).map(([k, name]) => `<label title="${name}"><input type="radio" name="color" value="${k}" aria-label="${name}"><span class="project ${k}"></span></label>`).join('');
   for (const k of FIELDS) form.elements[k].maxLength = RULES.fields[k].most;
-  function write(p) { for (const k of FIELDS) form.elements[k].value = typeof p[k] === 'string' ? p[k] : ''; form.elements.color.value = Object.hasOwn(RULES.colors, p.color) ? p.color : 'forest'; }
+  function write(p) { for (const k of FIELDS) form.elements[k].value = typeof p[k] === 'string' ? p[k] : ''; form.elements.color.value = Object.hasOwn(RULES.colors, p.color) ? p.color : 'forest'; form.elements.from.value = RULES.look(p.from) || ''; looks(); }
+  // a draft from the Generator keeps the idea's looks, until someone takes them off
+  const row = $('idea-look');
+  function looks() {
+    const from = form.elements.from.value; row.hidden = !from; if (!from) return;
+    LOOKS.load().then(() => { row.firstChild.innerHTML = LOOKS.logo({ from: form.elements.from.value, name: form.elements.name.value }) || ''; }).catch(() => {});
+  }
+  row.lastChild.onclick = () => { form.elements.from.value = ''; looks(); keep(); };
+  addEventListener('looks', () => { if (kept.name && kept.from) { show(false, true); } });
   write(kept);
 
   // every box grows with what's in it
@@ -16,7 +24,7 @@ const DRAFT = (() => {
   const growAll = () => FIELDS.forEach(k => grow(form.elements[k]));
   addEventListener('front', e => { if (e.detail === 'your-idea') growAll(); }); growAll();
 
-  const now = () => Object.fromEntries([...FIELDS, 'color'].map(k => [k, form.elements[k].value.trim()])), same = p => JSON.stringify(p);
+  const now = () => ({ ...Object.fromEntries([...FIELDS, 'color'].map(k => [k, form.elements[k].value.trim()])), from: form.elements.from.value || undefined }), same = p => JSON.stringify(p);
   function keep(more = {}) { const { id, sent, state } = kept; kept = { ...now(), id, sent, state, ...more }; try { localStorage.setItem(KEY, JSON.stringify(kept)); return true; } catch { return false; } }
 
   // ---- the page, and what its box says and offers ----
@@ -33,12 +41,12 @@ const DRAFT = (() => {
     $('mine-title').textContent = title; $('mine-text').textContent = text; $('mine-post').hidden = $('mine-rules').hidden = !post; if (post) $('mine-post').textContent = post;
     $('mine-new').hidden = !kept.id; $('mine-delete').hidden = !!kept.id; $('mine-says').textContent = '';
   }
-  function show(front = true) {
-    PAGE.fill(card, kept); box();
+  function show(front = true, again = false) {
+    PAGE.fill(card, kept); if (again) { TABS.redraw('my-idea'); return; } box();
     if (typeof TABS !== 'undefined') { TABS.change('my-idea', { name: kept.name, line: PAGE.line(kept), color: kept.color, tab: front }); return; }
     delete card.dataset.off; Object.assign(card.dataset, { name: kept.name, line: PAGE.line(kept) }); card.className = 'sheet project written ' + kept.color;      // the page is just loading: js/tabs.js reads the card after this
   }
-  form.addEventListener('input', e => { grow(e.target); says.textContent = keep() ? 'Kept in this browser.' : 'This browser doesn’t let the page keep it. Copy your words before you leave.'; });
+  form.addEventListener('input', e => { grow(e.target); looks(); says.textContent = keep() ? 'Kept in this browser.' : 'This browser doesn’t let the page keep it. Copy your words before you leave.'; });
   form.addEventListener('submit', e => {
     e.preventDefault(); keep();
     if (!kept.name) { says.textContent = 'Give it a name first.'; form.elements.name.focus(); return; }

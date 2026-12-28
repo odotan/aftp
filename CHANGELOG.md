@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.50 (2026-12-28)
+
+- A new tab: Generator. It invents a slightly ridiculous project, with a name, a logo, colors, pictures and a page of text. The sign on its tab makes another one, and a reload keeps the one you have.
+- It mixes its own stock of words with new things from Wikipedia and Hacker News, so the ideas aren't from a fixed list.
+- The plus page has a button that makes one up. Submit it as it is, or edit it first.
+- A project that came from the Generator keeps its logo, picture and colors, as a draft and after it's posted. The looks can be taken off in the form.
+- Whoever approves a project sees what its picture is about, with a link to the idea it came from.
+
 ## 0.1.49 (2026-12-28)
 
 - The first page has a new part, Just posted: the newest three projects that people posted, each with who it's by. It only shows once there is one.

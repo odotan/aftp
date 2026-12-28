@@ -202,6 +202,8 @@ const TABS = (() => {
     tabs.get(p)?.remove(); tabs.delete(p);
     if (tab && !pins.includes(p)) pin(id); else { if (tab) add(p); fit(); dispatchEvent(new Event('pins')); }
   }
+  // a project has another mark now
+  function redraw(id) { const p = byId.get(id), m = tabs.get(p)?.querySelector('.mark'); if (m) m.innerHTML = DRAW.mark[p.mark]; dispatchEvent(new Event('pins')); }
   // a project that was posted since the page was loaded. A link straight to it opens it as soon as it's here.
   function join(el) {
     const p = cardOf(el); last.el.before(el); el.inert = true; cards.splice(-1, 0, p); projects.push(p); byId.set(p.id, p); dispatchEvent(new Event('pins'));
@@ -337,5 +339,5 @@ const TABS = (() => {
   history.replaceState(null, '', '#' + front.id);
   fit(); new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) fit(); }).observe(box); addEventListener('shade', fit); document.fonts?.ready.then(fit);
   setTimeout(hint, 1500);
-  return { get projects() { return [...projects.filter(p => !p.off).sort((a, b) => (b.since || 1e15) - (a.since || 1e15)), last]; }, change, join, open, step, pin, isPinned: p => pins.includes(typeof p === 'string' ? byId.get(p) : p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
+  return { get projects() { return [...projects.filter(p => !p.off).sort((a, b) => (b.since || 1e15) - (a.since || 1e15)), last]; }, change, redraw, join, open, step, pin, isPinned: p => pins.includes(typeof p === 'string' ? byId.get(p) : p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
 })();
