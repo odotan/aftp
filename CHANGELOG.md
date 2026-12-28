@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.37 (2026-12-28)
+
+- What this is no longer has the parts about devices as the network and about open systems. In their place are a few lines on what this place believes in: decentralization, not having to trust anyone, cryptography, mathematics, and “don’t trust, verify”, for the sake of knowledge.
+
 ## 0.1.36 (2026-12-28)
 
 - The page What this is has no signature under it.
