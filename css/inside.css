@@ -22,7 +22,6 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .letter > p { margin-top: 16px; font-size: 19px; line-height: 1.55; }
 .letter .lead { margin-top: 18px; font-size: 24px; line-height: 1.4; }
 .letter h2 { margin-top: 44px; }
-.letter .signed { margin-top: 30px; font-weight: 700; font-size: 22px; }
 
 /* find a project: however many there are, only a few show */
 .find { position: relative; max-width: 520px; margin-top: 30px; }

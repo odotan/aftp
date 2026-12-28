@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.36 (2026-12-28)
+
+- The page What this is has no signature under it.
+
 ## 0.1.35 (2026-12-28)
 
 - A page that explains the whole place, at aftpeople.net/#vision, with a link to it on the first page. It says that these are all of one person's ideas, some partly done and some only concepts, that they're here because they should exist and not to make money, and that anyone can make them.
