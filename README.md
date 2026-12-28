@@ -18,7 +18,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `js/likes.js`: how many people like each project and how many added its tab, and the like button at the foot of a project. One like for each account. A pin counts under Most added when someone who is signed in presses it. The numbers are also kept in the browser (`aftp-counts`, `aftp-liked`).
 - `js/rules.js`: what a project may hold (see Posting projects), and the list of the site's own projects that can be liked.
 - `js/looks.js`: a project that came from the Generator keeps the idea's code, and with it its logo and picture, drawn in colors that go with its card. The words are always the ones that were posted.
-- `js/generator.js` and `css/generator.css`: the Generator, a tab that invents a project. The sign on its tab makes a new one; a reload keeps the same one. An idea is a short code, so `/?idea=CODE#generator` opens the same idea for anyone. The rest is fetched when the tab is first opened: `generator-things.js` and `generator-shapes.js` are the stock of words, `generator-ideas.js` makes the text, `generator-art.js` draws, `generator-icons.js` and `generator-colors.js` hold the icons and color schemes. Its page is made like every other project's, with one background. Each idea brings its own color scheme, and while the card is open its tab has those colors too (`TABS.wear`); otherwise the tab is yellow. It asks English Wikipedia for new things, with no key and nothing about the visitor. What comes back goes in as plain text, after a filter. Without it the Generator uses its own stock.
+- `js/generator.js` and `css/generator.css`: the Generator, a tab that invents a project. The sign on its tab makes a new one; a reload keeps the same one. An idea is a short code, so `/?idea=CODE#generator` opens the same idea for anyone. The rest is fetched when the tab is first opened: `generator-things.js` and `generator-shapes.js` are the stock of words, `generator-ideas.js` makes the text, `generator-art.js` draws, `generator-icons.js` and `generator-colors.js` hold the icons and color schemes. Its page is made like every other project's, with one background. Each idea brings its own color scheme, and while the card is open its tab has those colors too (`TABS.wear`); otherwise the tab is azure. It asks English Wikipedia for new things, with no key and nothing about the visitor. What comes back goes in as plain text, after a filter. Without it the Generator uses its own stock.
 - `licenses/`: the Generator's icons are from [phosphor-icons/core](https://github.com/phosphor-icons/core) at commit `2b75f3a` (MIT) and [Templarian/MaterialDesign](https://github.com/Templarian/MaterialDesign) at commit `2424e74` (Apache 2.0). Its color schemes are top palettes of ColourLovers.com, by way of [mattdesl/nice-color-palettes](https://github.com/mattdesl/nice-color-palettes) at commit `f4e70f2` (MIT).
 - `js/update.js`: the page refreshes itself when a newer version is online, and never over words that someone typed.
 - `css/any-os.css` and `js/any-os.js`: the small ANY OS desktop on its card, in its two styles. `pictures/` holds its backgrounds and icons, drawn by the real desktops.
@@ -61,7 +61,8 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Your idea (`violet`) | Blue Violet `#6450A1` | Cameo Pink `#E0B3B6` | 116 |
 | Jonemo (`jonemo`) | Base light blue `#C8D3EA` | Base blue `#1C2840` | Jonemo's own |
 | Posted projects (`blue`) | Blue `#006EB8` | `#CDB380` | none |
-| Posted projects, Generator (`yellow`) | Yellow `#FFF200` | `#F9C1CE` | see `css/tabs.css` |
+| Generator (`azure`) | Azure `#00B4FC` | `#17F9FF` | see `css/tabs.css` |
+| Posted projects (`yellow`) | Yellow `#FFF200` | `#F9C1CE` | see `css/tabs.css` |
 | ANY network (`forest`) | `#005236` | Ivory Buff `#EBD3A2` | 94, its green a little greener |
 | hiu.sh (`raspberry`) | Pomegranate Purple `#B71F57` | Cobalt Green `#96D1AA` | 271 |
 | ANY OS (`madder`) | Madder Brown `#762C19` | Cinnamon Buff `#FDC57E` | 323 |
@@ -70,7 +71,7 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Prezzo (`olive`) | `#4C5C00` | Light Pinkish Cinnamon `#FCC79B` | none |
 | Parking (`orange`) | `#FF8A2B` | `#9AD0D0` | none |
 
-Terracotta Surf is a ready-made scheme from [Media.io's color palettes](https://www.media.io/color-palette/orange-turquoise-color-palette.html). On thanx's card the logo is `#3BB2B8` and `#F28F3B`, the lines and marks are those same two, and the words are `#F2EFE9`. Yellow `#FFF200` on Hermosa Pink `#F9C1CE` (`yellow`) is free for a new project.
+Terracotta Surf is a ready-made scheme from [Media.io's color palettes](https://www.media.io/color-palette/orange-turquoise-color-palette.html). On thanx's card the logo is `#3BB2B8` and `#F28F3B`, the lines and marks are those same two, and the words are `#F2EFE9`. Yellow `#FFF200` on Hermosa Pink `#F9C1CE` (`yellow`) is free for a new project. The Generator's azure `#00B4FC` on `#17F9FF`, with `#001449` for its mark, is a scheme from ColourLovers.com.
 
 The last three aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring. All but Parking's background are colors from the book.
 

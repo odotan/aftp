@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.60 (2026-12-28)
+
+- The Generator's tab is azure instead of yellow while another card is open, and so is its box on the page for new ideas. The color is from a ready scheme on ColourLovers.com.
+- Every idea has a big button under its picture, Generate another idea. The small sign on the tab still does the same.
+- An idea that is submitted no longer starts with yellow as its color. It can still be picked.
+
 ## 0.1.59 (2026-12-28)
 
 - A project's page can show where its open code is, with a link to it on GitHub. The form has a new question for it, and it can stay empty.

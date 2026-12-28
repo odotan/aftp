@@ -26,7 +26,7 @@
 
   // ---- the page. Words go in as plain text, never as code ----
   function el(tag, cls, ...inside) { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...inside.filter(x => x !== null && x !== undefined)); return e; }
-  const button = (text, act, title) => { const b = el('button', '', text); b.type = 'button'; b.onclick = () => act(b); if (title) { b.innerHTML = SIGN; b.title = title; b.setAttribute('aria-label', title); } return b; };
+  const button = (text, act) => { const b = el('button', '', text); b.type = 'button'; b.onclick = () => act(b); return b; };
   const flash = (b, says) => { const was = b.textContent; b.textContent = says; clearTimeout(b.timer); b.dataset.sure = 1; b.timer = setTimeout(() => { b.textContent = was; delete b.dataset.sure; }, 3200); };
   const link = (text, href) => Object.assign(el('a', '', text), { href, target: '_blank', rel: 'noopener noreferrer' });
 
@@ -36,13 +36,14 @@
     return { '--sheet': '#' + C.page, '--desk': '#' + C.desk, '--ink': ink, '--soft': ink, '--rule': ink + '40', '--bright': ART.contrast(C.loud, C.page) >= 5.5 ? '#' + C.loud : ink };
   }
   function show(p) {
-    page = p; const C = ART.colors(p.look), back = was.indexOf(p.code) < was.length - 1 ? button('Back', before) : null;
+    page = p; const C = ART.colors(p.look), more = button('Generate another idea', next), back = was.indexOf(p.code) < was.length - 1 ? button('Back', before) : null;
+    more.className = 'button more-ideas'; more.insertAdjacentHTML('afterbegin', `<span data-mark="dice">${DRAW.mark.dice}</span>`);
     root.replaceChildren(
       el('div', 'say',
         el('p', 'brand', LOOKS.drawing('logo', ART.logo(p, C)), p.name), el('h2', 'big', p.head), el('p', 'lead', p.lead), el('p', 'state', p.state),
-        el('div', 'styles', button('', next, 'Make a new one'), button('Submit it', b => pass(b, false)), button('Edit it', b => pass(b, true)), back),
+        el('div', 'styles', button('Submit it', b => pass(b, false)), button('Edit it', b => pass(b, true)), back),
         el('p', 'note', 'Made up by a machine. Some things come from ', link('Wikipedia', 'https://en.wikipedia.org/'), ' (', link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'), '), the colors from ', link('ColourLovers', 'https://www.colourlovers.com/palettes'), '.')),
-      el('div', 'picture', LOOKS.drawing('scene', ART.scene(p, C))));
+      el('div', 'picture', LOOKS.drawing('scene', ART.scene(p, C)), more));
     TABS.wear(ID, colors(p));
   }
 
@@ -67,7 +68,7 @@
   }
 
   // ---- into the form of the last card. It takes a name, some text and one of the site's colors ----
-  const NEAR = { blue: '006EB8', forest: '005236', raspberry: 'B71F57', madder: '762C19', yellow: 'FFF200', plum: '36082E', olive: '4C5C00' };
+  const NEAR = { blue: '006EB8', forest: '005236', raspberry: 'B71F57', madder: '762C19', plum: '36082E', olive: '4C5C00' };
   function nearest(c) { const v = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)), a = v(c); return Object.entries(NEAR).map(([k, h]) => [k, v(h).reduce((s, x, i) => s + (x - a[i]) ** 2, 0)]).sort((x, y) => x[1] - y[1])[0][0]; }
   function pass(b, edit) {
     const form = $('idea'), p = page, mine = form.elements.name.value.trim();
