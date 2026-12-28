@@ -82,4 +82,4 @@ Every card, tab and background is lighter at its top left and darker at its bott
 
 ## Versions
 
-Every change gets a new version, shown at the foot of the first page, and an entry in `CHANGELOG.md`. The same number goes after `?v=` on the style sheets and scripts in `index.html`, so that browsers fetch the new ones.
+Every change gets a new version and an entry in `CHANGELOG.md`. The page itself doesn’t show it: it stands hidden at the end of `index.html`, where `js/update.js` reads it. The same number goes after `?v=` on the style sheets and scripts in `index.html`, so that browsers fetch the new ones.

@@ -78,9 +78,6 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 #sheets { position: absolute; top: var(--clear-t); left: var(--clear-l); right: var(--clear-r); bottom: var(--clear-b); clip-path: inset(var(--edge) round var(--round)); }
 .sheet { position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: var(--ink); visibility: hidden; touch-action: pan-y pinch-zoom; }
 .sheet.on { visibility: visible; }
-/* the version number: small and faint, on the edge under the page's bottom right corner, so it never covers anything */
-.version { display: none; position: fixed; right: calc(var(--clear-r) + var(--edge) + var(--round)); bottom: var(--clear-b); font-size: 9px; line-height: var(--edge); color: rgb(255 255 255 / .5); pointer-events: none; }
-#sheets:has(> .platform.on) ~ .version { display: block; }
 .deck { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .inside { position: absolute; top: var(--tab-h); left: var(--edge); right: var(--edge); bottom: var(--edge); overflow: hidden auto; overscroll-behavior: contain; border-radius: 0 0 var(--round) var(--round); padding: 0 calc(var(--side) - var(--edge)); }
 /* a quiet scroll bar that stays clear of the round corners. It only shows while the card scrolls (js/inside.js), or while the mouse is on it. It keeps its room beside the words, so they never move. */
