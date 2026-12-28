@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.92 (2026-12-28)
+
+- **Jonemo** has open space all around him, on the tab's own color. His link, the sign that makes him bigger and the words that follow stand well below, and all of him still shows without scrolling, on a small laptop too.
+- Every app has more room before the words that follow it.
+- **hiu.sh**: on a computer, the button "Play for real" and the line above it no longer lie on top of each other while the page scrolls.
+
 ## 0.1.91 (2026-12-28)
 
 - **Cards** has a tab, between Jonemo and hiu.sh. Type a phrase, or let it make a poem, and it turns into 12 words and an address for each coin. It works right in the page, below a short description.

@@ -162,7 +162,7 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .works .big { font-size: clamp(32px, 3.6vw, 52px); padding-inline-end: 40px; }
 .works .lead { max-width: 44em; }
 .works .say > :is(.ways, .state, .build) { max-width: 760px; }
-.whole { --app: max(240px, 100vh - 236px); margin-top: 24px; }
+.whole { --app: max(240px, 100vh - 236px); margin: 24px 0 32px; }
 .whole + .note { max-width: 44em; }
 .whole .real { height: var(--app); overflow: hidden; border-radius: var(--round); }
 .whole iframe { display: block; width: 100%; height: 100%; border: 0; }
@@ -178,17 +178,18 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .tall:not(.screen) .real { height: var(--high, 560px); margin-inline: -4px; border-radius: 0; }
 /* the cards are drawn past the words' edge, so that their shadows and the next address have room */
 #cards .real { margin-inline: -14px; }
-/* one that's round shows as a whole, below the words */
-.whole.round { --app: min(max(300px, var(--room, 100vh - 236px)), 100vw - 2 * var(--side)); }
+/* one that's round shows as a whole, with nothing close to it: its link and its sign stand well below */
+.whole.round { display: flex; flex-direction: column-reverse; gap: clamp(44px, 8vh, 76px); margin-top: 36px; }
+.whole.round { --app: min(max(240px, var(--room, 100vh - 236px)), 100vw - 2 * var(--side)); }
 /* the hiu.sh game: until it's yours, an example and its button */
-.game .picture { margin-top: 28px; }
+.game .picture { position: relative; top: 0; margin-top: 28px; }
 .playing > .picture { display: none; }
 .sheet:not(.filled) .game:not(.playing) .bar { display: none; }
 .sheet:not(.filled) .game:not(.playing) .real { height: 104px; }
 /* filling its card, under one bar that leads back */
 .sheet.filled .inside { overflow: hidden; bottom: var(--edge); }
 .filled > :is(.inside, .near) { visibility: hidden; }
-.filled .whole { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; }
+.filled .whole { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; gap: 0; }
 .sheet.on.filled .whole { visibility: visible; }
 .filled .bar { flex: none; padding: 0 calc(var(--side) - var(--edge)); }
 .filled .whole .real { flex: 1; height: auto; margin: 0; border-radius: 0; }

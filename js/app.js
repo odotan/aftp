@@ -39,7 +39,7 @@ for (const whole of document.querySelectorAll('.whole')) {
   const look = () => { if (location.hash !== '#' + sheet.id) return; const path = history.state?.whole; if (path) fill(path); else clear(); };
   addEventListener('popstate', look);
   const load = e => { if (e.detail !== sheet.id) return; removeEventListener('front', load); if (shown === null) show(first); if (straight()) inside.scrollTop = whole.offsetTop - 12; };
-  // Jonemo is round, and all of it shows without scrolling: its class says so, and --room is what the words above leave free
-  if (whole.matches('.round')) { const fit = new ResizeObserver(() => { if (!open()) whole.style.setProperty('--room', inside.clientHeight - whole.offsetTop - whole.firstChild.offsetHeight - 12 + 'px'); }); fit.observe(inside); fit.observe(whole.parentElement); }
+  // Jonemo is round, and all of it shows without scrolling, with free space around it: its class says so, and --room is what the words above leave free
+  if (whole.matches('.round')) { const fit = new ResizeObserver(() => { if (!open()) whole.style.setProperty('--room', inside.clientHeight - whole.offsetTop - 28 + 'px'); }); fit.observe(inside); fit.observe(whole.parentElement); }
   addEventListener('front', load); load({ detail: TABS.now }); look();
 }
