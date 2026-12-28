@@ -113,6 +113,13 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 /* the open tab's own like and pin */
 .own { flex: none; display: flex; gap: 26px; margin: 0 22px; }
 .own [aria-pressed=true] svg { fill: var(--bright); }
+/* the app by itself (js/alone.js): a button, and its small menu over the foot of the page */
+.menu { position: absolute; z-index: 2; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 100%; padding: 6px; border-radius: 20px; background: var(--paper); color: var(--night); box-shadow: 0 0 0 2px var(--night), 0 12px 30px rgb(0 0 0 / .35); }
+.menu[hidden] { display: none; }
+.menu > :is(a, button) { display: flex; align-items: center; justify-content: flex-start; width: 100%; height: 54px; padding: 0 18px; border-radius: 14px; font-weight: 700; font-size: 18px; }
+.menu > * + * { margin-top: 2px; }
+.menu svg { stroke: var(--night); }
+@media (hover: hover) { .menu > :is(a, button):hover { background: rgb(24 70 103 / .1); } }
 
 /* a phone, upright or on its side */
 @media (max-width: 700px), (max-height: 520px) {
@@ -125,6 +132,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   .own button { min-width: 42px; justify-content: center; }
   .near b { margin-inline-start: 5px; }
   .own span { display: none; }
+  .menu span { display: inline; }
 }
 /* on its side there's little height and a lot of width */
 @media (max-height: 520px) { :root { --round: 22px; --tab-h: 56px; --curve: 38px; --bar: 42px; } }

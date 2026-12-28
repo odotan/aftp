@@ -168,7 +168,7 @@ const TABS = (() => {
     const place = Object.assign(document.createElement('div'), { className: 'tongue' }); place.dataset.langMenu = 'small'; LANG.menu(place); inside.prepend(place);
   }
 
-  // ---- the foot of every project: the tab before it, its pin, and the tab after it ----
+  // ---- the foot of every project: the tab before it, its like, its pin, its app by itself, and the tab after it ----
   const arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M20 12H4M11 5L4 12L11 19' : 'M4 12H20M13 5L20 12L13 19'}"/></svg>`, icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg>`;
   function foot(p) {
     if (tabFor(p) === first) return;
@@ -179,7 +179,7 @@ const TABS = (() => {
     const [x, y] = nav.querySelectorAll('.to');
     x.querySelector('span').textContent = a === first ? LANG('All projects') : a.name; x.onclick = () => a === first ? open('projects') : step(-1);
     if (b) { y.querySelector('span').textContent = b.name; y.onclick = () => step(1); }
-    const own = nav.querySelector('.own'); if (own && LIKES.can(p.id)) own.prepend(LIKES.button(p.id));
+    const own = nav.querySelector('.own'); if (own && LIKES.can(p.id)) own.prepend(LIKES.button(p.id)); if (own && ALONE.has(p.el)) own.append(ALONE.button(p.el));
     if (own) nav.querySelector('.pin').onclick = () => { pin(p.id, true); if (front === p && !run) p.el.querySelector('.pin').focus({ preventScroll: true }); };
     const old = p.el.querySelector('.near'); old ? old.replaceWith(nav) : p.el.append(nav);
   }

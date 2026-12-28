@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.96 (2026-12-28)
+
+- **A link to only the app**: aftpeople.net/he/shawarma-app opens Get Shawarma without the row of tabs, in Hebrew, and a message app shows its name, words and picture in Hebrew too. Every language has one, and so do ANY OS, Jonemo, hiu.sh and Cards.
+- **Just the app**, a button at the foot of every page with a working app, beside Like and Pin. It opens the app by itself in a new tab of the browser, or shares that link. The language stays the same. The app still works inside its tab.
+
 ## 0.1.95 (2026-12-28)
 
 - **Jonemo's** page says that he's what the Cards app grew into, and the name leads to the Cards page. It stands with the words below him, so all of him still shows without scrolling. It's in every language.
