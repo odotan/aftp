@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.42 (2026-12-28)
+
+- As soon as a newer version is online, the page refreshes itself, and stays where you were on it.
+- It never does that over words you typed or a project you’re using inside its tab. A button says that a newer version is here, and you tap it when you’re done.
+
 ## 0.1.41 (2026-12-28)
 
 - The version number is now small and faint in the bottom right corner of the platform’s own pages. It was at the end of the small print before.
