@@ -74,5 +74,11 @@ export const ours = [
   "name": "Parking",
   "says": "Spots that are about to be free",
   "what": "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free."
+ },
+ {
+  "id": "shawarma",
+  "name": "Shawarma",
+  "says": "Places near you by distance, price and quality",
+  "what": "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews."
  }
 ];

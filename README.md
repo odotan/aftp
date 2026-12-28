@@ -28,6 +28,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `css/any-os.css` and `js/any-os.js`: the small ANY OS desktop on its card, in its two styles. `pictures/` holds its backgrounds and icons, drawn by the real desktops.
 - `css/fonts.css` and `js/font.js`: the fonts, and the box that changes them.
 - `js/shade.js`: the shading of the cards, the tabs and the background, and the box that changes it.
+- `shawarma/`: the Shawarma app, a page of its own at `/shawarma/`, with its own words in eleven languages. It asks OpenStreetMap (at private.coffee) and Open Reviews for places and reviews, and keeps prices on the phone. See its own README.
 - `open/`: a small page of its own, for the People and Apps widget on the iPhone, which can only open web links. `/open/#mail=ADDRESS` goes on to Mail and `/open/#tel=NUMBER` to Phone. What stands after the # never leaves the browser, and the page saves nothing.
 - `fonts/`: Nunito, Familjen Grotesk, Inter, Outfit, Space Grotesk and Fraunces, from [google/fonts](https://github.com/google/fonts) at commit `d50d12f162efc7bde4ce60f64b03949c56c9f317`, cut down to Latin letters and packed as woff2. Each one's license, the SIL Open Font License, is beside it.
 - `link-preview.png`: the picture that shows when someone sends the link. When it changes, change the version after it in `index.html` too, so that apps fetch the new one.
@@ -83,10 +84,11 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Lost and Found (`plum`) | `#36082E` | Turquoise Green `#B5DECC` | none |
 | Prezzo (`olive`) | `#4C5C00` | Light Pinkish Cinnamon `#FCC79B` | none |
 | Parking (`orange`) | `#FF8A2B` | `#9AD0D0` | none |
+| Shawarma (`tomato`) | `#FF7070` | `#A5D6A7` | Tropical Smoothie, Herb Garden |
 
-Terracotta Surf is a ready-made scheme from [Media.io's color palettes](https://www.media.io/color-palette/orange-turquoise-color-palette.html). On thanx's card the logo is `#3BB2B8` and `#F28F3B`, the lines and marks are those same two, and the words are `#F2EFE9`. Yellow `#FFF200` on Hermosa Pink `#F9C1CE` (`yellow`) is free for a new project. The Generator's azure `#00B4FC` on `#17F9FF`, with `#001449` for its mark, is a scheme from ColourLovers.com.
+Shawarma's red (a little lighter, so that small text stays easy to read) and its background are from two of [Media.io's food palettes](https://www.media.io/color-palette/food-color-palette.html). Terracotta Surf is a ready-made scheme from [Media.io's color palettes](https://www.media.io/color-palette/orange-turquoise-color-palette.html). On thanx's card the logo is `#3BB2B8` and `#F28F3B`, the lines and marks are those same two, and the words are `#F2EFE9`. Yellow `#FFF200` on Hermosa Pink `#F9C1CE` (`yellow`) is free for a new project. The Generator's azure `#00B4FC` on `#17F9FF`, with `#001449` for its mark, is a scheme from ColourLovers.com.
 
-The last three aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring. All but Parking's background are colors from the book.
+Lost and Found, Prezzo and Parking aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring. All but Parking's background are colors from the book.
 
 The first page is white on black. The rule for every card: no two tabs look alike, and no background looks like any tab, because every tab can show in front of every background.
 

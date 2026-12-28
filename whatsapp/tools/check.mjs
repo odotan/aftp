@@ -23,8 +23,8 @@ const fits = a => { const m = write(a, { to: '1' }), i = m.interactive, n = s =>
   const r = i.action.sections.flatMap(s => s.rows); return n(i.action.button) <= 20 && n(i.action.sections[0].title) <= 24 && r.length > 0 && r.length <= 10 && r.every(x => n(x.title) <= 24 && n(x.id) <= 200 && (x.description === undefined || n(x.description) <= 72)); };
 is('every answer fits WhatsApp', many.projects.every(p => ['about', 'join', 'help'].every(k => fits(answer({ press: `${k}:${p.id}` }, many)))) && fits(answer({}, many)));
 let seen = [], at = 0; for (let k = 0; k < 20; k++) { const rows = answer({ press: `all:${at}` }, many).list.rows; is.quiet = fits(answer({ press: `all:${at}` }, many)); if (!is.quiet) bad++; seen.push(...rows.filter(r => r.id.startsWith('about')).map(r => r.id)); const next = rows.find(r => r.id.startsWith('all')); if (!next) break; at = +next.id.split(':')[1]; }
-is('the list reaches every project once', [seen.length, new Set(seen).size], [49, 49]);
-is('the next part of the list still joins', answer({ press: 'all:9:join' }, many).list.rows[0].id, 'join:p0');
+is('the list reaches every project once', [seen.length, new Set(seen).size], [50, 50]);
+is('the next part of the list still joins', answer({ press: 'all:10:join' }, many).list.rows[0].id, 'join:p0');
 is('a long page keeps its address', answer({ press: 'about:p3' }, many).text.endsWith('https://aftpeople.net/#p3'));
 for (const [lang, t] of Object.entries(texts)) is(`${lang} has every text`, Object.keys(t).sort().join() === Object.keys(texts.en).sort().join() && [t.join, t.help, t.others, t.pick].every(s => [...s].length <= 20));
 // the languages: found by the site's own first line, and kept from tap to tap

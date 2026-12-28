@@ -1,0 +1,106 @@
+// What the app knows and decides, with no screen and no network: the tests run it as it is.
+const CORE = (() => {
+  const FORMS = ['pita', 'roll', 'plate'], SORTS = ['far', 'price', 'quality', 'reviews'], DAY = 864e5
+  const EXACT = /\b(s|c|sc)h[ao]{0,2}[wuvo]+[ae]?r+m|شاورم|شورما|ש[או]{1,4}רמ|шаурм|шаверм|шаворм|沙威|沙瓦|シャワルマ/i
+  const LIKE = /d[oö]e?ner|kebab|kebap|кебаб|דונר|دونر|ケバブ/i
+  const metres = (a, b) => { const k = Math.PI / 180, x = (b.lon - a.lon) * k * Math.cos((a.lat + b.lat) / 2 * k), y = (b.lat - a.lat) * k; return Math.hypot(x, y) * 6371008.8 }
+  const kind = t => { const all = [t.name, t['name:en'], t.brand, t.cuisine, t.description].filter(Boolean).join(' '); return EXACT.test(all) ? 'shawarma' : LIKE.test(all) ? 'like' : null }
+
+  // The place that is asked about is a round one, about 100 m; the distances are counted on the phone.
+  const round = here => ({ lat: Math.round(here.lat * 1e3) / 1e3, lon: Math.round(here.lon * 1e3) / 1e3 })
+  const WORDS = '(s|c|sc)h[ao]?[ao]?[wuvo]+[ae]?r+m|شاورم|شورما|ש(א|ו)+רמ|(Ш|ш)а(ур|вер|вор)м|沙威|沙瓦|シャワルマ|d(o|ö|oe)ner|keba[bp]|(К|к)ебаб|דונר|دونر|ケバブ'
+  const query = (here, r) => { const { lat, lon } = round(here), at = `(around:${Math.round(r)},${lat},${lon})["amenity"~"^(restaurant|fast_food|cafe|food_court)$"]`; return `[out:json][timeout:25];(nwr${at}["cuisine"~"${WORDS}",i];nwr${at}["name"~"${WORDS}",i];);out center tags 1500;` }
+  function places(json) {
+    if (!Array.isArray(json?.elements) || json.remark && /error|timed out|out of memory/i.test(json.remark)) throw new Error('no answer')
+    const out = []
+    for (const e of json.elements) {
+      const t = e.tags || {}, at = e.center || e, k = kind(t); if (!k || !Number.isFinite(at.lat) || !Number.isFinite(at.lon)) continue
+      const p = { id: e.type[0] + e.id, lat: at.lat, lon: at.lon, kind: k, name: String(t.name || t.brand || '').slice(0, 80) }
+      for (const [to, from] of [['menu', ['website:menu', 'menu:url']], ['web', ['website', 'contact:website']], ['phone', ['phone', 'contact:phone']], ['hours', ['opening_hours']]]) { const v = from.map(f => t[f]).find(Boolean); if (v) p[to] = String(v).slice(0, 300) }
+      const names = Object.entries(t).filter(([key]) => /^name:[a-z]{2}$/.test(key)); if (names.length) p.names = Object.fromEntries(names.map(([key, v]) => [key.slice(5), String(v).slice(0, 80)]))
+      if (!out.some(o => o.name && o.name === p.name && metres(o, p) < 30)) out.push(p)
+    }
+    return out
+  }
+
+  // Open reviews are about a point and a name: geo:LAT,LON?q=NAME. One belongs to a place that stands there and has that name or that number on the map.
+  const plain = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
+  function reviewed(list, all) {
+    const out = {}
+    for (const r of list) {
+      const m = /^geo:(-?[\d.]+),(-?[\d.]+)(?:\?(.*))?$/.exec(r?.sub || ''); if (!m) continue
+      const at = { lat: +m[1], lon: +m[2] }, q = plain(new URLSearchParams(m[3] || '').get('q')), osm = String(r.metadata?.osm_id || '').split('/')
+      const near = all.filter(p => metres(p, at) < 60), p = near.find(p => osm[1] && p.id === osm[0][0] + osm[1]) || near.find(p => q && [p.name, ...Object.values(p.names || {})].some(n => plain(n) === q))
+      if (!p) continue
+      const stars = Number.isFinite(r.rating) && r.rating >= 0 && r.rating <= 100 ? r.rating / 25 + 1 : null, text = typeof r.opinion === 'string' ? r.opinion.slice(0, 500) : ''
+      if (stars == null && !text) continue
+      (out[p.id] ||= []).push({ stars, text, at: (r.iat || 0) * 1000 })
+    }
+    return out
+  }
+
+  // ---- what people add themselves ----
+  const id = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(36).padStart(2, '0')).join('')
+  const fresh = () => ({ v: 1, me: id(), cur: null, places: {}, prices: [], marks: {}, from: {} })
+  const today = (t = Date.now()) => new Date(t).toISOString().slice(0, 10)
+  const age = (d, t = Date.now()) => Math.max(0, Math.round((Date.parse(today(t)) - Date.parse(d)) / DAY))
+  const lists = mine => [mine, ...Object.values(mine.from)]
+  const prices = (mine, place, form) => lists(mine).flatMap(l => l.prices.map(p => ({ ...p, friend: l !== mine }))).filter(p => p.place === place && (!form || p.form === form)).sort((a, b) => b.day < a.day ? -1 : b.day > a.day ? 1 : a.friend - b.friend)
+  const marks = (mine, place) => lists(mine).map(l => l.marks[place]).filter(Boolean)
+  const mean = list => list.length ? list.reduce((a, b) => a + b, 0) / list.length : null
+  const keep = p => ({ name: p.name, lat: p.lat, lon: p.lon, kind: p.kind })
+  function price(mine, place, form, amount, cur, day = today()) { mine.cur = cur; mine.places[place.id] = keep(place); mine.prices = mine.prices.filter(p => !(p.place === place.id && p.form === form && p.day === day)); mine.prices.push({ place: place.id, form, amount, cur, day }); return mine }
+  function mark(mine, place, n) { if (n) { mine.places[place.id] = keep(place); mine.marks[place.id] = n } else delete mine.marks[place.id]; return mine }
+
+  // 32, 32.5, 32,50, and the same in Arabic and Persian digits. Some currencies have three digits after the point.
+  const digits = cur => { try { return new Intl.NumberFormat('en', { style: 'currency', currency: cur }).resolvedOptions().maximumFractionDigits } catch { return 2 } }
+  function amount(text, cur) {
+    const s = String(text).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6F0).replace(/٫/g, '.').replace(/[^\d.,]/g, '')
+    if (digits(cur) === 3 && /^\d+[.,]\d{3}$/.test(s)) return Number(s.replace(',', '.')) || null
+    const m = /^(\d{1,3}(?:([.,])\d{3})+|\d+)(?:[.,](\d{1,2}))?$/.exec(s); if (!m) return null
+    const n = Number(m[1].replace(/[.,]/g, '') + '.' + (m[3] || 0)); return n > 0 && n < 1e8 ? n : null
+  }
+
+  // ---- the list, sorted ----
+  function board({ found, mine, reviews = {}, here, r, sort, form, cur, like }) {
+    const own = Object.entries(mine.places).filter(([k]) => k[0] === 'x').map(([k, p]) => ({ id: k, ...p })), shared = Object.values(mine.from).flatMap(l => Object.entries(l.places).filter(([k]) => k[0] === 'x').map(([k, p]) => ({ id: k, ...p })))
+    const rows = [...found, ...own, ...shared].filter((p, i, all) => all.findIndex(o => o.id === p.id) === i).map(place => {
+      const last = prices(mine, place.id, form)[0] || null, m = marks(mine, place.id), rs = (reviews[place.id] || []).map(x => x.stars).filter(s => s != null)
+      return { place, far: metres(here, place), price: last, quality: mean(m), marks: m.length, reviews: mean(rs), count: (reviews[place.id] || []).length }
+    }).filter(x => x.far <= r && (like || x.place.kind !== 'like'))
+    const has = { far: () => true, price: x => x.price?.cur === cur, quality: x => x.quality != null, reviews: x => x.reviews != null }[sort]
+    const by = { far: () => 0, price: (a, b) => a.price.amount - b.price.amount, quality: (a, b) => b.quality - a.quality, reviews: (a, b) => b.reviews - a.reviews || b.count - a.count }[sort]
+    const near = (a, b) => a.far - b.far
+    return { rows: [...rows.filter(has).sort((a, b) => by(a, b) || near(a, b)), ...rows.filter(x => !has(x)).sort(near)], known: rows.filter(has).length }
+  }
+
+  // ---- a list that travels inside a link ----
+  const code = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  const decode = s => new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))
+  function pack(mine) {
+    const used = Object.keys(mine.places).filter(k => k[0] === 'x' || mine.marks[k] || mine.prices.some(p => p.place === k))
+    return code(JSON.stringify([1, mine.me, used.map(k => { const p = mine.places[k]; return [k, p.name, +p.lat.toFixed(5), +p.lon.toFixed(5), p.kind === 'like' ? 1 : 0, mine.marks[k] || 0, ...mine.prices.filter(x => x.place === k).map(x => [FORMS.indexOf(x.form), x.amount, x.cur, x.day])] })]))
+  }
+  // Someone else wrote it, so every piece is looked at before it's kept.
+  function unpack(text) {
+    try {
+      if (text.length > 2e5) return null
+      const [v, who, list] = JSON.parse(decode(text)); if (v !== 1 || !/^[a-z0-9]{8,16}$/.test(who) || !Array.isArray(list) || list.length > 500) return null
+      const out = { who, places: {}, prices: [], marks: {} }
+      for (const [k, name, lat, lon, like, n, ...ps] of list) {
+        if (!/^([nwr]\d{1,15}|x[a-z0-9]{8,16})$/.test(k) || typeof name !== 'string' || !(Math.abs(lat) <= 90) || !(Math.abs(lon) <= 180)) return null
+        out.places[k] = { name: name.slice(0, 80), lat: +lat, lon: +lon, kind: like ? 'like' : 'shawarma' }
+        if (Number.isInteger(n) && n >= 1 && n <= 5) out.marks[k] = n
+        for (const [f, a, c, d] of ps.slice(0, 60)) if (FORMS[f] && a > 0 && a < 1e8 && /^[A-Z]{3}$/.test(c) && /^\d{4}-\d\d-\d\d$/.test(d) && Date.parse(d) <= Date.now() + DAY) out.prices.push({ place: k, form: FORMS[f], amount: +a, cur: c, day: d })
+      }
+      return out
+    } catch { return null }
+  }
+  const take = (mine, { who, ...rest }) => { mine.from[who] = rest; return mine }
+
+  const MONEY = { USD: 'US EC SV PR', EUR: 'AT BE HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES ME', GBP: 'GB', ILS: 'IL PS', TRY: 'TR', JOD: 'JO', EGP: 'EG', AED: 'AE', SAR: 'SA', LBP: 'LB', IQD: 'IQ', KWD: 'KW', QAR: 'QA', BHD: 'BH', OMR: 'OM', MAD: 'MA', TND: 'TN', DZD: 'DZ', RUB: 'RU', UAH: 'UA', GEL: 'GE', AMD: 'AM', AZN: 'AZ', KZT: 'KZ', PLN: 'PL', CZK: 'CZ', HUF: 'HU', RON: 'RO', BGN: 'BG', SEK: 'SE', NOK: 'NO', DKK: 'DK', CHF: 'CH LI', CAD: 'CA', AUD: 'AU', NZD: 'NZ', INR: 'IN', CNY: 'CN', JPY: 'JP', KRW: 'KR', BRL: 'BR', MXN: 'MX', ARS: 'AR', CLP: 'CL', COP: 'CO', ZAR: 'ZA', NGN: 'NG', KES: 'KE', THB: 'TH', PHP: 'PH', IDR: 'ID', MYR: 'MY', SGP: 'SG' }
+  const money = languages => { for (const l of languages) { const c = /-([A-Z]{2})\b/.exec(l)?.[1]; const m = c && Object.keys(MONEY).find(k => MONEY[k].split(' ').includes(c)); if (m) return m } return null }
+
+  return { FORMS, SORTS, DAY, metres, kind, round, query, places, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, digits, amount, board, pack, unpack, take, money }
+})()
+if (typeof module !== 'undefined') module.exports = CORE

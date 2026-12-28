@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.69 (2026-12-28)
+
+- **Shawarma**, a new project and an app that already works, at /shawarma/. It finds the shawarma places around the phone, or around a town that someone types, and sorts them by distance, price, quality and reviews.
+- The places come from OpenStreetMap and the reviews from Open Reviews. We know of no open list of prices, so people write down what they paid. Prices and marks stay on the phone, and can go to someone else inside a link.
+- It has its own tab and page here, in a color pair of its own, and its words are in all eleven languages.
+- The privacy page says what leaves the phone when someone looks for places: a spot rounded to about 100 m, or the town that was typed.
+- The WhatsApp bot knows the project too.
+
 ## 0.1.68 (2026-12-28)
 
 - The language globe sits right in the first page's top corner: it shares its center with the round corner, so the space around it is the same on every side. That holds on phones and computers, and mirrored in Hebrew and Arabic.

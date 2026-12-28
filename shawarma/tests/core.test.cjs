@@ -1,0 +1,67 @@
+const test = require('node:test'), is = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm'), path = require('node:path')
+const CORE = require('../core.js'), HERE = { lat: 52.09, lon: 5.12 }, at = (x, y) => ({ lat: HERE.lat + y / 111195, lon: HERE.lon + x / (111195 * Math.cos(HERE.lat * Math.PI / 180)) })
+const node = (id, x, y, tags) => ({ type: 'node', id, ...at(x, y), tags: { amenity: 'fast_food', ...tags } })
+
+test('every way of writing it is found, and other food is not', () => {
+  for (const n of ['Shawarma King', 'SHAWERMA', 'shwarma', 'Shoarma Huis', 'Schawarma', 'Chawarma', 'Shaurma №1', 'שווארמה', 'שוארמה', 'שאוורמה', 'שאורמה', 'شاورما', 'Шаурма', 'Шаверма', 'Шаворма']) is.equal(CORE.kind({ name: n }), 'shawarma', n)
+  for (const n of ['Döner', 'Doener', 'Doner', 'Kebab', 'Kebap Haus', 'Кебаб']) is.equal(CORE.kind({ name: n }), 'like', n)
+  for (const n of ['Pizza', 'Sharma', 'Showroom', 'Falafel', 'שמרית', 'Gyros']) is.equal(CORE.kind({ name: n }), null, n)
+  is.equal(CORE.kind({ name: 'Ali', cuisine: 'falafel;shawarma' }), 'shawarma')
+})
+test('what is asked and what is kept fit each other', () => {
+  const q = CORE.query({ lat: 52.123456, lon: 5.98765 }, 3000), words = new RegExp(/\["name"~"([^"]+)"/.exec(q)[1], 'i')
+  is.ok(q.includes('around:3000,52.123,5.988')); is.ok(!q.includes('52.1234'))
+  for (const n of ['Shawarma', 'shawerma', 'Shwarma', 'Shoarma', 'Schawarma', 'Chawarma', 'Shaurma', 'שווארמה', 'שוארמה', 'שאורמה', 'شاورما', 'Шаурма', 'Шаверма', 'Döner', 'Kebap']) is.ok(words.test(n), n)
+})
+test('an answer from the map', () => {
+  const list = CORE.places({ elements: [node(1, 0, 100, { name: 'A Shawarma', 'website:menu': 'https://a.example/menu' }), { type: 'way', id: 2, center: at(0, 105), tags: { name: 'A Shawarma', cuisine: 'shawarma' } }, node(3, 0, 5, { name: 'Pizza' }), node(4, 50, 0, { cuisine: 'kebab' })] })
+  is.deepEqual(list.map(p => [p.id, p.kind]), [['n1', 'shawarma'], ['n4', 'like']]); is.equal(list[0].menu, 'https://a.example/menu')
+  is.throws(() => CORE.places({ elements: [], remark: 'runtime error: Query timed out' })); is.throws(() => CORE.places({}))
+})
+test('prices as people write them', () => {
+  for (const [t, n] of [['32', 32], ['32.5', 32.5], ['32,50', 32.5], ['1.200', 1200], ['1,200.50', 1200.5], ['25000', 25000], ['٣٢٫٥', 32.5], ['€ 7,50', 7.5]]) is.equal(CORE.amount(t), n, t)
+  is.equal(CORE.amount('1.250', 'KWD'), 1.25); is.equal(CORE.amount('1.250', 'EUR'), 1250)
+  for (const t of ['', 'abc', '0', '1.2.3', '-']) is.equal(CORE.amount(t), null, t)
+})
+test('the four ways to sort', () => {
+  const found = CORE.places({ elements: [node(1, 100, 0, { name: 'Shawarma 1' }), node(2, 200, 0, { name: 'Shawarma 2' }), node(3, 300, 0, { name: 'Shawarma 3' }), node(4, 400, 0, { name: 'Döner 4' }), node(5, 5000, 0, { name: 'Shawarma 5' })] })
+  const mine = CORE.fresh(); CORE.price(mine, found[2], 'pita', 7, 'EUR'); CORE.price(mine, found[1], 'pita', 9, 'EUR'); CORE.price(mine, found[0], 'pita', 1, 'USD'); CORE.mark(mine, found[1], 5); CORE.mark(mine, found[3], 3)
+  const run = (sort, more) => CORE.board({ found, mine, reviews: { n4: [{ stars: 4 }], n1: [{ stars: null, text: 'x' }] }, here: HERE, r: 3000, sort, form: 'pita', cur: 'EUR', like: true, ...more })
+  const order = b => b.rows.map(x => x.place.id).join()
+  is.equal(order(run('far')), 'n1,n2,n3,n4'); is.equal(order(run('price')), 'n3,n2,n1,n4'); is.equal(run('price').known, 2); is.equal(order(run('quality')), 'n2,n4,n1,n3'); is.equal(order(run('reviews')), 'n4,n1,n2,n3'); is.equal(run('reviews').known, 1)
+  is.equal(order(run('far', { like: false })), 'n1,n2,n3'); is.equal(order(run('price', { form: 'plate' })), 'n1,n2,n3,n4')
+})
+test('the newest price counts, whoever wrote it', () => {
+  const p = { id: 'n1', name: 'S', ...HERE, kind: 'shawarma' }, mine = CORE.fresh(), other = CORE.fresh()
+  CORE.price(mine, p, 'pita', 8, 'EUR', '2026-01-01'); CORE.price(other, p, 'pita', 9, 'EUR', '2026-02-01'); CORE.mark(other, p, 4)
+  CORE.take(mine, CORE.unpack(CORE.pack(other))); is.equal(CORE.prices(mine, 'n1', 'pita')[0].amount, 9); is.equal(CORE.prices(mine, 'n1', 'pita')[0].friend, true); is.deepEqual(CORE.marks(mine, 'n1'), [4])
+  CORE.take(mine, CORE.unpack(CORE.pack(other))); is.equal(CORE.prices(mine, 'n1').length, 2)
+  CORE.price(mine, p, 'pita', 8.5, 'EUR', '2026-01-01'); is.equal(CORE.prices(mine, 'n1').length, 2)
+})
+test('a list in a link keeps every script and refuses what is broken', () => {
+  const m = CORE.fresh(); CORE.price(m, { id: 'n1', name: 'שווארמה <b>&"\' 沙威玛', ...HERE, kind: 'shawarma' }, 'roll', 32.5, 'EUR')
+  is.equal(CORE.unpack(CORE.pack(m)).places.n1.name, 'שווארמה <b>&"\' 沙威玛')
+  const code = x => Buffer.from(JSON.stringify(x)).toString('base64url')
+  for (const bad of ['', '%%%', code([2, 'abcdefgh', []]), code([1, 'abcdefgh', [['__proto__', 'x', 1, 1, 0, 0]]]), code([1, 'abcdefgh', [['n1', {}, 1, 1, 0, 0]]]), code([1, 'abcdefgh', [['n1', 'x', 900, 1, 0, 0]]]), code([1, '__proto__', []])]) is.equal(CORE.unpack(bad), null)
+  is.deepEqual(CORE.unpack(code([1, 'abcdefgh', [['n1', 'x', 1, 1, 0, 9, [0, -5, 'EUR', '2026-01-01'], [0, 5, 'eur', '2026-01-01'], [9, 5, 'EUR', '2026-01-01'], [0, 5, 'EUR', '2999-01-01']]]])).prices, [])
+})
+test('open reviews: signed ones only, at the right place', async () => {
+  const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']), b64 = b => Buffer.from(b).toString('base64'), url = s => Buffer.from(s).toString('base64url')
+  const kid = `-----BEGIN PUBLIC KEY-----${b64(await crypto.subtle.exportKey('spki', pair.publicKey))}-----END PUBLIC KEY-----`
+  const sign = async p => { const t = url(JSON.stringify({ alg: 'ES256', kid })) + '.' + url(JSON.stringify(p)); return t + '.' + url(new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, pair.privateKey, Buffer.from(t)))) }
+  const good = await sign({ sub: `geo:${HERE.lat},${HERE.lon}?q=Shawarma%20One&u=30`, rating: 75, opinion: 'Crisp', iat: 1700000000 }), bad = good.split('.'); bad[1] = url(JSON.stringify({ sub: 'geo:52.09,5.12?q=Shawarma One', rating: 100 }))
+  const asked = [], context = vm.createContext({ CORE, crypto, atob, TextDecoder, TextEncoder, URLSearchParams, Uint8Array, AbortSignal, Error, LANG: { now: 'en' }, fetch: async (u, o) => { asked.push([u, o]); return { ok: true, json: async () => ({ reviews: [{ jwt: good }, { jwt: bad.join('.') }, { jwt: 'x' }] }) } } })
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../sources.js'), 'utf8') + ';this.S = SOURCES', context)
+  const list = await context.S.reviews(HERE, 3000); is.equal(list.length, 1); is.equal(list[0].rating, 75); is.match(decodeURIComponent(asked[0][0]), /sub=geo:52\.09,5\.12\?u=3000/)
+  const all = [{ id: 'n1', ...HERE, name: 'Shawarma One' }, { id: 'n2', ...at(20, 0), name: 'Other' }, { id: 'n3', ...at(900, 0), name: 'Shawarma One' }], out = CORE.reviewed(list, all)
+  is.deepEqual(Object.keys(out), ['n1']); is.equal(out.n1[0].stars, 4)
+})
+test('every address the app asks is allowed by the page, and no other', () => {
+  const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), allowed = /connect-src ([^;]+)/.exec(read('index.html'))[1].split(' ').sort(), asked = [...read('sources.js').matchAll(/https:\/\/[a-z.]+/g)].map(m => m[0]).sort()
+  is.deepEqual(allowed, asked); for (const f of ['core.js', 'screens.js']) is.ok(!/fetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(read(f)), f)
+})
+test('one version everywhere, and the shared language part is the site’s own', () => {
+  const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), v = /VERSION = '([\d.]+)'/.exec(read('screens.js'))[1]
+  is.deepEqual([...new Set([...read('index.html').matchAll(/\?v=([\d.]+)/g)].map(m => m[1]))], [v]); is.equal(/^## ([\d.]+)/m.exec(read('CHANGELOG.md'))[1], v)
+  for (const f of ['lang.js', 'lang.css']) if (fs.existsSync(path.join(__dirname, '../../lang', f))) is.equal(read('lang/' + f), read('../lang/' + f), f)
+})

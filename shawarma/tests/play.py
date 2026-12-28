@@ -1,0 +1,63 @@
+# Plays the app in WebKit, the iPhone's engine, with stub.js in place of the network. python3 tests/play.py [folder for pictures]
+# Needs gir1.2-webkit2-4.1, python3-gi, python3-gi-cairo and an X display (Xvfb).
+import functools, http.server, os, shutil, sys, tempfile, threading
+import gi
+gi.require_version('Gtk', '3.0'); gi.require_version('WebKit2', '4.1')
+from gi.repository import GLib, Gtk, WebKit2
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); site = tempfile.mkdtemp(); pictures = sys.argv[1] if len(sys.argv) > 1 else None
+shutil.copytree(root, site, dirs_exist_ok=True); shutil.copy(root + '/tests/stub.js', site)
+page = open(site + '/index.html').read(); open(site + '/index.html', 'w').write(page.replace('<script src="core.js', '<script src="stub.js"></script><script src="core.js'))
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(*a): pass
+server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=site)); threading.Thread(target=server.serve_forever, daemon=True).start()
+HELP = "const $=s=>document.querySelector(s),B=t=>[...document.querySelectorAll('button,a')].find(b=>b.textContent.includes(t)),tab=n=>document.querySelectorAll('nav button')[n].click(),names=()=>[...document.querySelectorAll('.row b')].map(b=>b.textContent.replace('Test ','')).join('|'),title=()=>$('h1').textContent;"
+# what is pressed, and what stands there right after
+STEPS = [
+  ('first', "return title()", 'Shawarma near you'),
+  ('press', "B('Show what').click();return title()", 'Looking around you'),
+  ('list', "return names()", 'Shawarma A|Shoarma B|Döner C|No name on the map'),
+  ('asked', "const a=asked.map(x=>decodeURIComponent(x.replace(/\\+/g,' ')));return [a.length,a[0].includes('around:4200,52.091,5.121'),/sub=geo:52.091,5.121\\?u=4200/.test(a[1])].join()", '2,true,true'),
+  ('place', "B('Shoarma B').click();$('#much').value='7,50';$('#coin').value='EUR';B('Keep this').click();return [$('main').textContent.includes('Mo-Su 12:00-22:00'),B('Its menu').href,$('.price b').textContent.replace(/\\s/g,'')].join()", 'true,https://b.example/menu,€7.50'),
+  ('wrong', "$('#much').value='abc';B('Keep this').click();return $('main').textContent.includes('Write the price as a number')", 'true'),
+  ('price', "document.querySelectorAll('.stars button')[3].click();B('Back').click();B('Price').click();return names()+' '+$('.rest').textContent", 'Shoarma B|Shawarma A|Döner C|No name on the map 3 places without a price yet'),
+  ('quality', "B('Quality').click();return names().split('|')[0]+' '+$('.big').textContent", 'Shoarma B 4 of 51 mark'),
+  ('plate', "B('Distance').click();document.querySelector('.plate [data-i=\"2\"]').dispatchEvent(new MouseEvent('click',{bubbles:true}));return title()", 'Test Döner C'),
+  ('send', "tab(1);Object.defineProperty(navigator,'share',{value:async x=>{window.got=x.url},configurable:true});B('Send my').click();const c=CORE.unpack(got.split('#from=')[1]);return [c.prices.length,c.prices[0].amount,c.marks.w2,Object.keys(c.places)].join()", '1,7.5,4,w2'),
+  ('own', "$('#paste').value=got;$('#paste').form.requestSubmit();return title()", 'Around you'),
+  ('paste', "SCREENS.mine.me='someoneelse1';tab(1);$('#paste').value='look: '+got;$('#paste').form.requestSubmit();const t=title();B('Add them').click();return [t,CORE.prices(SCREENS.mine,'w2').length,CORE.marks(SCREENS.mine,'w2').length].join()", 'Someone sent you prices,2,2'),
+  ('bad', "tab(1);$('#paste').value='hello';$('#paste').form.requestSubmit();return $('main').textContent.includes('That isn’t a link with prices')", 'true'),
+  ('hash', "location.hash='#from='+got.split('#from=')[1];return ''", ''),
+  ('arrived', "const t=title()+location.hash;B('No thanks').click();window.refuse=1;B('Look again').click();return t", 'Someone sent you prices'),
+  ('refused', "const t=title();$('#town').value='Vienna';$('#town').form.requestSubmit();return t", 'The page can’t see where you are'),
+  ('town', "return title()+' '+/around:4200,48.2,16.37\\)/.test(decodeURIComponent(asked.at(-2)))", 'Vienna true'),
+  ('week', "window.refuse=0;B('Look again').click();return ''", ''),
+  ('back', "const n=asked.length;window.n=n;B('Look again').click();return ''", ''),
+  ('kept', "return [title(),asked.length-n].join()", 'Around you,0'),
+  ('broken', "window.broken=1;localStorage.removeItem('x');SCREENS.set('r',10000);return ''", ''),
+  ('failed', "return [title(),$('h2').textContent,document.querySelectorAll('.row').length].join()", 'Around you,The map didn’t answer,4'),
+  ('forget', "window.broken=0;tab(1);B('Forget everything').click();B('Yes, forget').click();return [title(),Object.keys(localStorage).filter(k=>k.startsWith('shawarma')).length].join()", 'Shawarma near you,0'),
+  ('nothing', "window.broken=1;B('Show what').click();return ''", ''),
+  ('failed2', "const t=title();window.broken=0;return t", 'The map didn’t answer'),
+  ('add', "B('Try again').click();return ''", ''),
+  ('add2', "B('Add a place').click();$('#name').value='My <b>corner</b>';$('#name').form.requestSubmit();return ''", ''),
+  ('added', "return title()+' '+document.querySelectorAll('h1 b').length", 'My <b>corner</b> 0'),
+]
+view = WebKit2.WebView.new_with_context(WebKit2.WebContext.new_ephemeral()); window = Gtk.OffscreenWindow(); window.add(view); view.set_size_request(375, 780); window.show_all()
+view.get_settings().set_enable_write_console_messages_to_stdout(True); bad = 0
+def step(i):
+    if i == len(STEPS): Gtk.main_quit(); return False
+    name, js, want = STEPS[i]
+    def done(v, r):
+        global bad
+        try: got = v.evaluate_javascript_finish(r).to_string()
+        except Exception as e: got = 'ERROR ' + str(e)
+        if got != want: bad += 1; print('not ok', name, '\n  got ', got, '\n  want', want)
+        def after():
+            if not pictures: step(i + 1); return False
+            def saved(v, r): v.get_snapshot_finish(r).write_to_png(f'{pictures}/{i:02d}-{name}.png'); step(i + 1)
+            view.get_snapshot(WebKit2.SnapshotRegion.VISIBLE, WebKit2.SnapshotOptions.NONE, None, saved); return False
+        GLib.timeout_add(220, after)
+    view.evaluate_javascript('(()=>{' + HELP + js + '})()+""', -1, None, None, None, done); return False
+view.connect('load-changed', lambda v, e: e == WebKit2.LoadEvent.FINISHED and GLib.timeout_add(500, step, 0))
+view.load_uri(f'http://127.0.0.1:{server.server_port}/?lang=en'); GLib.timeout_add_seconds(50, Gtk.main_quit); Gtk.main()
+shutil.rmtree(site); print(len(STEPS), 'steps,', bad, 'wrong'); sys.exit(bad > 0)

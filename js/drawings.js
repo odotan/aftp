@@ -22,6 +22,7 @@ const DRAW = (() => {
     key: svg('0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.800" cy="16.200" r="4.700"/><path d="M11.200 12.800L20.500 3.500M16.300 7.700L19.600 11"/></g>'),
     plate: svg('0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3V8A2.800 2.800 0 0 0 9.600 8V3M6.800 3V21M17 21V14M17 14C14 14 13.500 11 13.700 8.500C13.900 5.500 15.300 3 17 3Z"/></g>'),
     parking: svg('0 0 24 24', '<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="2.500" width="19" height="19" rx="5.500"/><path d="M9.500 17V7H12.700A3.200 3.200 0 0 1 12.700 13.400H9.500"/></g>'),
+    spit: svg('0 0 24 24', '<path d="M12 1.500V22.500M8.500 22.500H15.500" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path fill="currentColor" d="M4.500 5.600Q12 1.800 19.500 5.600L18.900 8Q12 11 5.100 8ZM5.600 9.900Q12 12.700 18.400 9.900L17.700 12.700Q12 15 6.300 12.700ZM6.800 14.600Q12 16.700 17.200 14.600L16.500 17.400Q12 19.900 7.500 17.400Z"/>'),
     idea: svg('0 0 32 32', '<path d="M16 5V27M5 16H27" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'),
   };
 
@@ -88,6 +89,11 @@ const DRAW = (() => {
     + `<path d="M108 268H190Q200 268 200 256V222" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/>` + car(56, 268, 90, ink.pink)
     + `<path d="M112 22H288Q304 22 304 38V74Q304 90 288 90H214L200 108L186 90H112Q96 90 96 74V38Q96 22 112 22Z" fill="${ink.night}"/><text x="200" y="65" text-anchor="middle" font-size="${LANG.now === 'en' ? 26 : 24}" font-weight="700" fill="#FFFFFF">${LANG('Free in 10 min')}</text>`);
 
+  // a plate as the map, as in the app itself: the spit in the middle is you
+  const spit = () => svg('0 0 300 300', '<circle cx="150" cy="150" r="148" fill="#F4F1DE"/><circle cx="150" cy="150" r="138" fill="#F4E04D"/><circle cx="150" cy="150" r="82" fill="none" stroke="#6D071A" stroke-width="2" stroke-dasharray=".1 8" stroke-linecap="round"/>'
+    + '<g transform="translate(-37.500 -37.500) scale(1.25)"><path d="M150 119V181M141 182H159" stroke="#3D405B" stroke-width="5" stroke-linecap="round"/><path d="M134 130Q150 121 166 130L159 168Q150 174 141 168Z" fill="#B81D13"/><path d="M135 137Q150 144 165 137M137 147Q150 154 163 147M139 157Q150 163 161 157" fill="none" stroke="#6D071A" stroke-width="3.500" stroke-linecap="round"/></g>'
+    + [[202, 104], [84, 122], [196, 214], [92, 214], [244, 152], [140, 44], [56, 172]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="17" fill="#B81D13" stroke="#6D071A" stroke-width="2.500"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="800" fill="#F4F1DE">${i + 1}</text>`).join(''));
+
   // four dishes, seen from above
   const plateOf = inner => svg('0 0 120 120', `<circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="#D9D6CC" stroke-width="3"/>${inner}`);
   const dish = {
@@ -98,5 +104,5 @@ const DRAW = (() => {
   };
   // the mark of a project that has no drawing: the first letter of its name
   const letter = name => { const c = ([...name.trim()][0] || '?').toUpperCase().replace(/[&<>"']/g, k => `&#${k.charCodeAt(0)};`); return svg('0 0 32 32', `<text x="16" y="25.500" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor">${c}</text>`); };
-  return { letter, mark, jonemo, hex, icon, rocket, map, street, dish };
+  return { letter, mark, jonemo, hex, icon, rocket, map, street, spit, dish };
 })();
