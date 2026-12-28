@@ -1,5 +1,6 @@
 /* A newer version: the page looks when it comes back in front, and every ten minutes. It reloads by itself only when nothing would be lost.
-   A phrase, a mnemonic or a key in the box is kept nowhere, so then a small bar offers the update instead. */
+   A phrase, a mnemonic or a key in the box is kept nowhere, so then a small bar offers the update instead.
+   In its tab on aftpeople.net it tells the page around it whether it holds something, so that page doesn't refresh over it either: { holds }. Only yes or no goes out, never what it is. */
 (function () {
   'use strict';
   var EVERY = 10 * 60 * 1000, $ = function (id) { return document.getElementById(id); };
@@ -29,6 +30,9 @@
       if (m && newer(m[1], PAGE_VERSION)) { found = m[1]; go(); }
     }).catch(function () {});
   }
+  var told = null;
+  function tell() { var h = busy() || !!holds(); if (h !== told) { told = h; parent.postMessage({ holds: h }, '*'); } }
+  if (window.parent !== window) { tell(); setInterval(tell, 500); }
   setInterval(function () { if (found || Date.now() - asked >= EVERY) check(); }, 5000);
   document.addEventListener('visibilitychange', check);
   addEventListener('focus', check);

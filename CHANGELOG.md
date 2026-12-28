@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.94 (2026-12-28)
+
+- **A new version** says so and counts down 30 seconds, with a button to refresh now and one to cancel. Cancel leaves the page alone until the next version. After the refresh the same page is in front, at the same place.
+- The countdown waits while someone types, and while an app in a tab holds something, like a phrase in Cards. Such an app only tells the page yes or no, never what it holds. Someone who only just opened the page, or came back to it, gets the new version at once.
+- **Start fresh**, beside a made-up idea, below the form and on a draft's page, brings back the empty form. Words that were in it are kept in the browser, and "The one before" brings them back, or leads back to the made-up idea.
+- On a phone, the buttons of a made-up idea stand two by two.
+- Cards 1.0.319.
+
 ## 0.1.93 (2026-12-28)
 
 - **Cards** has the light blue and the dark blue of its app, on its tab and its page. hiu.sh now stands between Jonemo and Cards, so that the two light tabs stay apart.

@@ -12,7 +12,7 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Turn any text into a crypto seed phrase. Open source. Works offline.">
   <!-- What the browser lets this page do: run its own files, and reach these four block explorers and nothing else. tools/release.mjs writes the hashes. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' 'sha256-bheTnkI6ojQsizILOHagn++mZzinnuxcR7sP1k2QoAk=' 'sha256-9ADM+kJnEICiFvnindW5rnMLKfyf1gA/JDK3qLAKWCg=' 'sha256-naBJ8PhoswEuKtDRE9LybGon7ogUpsfdKdbKs5VKM70=' 'sha256-9wpy4gQ8HkCMiheZDFHwIqmxoNTuPhmEmylxixkwAAM=' 'sha256-HI1VHqGJKJBL0WFGJKWo9GrQ61UJfxTsur/VSWXZZWY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: https://mempool.space https://litecoinspace.org https://api.blockcypher.com https://ethereum-rpc.publicnode.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' 'sha256-kYzltI5grL+iM3rSpzuysRRjKNhYODVPsM1lCsfUcdw=' 'sha256-9ADM+kJnEICiFvnindW5rnMLKfyf1gA/JDK3qLAKWCg=' 'sha256-naBJ8PhoswEuKtDRE9LybGon7ogUpsfdKdbKs5VKM70=' 'sha256-9wpy4gQ8HkCMiheZDFHwIqmxoNTuPhmEmylxixkwAAM=' 'sha256-HI1VHqGJKJBL0WFGJKWo9GrQ61UJfxTsur/VSWXZZWY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: https://mempool.space https://litecoinspace.org https://api.blockcypher.com https://ethereum-rpc.publicnode.com; base-uri 'none'; form-action 'none'">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -21,7 +21,7 @@
     /* Page version: the one place the version is written in code.
        The browser title and the heading are filled in from it. */
     const PAGE_NAME = 'Natural language to BIP39 seed phrase';
-    const PAGE_VERSION = 'v1.0.318';   /* every save gets the next number and its own entry in CHANGELOG.md */
+    const PAGE_VERSION = 'v1.0.319';   /* every save gets the next number and its own entry in CHANGELOG.md */
     document.title = PAGE_NAME + ' (' + PAGE_VERSION + ')';
     document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('pageTitle').textContent = PAGE_NAME + ' (' + PAGE_VERSION + ')';

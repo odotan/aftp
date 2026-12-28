@@ -39,7 +39,7 @@
     root.replaceChildren(
       el('div', 'say',
         el('p', 'brand', LOOKS.drawing('logo', ART.logo(p, C)), p.name), ...[el('h2', 'big', p.head), el('p', 'lead', p.lead), el('p', 'state', p.state)].map(e => Object.assign(e, { lang: 'en', dir: 'ltr' })),
-        el('div', 'styles', button(LANG('Submit it'), b => pass(b, false)), button(LANG('Edit it'), b => pass(b, true)), back),
+        el('div', 'styles', button(LANG('Submit it'), b => pass(b, false)), button(LANG('Edit it'), b => pass(b, true)), back, button(LANG('Start fresh'), () => { DRAFT.fresh(true); TABS.open('your-idea'); })),
         el('p', 'note', ...LANG.nodes('Made up by a machine. Some things come from {wikipedia} ({license}), the colors from {palettes}.', { wikipedia: link('Wikipedia', 'https://en.wikipedia.org/'), license: link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'), palettes: link('ColourLovers', 'https://www.colourlovers.com/palettes') }), LANG.now === 'en' ? null : ' ' + LANG('It only makes up ideas in English for now.'))),
       el('div', 'picture', LOOKS.drawing('scene', ART.scene(p, C)), more));
     TABS.wear(ID, colors(p));
@@ -71,7 +71,7 @@
   function pass(b, edit) {
     const form = $('idea'), p = page, mine = form.elements.name.value.trim();
     if (mine && mine !== p.name && !b.dataset.sure) { flash(b, LANG('Replace your draft?')); return; }
-    if (typeof DRAFT !== 'undefined' && DRAFT.id) DRAFT.clear();      // one that was posted before stays posted
+    if (typeof DRAFT !== 'undefined') DRAFT.fresh();      // what was in the form can be brought back there, and one that was posted before stays posted
     const say = { name: p.name, what: `${p.head.replace(/[.?!]$/, '')}.\n${p.lead}`, can: '', who: '', pay: '' };
     for (const [k, v] of Object.entries(say)) { form.elements[k].value = v; form.elements[k].dispatchEvent(new Event('input', { bubbles: true })); }
     form.elements.color.value = nearest(ART.colors(p.look).page); form.elements.from.value = p.code; form.elements.code.value = '';
