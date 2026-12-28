@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.31 (2026-12-28)
+
+- Jonemo's card shows the real Jonemo, from jonemo.com, in place of the drawing. You can use it right there, on a computer and on a phone. It loads when its tab is opened for the first time, and the drawing stays until it's ready, or if jonemo.com can't be reached.
+- A line under it says that your browser keeps this one and jonemo.com apart, so a wallet in one doesn't show in the other. A link still opens Jonemo on its own page.
+- Frames in tabs that aren't open rest, so they don't use the battery.
+- The short list on the first page doesn't ask you to type any more. The button under it shows all the projects.
+
 ## 0.1.30 (2026-12-28)
 
 - A page with all the projects, at aftpeople.net/#projects, with a button for it on the first page. Each one says in one line what it is and how far it is.

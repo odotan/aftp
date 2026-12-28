@@ -97,13 +97,16 @@ dd, .note, .find li span { color: var(--soft); }
 .press[aria-pressed=true] .hex { fill: var(--white); filter: drop-shadow(0 1px 0 #7A0F37); }
 .press[aria-pressed=true] .hex, .press[aria-pressed=true] span { transform: translateY(calc(var(--deep) - 1px)); }
 #hi-says { margin-top: 30px; }
-/* the real game, in a frame from hiu.sh. Until it says what it shows, it takes no room. */
-#hi-real { height: 0; overflow: hidden; }
-#hi-real iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* the real thing, in a frame from the project's own site. Until it shows something, it takes no room. */
+.real { height: 0; overflow: hidden; }
+.real iframe { display: block; width: 100%; height: 100%; border: 0; }
+.sheet:not(.on) .real iframe { transform: translateX(-300vw); }      /* out of view, so the browser lets it rest */
+.playing > :not(.real, .with-real), :not(.playing) > .with-real { display: none; }
+.picture.playing { max-width: none; }
 #hi-real.door { height: 104px; }
 #hi-real.play { height: clamp(360px, 62vh, 640px); border-radius: var(--round); }
-.playing > :not(#hi-real) { display: none; }
-.picture.playing { max-width: none; }
+.playing > #jonemo-real { width: 100%; max-width: min(680px, calc(100vh - 306px)); height: auto; aspect-ratio: 1; margin: 0 auto; border-radius: var(--round); }
+.with-real { max-width: 34em; margin: 14px auto 0; }
 /* the drawing of a form: a question and an empty line, each with a colored sign */
 .form { width: 94%; max-width: 440px; margin: 0 auto; padding: 14px 24px 24px; background: var(--paper); color: var(--night); border-radius: 22px; text-align: left; font-size: 18px; line-height: 1.3; }
 .form li { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 14px; align-items: end; padding-top: 14px; }
@@ -136,6 +139,7 @@ dd, .note, .find li span { color: var(--soft); }
   .form { width: 100%; }
   #reach, #hi-says { margin-top: 10px; font-size: 15px; }
   #hi-real.play { height: min(112vw, 56vh); }
+  .playing > #jonemo-real { max-width: 58vh; }
   #hi-says { margin-top: 24px; }
 }
 /* a phone on its side: the words on the left and the drawing beside them, both small enough to see at once */
@@ -156,4 +160,5 @@ dd, .note, .find li span { color: var(--soft); }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .picture.playing { width: 46vw; }
   #hi-real.play { height: 320px; }
+  .playing > #jonemo-real { max-width: calc(100vh - 120px); }
 }

@@ -29,7 +29,7 @@
   // the short list, on the first page
   function search() {
     const hits = matches($('ask').value);
-    $('found').replaceChildren(...hits.slice(0, MOST).map(link)); tell($('count'), hits, MOST);
+    $('found').replaceChildren(...hits.slice(0, MOST).map(link)); if ($('ask').value.trim()) tell($('count'), hits, MOST); else $('count').textContent = '';
     return hits;
   }
   // the page with all of them, each with how far it is and its pin
@@ -110,20 +110,26 @@
     }, 400);
   });
 
-  // ---- the real game, from hiu.sh itself, in a frame that loads when its card is opened for the first time ----
-  // hiu.sh says which of its two screens is showing. "door": only its button, which asks at hiu.sh who you are. "play": your own game,
-  // and then it takes the place of the example. It never says who you are, and this page can't look inside the frame.
-  const real = $('hi-real'), from = real.dataset.from;
-  async function load(e) {
-    if (e.detail !== 'hiu-sh') return;
-    removeEventListener('front', load);
-    try { if (!(await fetch(from + '/js/doors.js', { method: 'HEAD' })).ok) return; } catch { return; }      // no game to show there: the example stays
-    const frame = Object.assign(document.createElement('iframe'), { src: from + '/?in', title: 'The hiu.sh game', allow: 'camera; clipboard-write' });
-    addEventListener('message', m => {
-      if (m.origin !== from || m.source !== frame.contentWindow || !/^(door|play)$/.test(m.data?.hiush)) return;
-      real.className = m.data.hiush; real.parentElement.classList.toggle('playing', m.data.hiush === 'play');
-    });
-    real.append(frame);
+  // ---- the real thing, from the project's own site, in a frame that loads when its card is opened for the first time ----
+  // This page can't look inside the frame. data-needs is a file that says the site is there and ready: without it, the drawing or the example stays.
+  function real(box, ready) {
+    const { from, path = '/', needs = '/', card, title, allow } = box.dataset;
+    const load = async e => {
+      if (e.detail !== card) return;
+      removeEventListener('front', load);
+      try { if (!(await fetch(from + needs, { method: 'HEAD' })).ok) return; } catch { return; }
+      const frame = Object.assign(document.createElement('iframe'), { src: from + path, title, allow });
+      ready(frame, from); box.append(frame);
+    };
+    addEventListener('front', load); load({ detail: TABS.now });
   }
-  addEventListener('front', load); load({ detail: TABS.now });
+  const playing = (box, on) => box.parentElement.classList.toggle('playing', on);
+  // Jonemo takes the place of its drawing as soon as it has loaded
+  real($('jonemo-real'), frame => frame.addEventListener('load', () => playing($('jonemo-real'), true), { once: true }));
+  // hiu.sh says which of its two screens is showing. "door": only its button, which asks at hiu.sh who you are. "play": your own game,
+  // and then it takes the place of the example. It never says who you are.
+  real($('hi-real'), (frame, from) => addEventListener('message', m => {
+    if (m.origin !== from || m.source !== frame.contentWindow || !/^(door|play)$/.test(m.data?.hiush)) return;
+    $('hi-real').className = 'real ' + m.data.hiush; playing($('hi-real'), m.data.hiush === 'play');
+  }));
 }

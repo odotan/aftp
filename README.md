@@ -2,11 +2,11 @@
 
 The website of Automatic for the People, a place to bring ideas to life together: https://aftpeople.net
 
-It's a first draft. Nothing on it takes money, makes coins or signs anyone up. Only the hiu.sh game sends something: a player's own hi, to the person they press.
+It's a first draft. Its pages take no money, make no coins and sign nobody up. Jonemo and the hiu.sh game run from their own sites, inside their tabs.
 
 ## How it's put together
 
-Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. The only thing loaded from another site is the hiu.sh game, from hiu.sh itself, when its card is opened.
+Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. Only two things are loaded from other sites, each when its card is opened: Jonemo from jonemo.com, and the hiu.sh game from hiu.sh.
 
 - `index.html`: every page. They’re cards in one deck, all the same size.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
