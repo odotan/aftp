@@ -2,11 +2,11 @@
 
 The website of Automatic for the People, a place to bring ideas to life together: https://aftpeople.net
 
-It's a first draft. Its pages take no money and make no coins. Jonemo, ANY OS and the hiu.sh game run from their own sites, inside their tabs.
+It's a first draft. Its pages take no money and make no coins. Jonemo, Cards, ANY OS and the hiu.sh game run from their own addresses, inside their tabs.
 
 ## How it's put together
 
-Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. Seven things come from other places: the projects that people posted from api.aftpeople.net (see Posting projects), and, each when its card is opened, Jonemo from jonemo.com, the hiu.sh game from hiu.sh, ANY OS from any.network, new things from Wikipedia for the Generator, the work on a project from GitHub when its card is opened, and offered changes from GitHub and jsDelivr on the page for trying them.
+Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. Eight things come from other places: the projects that people posted from api.aftpeople.net (see Posting projects), and, each when its card is opened, Jonemo from jonemo.com, Cards from cards.aftpeople.net, the hiu.sh game from hiu.sh, ANY OS from any.network, new things from Wikipedia for the Generator, the work on a project from GitHub when its card is opened, and offered changes from GitHub and jsDelivr on the page for trying them.
 
 - `index.html`: every page. They’re cards in one deck, all the same size.
 - `lang/`: the site in eleven languages, and the menu to pick one. See Languages.
@@ -30,6 +30,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `css/fonts.css` and `js/font.js`: the fonts, and the box that changes them.
 - `js/shade.js`: the shading of the cards, the tabs and the background, and the box that changes it.
 - `shawarma/`: Get Shawarma, an app and a page of its own at `/shawarma/`, with its own words in eleven languages. It asks OpenStreetMap (at private.coffee) and Open Reviews for places and reviews, and keeps your own prices on the phone. Prices that everyone shares, typed or read from a photo of the menu, are in `server/prices.js`. See its own README.
+- `cards/`: Cards, an app that turns a phrase into a wallet, with a card for each coin. It’s served at an address of its own, cards.aftpeople.net, by the program in `server/`, so that nothing on this site can read what it keeps in a browser. `aftpeople.net/cards/` leads to its tab. See its own README.
 - `open/`: a small page of its own, for the People and Apps widget on the iPhone, which can only open web links. `/open/#mail=ADDRESS` goes on to Mail and `/open/#tel=NUMBER` to Phone. What stands after the # never leaves the browser, and the page saves nothing.
 - `fonts/`: Nunito, Familjen Grotesk, Inter, Outfit, Space Grotesk and Fraunces, from [google/fonts](https://github.com/google/fonts) at commit `d50d12f162efc7bde4ce60f64b03949c56c9f317`, cut down to Latin letters and packed as woff2. Each one's license, the SIL Open Font License, is beside it.
 - `he/`, `es/` and the other nine languages: short links that open a project in that language, like aftpeople.net/he/shawarma, with a preview in it too. `node tools/links.mjs` writes them from `index.html` and `lang/`; nothing in them is changed by hand. Their pictures are `pictures/link*.png`.
@@ -45,6 +46,7 @@ A small program that lets people post projects. It runs as a Cloudflare Worker a
 - `server/passkey.js`: signing up and in with a passkey, checked with the built-in crypto and no library.
 - `server/look.html`: the page behind the e-mail's link, with Approve and Decline. Opening it changes nothing. A yes only counts for the words that were on it.
 - `server/prices.js`: the shared prices of Get Shawarma, in a database of its own, and the reading of a photographed menu by an open model on Cloudflare. It keeps no photo and no person. It counts what it uses of the free share for each day and stops before the end. When the models can't be reached, only the reading stops.
+- `server/cards.js`: hands out the files in `cards/`, at cards.aftpeople.net only. It keeps nothing.
 - `js/rules.js`: what a project may hold. The page and the server both check with this one file, and both stop a wallet's words and private keys. A project can also name its open code: only an address on GitHub is taken, and it's kept in one form, `https://github.com/WHO/WHAT`.
 - `server/wrangler.jsonc`: the settings. `npx wrangler dev -c server/wrangler.jsonc` runs it on your own computer, once the line `"ai"` is taken out: Cloudflare's models only run at Cloudflare. Its only tool is Cloudflare's own wrangler, at one exact version, with a checksum for every package in `package-lock.json`.
 
@@ -77,6 +79,7 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | --- | --- | --- | --- |
 | Your idea (`violet`) | Blue Violet `#6450A1` | Cameo Pink `#E0B3B6` | 116 |
 | Jonemo (`jonemo`) | Base light blue `#C8D3EA` | `#8FD0D8` | Jonemo's own |
+| Cards (`deal`) | Yellow Green `#AFD472` | Pale Lemon Yellow `#FFEFAE` | 111 |
 | Posted projects (`blue`) | Blue `#006EB8` | `#CDB380` | none |
 | Generator (`azure`) | Azure `#00B4FC` | `#17F9FF` | see `css/tabs.css` |
 | Posted projects (`yellow`) | Yellow `#FFF200` | `#F9C1CE` | see `css/tabs.css` |

@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.91 (2026-12-28)
+
+- **Cards** has a tab, between Jonemo and hiu.sh. Type a phrase, or let it make a poem, and it turns into 12 words and an address for each coin. It works right in the page, below a short description.
+- It's the look Jonemo had before it became round, with the safety fixes made since. The same phrase gives the same wallet in both.
+- What Cards keeps in a browser is apart from this site and from Jonemo. The phrase is kept nowhere.
+- The privacy page says what Cards asks for: balances and payments go to public block explorers, which see those addresses.
+- Its colors are Yellow Green on Pale Lemon Yellow, combination 111 of the book.
+
 ## 0.1.90 (2026-12-28)
 
 - **Cards**, the wallet that Jonemo started out as, is online at an address of its own, cards.aftpeople.net. The site's own server program hands out its files. Its tab follows.

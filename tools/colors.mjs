@@ -7,7 +7,7 @@ const LEAST = 16;
 // Jonemo's card has Jonemo's own two blues, so these pairs may be a little closer. They were looked at next to each other.
 // Shawarma's brown comes close to the dark end of some backgrounds at the strongest shading. That end is at the bottom, and the tabs stand at the top.
 // thanx (petrol) is put away, so its tab never stands beside ANY OS's.
-const CLOSER = { 'petrol tab, os tab': 9, 'platform background, os tab': 15, 'platform tab, jonemo tab': 8, 'bread background, bread tab': 12, 'bread tab, madder tab': 12, 'violet background, bread tab': 13, 'blue background, bread tab': 7, 'forest background, bread tab': 13, 'olive background, bread tab': 8, 'madder background, bread tab': 9 };
+const CLOSER = { 'raspberry background, deal tab': 14, 'deal background, yellow tab': 15, 'petrol tab, os tab': 9, 'platform background, os tab': 15, 'platform tab, jonemo tab': 8, 'bread background, bread tab': 12, 'bread tab, madder tab': 12, 'violet background, bread tab': 13, 'blue background, bread tab': 7, 'forest background, bread tab': 13, 'olive background, bread tab': 8, 'madder background, bread tab': 9 };
 const css = readFileSync(new URL('../css/tabs.css', import.meta.url), 'utf8');
 const named = Object.fromEntries([...css.matchAll(/--([\w-]+): (#[0-9a-f]{6});/gi)].map(m => [m[1], m[2]]));
 const hex = v => v.startsWith('#') ? v : named[v.match(/var\(--([\w-]+)\)/)[1]];

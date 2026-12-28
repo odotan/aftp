@@ -176,6 +176,8 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 /* one that's as high as what's in it has no edge: it's a part of the page. One that needs a whole screen stands as the others do */
 .tall:not(.screen) { display: flex; flex-direction: column-reverse; }
 .tall:not(.screen) .real { height: var(--high, 560px); margin-inline: -4px; border-radius: 0; }
+/* the cards are drawn past the words' edge, so that their shadows and the next address have room */
+#cards .real { margin-inline: -14px; }
 /* one that's round shows as a whole, below the words */
 .whole.round { --app: min(max(300px, var(--room, 100vh - 236px)), 100vw - 2 * var(--side)); }
 /* the hiu.sh game: until it's yours, an example and its button */

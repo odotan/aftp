@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync } from 'fs';
 const at = f => new URL('../' + f, import.meta.url), file = f => readFileSync(at(f), 'utf8'), dir = d => readdirSync(at(d));
 // names, and what stays as it is in every language
-const SAME = new Set(['Automatic for the People', 'Jonemo', 'ANY network', 'hiu.sh', 'ANY OS', 'os.any.network', 'thanx', 'Prezzo', 'BTC', 'github.com/name/project', 'Wikipedia', 'CC BY-SA 4.0', 'ColourLovers', 'NotAllowedError']);
+const SAME = new Set(['Automatic for the People', 'Jonemo', 'Cards', 'ANY network', 'hiu.sh', 'ANY OS', 'os.any.network', 'thanx', 'Prezzo', 'BTC', 'github.com/name/project', 'Wikipedia', 'CC BY-SA 4.0', 'ColourLovers', 'NotAllowedError']);
 const all = new Set(), add = t => { t = t?.replace(/\s+/g, ' ').trim(); if (t && /\p{L}/u.test(t) && !SAME.has(t)) all.add(t); };
 const plain = t => t.replace(/&amp;/g, '&').replace(/&nbsp;/g, '\u00A0');
 for (const f of ['index.html', 'try/index.html', 'open/index.html', 'talk/index.html']) {
