@@ -78,8 +78,7 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Card | Color | Background | Combination |
 | --- | --- | --- | --- |
 | Your idea (`violet`) | Blue Violet `#6450A1` | Cameo Pink `#E0B3B6` | 116 |
-| Jonemo (`jonemo`) | Base light blue `#C8D3EA` | `#8FD0D8` | Jonemo's own |
-| Cards (`deal`) | Yellow Green `#AFD472` | Pale Lemon Yellow `#FFEFAE` | 111 |
+| Jonemo and Cards (`jonemo`) | Base light blue `#C8D3EA` | `#8FD0D8` | Jonemo's own |
 | Posted projects (`blue`) | Blue `#006EB8` | `#CDB380` | none |
 | Generator (`azure`) | Azure `#00B4FC` | `#17F9FF` | see `css/tabs.css` |
 | Posted projects (`yellow`) | Yellow `#FFF200` | `#F9C1CE` | see `css/tabs.css` |
@@ -97,7 +96,7 @@ Rustic Parchment is one of [Media.io's beige and brown palettes](https://www.med
 
 Lost and Found, Prezzo and Parking aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring. All but Parking's background are colors from the book.
 
-The first page is white on black. The rule for every card: no two tabs look alike, and no background looks like any tab, because every tab can show in front of every background.
+The first page is white on black. The rule for every card: no two tabs look alike, and no background looks like any tab, because every tab can show in front of every background. Projects that belong together may share a color, like Jonemo and Cards. Then another tab stands between them.
 
 To add a pair, put the card's color and its background in `css/tabs.css`, beside the others, and run `node tools/colors.mjs`. It measures every tab and every background against all the tabs, and says which ones are too close.
 

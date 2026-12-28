@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.93 (2026-12-28)
+
+- **Cards** has the light blue and the dark blue of its app, on its tab and its page. hiu.sh now stands between Jonemo and Cards, so that the two light tabs stay apart.
+- The Cards page says that this is how Jonemo started: one is the square way in and the other the round one, to the same wallet. The name leads to Jonemo's page. It's in every language, and in the short links' descriptions too.
+- When **Jonemo** floats about, he touches the very edge of the window. He's pressed flat against it, springs off and trembles for a moment, like rubber.
+
 ## 0.1.92 (2026-12-28)
 
 - **Jonemo** has open space all around him, on the tab's own color. His link, the sign that makes him bigger and the words that follow stand well below, and all of him still shows without scrolling, on a small laptop too.

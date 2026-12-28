@@ -20,13 +20,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.92">
-<link rel="stylesheet" href="lang/lang.css?v=0.1.92">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.92">
-<link rel="stylesheet" href="css/inside.css?v=0.1.92">
-<link rel="stylesheet" href="css/generator.css?v=0.1.92">
-<script src="lang/lang.js?v=0.1.92" data-also="data-name data-line data-state"></script>
-<script src="js/font.js?v=0.1.92"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.93">
+<link rel="stylesheet" href="lang/lang.css?v=0.1.93">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.93">
+<link rel="stylesheet" href="css/inside.css?v=0.1.93">
+<link rel="stylesheet" href="css/generator.css?v=0.1.93">
+<script src="lang/lang.js?v=0.1.93" data-also="data-name data-line data-state"></script>
+<script src="js/font.js?v=0.1.93"></script>
 </head>
 <body>
 
@@ -73,7 +73,7 @@
           <label>Strength <input type="range" id="strength"><output id="times" for="strength"></output></label>
         </div>
         <!-- js/update.js reads it too, to know when a newer version is online -->
-        <a href="https://github.com/ODOTAN/aftp/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="version">0.1.92</a>
+        <a href="https://github.com/ODOTAN/aftp/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="version">0.1.93</a>
       </div>
     </div>
   </section>
@@ -183,7 +183,7 @@
       <h2>How the pieces fit</h2>
       <ul class="list pieces">
         <li><a href="#jonemo"><span class="mark project jonemo" data-mark="jonemo"></span><span class="words"><b>Jonemo</b><span>Your keys are yours, written down on paper and kept off the internet.</span></span></a></li>
-        <li><a href="#cards"><span class="mark project deal" data-mark="cards"></span><span class="words"><b>Cards</b><span>A phrase on paper, a card for each coin</span></span></a></li>
+        <li><a href="#cards"><span class="mark project jonemo" data-mark="cards"></span><span class="words"><b>Cards</b><span>A phrase on paper, a card for each coin</span></span></a></li>
         <li><a href="#any-network"><span class="mark project forest" data-mark="any"></span><span class="words"><b>ANY network</b><span>You find a person once and reach them anywhere, whichever app they use.</span></span></a></li>
         <li><a href="#hiu-sh"><span class="mark project raspberry" data-mark="hi"></span><span class="words"><b>hiu.sh</b><span>A game of saying hi. It’s also meant to be how things travel from one person to another, with no company in the middle.</span></span></a></li>
         <li><a href="#any-os"><span class="mark project os" data-mark="os"></span><span class="words"><b>ANY OS</b><span>Your own OS in any browser, the same on every device. One day also any system, on any computer.</span></span></a></li>
@@ -240,25 +240,6 @@
     </div></div>
   </section>
 
-  <!-- The app itself is in cards/. It has an address of its own, because it works with keys (server/cards.js) -->
-  <section class="sheet project deal" id="cards" data-name="Cards" data-mark="cards" data-state="You can use it now" data-line="A phrase on paper, a card for each coin" data-start>
-    <div class="inside"><div class="works">
-      <div class="say">
-        <h2 class="big">Any phrase becomes a wallet</h2>
-        <p class="lead">Write a poem, or let it make one. Cards turns it into 12 words, and into an address for each coin.</p>
-        <div class="whole tall" data-from="https://cards.aftpeople.net" data-path="/" data-own="https://cards.aftpeople.net" data-allow="camera; clipboard-read; clipboard-write; web-share; autoplay"></div>
-        <p class="note">Your phrase never leaves your browser and is kept nowhere. Write it down on paper.</p>
-        <dl class="ways">
-          <div><dt>Same phrase, same wallet</dt><dd>The 12 words are the standard kind (BIP39), so other wallets open them too.</dd></div>
-          <div><dt>Keys that stay offline</dt><dd>An old phone that’s never online can hold the keys and sign. Your own phone only sees the addresses.</dd></div>
-          <div><dt>Jonemo, before it was round</dt><dd>Jonemo started out as these cards. The same phrase gives the same wallet in both.</dd></div>
-          <div><dt>Open code</dt><dd><a href="https://github.com/ODOTAN/aftp/tree/main/cards" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
-        </dl>
-        <p class="state">You can use it now. Start with a small amount.</p>
-      </div>
-    </div></div>
-  </section>
-
   <section class="sheet project raspberry" id="hiu-sh" data-name="hiu.sh" data-mark="hi" data-state="You can play it now" data-line="A game of saying hi" data-start>
     <div class="inside"><div class="works">
       <div class="say">
@@ -278,6 +259,25 @@
           <div><dt>Open code</dt><dd><a class="open-code" href="https://github.com/ODOTAN/hiu.sh" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
         </dl>
         <p class="state">You can play it now.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- The app itself is in cards/. It has an address of its own, because it works with keys (server/cards.js) -->
+  <section class="sheet project jonemo" id="cards" data-name="Cards" data-mark="cards" data-state="You can use it now" data-line="A phrase on paper, a card for each coin" data-start>
+    <div class="inside"><div class="works">
+      <div class="say">
+        <h2 class="big">Any phrase becomes a wallet</h2>
+        <p class="lead">Write a poem, or let it make one. Cards turns it into 12 words, and into an address for each coin.</p>
+        <p class="lead" data-leads="jonemo">This is how Jonemo started. Cards is the square way in and Jonemo the round one, to the same wallet.</p>
+        <div class="whole tall" data-from="https://cards.aftpeople.net" data-path="/" data-own="https://cards.aftpeople.net" data-allow="camera; clipboard-read; clipboard-write; web-share; autoplay"></div>
+        <p class="note">Your phrase never leaves your browser and is kept nowhere. Write it down on paper.</p>
+        <dl class="ways">
+          <div><dt>Same phrase, same wallet</dt><dd>The 12 words are the standard kind (BIP39), so other wallets open them too.</dd></div>
+          <div><dt>Keys that stay offline</dt><dd>An old phone that’s never online can hold the keys and sign. Your own phone only sees the addresses.</dd></div>
+          <div><dt>Open code</dt><dd><a href="https://github.com/ODOTAN/aftp/tree/main/cards" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
+        </dl>
+        <p class="state">You can use it now. Start with a small amount.</p>
       </div>
     </div></div>
   </section>
@@ -450,23 +450,23 @@
   </section>
 </main>
 <script>LANG.page();</script>
-<script src="js/drawings.js?v=0.1.92"></script>
-<script src="js/shade.js?v=0.1.92"></script>
-<script src="js/rules.js?v=0.1.92"></script>
-<script src="js/looks.js?v=0.1.92"></script>
-<script src="js/work.js?v=0.1.92"></script>
-<script src="js/talk.js?v=0.1.92"></script>
-<script src="js/build.js?v=0.1.92"></script>
-<script src="js/posted.js?v=0.1.92"></script>
-<script src="js/likes.js?v=0.1.92"></script>
-<script src="js/aside.js?v=0.1.92"></script>
-<script src="js/draft.js?v=0.1.92"></script>
-<script src="js/tabs.js?v=0.1.92"></script>
-<script src="js/carry.js?v=0.1.92"></script>
-<script src="js/inside.js?v=0.1.92"></script>
-<script src="js/app.js?v=0.1.92"></script>
-<script src="js/account.js?v=0.1.92"></script>
-<script src="js/generator.js?v=0.1.92"></script>
-<script src="js/update.js?v=0.1.92"></script>
+<script src="js/drawings.js?v=0.1.93"></script>
+<script src="js/shade.js?v=0.1.93"></script>
+<script src="js/rules.js?v=0.1.93"></script>
+<script src="js/looks.js?v=0.1.93"></script>
+<script src="js/work.js?v=0.1.93"></script>
+<script src="js/talk.js?v=0.1.93"></script>
+<script src="js/build.js?v=0.1.93"></script>
+<script src="js/posted.js?v=0.1.93"></script>
+<script src="js/likes.js?v=0.1.93"></script>
+<script src="js/aside.js?v=0.1.93"></script>
+<script src="js/draft.js?v=0.1.93"></script>
+<script src="js/tabs.js?v=0.1.93"></script>
+<script src="js/carry.js?v=0.1.93"></script>
+<script src="js/inside.js?v=0.1.93"></script>
+<script src="js/app.js?v=0.1.93"></script>
+<script src="js/account.js?v=0.1.93"></script>
+<script src="js/generator.js?v=0.1.93"></script>
+<script src="js/update.js?v=0.1.93"></script>
 </body>
 </html>

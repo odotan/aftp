@@ -8,12 +8,12 @@ const at = f => new URL('../' + f, import.meta.url), file = f => readFileSync(at
 const page = file('index.html').replace(/<!--[\s\S]*?-->/g, ''), plain = t => t?.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(), safe = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const CODES = Object.keys(new Function('return ' + /ALL = (\{[^}]*\})/.exec(file('lang/lang.js'))[1])()), RIGHT = ['he', 'ar'];
 
-const pages = [{ id: '', title: 'Automatic for the People', words: /<meta name="description" content="([^"]*)"/.exec(page)[1] }];
+const pages = [{ id: '', title: 'Automatic for the People', words: [/<meta name="description" content="([^"]*)"/.exec(page)[1]] }];
 for (const [, id, more, inside] of page.matchAll(/<section class="sheet project [^"]*" id="([^"]+)"([^>]*)>([\s\S]*?)<\/section>/g)) {
   if (id === 'my-idea') continue;
   if (/\bdata-away\b/.test(more)) { pages.push({ ...pages[0], file: id }); continue; }      // put away for now: its old links open the first page
   const of = k => new RegExp(`data-${k}="([^"]*)"`).exec(more)[1], big = plain(/<h2 class="big"[^>]*>([\s\S]*?)<\/h2>/.exec(inside)?.[1]);
-  pages.push({ id, title: big || of('name'), words: big ? plain(/<p class="lead"[^>]*>([^<]*)/.exec(inside)[1]) : of('line'), app: /class="whole/.test(inside) });
+  pages.push({ id, title: big || of('name'), words: big ? [/<p class="lead"[^>]*>([^<]*)/.exec(inside)[1], /<p class="lead" data-leads[^>]*>([^<]*)/.exec(inside)?.[1]].filter(Boolean).map(plain) : [of('line')], app: /class="whole/.test(inside) });
 }
 const pictureOf = (id, code) => { const f = [`link-${id}-${code}.png`, `link-${id}.png`, 'link.png'].find(f => existsSync(at('pictures/' + f))); return `${SITE}pictures/${f}?v=${createHash('sha256').update(readFileSync(at('pictures/' + f))).digest('hex').slice(0, 8)}`; };
 
@@ -30,13 +30,13 @@ for (const code of CODES) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${say(title)}</title>
-<meta name="description" content="${say(words)}">
+<meta name="description" content="${words.map(say).join(['zh', 'ja'].includes(code) ? '' : ' ')}">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Automatic for the People">
 <meta property="og:url" content="${SITE}${code}/${id}">
 <meta property="og:title" content="${say(title)}">
-<meta property="og:description" content="${say(words)}">
+<meta property="og:description" content="${words.map(say).join(['zh', 'ja'].includes(code) ? '' : ' ')}">
 <meta property="og:image" content="${pictureOf(id, code)}">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">

@@ -3,6 +3,12 @@
 // The app loads when its card is opened for the first time, and stays loaded and in its place, so nothing in it is lost: neither another page of the site nor filling the card touches it. There's no sandbox: ANY OS opens a small window for its login. The box gets an event, "frame", before the page loads.
 // An app that can say how high it is has class "tall": then it's a part of the page, there's one thing to scroll, and it's see-through. When it says that it needs a whole screen, as ANY OS does once it's open, it's as high as the others. Every other one is a bit lower than the card, so that the page can be scrolled past it. Its sign makes it fill the card, under a bar that leads back,
 // and a button with data-opens does the same with another page of the project's site. That's a page like the others: the browser's back button closes it, and so does a press on the card's own tab.
+// A sentence that names another card leads there, in every language: data-leads says which card.
+for (const words of document.querySelectorAll('[data-leads]')) {
+  const id = words.dataset.leads, name = document.getElementById(id).dataset.name, at = words.textContent.indexOf(name); if (at < 0) continue;
+  const text = words.firstChild.splitText(at); text.splitText(name.length); const a = document.createElement('a'); a.href = '#' + id; text.replaceWith(a); a.append(text);
+}
+
 // A short link (tools/links.mjs) goes straight to the app.
 const straight = () => { try { const to = sessionStorage.getItem('aftp-to'); sessionStorage.removeItem('aftp-to'); return to === 'app'; } catch { return false; } };
 for (const whole of document.querySelectorAll('.whole')) {
