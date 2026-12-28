@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.88 (2026-12-28)
+
+- **Get Shawarma**, the server's part: a town that the map wouldn't give us is asked for again by itself, once a minute at most, until it's there. The next one who looks finds it at once.
+- When a town isn't there yet, the server says what the map answered and until when it waits.
+
 ## 0.1.87 (2026-12-28)
 
 - **Get Shawarma**, **ANY OS**, **Jonemo** and **hiu.sh** are at work in their tabs. Each tab starts with a short description, then comes the app itself, and the rest of the page follows below it. There's no button to open them any more.

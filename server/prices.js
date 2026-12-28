@@ -127,14 +127,16 @@ export class Prices extends DurableObject {
     let have = this.held(ids);
     if (have.size < ids.length) { if (this.count('maps ' + who, MOST.mapsADay)) { await this.sweep(ids.filter(id => !have.has(id))); have = this.held(ids); } }
     else if ([...have.values()].some(b => b.day < today - 14)) this.ctx.waitUntil(this.sweep(ids));
-    if (have.size < ids.length) return { error: 'busy' };
+    if (have.size < ids.length) { this.want(ids.filter(id => !have.has(id))); const { until, said } = this.rest() || {}; return { error: 'busy', until, said }; }
     for (const b of have.values()) if (b.used < today) this.sql('UPDATE blocks SET used = ? WHERE id = ?', today, b.id);
     return { places: [...have.values()].flatMap(b => JSON.parse(b.list)).filter(p => cells.includes(CORE.cell(p))) };
   }
-  // Reads blocks that lie together. After a refusal nothing is asked before the wait is over.
+  // After a refusal: until when nothing is asked, and what the map said.
+  rest() { return JSON.parse(this.sql("SELECT v FROM notes WHERE k = 'rest'")[0]?.v ?? 'null'); }
+  // Reads blocks that lie together.
   sweep(ids) { const key = [...ids].sort().join(' '); this.asking ??= new Map(); if (!this.asking.has(key)) this.asking.set(key, this.ask(ids).finally(() => this.asking.delete(key))); return this.asking.get(key); }
   async ask(ids) {
-    const rest = JSON.parse(this.sql("SELECT v FROM notes WHERE k = 'rest'")[0]?.v ?? 'null'); if (rest && Date.now() < rest.until || !this.count('maps', MOST.allMapsADay)) return false;
+    const rest = this.rest(); if (rest && Date.now() < rest.until || !this.count('maps', MOST.allMapsADay)) return false;
     try {
       // It refuses at once when another question was just answered, so a quick refusal is asked again a little later.
       const until = Date.now() + 40e3; let r, text;
@@ -147,16 +149,18 @@ export class Prices extends DurableObject {
       const list = CORE.places(JSON.parse(text)), by = Object.groupBy(list, p => CORE.block(CORE.cell(p))), today = this.today();
       this.all(() => { for (const id of ids) this.sql('INSERT INTO blocks VALUES (?, ?, 0, ?) ON CONFLICT DO UPDATE SET day = excluded.day, list = excluded.list', id, today, JSON.stringify(by[id] || [])); this.sql("DELETE FROM notes WHERE k = 'rest'"); });
       return true;
-    } catch (e) { this.sql("INSERT INTO notes VALUES ('rest', ?) ON CONFLICT DO UPDATE SET v = excluded.v", JSON.stringify(CORE.rest(rest, e.text, Date.now(), [1, 2, 5, 15]))); return false; }
+    } catch (e) { this.sql("INSERT INTO notes VALUES ('rest', ?) ON CONFLICT DO UPDATE SET v = excluded.v", JSON.stringify({ ...CORE.rest(rest, e.text, Date.now(), [1, 2, 5, 15]), said: /^\d+$/.test(e.message) ? +e.message : e.name })); return false; }
   }
-  // Four readings an hour at most, with a pause between them: first what was never read, then what is a week old, and what someone looked at this month.
-  async ahead() {
-    for (let n = 0; n < 4; n++) {
-      const today = this.today(), next = AHEAD.find(ids => this.held(ids).size < ids.length) || AHEAD.find(ids => [...this.held(ids).values()].some(b => b.day < today - 7)) || this.sql('SELECT id FROM blocks WHERE day < ? AND used > ? ORDER BY day LIMIT 1', today - 10, today - 30).map(b => b.id);
-      if (!next.length || !await this.sweep(next)) return;
-      await new Promise(ok => setTimeout(ok, this.env.QUICK ? 50 : 20e3));
-    }
+  // Blocks that someone looked for in vain are read as soon as the map lets us, so they're there the next time.
+  wanted() { return JSON.parse(this.sql("SELECT v FROM notes WHERE k = 'wanted'")[0]?.v ?? '[]').filter(id => !this.held([id]).size); }
+  want(ids) { this.sql("INSERT INTO notes VALUES ('wanted', ?) ON CONFLICT DO UPDATE SET v = excluded.v", JSON.stringify([...new Set([...this.wanted(), ...ids])].slice(-60))); this.ctx.waitUntil(this.later()); }
+  async later() { if (!await this.ctx.storage.getAlarm()) await this.ctx.storage.setAlarm(Math.max(Date.now(), this.rest()?.until || 0) + (this.env.QUICK ? 50 : 6e4)); }
+  // One reading a minute at most, and after a refusal none before the wait is over: what someone looked for, then what was never read, then what is a week old, and what someone looked at this month.
+  next() {
+    const today = this.today(), [first] = this.wanted(); if (first) return [first];
+    return AHEAD.find(ids => this.held(ids).size < ids.length) || AHEAD.find(ids => [...this.held(ids).values()].some(b => b.day < today - 7)) || this.sql('SELECT id FROM blocks WHERE day < ? AND used > ? ORDER BY day LIMIT 1', today - 10, today - 30).map(b => b.id);
   }
+  async alarm() { const next = this.next(); if (!next.length) return; await this.sweep(next); await this.later(); }
 
   // Only places that are on the map count, and where they stand comes from the map too, never from whoever adds a price.
   async check(id) {
@@ -171,7 +175,7 @@ export class Prices extends DurableObject {
       this.sql('UPDATE places SET state = 1, cell = ? WHERE id = ?', CORE.cell(found), id); return 1;
     } catch { return 0; }
   }
-  async waiting() { await this.ahead(); this.sql('DELETE FROM menus WHERE until < ?', Date.now()); for (const p of this.sql('SELECT id FROM places WHERE state = 0 AND tried < ? ORDER BY tried LIMIT 5', Date.now() - HOUR)) if (!await this.check(p.id)) break; this.sql('DELETE FROM prices WHERE day < ?', this.today() - 730); this.sql('DELETE FROM wrong WHERE day < ?', this.today() - 60); }
+  async waiting() { if (this.next().length) await this.later(); this.sql('DELETE FROM menus WHERE until < ?', Date.now()); for (const p of this.sql('SELECT id FROM places WHERE state = 0 AND tried < ? ORDER BY tried LIMIT 5', Date.now() - HOUR)) if (!await this.check(p.id)) break; this.sql('DELETE FROM prices WHERE day < ?', this.today() - 730); this.sql('DELETE FROM wrong WHERE day < ?', this.today() - 60); }
 
   // someone says of a price that they see that it's still right, or that it's wrong
   say(who, b) {
