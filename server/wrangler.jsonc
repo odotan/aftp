@@ -1,0 +1,15 @@
+// How Cloudflare runs the small program that keeps posted projects. It holds no key and no e-mail address: those are typed into Cloudflare itself.
+{
+  "name": "aftpeople-projects",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "api.aftpeople.net", "custom_domain": true }],
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["projects@mail.aftpeople.net"] }],
+  "triggers": { "crons": ["17 * * * *"] },
+  "vars": { "SITE": "https://aftpeople.net", "FROM": "projects@mail.aftpeople.net" },
+  "observability": { "enabled": false }
+}

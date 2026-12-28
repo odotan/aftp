@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.38 (2026-12-28)
+
+- The program that will keep posted projects is here to read, in `server/`. It isn’t switched on, and nothing on the site has changed.
+- How it works: people sign up with a passkey, with no password and no e-mail address. Every project waits until it was looked at and approved, and only one address, kept outside this code, ever gets an e-mail about it.
+
 ## 0.1.37 (2026-12-28)
 
 - What this is no longer has the parts about devices as the network and about open systems. In their place are a few lines on what this place believes in: decentralization, not having to trust anyone, cryptography, mathematics, and “don’t trust, verify”, for the sake of knowledge.

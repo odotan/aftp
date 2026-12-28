@@ -20,6 +20,17 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `link-preview.png`: the picture that shows when someone sends the link. When it changes, change the version after it in `index.html` too, so that apps fetch the new one.
 - `CNAME`: the domain that GitHub Pages serves the site on.
 
+## Posting projects (`server/`, not switched on yet)
+
+A small program that lets people post projects, for a Cloudflare Worker at api.aftpeople.net. The site doesn't use it yet.
+
+- `server/worker.js`: what can be asked, and the one place that sends an e-mail. It can only go to the address in the secret `MAIL_TO`, which is typed into Cloudflare and never stands here. Nobody who posts is asked for an e-mail address.
+- `server/store.js`: where the projects are kept, a small SQLite database in one Durable Object. It's the only file that knows how, so they can move somewhere else later, such as to a place with no company in the middle.
+- `server/passkey.js`: signing up and in with a passkey, checked with the built-in crypto and no library.
+- `server/look.html`: the page behind the e-mail's link, with Approve and Decline. Opening it changes nothing. A yes only counts for the words that were on it.
+- `js/rules.js`: what a project may hold. The page and the server both check with this one file, and both stop a wallet's words and private keys.
+- `server/wrangler.jsonc`: the settings. `npx wrangler dev -c server/wrangler.jsonc` runs it on your own computer. Its only tool is Cloudflare's own wrangler, at one exact version, with a checksum for every package in `package-lock.json`.
+
 ## Adding a project
 
 Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="..." data-state="...">` to `index.html`, after the ones that are there and before Your idea. It's then in the list of all projects, and can be found and opened. `data-state` says in a few words how far it is. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. A project that gets a new name can keep its old `id` in `data-was`, so that old links still open it and a search still finds it.

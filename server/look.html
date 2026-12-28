@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Look at a project</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style nonce="NONCE">
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; padding: 24px 20px 40px; background: #110D1C; color: #FFFFFF; font: 400 19px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+main { max-width: 620px; margin: 0 auto; }
+h1 { font-size: 34px; line-height: 1.1; overflow-wrap: anywhere; }
+h2 { margin-top: 22px; font-size: 17px; }
+p { margin-top: 10px; white-space: pre-line; overflow-wrap: anywhere; }
+.top { margin: 0 0 18px; font-weight: 700; color: #FFD23F; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+button { flex: 1 1 160px; min-height: 58px; border: 2px solid #FFFFFF; border-radius: 18px; background: none; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 20px; cursor: pointer; }
+button.yes { background: #FFFFFF; color: #110D1C; }
+button:disabled { opacity: .4; }
+#says { min-height: 1.5em; font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <p class="top" id="top">One moment.</p>
+  <h1 id="name"></h1>
+  <div id="words"></div>
+  <div class="buttons" id="buttons"></div>
+  <p id="says" aria-live="polite"></p>
+</main>
+<script nonce="NONCE">
+// Opening this page changes nothing: mail programs open links by themselves. Only a press on a button does.
+const $ = id => document.getElementById(id), [, id, key] = location.hash.match(/^#([a-z0-9-]+)\.([\w-]+)$/) || [];
+const ask = async (what, more) => { try { return await (await fetch('/look/' + what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, key, ...more }) })).json(); } catch { return { error: 'No connection. Try again.' }; } };
+const NAMES = { what: '', can: 'What they can do', who: 'Who they’re looking for', pay: 'What people would pay for' };
+let p;
+function show(r) {
+  if (r.error) { if (p) $('says').textContent = r.error; else $('top').textContent = r.error; return; }
+  p = r; const w = r.waits ? r.words : r.live || r.words;
+  $('top').textContent = r.waits ? (r.online ? 'A change, by ' : 'A new project, by ') + r.by : r.reports ? `Someone reported this. It’s online, by ${r.by}` : (r.online ? 'Online now, by ' : 'Not online, by ') + r.by;
+  $('name').textContent = w.name;
+  $('words').replaceChildren(...Object.entries(NAMES).filter(([k]) => w[k]).flatMap(([k, title]) => { const t = document.createElement('p'); t.textContent = w[k]; if (!title) return [t]; const h = document.createElement('h2'); h.textContent = title; return [h, t]; }));
+  const all = r.waits ? [['yes', 'Approve'], ['no', 'Decline']] : r.online ? [...(r.reports ? [['fine', 'It’s fine']] : []), ['down', 'Take it down']] : [];
+  $('buttons').replaceChildren(...all.map(([what, text], i) => { const b = document.createElement('button'); b.textContent = text; b.className = i || what === 'down' ? '' : 'yes'; b.onclick = () => decide(what, b); return b; }));
+}
+async function decide(what, b) {
+  const all = [...$('buttons').children]; all.forEach(x => { x.disabled = true; }); $('says').textContent = 'One moment.';
+  const r = await ask('decide', { no: p.no, what });
+  if (r.error) { $('says').textContent = r.error; all.forEach(x => { x.disabled = false; }); return; }
+  show(r); $('says').textContent = { yes: 'Approved. Everyone can see it in about a minute.', no: r.online ? 'Declined. Everyone still sees the words from before.' : 'Declined. Nobody else sees it.', down: 'Taken down. It’s gone from the site in about a minute.', fine: 'It stays online.' }[what];
+}
+if (id) ask('read').then(show); else $('top').textContent = 'This link isn’t whole. Open it from the e-mail again.';
+</script>
+</body>
+</html>
