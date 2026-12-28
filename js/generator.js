@@ -36,13 +36,13 @@
     return { '--sheet': '#' + C.page, '--desk': '#' + C.desk, '--ink': ink, '--soft': ink, '--rule': ink + '40', '--bright': ART.contrast(C.loud, C.page) >= 5.5 ? '#' + C.loud : ink };
   }
   function show(p) {
-    page = p; const C = ART.colors(p.look), more = button('Generate another idea', next), back = was.indexOf(p.code) < was.length - 1 ? button('Back', before) : null;
+    page = p; const C = ART.colors(p.look), more = button(LANG('Generate another idea'), next), back = was.indexOf(p.code) < was.length - 1 ? button(LANG('Back'), before) : null;
     more.className = 'button more-ideas'; more.insertAdjacentHTML('afterbegin', `<span data-mark="dice">${DRAW.mark.dice}</span>`);
     root.replaceChildren(
       el('div', 'say',
-        el('p', 'brand', LOOKS.drawing('logo', ART.logo(p, C)), p.name), el('h2', 'big', p.head), el('p', 'lead', p.lead), el('p', 'state', p.state),
-        el('div', 'styles', button('Submit it', b => pass(b, false)), button('Edit it', b => pass(b, true)), back),
-        el('p', 'note', 'Made up by a machine. Some things come from ', link('Wikipedia', 'https://en.wikipedia.org/'), ' (', link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'), '), the colors from ', link('ColourLovers', 'https://www.colourlovers.com/palettes'), '.')),
+        el('p', 'brand', LOOKS.drawing('logo', ART.logo(p, C)), p.name), ...[el('h2', 'big', p.head), el('p', 'lead', p.lead), el('p', 'state', p.state)].map(e => Object.assign(e, { lang: 'en', dir: 'ltr' })),
+        el('div', 'styles', button(LANG('Submit it'), b => pass(b, false)), button(LANG('Edit it'), b => pass(b, true)), back),
+        el('p', 'note', ...LANG.nodes('Made up by a machine. Some things come from {wikipedia} ({license}), the colors from {palettes}.', { wikipedia: link('Wikipedia', 'https://en.wikipedia.org/'), license: link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'), palettes: link('ColourLovers', 'https://www.colourlovers.com/palettes') }), LANG.now === 'en' ? null : ' ' + LANG('It only makes up ideas in English for now.'))),
       el('div', 'picture', LOOKS.drawing('scene', ART.scene(p, C)), more));
     TABS.wear(ID, colors(p));
   }
@@ -72,7 +72,7 @@
   function nearest(c) { const v = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)), a = v(c); return Object.entries(NEAR).map(([k, h]) => [k, v(h).reduce((s, x, i) => s + (x - a[i]) ** 2, 0)]).sort((x, y) => x[1] - y[1])[0][0]; }
   function pass(b, edit) {
     const form = $('idea'), p = page, mine = form.elements.name.value.trim();
-    if (mine && mine !== p.name && !b.dataset.sure) { flash(b, 'Replace your draft?'); return; }
+    if (mine && mine !== p.name && !b.dataset.sure) { flash(b, LANG('Replace your draft?')); return; }
     if (typeof DRAFT !== 'undefined' && DRAFT.id) DRAFT.clear();      // one that was posted before stays posted
     const say = { name: p.name, what: `${p.head.replace(/[.?!]$/, '')}.\n${p.lead}`, can: '', who: '', pay: '' };
     for (const [k, v] of Object.entries(say)) { form.elements[k].value = v; form.elements[k].dispatchEvent(new Event('input', { bubbles: true })); }
@@ -83,7 +83,7 @@
   // ---- the refresh sign on the tab: only there while the tab is open ----
   function sign() {
     const name = document.querySelector(`.tab[href="#${ID}"] .words`); if (!name || name.querySelector('button')) return;
-    const b = el('button', 'again'); b.type = 'button'; b.title = 'Make a new one'; b.setAttribute('aria-label', 'Make a new project'); b.innerHTML = SIGN;
+    const b = el('button', 'again'); b.type = 'button'; b.title = LANG('Make a new one'); b.setAttribute('aria-label', LANG('Make a new project')); b.innerHTML = SIGN;
     b.onclick = e => { e.preventDefault(); e.stopPropagation(); if (TABS.now !== ID) { TABS.open(ID); return; } if (!calm.matches) b.firstChild.animate([{ transform: 'none' }, { transform: 'rotate(360deg)' }], { duration: 520, easing: 'cubic-bezier(.3, .1, .2, 1)' }); next(); };
     name.append(b);
   }
@@ -95,7 +95,7 @@
   for (const b of document.querySelectorAll('[data-anew]')) b.onclick = e => { e.preventDefault(); e.stopPropagation(); anew = true; TABS.open(ID); };
   async function front() {
     const wanted = anew ? null : inLink(), old = anew ? null : was[0]; if (anew && page) { anew = false; next(); return; } if (!anew && page && (!wanted || wanted === page.code)) { place(); return; }
-    try { await start(); } catch { root.replaceChildren(el('p', 'lead', 'The Generator didn’t load. Are you online? Press the sign on its tab to try again.')); return; }
+    try { await start(); } catch { root.replaceChildren(el('p', 'lead', LANG('The Generator didn’t load. Are you online? Press the sign on its tab to try again.'))); return; }
     let p = null; anew = false;
     for (const code of [wanted, old]) if (!p && code) { await learn(code).catch(() => {}); p = IDEAS.make(code); }
     if (!p) { await Promise.race([fetched, new Promise(done => setTimeout(done, 1500))]); for (let i = 0; i < 9 && !p; i++) p = IDEAS.make(IDEAS.invent(was, pool)); }

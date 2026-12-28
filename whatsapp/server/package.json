@@ -1,0 +1,8 @@
+{
+  "name": "aftpeople-whatsapp",
+  "private": true,
+  "type": "module",
+  "description": "The WhatsApp bot of aftpeople.net",
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

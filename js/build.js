@@ -15,30 +15,30 @@ Please help me build it:
 2. Ask me one question at a time: what I can do, what I like doing and how much time I have. I may not know how to code.
 3. Suggest three small first steps. I pick one, and we make it together.
 4. ${code ? `Its open code is at ${code}. Read it first, and work on a copy of it. When something is ready, show me how to offer it back as a pull request.` : 'Keep what we make in open code, so that others can join in and go on from there.'}
-5. Never ask me for a password, a private key or a wallet’s words, and never put any into the code.`;
+5. Never ask me for a password, a private key or a wallet’s words, and never put any into the code.${LANG.now === 'en' ? '' : `\n6. Talk with me in ${LANG.all[LANG.now]}.`}`;
 
   function add(card, words) {                // words: answers the project's name, what its page says and the address of its code, if it has one
     const part = document.createElement('div'); part.className = 'build';
-    part.innerHTML = '<button type="button" class="button">Build it with your AI</button><p class="note">It copies a text to start with. Paste it into Claude, ChatGPT or any other AI you use.</p>';
-    part.firstChild.onclick = e => { const { name, text, code } = words(); PAGE.clip(e.currentTarget, brief(card.id, name, text, code), 'Copied. Now paste it'); };
-    card.querySelector('.say').append(part);
+    part.innerHTML = `<button type="button" class="button">${LANG('Build it with your AI')}</button><p class="note">${LANG('It copies a text to start with. Paste it into Claude, ChatGPT or any other AI you use.')}</p>`;
+    part.firstChild.onclick = e => { const { name, text, code } = words(); PAGE.clip(e.currentTarget, brief(card.id, name, text, code), LANG('Copied. Now paste it')); };
+    part.append(TALK.button(card)); card.querySelector('.say').append(part);
   }
 
   // Offer a change: a short guide that folds open, on every project with open code. The change goes in on GitHub, and only when the project's owner says yes. Try offered changes opens try/, which shows a change before that yes.
   function offer(card, code) {               // code: its address from RULES.code, or nothing
     WORK.on(card, code); card.querySelectorAll('.offer, .offered').forEach(e => e.remove()); if (!code) return;
     const part = document.createElement('details'); part.className = 'offer';
-    part.innerHTML = `<summary class="button light">Offer a change</summary>
-      <p>Anyone can offer one. Nothing changes until the person behind the project says yes.</p>
-      <ol>
-        <li><b>Make your own copy.</b> Open <a>its copy page on GitHub</a>, sign in and press Create fork. An account there is free.</li>
-        <li><b>Change your copy.</b> Build it with your AI gives your AI a text to start with. You can also do it by hand.</li>
-        <li><b>Try it.</b> See if it works, and make sure that no password or key is in it.</li>
-        <li><b>Send it in.</b> On your copy’s page, press Contribute and open a pull request. Say what’s different and how to try it.</li>
-      </ol>
-      <p>Then the person behind the project tries it and answers. You see the answer <a>in the list of changes</a>.</p>`;
-    [`${code}/fork`, `${code}/pulls`].forEach((href, i) => Object.assign(part.querySelectorAll('a')[i], { href, target: '_blank', rel: 'noopener nofollow ugc' }));
-    const tried = Object.assign(document.createElement('a'), { className: 'button light offered', textContent: 'Try offered changes', href: 'try/#' + code.slice(19) });
+    const out = (text, href) => Object.assign(document.createElement('a'), { textContent: LANG(text), href, target: '_blank', rel: 'noopener nofollow ugc' });
+    const line = (tag, title, ...says) => { const e = document.createElement(tag); if (title) { const t = document.createElement('b'); t.textContent = LANG(title); e.append(t, ' '); } e.append(...LANG.nodes(...says)); return e; };
+    const steps = document.createElement('ol'), top = line('summary', '', 'Offer a change'); top.className = 'button light';
+    steps.append(
+      line('li', 'Make your own copy.', 'Open {page}, sign in and press Create fork. An account there is free.', { page: out('its copy page on GitHub', `${code}/fork`) }),
+      line('li', 'Change your copy.', 'Build it with your AI gives your AI a text to start with. You can also do it by hand.'),
+      line('li', 'Try it.', 'See if it works, and make sure that no password or key is in it.'),
+      line('li', 'Send it in.', 'On your copy’s page, press Contribute and open a pull request. Say what’s different and how to try it.'));
+    part.append(top, line('p', '', 'Anyone can offer one. Nothing changes until the person behind the project says yes.'), steps,
+      line('p', '', 'Then the person behind the project tries it and answers. You see the answer {place}.', { place: out('in the list of changes', `${code}/pulls`) }));
+    const tried = Object.assign(document.createElement('a'), { className: 'button light offered', textContent: LANG('Try offered changes'), href: 'try/#' + code.slice(19) });
     card.querySelector('.build').append(part, tried);
   }
 

@@ -5,6 +5,7 @@ const TABS = (() => {
   const $ = id => document.getElementById(id);
   const box = $('sheets'), bar = document.querySelector('.tabs');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const WAY = LANG.rtl ? -1 : 1;             // from right to left, the whole deck is a mirror image: everything here is still worked out from left to right, and turned around where it's drawn or touched
   // The first card is the platform's and the last one is the plus. Their tabs are always on the bar, and the open projects are between them.
   // A loose card, like the list of all projects, has no tab of its own: it belongs to the platform's.
   const cardOf = el => ({ el, i: 0, id: el.id, name: el.dataset.name, was: el.dataset.was || '', mark: el.dataset.mark, line: el.dataset.line || '', state: el.dataset.state || '',
@@ -148,12 +149,12 @@ const TABS = (() => {
       const was = placeOf(a, p).name, is = placeOf(b, p).name;      // how wide its name was before the change, and how wide it is after it
       const el = tabOf(p), [mark, words] = el.children, s = el.style, name = is || was;
       if (p.own) for (const k in p.own) tabFor(at < .5 ? a.p : b.p) === p ? s.setProperty(k, p.own[k]) : s.removeProperty(k);
-      s.width = i.wide + 'px'; s.transform = `translateX(${i.x}px)`; s.opacity = still ? i.seen * Math.abs(2 * g - 1) : i.seen;
-      mark.style.transform = `translateX(${i.mark - i.x}px) scale(${i.size / BIG})`;
-      words.style.transform = `translateX(${i.mark - i.x}px)`; words.style.maxWidth = name + 'px';
+      s.width = i.wide + 'px'; s.transform = `translateX(${i.x * WAY}px)`; s.opacity = still ? i.seen * Math.abs(2 * g - 1) : i.seen;
+      mark.style.transform = `translateX(${(i.mark - i.x) * WAY}px) scale(${i.size / BIG})`;
+      words.style.transform = `translateX(${(i.mark - i.x) * WAY}px)`; words.style.maxWidth = name + 'px';
       words.style.opacity = was && is ? 1 : was ? 1 - part(g, 0, .3) : is ? part(g, .6, 1) : 0;
       const over = i.mark + BIG + SPACE + name - i.at + 4;      // a name never leaves its own tab
-      words.style.clipPath = over > 0 ? `inset(0 ${over}px 0 0)` : '';
+      words.style.clipPath = over > 0 ? LANG.rtl ? `inset(0 0 0 ${over}px)` : `inset(0 ${over}px 0 0)` : '';
     }
     if (!same) { a.p.el.style.opacity = 1 - part(g, 0, .45); b.p.el.style.opacity = part(g, .5, 1); }      // never two texts at once
   }
@@ -163,11 +164,11 @@ const TABS = (() => {
   function foot(p) {
     if (tabFor(p) === first) return;
     const at = row.indexOf(p), a = row[at - 1], b = row[at + 1], nav = document.createElement('nav'), pinned = pins.includes(p);
-    nav.className = 'near'; nav.setAttribute('aria-label', 'Tabs');
-    nav.innerHTML = `<button type="button" class="to">${arrow(-1)}<span></span></button>` + (p === last ? '' : `<div class="own"><button type="button" class="pin" aria-pressed="${pinned}" title="${pinned ? 'Take its tab away' : 'Keep its tab'}">${icon('pin')}<span>${pinned ? 'Pinned' : 'Pin'}</span></button></div>`)
+    nav.className = 'near'; nav.setAttribute('aria-label', LANG('Tabs'));
+    nav.innerHTML = `<button type="button" class="to">${arrow(-1)}<span></span></button>` + (p === last ? '' : `<div class="own"><button type="button" class="pin" aria-pressed="${pinned}" title="${LANG(pinned ? 'Take its tab away' : 'Keep its tab')}">${icon('pin')}<span>${LANG(pinned ? 'Pinned' : 'Pin')}</span></button></div>`)
       + (b ? `<button type="button" class="to"><span></span>${arrow(1)}</button>` : '');
     const [x, y] = nav.querySelectorAll('.to');
-    x.querySelector('span').textContent = a === first ? 'All projects' : a.name; x.onclick = () => a === first ? open('projects') : step(-1);
+    x.querySelector('span').textContent = a === first ? LANG('All projects') : a.name; x.onclick = () => a === first ? open('projects') : step(-1);
     if (b) { y.querySelector('span').textContent = b.name; y.onclick = () => step(1); }
     if (LIKES.can(p.id)) nav.querySelector('.own').prepend(LIKES.button(p.id));
     if (p !== last) nav.querySelector('.pin').onclick = () => { pin(p.id, true); if (front === p && !run) p.el.querySelector('.pin').focus({ preventScroll: true }); };
@@ -236,7 +237,7 @@ const TABS = (() => {
   // ---- the front card, once nothing moves ----
   function rest(from = null) {               // from: how far the row is scrolled, or nothing to bring the open tab into view
     const l = layout(front, from), top = front.el, mine = tabFor(front);
-    offset = l.to; most = l.far; ends(); length.style.width = W + most + 'px'; lane.style.width = W + 'px'; if (Math.abs(bar.scrollLeft - offset) > 1) bar.scrollLeft = offset;
+    offset = l.to; most = l.far; ends(); length.style.width = W + most + 'px'; lane.style.width = W + 'px'; if (Math.abs(bar.scrollLeft * WAY - offset) > 1) bar.scrollLeft = offset * WAY;
     for (const el of box.querySelectorAll('.sheet.on')) { el.style.opacity = ''; if (el !== top) { el.classList.remove('on'); el.inert = true; } }
     top.classList.add('on'); top.inert = false; dispatchEvent(new CustomEvent('front', { detail: top.id }));
     for (const [p, a] of tabs) if (!l.items.has(p)) { if (a === document.activeElement) tabOf(mine).focus({ preventScroll: true }); a.remove(); tabs.delete(p); }
@@ -248,15 +249,15 @@ const TABS = (() => {
   // ---- a row that is longer than the bar ----
   // A finger, a trackpad or a mouse wheel scrolls it. At each end that has more to show, the row goes dark under an arrow, which can be pressed too.
   const more = [-1, 1].map(d => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'more ' + (d < 0 ? 'left' : 'right'); b.setAttribute('aria-label', d < 0 ? 'Tabs further left' : 'Tabs further right');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'more ' + (d < 0 ? 'left' : 'right'); b.setAttribute('aria-label', LANG('More tabs'));
     b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M15 5L8 12L15 19' : 'M9 5L16 12L9 19'}"/></svg>`;
-    b.onclick = () => { settle(); bar.scrollTo({ left: offset + d * W * .6, behavior: calm.matches ? 'auto' : 'smooth' }); };
+    b.onclick = () => { settle(); bar.scrollTo({ left: (offset + d * W * .6) * WAY, behavior: calm.matches ? 'auto' : 'smooth' }); };
     bar.after(b); return b;
   });
   function ends() { more[0].hidden = offset < 2; more[1].hidden = offset > most - 2; dim = (more[0].hidden ? '' : dark(true)) + (more[1].hidden ? '' : dark(false)); }
   function slide(to) { offset = Math.max(0, Math.min(most, to)); ends(); const l = layout(front, offset); show({ a: l, b: l, all: [...l.items.keys()] }, 1); }
-  bar.addEventListener('scroll', () => { if (!run && !drag && Math.abs(bar.scrollLeft - offset) > .5) slide(bar.scrollLeft); }, { passive: true });
-  bar.addEventListener('wheel', e => { if (most && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); bar.scrollLeft += e.deltaY; } }, { passive: false });
+  bar.addEventListener('scroll', () => { if (!run && !drag && Math.abs(bar.scrollLeft * WAY - offset) > .5) slide(bar.scrollLeft * WAY); }, { passive: true });
+  bar.addEventListener('wheel', e => { if (most && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); bar.scrollLeft += e.deltaY * WAY; } }, { passive: false });
   // the first time that someone sees a row that scrolls, it moves a little by itself
   function hint() {
     const KEY = 'aftp-row-seen';
@@ -303,7 +304,7 @@ const TABS = (() => {
   box.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || !e.isPrimary) return; hold = { x: e.clientX, y: e.clientY, at: performance.now(), id: e.pointerId }; });
   addEventListener('pointermove', e => {
     if (!hold || e.pointerId !== hold.id) return;
-    const dx = e.clientX - hold.x, dy = e.clientY - hold.y;
+    const dx = (e.clientX - hold.x) * WAY, dy = e.clientY - hold.y;
     if (!hold.on) {
       if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { hold = null; return; }
       if (Math.abs(dx) < 10) return;
@@ -312,7 +313,7 @@ const TABS = (() => {
     const dir = dx < 0 ? 1 : -1, p = beside(dir);
     if (hold.dir !== dir) { settle(); hold.dir = dir; if (p) drag = begin(p); }
     if (drag) { drag.g = Math.min(1, Math.abs(dx) / (W * .6)); show(drag, drag.g); }
-    hold.v = (e.clientX - (hold.lx ?? hold.x)) / Math.max(1, performance.now() - (hold.lt ?? hold.at)); hold.lx = e.clientX; hold.lt = performance.now();
+    hold.v = (e.clientX - (hold.lx ?? hold.x)) * WAY / Math.max(1, performance.now() - (hold.lt ?? hold.at)); hold.lx = e.clientX; hold.lt = performance.now();
   });
   const letGo = e => {
     if (!hold || e.pointerId !== hold.id) return;
@@ -326,12 +327,12 @@ const TABS = (() => {
   box.addEventListener('wheel', e => {
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     clearTimeout(quiet); quiet = setTimeout(() => { pushed = 0; spent = false; }, 140);
-    pushed += e.deltaX;
+    pushed += e.deltaX * WAY;
     if (!spent && Math.abs(pushed) > 60) { spent = true; step(Math.sign(pushed)); }
   }, { passive: true });
   addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-    if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(WAY); else if (e.key === 'ArrowLeft') step(-WAY);
   });
   document.addEventListener('click', e => {
     const a = e.target.closest?.('a[href^="#"]'); if (!a) return;

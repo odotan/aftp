@@ -7,13 +7,13 @@ const LIKES = (() => {
   const whole = n => Number.isSafeInteger(n) && n > 0 ? n : 0;
   const of = id => ({ likes: whole(counts[id]?.[0]), adds: whole(counts[id]?.[1]), on: liked.has(id) });
   const can = id => RULES.ours.includes(id) || !!document.getElementById(id)?.matches('[data-posted]');
-  function says(id) { const { likes, adds } = of(id); return [likes && (likes === 1 ? '1\u00A0like' : `${likes.toLocaleString('en-US')}\u00A0likes`), adds && `added\u00A0by\u00A0${adds.toLocaleString('en-US')}`].filter(Boolean).join(' · '); }
+  function says(id) { const { likes, adds } = of(id); return [likes && LANG.many(likes, '{n} like', '{n} likes'), adds && LANG('added by {n}', { n: LANG.number(adds) })].filter(Boolean).map(t => t.replace(/ /g, '\u00A0')).join(' · '); }
 
   // ---- the button ----
   function dress(b) {
     const { likes, on } = of(b.dataset.id);
-    b.setAttribute('aria-pressed', on); b.title = on ? 'Take your like back' : 'Like it'; b.setAttribute('aria-label', `Like, ${likes} so far`);
-    b.querySelector('span').textContent = on ? 'Liked' : 'Like'; b.querySelector('b').textContent = likes ? likes.toLocaleString('en-US') : '';
+    b.setAttribute('aria-pressed', on); b.title = LANG(on ? 'Take your like back' : 'Like it'); b.setAttribute('aria-label', LANG('Like, {n} so far', { n: likes }));
+    b.querySelector('span').textContent = LANG(on ? 'Liked' : 'Like'); b.querySelector('b').textContent = likes ? LANG.number(likes) : '';
   }
   function button(id) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'like'; b.dataset.id = id;

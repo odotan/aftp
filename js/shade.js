@@ -1,7 +1,7 @@
 // The shading of the cards, the tabs and the background: lighter at the top left, darker at the bottom right.
 // css/tabs.css holds how light and how dark. This is the box that says where it shows and how strong it is.
 const SHADE = (() => {
-  const places = { off: 'Off', back: 'Background', cards: 'Cards and tabs', both: 'Both' }, KEY = 'aftp-shade', LEAST = 1, MOST = 5;
+  const places = { off: LANG('Off'), back: LANG('Background'), cards: LANG('Cards and tabs'), both: LANG('Both') }, KEY = 'aftp-shade', LEAST = 1, MOST = 5;
   let now = { where: 'both', times: 5 };
   try {
     const kept = JSON.parse(localStorage.getItem(KEY));
@@ -23,7 +23,7 @@ const SHADE = (() => {
 
   // the shading itself, from corner to corner: white that fades out just past the middle, then black that comes in
   const stops = ([lit, dim]) => [[0, 255, lit], [.55, 255, 0], [.55, 0, 0], [1, 0, dim]];
-  const css = much => `linear-gradient(135deg, ${stops(much).map(([at, ink, a]) => `rgba(${ink}, ${ink}, ${ink}, ${a}) ${at * 100}%`).join(', ')})`;
+  const css = much => `linear-gradient(${LANG.rtl ? 225 : 135}deg, ${stops(much).map(([at, ink, a]) => `rgba(${ink}, ${ink}, ${ink}, ${a}) ${at * 100}%`).join(', ')})`;
   // the same for a drawing, in the box l, t, r, b
   function svg(id, much, { l, t, r, b }) {
     const x = (l + r) / 2, y = (t + b) / 2, half = (r - l + b - t) / 4;

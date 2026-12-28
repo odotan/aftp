@@ -60,17 +60,21 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .tabs { position: absolute; z-index: 3; top: var(--clear-t); left: var(--clear-l); right: var(--clear-r); height: var(--tab-h); overflow: auto hidden; overscroll-behavior: contain; scrollbar-width: none; clip-path: inset(var(--edge) var(--edge) 0 round var(--round) var(--round) 0 0); }
 .tabs::-webkit-scrollbar { display: none; }
 .run { height: 100%; }
-.lane { position: sticky; left: 0; height: 100%; overflow: hidden; }
+.lane { position: sticky; inset-inline-start: 0; height: 100%; overflow: hidden; }
 /* the dark ends of a row that goes on, each with an arrow */
 .more { position: absolute; z-index: 4; top: calc(var(--clear-t) + var(--edge)); width: 58px; height: calc(var(--tab-h) - var(--edge)); display: flex; align-items: center; color: var(--white); -webkit-tap-highlight-color: transparent; }
-.more.left { left: calc(var(--clear-l) + var(--edge)); padding-left: 6px; background: linear-gradient(90deg, rgb(7 7 7 / .88) 34%, transparent); border-top-left-radius: var(--round); }
-.more.right { right: calc(var(--clear-r) + var(--edge)); padding-right: 6px; justify-content: flex-end; background: linear-gradient(270deg, rgb(7 7 7 / .88) 34%, transparent); border-top-right-radius: var(--round); }
+.more { --to: 90deg; }
+.more.right, [dir=rtl] .more.left { --to: 270deg; }
+[dir=rtl] .more.right { --to: 90deg; }
+.more.left { inset-inline-start: calc(var(--clear-l) + var(--edge)); padding-inline-start: 6px; background: linear-gradient(var(--to), rgb(7 7 7 / .88) 34%, transparent); border-start-start-radius: var(--round); }
+.more.right { inset-inline-end: calc(var(--clear-r) + var(--edge)); padding-inline-end: 6px; justify-content: flex-end; background: linear-gradient(var(--to), rgb(7 7 7 / .88) 34%, transparent); border-start-end-radius: var(--round); }
 .more[hidden] { display: none; }
 .more svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.tab { position: absolute; top: 0; left: 0; height: var(--tab-h); color: var(--ink); font-weight: 700; font-size: 20px; line-height: 1.1; white-space: nowrap; }
+.tab { position: absolute; top: 0; inset-inline-start: 0; height: var(--tab-h); color: var(--ink); font-weight: 700; font-size: 20px; line-height: 1.1; white-space: nowrap; }
 .tab .mark, .tab .words { position: absolute; transform-origin: 0 50%; }
-.tab .mark { left: 0; top: calc((var(--edge) + var(--tab-h) - var(--mark)) / 2); width: var(--mark); height: var(--mark); color: var(--bright); }
-.tab .words { left: calc(var(--mark) + var(--space)); top: calc((var(--edge) + var(--tab-h)) / 2 - .65em); padding: .1em 0; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+[dir=rtl] :is(.tab .mark, .tab .words) { transform-origin: 100% 50%; }
+.tab .mark { inset-inline-start: 0; top: calc((var(--edge) + var(--tab-h) - var(--mark)) / 2); width: var(--mark); height: var(--mark); color: var(--bright); }
+.tab .words { inset-inline-start: calc(var(--mark) + var(--space)); top: calc((var(--edge) + var(--tab-h)) / 2 - .65em); padding: .1em 0; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .tab.platform .words { top: calc((var(--edge) + var(--tab-h)) / 2 - 1.2em); }      /* two lines */
 .mark svg { display: block; width: 100%; height: 100%; }
 .tab:focus-visible { outline-offset: -6px; border-radius: 16px; }
@@ -80,6 +84,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .sheet { position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: var(--ink); visibility: hidden; touch-action: pan-y pinch-zoom; }
 .sheet.on { visibility: visible; }
 .deck { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+[dir=rtl] :is(.deck, .more svg, .near .to svg) { transform: scaleX(-1); }      /* a mirror image, from right to left */
 .inside { position: absolute; top: var(--tab-h); left: var(--edge); right: var(--edge); bottom: var(--edge); overflow: hidden auto; overscroll-behavior: contain; border-radius: 0 0 var(--round) var(--round); padding: 0 calc(var(--side) - var(--edge)); }
 /* a quiet scroll bar that stays clear of the round corners. It only shows while the card scrolls (js/inside.js), or while the mouse is on it. It keeps its room beside the words, so they never move. */
 @property --thumb { syntax: "<color>"; inherits: true; initial-value: transparent; }
@@ -97,10 +102,10 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .near button { display: flex; align-items: center; height: 100%; font-weight: 700; font-size: 18px; }
 .near .to { flex: 1 1 0; }
 .near .to:last-child:not(:first-child) { justify-content: flex-end; }
-.near svg + span { margin-left: 10px; }
-.near b { margin-left: 8px; }
+.near svg + span { margin-inline-start: 10px; }
+.near b { margin-inline-start: 8px; }
 .near b:empty { display: none; }
-.near span + svg { margin-left: 10px; }
+.near span + svg { margin-inline-start: 10px; }
 .near span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .near svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--bright); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 /* the open tab's own like and pin */
@@ -116,7 +121,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   .near button { font-size: 16px; }
   .own { gap: 0; margin: 0; }
   .own button { min-width: 42px; justify-content: center; }
-  .near b { margin-left: 5px; }
+  .near b { margin-inline-start: 5px; }
   .own span { display: none; }
 }
 /* on its side there's little height and a lot of width */

@@ -7,14 +7,14 @@
   async function ask(what, body = {}) {
     try {
       const r = await (await fetch(`${API}/${what}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) })).json();
-      if (r.out) visit(null); return r;
-    } catch { return { error: 'No connection. Your words are still in this browser. Try again in a moment.', offline: true }; }
+      if (r.out) visit(null); if (r.error) r.error = LANG(r.error); return r;
+    } catch { return { error: LANG('No connection. Your words are still in this browser. Try again in a moment.'), offline: true }; }
   }
   function visit(t) { token = t; keep(VISIT, t); if (!t) { me = null; LIKES.bring(null, []); } draw(); }
 
   // ---- passkeys: the phone's or the computer's own way of knowing you ----
   const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), text = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  const can = () => !!(window.PublicKeyCredential && navigator.credentials), CANT = 'This browser can’t do passkeys. Open aftpeople.net in Safari or Chrome.';
+  const can = () => !!(window.PublicKeyCredential && navigator.credentials), CANT = LANG('This browser can’t do passkeys. Open aftpeople.net in Safari or Chrome.');
   // The challenge is there before the button is pressed, because some browsers only open the passkey window right after a press
   let ready = null;
   const challenge = async () => { if (!ready || Date.now() - ready.at > 4 * 60e3) await prepare(); const c = ready; ready = null; return c; };
@@ -25,12 +25,12 @@
       const k = await navigator.credentials.create({ publicKey: { rp: { id: 'aftpeople.net', name: 'Automatic for the People' }, user: { id: crypto.getRandomValues(new Uint8Array(16)), name, displayName: name }, challenge: bytes(c.challenge),
         pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' }, attestation: 'none', timeout: 300000 } }), r = k.response;
       return { id: k.id, key: text(r.getPublicKey()), alg: r.getPublicKeyAlgorithm(), clientData: text(r.clientDataJSON), authData: text(r.getAuthenticatorData()) };
-    } catch (e) { return { error: e.name === 'NotAllowedError' ? 'That was stopped, so nothing was made.' : 'This device couldn’t make a passkey.' }; }
+    } catch (e) { return { error: LANG(e.name === 'NotAllowedError' ? 'That was stopped, so nothing was made.' : 'This device couldn’t make a passkey.') }; }
   }
   async function use() {
     const c = await challenge(); if (c.error) return c;
     try { const k = await navigator.credentials.get({ publicKey: { rpId: 'aftpeople.net', challenge: bytes(c.challenge), userVerification: 'required', timeout: 300000 } }), r = k.response; return { id: k.id, clientData: text(r.clientDataJSON), authData: text(r.authenticatorData), signature: text(r.signature) }; }
-    catch { return { error: 'No passkey was used. If you have your paper code, sign in with that.' }; }
+    catch { return { error: LANG('No passkey was used. If you have your paper code, sign in with that.') }; }
   }
 
   // ---- the card "Your account" ----
@@ -39,23 +39,23 @@
   function draw() {
     if (token && panel !== 'code') panel = 'in'; else if (!token && panel !== 'paper') panel = 'out';
     document.querySelectorAll('#you [data-when]').forEach(el => { el.hidden = !el.dataset.when.split(' ').includes(panel); });
-    $('you-title').textContent = panel === 'in' ? (me ? `Hello ${me.name}` : 'Your account') : panel === 'code' ? 'Write this down on paper' : panel === 'paper' ? 'Your paper code' : pending?.like ? 'Who likes it?' : 'Who’s posting?';
-    $('you-done').textContent = pending ? `I wrote it down. ${pending.like ? 'Now like it' : 'Post my project'}` : 'I wrote it down';
+    $('you-title').textContent = panel === 'in' && me ? LANG('Hello {name}', { name: me.name }) : LANG(panel === 'in' ? 'Your account' : panel === 'code' ? 'Write this down on paper' : panel === 'paper' ? 'Your paper code' : pending?.like ? 'Who likes it?' : 'Who’s posting?');
+    $('you-done').textContent = LANG(!pending ? 'I wrote it down' : pending.like ? 'I wrote it down. Now like it' : 'I wrote it down. Post my project');
     $('you-projects').replaceChildren(...(me?.projects || []).map(own));
     $('you-none').hidden = panel !== 'in' || !me || me.projects.length > 0;
   }
   const HOW = { waiting: p => p.online ? 'Online. The change waits for a look.' : 'Waits for a look', online: () => 'Online', declined: p => p.online ? 'Online. The change wasn’t taken.' : 'Wasn’t taken', down: () => 'Taken down' };
   function own(p) {
     const li = document.createElement('li'), b = document.createElement('b'), how = document.createElement('span'), row = document.createElement('div'); row.className = 'acts';
-    b.textContent = p.name; how.textContent = HOW[p.state]?.(p) || '';
-    const button = (words, act) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = words; act(x); row.append(x); };
+    b.textContent = p.name; how.textContent = HOW[p.state] ? LANG(HOW[p.state](p)) : '';
+    const button = (words, act) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = LANG(words); act(x); row.append(x); };
     if (p.online && PAGE.has(p.id)) button('Open', x => { x.onclick = () => TABS.open(p.id); });
     button('Change it', x => { x.onclick = () => DRAFT.take(p); });
-    button('Remove', x => PAGE.twice(x, 'Press again to remove it', async () => { const r = await ask('remove', { id: p.id }); if (r.error) { says(r.error); return; } if (DRAFT.id === p.id) DRAFT.lost(); gone.add(p.id); me.projects = me.projects.filter(q => q !== p); draw(); sync(); }));
+    button('Remove', x => PAGE.twice(x, LANG('Press again to remove it'), async () => { const r = await ask('remove', { id: p.id }); if (r.error) { says(r.error); return; } if (DRAFT.id === p.id) DRAFT.lost(); gone.add(p.id); me.projects = me.projects.filter(q => q !== p); draw(); sync(); }));
     li.append(b, how, row); return li;
   }
   const gone = new Set();                    // removed here a moment ago: everyone's list can still have it for a minute
-  const busy = async (b, act) => { b.disabled = true; says('One moment.'); try { says(await act()); } finally { b.disabled = false; } };
+  const busy = async (b, act) => { b.disabled = true; says(LANG('One moment.')); try { says(await act()); } finally { b.disabled = false; } };
   async function come(r) {                   // someone is signed in now
     if (r.error) return r.error;
     if (r.paper) { $('you-code').textContent = r.paper; panel = 'code'; } else panel = 'in';
@@ -63,32 +63,32 @@
   }
   function carryOn() { const p = pending; if (p?.like) { pending = null; TABS.open(p.like); mark(p.like, 'like', true); } else if (p) post(); }
   $('you-new').addEventListener('submit', e => { e.preventDefault(); const name = RULES.clean($('you-name').value, RULES.person.most, false);
-    if (!name) { says('Pick a name first.'); $('you-name').focus(); return; } if (!can()) { says(CANT); return; }
+    if (!name) { says(LANG('Pick a name first.')); $('you-name').focus(); return; } if (!can()) { says(CANT); return; }
     busy($('you-up'), async () => { const k = await make(name); return k.error || come(await ask('up', { ...k, name })); }); });
   $('you-in').onclick = e => { if (!can()) { says(CANT); return; } busy(e.currentTarget, async () => { const k = await use(); return k.error || come(await ask('in', k)); }); };
   $('you-lost').onclick = () => { panel = 'paper'; says(); draw(); $('you-paper').focus(); };
   $('you-back').onclick = () => { panel = 'out'; says(); draw(); };
   $('you-with-paper').addEventListener('submit', e => { e.preventDefault(); busy(e.submitter || $('you-with-paper').querySelector('button'), async () => { const r = await ask('paper', { code: $('you-paper').value }); if (!r.error) $('you-paper').value = ''; return come(r); }); });
   $('you-done').onclick = () => { $('you-code').textContent = ''; panel = 'in'; says(); draw(); carryOn(); };
-  $('you-key').onclick = e => { if (!can()) { says(CANT); return; } busy(e.currentTarget, async () => { const k = await make(me?.name || 'Me'); if (k.error) return k.error; const r = await ask('key', k); return r.error || 'This device can sign you in now.'; }); };
-  $('you-out').onclick = async () => { await ask('out'); visit(null); says('You’re signed out.'); };
-  PAGE.twice($('you-leave'), 'Press again: everything goes', async () => { const mine = me?.projects.map(p => p.id) || [], r = await ask('leave'); if (r.error) { says(r.error); return; } mine.forEach(id => gone.add(id)); if (DRAFT.id) DRAFT.lost(); visit(null); keep(SEEN, null); says('Your account and your projects are gone.'); sync(); });
+  $('you-key').onclick = e => { if (!can()) { says(CANT); return; } busy(e.currentTarget, async () => { const k = await make(me?.name || 'Me'); if (k.error) return k.error; const r = await ask('key', k); return r.error || LANG('This device can sign you in now.'); }); };
+  $('you-out').onclick = async () => { await ask('out'); visit(null); says(LANG('You’re signed out.')); };
+  PAGE.twice($('you-leave'), LANG('Press again: everything goes'), async () => { const mine = me?.projects.map(p => p.id) || [], r = await ask('leave'); if (r.error) { says(r.error); return; } mine.forEach(id => gone.add(id)); if (DRAFT.id) DRAFT.lost(); visit(null); keep(SEEN, null); says(LANG('Your account and your projects are gone.')); sync(); });
 
   // ---- posting ----
   async function post() {
     const b = $('mine-post'), note = $('mine-says');
     if (!DRAFT.any) { pending = null; return; }
-    const { error } = RULES.project(DRAFT.words); if (error) { pending = null; TABS.open('my-idea'); note.textContent = error; return; }
+    const { error } = RULES.project(DRAFT.words); if (error) { pending = null; TABS.open('my-idea'); note.textContent = LANG(error); return; }
     if (!token) { signUpFor({ post: true }); return; }
-    pending = null; TABS.open('my-idea'); b.disabled = true; note.textContent = 'One moment.';
+    pending = null; TABS.open('my-idea'); b.disabled = true; note.textContent = LANG('One moment.');
     const r = await ask('post', { id: DRAFT.id, project: DRAFT.words }); b.disabled = false;
-    if (r.out) { signUpFor({ post: true }, 'Sign in once more, and it’s posted.'); return; }
-    if (r.gone) { DRAFT.lost(); note.textContent = 'It was removed, so this would be a new one. Press again to post it.'; return; }
+    if (r.out) { signUpFor({ post: true }, LANG('Sign in once more, and it’s posted.')); return; }
+    if (r.gone) { DRAFT.lost(); note.textContent = LANG('It was removed, so this would be a new one. Press again to post it.'); return; }
     if (r.error) { note.textContent = r.error; return; }
     DRAFT.posted(r.id); sync();
   }
   $('mine-post').onclick = post;
-  addEventListener('report', async ({ detail: { id, b } }) => { const r = await ask('report', { id }); PAGE.flash(b, r.error || 'Thanks. Someone will look at it.'); });
+  addEventListener('report', async ({ detail: { id, b } }) => { const r = await ask('report', { id }); PAGE.flash(b, r.error || LANG('Thanks. Someone will look at it.')); });
 
   // ---- likes, and tabs that someone added ----
   function signUpFor(what, words) { TABS.open('you'); pending = what; panel = 'out'; says(words); draw(); }
@@ -99,7 +99,7 @@
       const r = await ask('mark', { id, what, on });
       if (!r.error) { LIKES.put(id, { likes: r.likes, adds: r.adds, on: what === 'like' ? r.on : undefined }); return; }
       if (what !== 'like') return;
-      LIKES.put(id, was); if (r.out) signUpFor({ like: id }, 'Sign in once more, and you like it.'); else PAGE.tell(r.offline ? 'No connection. Try again in a moment.' : r.error);
+      LIKES.put(id, was); if (r.out) signUpFor({ like: id }, LANG('Sign in once more, and you like it.')); else PAGE.tell(r.offline ? LANG('No connection. Try again in a moment.') : r.error);
     });
   }
   addEventListener('like', ({ detail: { id, on } }) => { if (token) mark(id, 'like', on); else signUpFor({ like: id }); });
@@ -111,8 +111,8 @@
     const fresh = list.filter(p => seen[p.id] === 'waiting' && p.state !== 'waiting'), p = fresh.find(p => p.state === 'online') || fresh[0];
     keep(SEEN, JSON.stringify(Object.fromEntries(list.map(p => [p.id, p.state]))));
     if (!p) return;
-    const a = document.createElement('a'); a.href = p.state === 'online' ? '#' + p.id : '#you'; a.textContent = p.state === 'online' ? 'Open it' : 'Look at it';
-    $('news').replaceChildren(p.state === 'online' ? `Everyone can see “${p.name}” now. ` : `“${p.name}” wasn’t taken. `, a); $('news').hidden = false;
+    const a = document.createElement('a'); a.href = p.state === 'online' ? '#' + p.id : '#you'; a.textContent = LANG(p.state === 'online' ? 'Open it' : 'Look at it');
+    $('news').replaceChildren(LANG(p.state === 'online' ? 'Everyone can see “{name}” now.' : '“{name}” wasn’t taken.', { name: p.name }) + ' ', a); $('news').hidden = false;
     if (p.state === 'online' && !TABS.isPinned(p.id)) TABS.pin(p.id);
   }
   const wordsOf = p => Object.fromEntries([...Object.keys(RULES.fields), 'color', 'from', 'code'].map(k => [k, p[k]]));

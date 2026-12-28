@@ -3,7 +3,7 @@
 const WORK = (() => {
   const KEY = 'aftp-work', KEEP = 10 * 60e3, OWN = ['OWNER', 'MEMBER', 'COLLABORATOR'], asked = new Map(), codes = new WeakMap();
   const make = (tag, text, more) => Object.assign(document.createElement(tag), { textContent: text }, more);
-  const when = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const when = t => LANG.date(t, { month: 'short', day: 'numeric', timeZone: 'UTC' });
   const words = t => { const s = RULES.clean(t, 200, false); return s.length > 80 ? s.slice(0, 78).replace(/\s+\S*$/, '') + '…' : s; };
   const get = async path => { const r = await fetch('https://api.github.com/repos/' + path, { headers: { Accept: 'application/vnd.github+json' } }); if (!r.ok) throw r.status; return r.json(); };
 
@@ -12,7 +12,7 @@ const WORK = (() => {
     let kept = {}; try { kept = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch {}
     if (Date.now() - kept[repo]?.at < KEEP) return kept[repo];
     const [open, last] = await Promise.all([get(`${repo}/issues?state=open&per_page=100`).catch(e => { if (e === 410) return []; throw e; }), get(`${repo}/commits?per_page=10`)]);
-    const own = open.filter(i => OWN.includes(i.author_association) || i.assignees?.length), by = i => (i.assignees?.length ? i.assignees : [i.user]).map(u => u.login).join(' and ');
+    const own = open.filter(i => OWN.includes(i.author_association) || i.assignees?.length), by = i => (i.assignees?.length ? i.assignees : [i.user]).map(u => u.login).join(', ');
     const work = { at: Date.now(),
       wanted: own.filter(i => !i.pull_request && !i.assignees?.length).map(i => ({ says: words(i.title), no: i.number })),
       doing: own.filter(i => i.pull_request || i.assignees?.length).map(i => ({ says: words(i.title), no: i.number, by: by(i), change: !!i.pull_request })),
@@ -24,14 +24,14 @@ const WORK = (() => {
 
   const link = (text, href) => make('a', text, { href, ...(href.startsWith('https:') ? { target: '_blank', rel: 'noopener nofollow ugc' } : {}) });
   function row(title, ...lines) { const div = make('div', ''), dd = make('dd', ''); lines.filter(Boolean).forEach(line => { const p = make('p', ''); p.append(...line); dd.append(p); }); div.append(make('dt', title), dd); return div; }
-  const some = (list, line, more) => [...list.slice(0, 3).map(line), list.length > 3 && [link(`${list.length - 3} more`, more)]];
+  const some = (list, line, more) => [...list.slice(0, 3).map(line), list.length > 3 && [link(LANG('{n} more', { n: LANG.number(list.length - 3) }), more)]];
   function draw(card, code, w) {
-    const repo = code.slice(19), many = (n, one, all) => `${n} ${n === 1 ? one : all}`;
+    const repo = code.slice(19);
     const part = make('dl', '', { className: 'ways work' });
     part.append(
-      row('Asked for', ...some(w.wanted, i => [link(i.says, `${code}/issues/${i.no}`)], `${code}/issues`), w.others && [link(many(w.others, 'more from others', 'more from others'), `${code}/issues`)], !w.wanted.length && !w.others && ['Nothing right now. ', link('Ask for something', `${code}/issues/new`)]),
-      row('Being worked on', ...some(w.doing, i => [link(i.says, i.change ? `try/#${repo}/${i.no}` : `${code}/issues/${i.no}`), `, by ${i.by}`], `${code}/pulls`), w.offered && [link(many(w.offered, 'offered change', 'offered changes'), `try/#${repo}`), ` ${w.offered === 1 ? 'waits' : 'wait'} for a look.`], !w.doing.length && !w.offered && ['Nothing right now.']),
-      row('Went in last', ...(w.last.length ? w.last.map(c => [`${c.says}, by ${c.by}, ${c.day}`]) : [['Nothing yet.']])));
+      row(LANG('Asked for'), ...some(w.wanted, i => [link(i.says, `${code}/issues/${i.no}`)], `${code}/issues`), w.others && [link(LANG('{n} more from others', { n: LANG.number(w.others) }), `${code}/issues`)], !w.wanted.length && !w.others && [LANG('Nothing right now.') + ' ', link(LANG('Ask for something'), `${code}/issues/new`)]),
+      row(LANG('Being worked on'), ...some(w.doing, i => [link(i.says, i.change ? `try/#${repo}/${i.no}` : `${code}/issues/${i.no}`), ' · ', LANG('By {name}', { name: i.by })], `${code}/pulls`), w.offered && [link(LANG.many(w.offered, '{n} offered change waits for a look', '{n} offered changes wait for a look'), `try/#${repo}`)], !w.doing.length && !w.offered && [LANG('Nothing right now.')]),
+      row(LANG('Went in last'), ...(w.last.length ? w.last.map(c => [make('span', c.says, { dir: 'auto' }), ' · ', LANG('By {name}', { name: c.by }), ' · ', c.day]) : [[LANG('Nothing yet.')]])));
     card.querySelector('.work')?.remove(); card.querySelector('.build').prepend(part);
   }
 

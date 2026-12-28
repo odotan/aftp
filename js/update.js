@@ -30,7 +30,7 @@
   function go() {
     if (!holds()) { refresh(); return; }
     if (!button) { button = Object.assign(document.createElement('button'), { type: 'button', className: 'button refresh', onclick: refresh }); document.body.append(button); }
-    button.textContent = `Version ${found} is here. Tap when you’re done.`;
+    button.textContent = LANG('Version {n} is here. Tap when you’re done.', { n: found });
   }
   async function check() {
     if (asking || document.hidden) return;

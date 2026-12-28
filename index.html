@@ -20,12 +20,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.64">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.64">
-<link rel="stylesheet" href="css/inside.css?v=0.1.64">
-<link rel="stylesheet" href="css/any-os.css?v=0.1.64">
-<link rel="stylesheet" href="css/generator.css?v=0.1.64">
-<script src="js/font.js?v=0.1.64"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.65">
+<link rel="stylesheet" href="lang/lang.css?v=0.1.65">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.65">
+<link rel="stylesheet" href="css/inside.css?v=0.1.65">
+<link rel="stylesheet" href="css/any-os.css?v=0.1.65">
+<link rel="stylesheet" href="css/generator.css?v=0.1.65">
+<script src="lang/lang.js?v=0.1.65" data-also="data-name data-line data-state"></script>
+<script src="js/font.js?v=0.1.65"></script>
 </head>
 <body>
 
@@ -35,6 +37,7 @@
 <main id="sheets">
   <section class="sheet platform" id="platform" data-name="Automatic for the People" data-mark="platform" aria-label="Automatic for the People">
     <div class="inside">
+      <div class="tongue" data-lang-menu></div>
       <div class="first">
         <div class="say">
           <h1><span>Have an idea?</span> Collaborate with talented people and AI to make it a reality.</h1>
@@ -146,9 +149,10 @@
         <li><b>What’s kept when you post:</b> your words and when you posted them. They also go by e-mail to the person who looks at projects, as a name and a link.</li>
         <li><b>What’s kept when you like or pin a project while you’re signed in:</b> which one it was. Everyone sees how many people did, and never who.</li>
         <li><b>What’s never asked:</b> your real name, your e-mail, your phone number.</li>
-        <li><b>In your browser:</b> your draft, your pins, your likes and that you’re signed in. No cookies.</li>
+        <li><b>In your browser:</b> your draft, your pins, your likes, the language you picked and that you’re signed in. No cookies.</li>
         <li><b>Where it is:</b> the pages are on GitHub, and what people post is on Cloudflare. Like every website, those two see your device’s internet address when it asks for a page. We don’t keep it.</li>
         <li><b>What comes from elsewhere:</b> Jonemo, the hiu.sh game and the Generator load from their own places when you open them. The Generator asks Wikipedia for new things, and tells it nothing about you. The page of a project with open code asks GitHub what its people are working on, and a change that you try comes from GitHub and jsDelivr.</li>
+        <li class="when-talk" hidden><b>If you talk on WhatsApp:</b> a small program answers, and it keeps nothing: not your number and not what you write. WhatsApp itself belongs to Meta and works by its own rules. In a project’s group, everyone can see your phone number.</li>
         <li><b>Taking it back:</b> Your account has a button for each project, and one that removes everything at once. Cloudflare can keep older copies for up to 30 days. What others have read or copied by then can’t be called back.</li>
       </ul>
     </div></div>
@@ -246,7 +250,7 @@
           <div><dt>It counts in blocks</dt><dd>Fast at first, with Solana’s blocks, then with Ethereum’s, then with Bitcoin’s, up to 150.</dd></div>
           <div><dt>Open code</dt><dd><a class="open-code" href="https://github.com/ODOTAN/hiu.sh" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
         </dl>
-        <p class="state"><a href="https://hiu.sh" target="_blank" rel="noopener">Play it at hiu.sh</a>, right in your browser.</p>
+        <p class="state"><a href="https://hiu.sh" target="_blank" rel="noopener">Play it at hiu.sh, right in your browser</a>.</p>
       </div>
       <div class="picture">
         <div class="comb" id="hi" role="group" aria-label="People to say hi to, an example"></div>
@@ -358,8 +362,8 @@
   <section class="sheet project written forest" id="my-idea" data-name="My idea" data-mark="mine" data-state="Your draft" data-off>
     <div class="inside"><div class="first">
       <div class="say">
-        <h2 class="big"></h2>
-        <p class="lead"></p>
+        <h2 class="big" dir="auto"></h2>
+        <p class="lead" dir="auto"></p>
         <dl class="ways"></dl>
       </div>
       <div class="picture wide"><div class="form own-idea">
@@ -403,22 +407,24 @@
   </section>
 </main>
 <!-- Not shown: js/update.js reads it, to know when a newer version is online. -->
-<p hidden class="version">Version 0.1.64</p>
+<p hidden class="version">Version 0.1.65</p>
 
-<script src="js/drawings.js?v=0.1.64"></script>
-<script src="js/shade.js?v=0.1.64"></script>
-<script src="js/rules.js?v=0.1.64"></script>
-<script src="js/looks.js?v=0.1.64"></script>
-<script src="js/work.js?v=0.1.64"></script>
-<script src="js/build.js?v=0.1.64"></script>
-<script src="js/posted.js?v=0.1.64"></script>
-<script src="js/likes.js?v=0.1.64"></script>
-<script src="js/draft.js?v=0.1.64"></script>
-<script src="js/tabs.js?v=0.1.64"></script>
-<script src="js/inside.js?v=0.1.64"></script>
-<script src="js/account.js?v=0.1.64"></script>
-<script src="js/any-os.js?v=0.1.64"></script>
-<script src="js/generator.js?v=0.1.64"></script>
-<script src="js/update.js?v=0.1.64"></script>
+<script>LANG.page();</script>
+<script src="js/drawings.js?v=0.1.65"></script>
+<script src="js/shade.js?v=0.1.65"></script>
+<script src="js/rules.js?v=0.1.65"></script>
+<script src="js/looks.js?v=0.1.65"></script>
+<script src="js/work.js?v=0.1.65"></script>
+<script src="js/talk.js?v=0.1.65"></script>
+<script src="js/build.js?v=0.1.65"></script>
+<script src="js/posted.js?v=0.1.65"></script>
+<script src="js/likes.js?v=0.1.65"></script>
+<script src="js/draft.js?v=0.1.65"></script>
+<script src="js/tabs.js?v=0.1.65"></script>
+<script src="js/inside.js?v=0.1.65"></script>
+<script src="js/account.js?v=0.1.65"></script>
+<script src="js/any-os.js?v=0.1.65"></script>
+<script src="js/generator.js?v=0.1.65"></script>
+<script src="js/update.js?v=0.1.65"></script>
 </body>
 </html>

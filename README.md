@@ -9,12 +9,14 @@ It's a first draft. Its pages take no money and make no coins. Jonemo and the hi
 Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. Six things come from other places: the projects that people posted from api.aftpeople.net (see Posting projects), and, each when its card is opened, Jonemo from jonemo.com, the hiu.sh game from hiu.sh, new things from Wikipedia for the Generator, the work on a project from GitHub when its card is opened, and offered changes from GitHub and jsDelivr on the page for trying them.
 
 - `index.html`: every page. They’re cards in one deck, all the same size.
+- `lang/`: the site in eleven languages, and the menu to pick one. See Languages.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
 - `js/tabs.js`: opening, swiping and the arrow keys. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
 - `js/posted.js`: how a posted project's page is made, and a visitor's own draft too. The words go in as plain text, never as code. The newest list is kept in the browser (`aftp-posted`), so that tabs are there at once.
 - `js/draft.js`: a visitor's own idea. The form on the last card makes a page with a tab, `#my-idea`, that only this browser shows (`aftp-idea`) until it's posted.
 - `js/account.js`: signing up and in, posting, and what's new. Every question to the server is in this file. It keeps in the browser that someone is signed in (`aftp-visit`) and how their projects stood last time (`aftp-seen`).
 - `js/build.js`: the button Build it with your AI on every project. It copies what the page says, with a few lines on how to begin, for people to paste into an AI of their own. This site asks no AI anything. A project with open code also has Offer a change, a short guide that folds open: copy it on GitHub, change the copy, try it, send it in as a pull request.
+- `js/talk.js`: Talk on WhatsApp, a button on every project. It opens the visitor's own WhatsApp with the site's bot. The number stands in this one file, and while it's empty nothing shows. `talk/` is a page of its own that any app can link to: `/talk/#PROJECT`. It opens the same chat, so an app never has to know the number. The bot is in `whatsapp/`, see its own README.
 - `js/work.js`: the work on a project with open code, on its page: what's asked for (open issues), what's being worked on (issues given to someone, and pull requests) and what went in last (commits). It asks GitHub's open data, with no key, when the card is opened, and keeps the answer for ten minutes. A title only shows when the project's own people wrote it or gave it to someone; the rest is only counted. Without an answer the page simply doesn't have it.
 - `try/`: a page of its own, to try such a change before the yes. `/try/#WHO/WHAT` lists a project's open pull requests, and `/try/#WHO/WHAT/7` shows the page with number 7 in it, and as it is now. It reads GitHub's open data with no key, and the files from cdn.jsdelivr.net at that one commit. Anybody can offer a change, so the page runs in a sandboxed frame with no address of its own: it can't reach what the site keeps in the browser or the pages around it, and a content policy lets it load only its own files and send nothing. It shows web pages, not a server or a device's software, and says when a change touches those. How it looks says nothing about how safe its code is. Only the open code that the site's projects link to can be opened here. The answer is given on GitHub.
 - `js/likes.js`: how many people like each project and how many added its tab, and the like button at the foot of a project. One like for each account. A pin counts under Most added when someone who is signed in presses it. The numbers are also kept in the browser (`aftp-counts`, `aftp-liked`).
@@ -41,6 +43,15 @@ A small program that lets people post projects. It runs as a Cloudflare Worker a
 - `server/look.html`: the page behind the e-mail's link, with Approve and Decline. Opening it changes nothing. A yes only counts for the words that were on it.
 - `js/rules.js`: what a project may hold. The page and the server both check with this one file, and both stop a wallet's words and private keys. A project can also name its open code: only an address on GitHub is taken, and it's kept in one form, `https://github.com/WHO/WHAT`.
 - `server/wrangler.jsonc`: the settings. `npx wrangler dev -c server/wrangler.jsonc` runs it on your own computer. Its only tool is Cloudflare's own wrangler, at one exact version, with a checksum for every package in `package-lock.json`.
+
+## Languages
+
+`lang/lang.js` picks the visitor's language from their browser, shows the site in it and has the menu to change it. What someone picks is kept in their browser (`lang`), and a link with `?lang=es` opens in that language for one visit. Hebrew and Arabic run from right to left, and the whole deck is then a mirror image.
+
+- The English sentence itself is the key. In the page nothing is needed: `LANG.page()` goes through it once. In a script it's `LANG('Pin {name}', { name })`.
+- `lang/es.js` and the others hold every sentence in one language. `node tools/lang.mjs` reads the pages and scripts, and says which sentences are missing or not used any more. A sentence that isn't there stays English. `node tools/lang.mjs --list` writes them all.
+- What people post stays in the words they wrote, in its own direction. The Generator makes up its ideas in English, and says so.
+- `lang.js` and `lang.css` are made for more than one site, so nothing in them is about this one: `lang/README.md`.
 
 ## Adding a project
 

@@ -1,6 +1,6 @@
 /* The Generator, and what it draws for the projects that came from it. The page itself is like every other project's (css/inside.css); js/generator.js gives it the idea's colors. */
-.tab[href="#generator"] .words { top: var(--edge); display: flex; align-items: center; height: calc(var(--tab-h) - var(--edge)); padding: 0 56px 0 0; }
-.again { position: absolute; top: 0; right: 0; width: 56px; height: 100%; display: grid; place-items: center; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tab[href="#generator"] .words { top: var(--edge); display: flex; align-items: center; height: calc(var(--tab-h) - var(--edge)); padding: 0; padding-inline-end: 56px; }
+.again { position: absolute; top: 0; inset-inline-end: 0; width: 56px; height: 100%; display: grid; place-items: center; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .again svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-weight: 700; font-size: 24px; line-height: 1.15; overflow-wrap: anywhere; }
 .logo { flex: none; width: 68px; }
@@ -12,4 +12,4 @@
 #generator .note { margin-top: 12px; }
 #generator .note a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 860px), (max-height: 520px) { .brand { margin-bottom: 10px; font-size: 20px; } .logo { width: 48px; } .more-ideas { margin-top: 14px; } }
-@media (max-width: 700px), (max-height: 520px) { .tab[href="#generator"] .words { padding-right: 48px; } .again { width: 48px; } .again svg { width: 26px; height: 26px; } }
+@media (max-width: 700px), (max-height: 520px) { .tab[href="#generator"] .words { padding-inline-end: 48px; } .again { width: 48px; } .again svg { width: 26px; height: 26px; } }

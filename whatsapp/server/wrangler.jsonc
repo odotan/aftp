@@ -1,0 +1,13 @@
+// How Cloudflare runs the WhatsApp bot. It holds no key, no number and no group link: those are typed into Cloudflare itself.
+{
+  "name": "aftpeople-whatsapp",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "whatsapp.aftpeople.net", "custom_domain": true }],
+  // ten answers a minute for each person, so that nobody uses up the free ones
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "5301", "simple": { "limit": 10, "period": 60 } }],
+  "vars": { "SITE": "https://aftpeople.net", "PROJECTS": "https://api.aftpeople.net/projects" },
+  "observability": { "enabled": false }
+}

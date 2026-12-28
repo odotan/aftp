@@ -16,7 +16,7 @@
   // ---- find a project: names that start with it, then words that do, then anything that has it ----
   const MOST = 4, plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   let all;
-  const learn = () => { all = TABS.projects.map(p => ({ p, name: plain(p.name), more: plain(`${p.name} ${p.line} ${p.was}`) })); };
+  const learn = () => { all = TABS.projects.map(p => ({ p, name: plain(p.name), more: plain(`${p.name} ${p.line} ${p.was} ${p.id.replace(/-/g, ' ')}`) })); };
   learn();
   const rank = (a, q) => a.name.startsWith(q) ? 0 : (' ' + a.name).includes(' ' + q) ? 1 : a.name.includes(q) ? 2 : a.more.includes(q) ? 3 : 9;
   // by: likes, adds or nothing, which is the newest first. Those with the same number stay in that order.
@@ -29,11 +29,11 @@
     const says = [state, LIKES.says(p.id)].filter(Boolean).join(' · '); if (says) { const i = document.createElement('i'); i.textContent = says; li.querySelector('.words').append(i); }
     return li;
   }
-  function tell(note, hits, most) { note.textContent = !hits.length ? 'No project by that name yet.' : hits.length > most ? `Showing ${most} of ${hits.length.toLocaleString('en-US')}. Type to narrow it down.` : ''; }
+  function tell(note, hits, most) { note.textContent = !hits.length ? LANG('No project by that name yet.') : hits.length > most ? LANG('Showing {most} of {all}. Type to narrow it down.', { most: LANG.number(most), all: LANG.number(hits.length) }) : ''; }
   // the short list, on the first page: the ones that most people like
   function search() {
     const hits = matches($('ask').value, 'likes');
-    $('found').replaceChildren(...hits.slice(0, MOST).map(p => link(p))); if ($('ask').value.trim()) tell($('count'), hits, MOST); else $('count').textContent = LIKES.of(hits[0].id).likes ? 'The most liked ones are on top.' : '';
+    $('found').replaceChildren(...hits.slice(0, MOST).map(p => link(p))); if ($('ask').value.trim()) tell($('count'), hits, MOST); else $('count').textContent = LIKES.of(hits[0].id).likes ? LANG('The most liked ones are on top.') : '';
     return hits;
   }
   // what people posted last, on the first page too
@@ -51,8 +51,8 @@
     $('list').replaceChildren(...hits.slice(0, PAGE).map(p => {
       const li = link(p, p.state);
       if (TABS.canPin(p)) {
-        const b = document.createElement('button'), on = TABS.isPinned(p); b.type = 'button'; b.className = 'pin'; b.dataset.id = p.id; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `Pin ${p.name}`);
-        b.innerHTML = pinIcon + `<span>${on ? 'Pinned' : 'Pin'}</span>`; li.append(b);
+        const b = document.createElement('button'), on = TABS.isPinned(p); b.type = 'button'; b.className = 'pin'; b.dataset.id = p.id; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', LANG('Pin {name}', { name: p.name }));
+        b.innerHTML = pinIcon + `<span>${LANG(on ? 'Pinned' : 'Pin')}</span>`; li.append(b);
       }
       return li; }));
     tell($('many'), hits, PAGE); return hits;
@@ -94,42 +94,42 @@
     ['photos', 'Photos', '#FF64FE', 'Photos: Maya’s page opens in the photo app you both use.'],
     ['video', 'Video', '#A48BFF', 'Video: a video call starts in the app you both have.']];
   const comb = $('comb');
-  comb.innerHTML = `<div class="cell person" style="${place(0)};--c:var(--white)">${DRAW.hex}<span>Maya</span></div>`
-    + ways.map(([k, name, c], i) => `<button type="button" class="cell way" aria-pressed="false" style="${place(i + 1)};--c:${c}">${DRAW.hex}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg><span>${name}</span></button>`).join('');
+  comb.innerHTML = `<div class="cell person" style="${place(0)};--c:var(--white)">${DRAW.hex}<span>${LANG('Maya')}</span></div>`
+    + ways.map(([k, name, c], i) => `<button type="button" class="cell way" aria-pressed="false" style="${place(i + 1)};--c:${c}">${DRAW.hex}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg><span>${LANG(name)}</span></button>`).join('');
   comb.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const every = [...comb.querySelectorAll('button')];
     every.forEach(o => o.setAttribute('aria-pressed', o === b));
-    $('reach').textContent = ways[every.indexOf(b)][3];
+    $('reach').textContent = LANG(ways[every.indexOf(b)][3]);
     $('reach').scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
   });
 
   // ---- saying hi, as on hiu.sh: your count with someone runs until they press back. Here they always do, after a few seconds. ----
-  const people = ['Maya', 'Noa', 'Leo', 'Ella', 'Sam', 'Ivy', 'Max'], hi = $('hi'), says = $('hi-says');
+  const people = ['Maya', 'Noa', 'Leo', 'Ella', 'Sam', 'Ivy', 'Max'].map(name => LANG(name)), hi = $('hi'), says = $('hi-says');
   hi.innerHTML = people.map((name, i) => `<button type="button" class="cell press" aria-pressed="false" style="${place(i)}">${DRAW.hex}<span>${name}</span><span class="count" aria-hidden="true"></span></button>`).join('');
   let score = 0;
   hi.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const name = people[[...hi.children].indexOf(b)], count = b.querySelector('.count'), until = 8 + Math.floor(Math.random() * 8);
-    if (b.getAttribute('aria-pressed') === 'true') { says.textContent = `You said hi already. Now it’s ${name}’s turn.`; return; }
+    if (b.getAttribute('aria-pressed') === 'true') { says.textContent = LANG('You said hi already. Now it’s {name}’s turn.', { name }); return; }
     let n = 0;
-    b.setAttribute('aria-pressed', 'true'); count.textContent = '+0'; says.textContent = `You said hi. Every block is a point for you, until ${name} says hi back.`;
+    b.setAttribute('aria-pressed', 'true'); count.textContent = '+0'; says.textContent = LANG('You said hi. Every block is a point for you, until {name} says hi back.', { name });
     const blocks = setInterval(() => {                // Solana makes about 2.5 blocks a second
       if (n < until) { count.textContent = '+' + ++n; return; }
       clearInterval(blocks); score += n;
       b.setAttribute('aria-pressed', 'false'); count.textContent = '';
-      says.textContent = `${name} said hi back. You have ${score} points, and now the count runs for ${name}.`;
+      says.textContent = LANG('{name} said hi back. You have {score} points, and now the count runs for {name}.', { name, score });
     }, 400);
   });
 
   // ---- thanx: the last four digits of a payment say thanks ----
   $('offers').innerHTML = [['Maya', 'fixed my bike', '0.0004'], ['Leo', 'taught me guitar', '0.0003'], ['Ella', 'baked us bread', '0.0001']].map(([who, what, paid]) =>
-    `<li><button type="button" class="sign" aria-pressed="false" aria-label="Say thanks to ${who}"><svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon.heart}</svg></button><p><b>${who}</b> ${what}<span class="paid">${paid}<b>0000</b> BTC</span></p></li>`).join('');
+    `<li><button type="button" class="sign" aria-pressed="false" aria-label="${LANG('Say thanks to {name}', { name: LANG(who) })}"><svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon.heart}</svg></button><p><b>${LANG(who)}</b> ${LANG(what)}<span class="paid" dir="ltr">${paid}<b>0000</b> BTC</span></p></li>`).join('');
   $('offers').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const on = b.getAttribute('aria-pressed') !== 'true', p = b.nextSibling, who = p.firstChild.textContent;
     b.setAttribute('aria-pressed', on); p.querySelector('.paid b').textContent = on ? '9999' : '0000';
-    $('thanx-says').textContent = on ? `${who} can see how happy you are: 9999.` : 'Press a heart and look at the last four digits.';
+    $('thanx-says').textContent = on ? LANG('{name} can see how happy you are: 9999.', { name: who }) : LANG('Press a heart and look at the last four digits.');
   });
 
   // ---- Lost and Found ----
@@ -139,11 +139,11 @@
   $('street').innerHTML = DRAW.street();
 
   // ---- Prezzo: a menu in pictures ----
-  $('dishes').innerHTML = [['noodles', 'Noodle soup'], ['pizza', 'Pizza'], ['salad', 'Green salad'], ['cake', 'Cherry cake']].map(([k, name]) => `<button type="button" class="dish">${DRAW.dish[k]}<span>${name}</span></button>`).join('') + '<button type="button" class="waiter">Call the waiter</button>';
+  $('dishes').innerHTML = [['noodles', 'Noodle soup'], ['pizza', 'Pizza'], ['salad', 'Green salad'], ['cake', 'Cherry cake']].map(([k, name]) => `<button type="button" class="dish">${DRAW.dish[k]}<span>${LANG(name)}</span></button>`).join('') + `<button type="button" class="waiter">${LANG('Call the waiter')}</button>`;
   let ordered = 0;
   $('dishes').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    $('prezzo-says').textContent = b.matches('.waiter') ? 'The waiter is on the way to your table.' : `${b.textContent} is ordered. ${++ordered === 1 ? 'That’s one dish' : `That’s ${ordered} dishes`} for your table.`;
+    $('prezzo-says').textContent = b.matches('.waiter') ? LANG('The waiter is on the way to your table.') : LANG(++ordered === 1 ? '{dish} is ordered. That’s one dish for your table.' : '{dish} is ordered. That’s {n} dishes for your table.', { dish: b.textContent, n: ordered });
   });
 
   // ---- the real thing, from the project's own site, in a frame that loads when its card is opened for the first time ----

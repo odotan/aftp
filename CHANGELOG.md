@@ -1,5 +1,15 @@
 # Change log
 
+## 0.1.65 (2026-12-28)
+
+- The site opens in the visitor's own language: English, Spanish, Portuguese, French, German, Russian, Hebrew, Arabic, Hindi, Chinese or Japanese. It reads it from the browser, and nothing is asked or sent anywhere for it.
+- A menu at the top of the first page changes the language. The pick is kept in this browser, and a link with ?lang=es opens in that language.
+- In Hebrew and Arabic everything runs from right to left: the words, the tabs, swipes, arrow keys and the drawings of the cards.
+- The privacy page says that the picked language is kept in the browser.
+- What people post stays in their own words and direction. The Generator makes up ideas in English, and says so in the other languages.
+- lang/ holds one part for every site (lang.js and lang.css) and the words of this one. tools/lang.mjs checks that no sentence is missing in any language.
+- The bot for WhatsApp is in whatsapp/, with a button on every project and the page talk/. It answers in the same eleven languages. Nothing of it shows until it has a phone number.
+
 ## 0.1.64 (2026-12-28)
 
 - **Every project with open code shows the work on its page**: what's asked for, what's being worked on and by whom, and what went in last. An offered change opens on the page where it can be tried. Ask for something leads to GitHub.

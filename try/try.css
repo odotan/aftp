@@ -14,13 +14,13 @@ h1:focus { outline: none; }
 #list p { margin-top: 6px; }
 #list .by { color: var(--soft); }
 #list .close { font-weight: 700; }
-#list .close::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 9px; border-radius: 50%; background: var(--coral); }
+#list .close::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-inline-end: 9px; border-radius: 50%; background: var(--coral); }
 .button { justify-content: center; text-align: center; }
 
 #trial { flex: 1; display: flex; flex-direction: column; min-height: 420px; margin-top: 14px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
 .row .styles { margin: 0; }
-.row .button { margin-left: auto; }
+.row .button { margin-inline-start: auto; }
 .page { display: flex; align-items: center; gap: 10px; font-weight: 700; }
 .page select { max-width: 230px; height: 44px; padding: 0 12px; border: 2px solid var(--rule); border-radius: 14px; background: var(--field); color: var(--ink); font: 700 17px var(--font), "Avenir Next", "Segoe UI", sans-serif; }
 #care { margin-top: 12px; color: var(--ink); }
