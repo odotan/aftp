@@ -14,7 +14,7 @@ is('join, but not which', [ids(say('join the group')).split(',')[0], say('let me
 is('hello', say('hello').text, texts.en.hello); is('nonsense', say('qwerty zxc').text, texts.en.lost); is('a picture', answer({}, world).text, texts.en.unread);
 is('stop', say('STOP').buttons === undefined && say('stop').list === undefined); is('a person', say('I want to talk to a human').text.includes(world.person));
 is('unknown taps', ['about:nope', 'x', 'join:__proto__', 'all:999', 'all:-1', ''].every(i => answer({ press: i }, world).list));
-for (const id of ['jonemo', 'thanx']) is(`${id}: no word about coins`, !/coin|bitcoin|wallet|payment/i.test(press(`about:${id}`).text) && !press('all:0').list.rows.find(r => r.id === `about:${id}`).says);
+for (const id of ['jonemo', 'thanx'].filter(id => ours.some(p => p.id === id))) is(`${id}: no word about coins`, !/coin|bitcoin|wallet|payment/i.test(press(`about:${id}`).text) && !press('all:0').list.rows.find(r => r.id === `about:${id}`).says);
 // WhatsApp's limits, also with many projects and very long words
 const many = { ...world, projects: [...ours, ...Array.from({ length: 40 }, (_, i) => ({ id: `p${i}`, name: `A very long name of a project ${i} 🚀🚀🚀`, says: 'w'.repeat(200), what: '*Long* words that go on. '.repeat(60), code: 'https://github.com/a/' + 'b'.repeat(100) }))] };
 many.groups = Object.fromEntries(many.projects.map(p => [p.id, G]));
@@ -23,8 +23,8 @@ const fits = a => { const m = write(a, { to: '1' }), i = m.interactive, n = s =>
   const r = i.action.sections.flatMap(s => s.rows); return n(i.action.button) <= 20 && n(i.action.sections[0].title) <= 24 && r.length > 0 && r.length <= 10 && r.every(x => n(x.title) <= 24 && n(x.id) <= 200 && (x.description === undefined || n(x.description) <= 72)); };
 is('every answer fits WhatsApp', many.projects.every(p => ['about', 'join', 'help'].every(k => fits(answer({ press: `${k}:${p.id}` }, many)))) && fits(answer({}, many)));
 let seen = [], at = 0; for (let k = 0; k < 20; k++) { const rows = answer({ press: `all:${at}` }, many).list.rows; is.quiet = fits(answer({ press: `all:${at}` }, many)); if (!is.quiet) bad++; seen.push(...rows.filter(r => r.id.startsWith('about')).map(r => r.id)); const next = rows.find(r => r.id.startsWith('all')); if (!next) break; at = +next.id.split(':')[1]; }
-is('the list reaches every project once', [seen.length, new Set(seen).size], [50, 50]);
-is('the next part of the list still joins', answer({ press: 'all:10:join' }, many).list.rows[0].id, 'join:p0');
+is('the list reaches every project once', [seen.length, new Set(seen).size], [many.projects.length, many.projects.length]);
+is('the next part of the list still joins', answer({ press: `all:${ours.length}:join` }, many).list.rows[0].id, 'join:p0');
 is('a long page keeps its address', answer({ press: 'about:p3' }, many).text.endsWith('https://aftpeople.net/#p3'));
 for (const [lang, t] of Object.entries(texts)) is(`${lang} has every text`, Object.keys(t).sort().join() === Object.keys(texts.en).sort().join() && [t.join, t.help, t.others, t.pick].every(s => [...s].length <= 20));
 // the languages: found by the site's own first line, and kept from tap to tap

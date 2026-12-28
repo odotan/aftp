@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.82 (2026-12-28)
+
+- The tabs stand in this order: ANY OS, Jonemo, hiu.sh, ANY network, Prezzo, Parking, Lost and Found, Get Shawarma, and the plus at the end. Tabs that were pinned before take it too.
+- thanx is put away for now. It has no tab, it's in no list and nobody finds it by its name, also not in the WhatsApp bot. Its links open the first page. One word in the page brings it back.
+- The version number stands at the end of the first page, beside the font and the shading, and no longer in its corner.
+
 ## 0.1.81 (2026-12-28)
 
 - **Get Shawarma**, on the server: half a portion isn't taken for a whole pita any more, and the model is told to follow each line of a tilted menu.

@@ -12,22 +12,22 @@ export const ours = [
   ]
  },
  {
+  "id": "any-os",
+  "name": "ANY OS",
+  "says": "Any system, on the computer you have",
+  "what": "ANY OS opens Mac, Windows or Linux in a window on your computer. It also has a desktop of its own, in two styles you already know.",
+  "code": "https://github.com/ODOTAN/ANY.network",
+  "also": [
+   "anyos"
+  ]
+ },
+ {
   "id": "jonemo",
   "name": "Jonemo",
   "says": "A little round wallet that never goes online",
   "what": "Jonemo keeps the keys to your coins away from the internet. Your phone prepares a payment, and Jonemo checks it, shows it to you and signs it.",
   "code": "https://github.com/ODOTAN/cards",
   "quiet": true
- },
- {
-  "id": "any-network",
-  "name": "ANY network",
-  "says": "Find a person once, reach them anywhere",
-  "what": "A phone book for every way there is to reach someone. You find a person once, then pick how to talk to them, and the right app opens.",
-  "code": "https://github.com/ODOTAN/ANY.network",
-  "also": [
-   "anynetwork"
-  ]
  },
  {
   "id": "hiu-sh",
@@ -41,27 +41,14 @@ export const ours = [
   ]
  },
  {
-  "id": "any-os",
-  "name": "ANY OS",
-  "says": "Any system, on the computer you have",
-  "what": "ANY OS opens Mac, Windows or Linux in a window on your computer. It also has a desktop of its own, in two styles you already know.",
+  "id": "any-network",
+  "name": "ANY network",
+  "says": "Find a person once, reach them anywhere",
+  "what": "A phone book for every way there is to reach someone. You find a person once, then pick how to talk to them, and the right app opens.",
   "code": "https://github.com/ODOTAN/ANY.network",
   "also": [
-   "anyos"
+   "anynetwork"
   ]
- },
- {
-  "id": "thanx",
-  "name": "thanx",
-  "says": "A way to try to bring Bitcoin to everyone",
-  "what": "thanx is an app that tries for mass adoption of Bitcoin. What it will be, and what it might become, is still open.",
-  "quiet": true
- },
- {
-  "id": "lost-and-found",
-  "name": "Lost and Found",
-  "says": "You have it before you lose something",
-  "what": "Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you."
  },
  {
   "id": "prezzo",
@@ -74,6 +61,12 @@ export const ours = [
   "name": "Parking",
   "says": "Spots that are about to be free",
   "what": "Where parking is hard to find, a free spot is gone in a minute. When someone reports one and you drive there, it’s taken. So this app shows you the spots that are about to be free."
+ },
+ {
+  "id": "lost-and-found",
+  "name": "Lost and Found",
+  "says": "You have it before you lose something",
+  "what": "Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you."
  },
  {
   "id": "shawarma",

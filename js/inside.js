@@ -3,6 +3,8 @@
   const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-mark]').forEach(el => { if (!el.matches('.sheet')) el.innerHTML = DRAW.mark[el.dataset.mark]; });
 
+  // projects that are put away for now leave the lists that stand in the page itself too
+  for (const el of document.querySelectorAll('.sheet[data-away]')) document.querySelectorAll(`li:has(> a[href="#${el.id}"])`).forEach(li => li.remove());
   document.querySelectorAll('.sign').forEach(el => { el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[el.dataset.icon]}</svg>`; });
   FONT.box($('font')); SHADE.box($('shade'), $('strength'), $('times'));
 

@@ -20,14 +20,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.81">
-<link rel="stylesheet" href="lang/lang.css?v=0.1.81">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.81">
-<link rel="stylesheet" href="css/inside.css?v=0.1.81">
-<link rel="stylesheet" href="css/any-os.css?v=0.1.81">
-<link rel="stylesheet" href="css/generator.css?v=0.1.81">
-<script src="lang/lang.js?v=0.1.81" data-also="data-name data-line data-state"></script>
-<script src="js/font.js?v=0.1.81"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.82">
+<link rel="stylesheet" href="lang/lang.css?v=0.1.82">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.82">
+<link rel="stylesheet" href="css/inside.css?v=0.1.82">
+<link rel="stylesheet" href="css/any-os.css?v=0.1.82">
+<link rel="stylesheet" href="css/generator.css?v=0.1.82">
+<script src="lang/lang.js?v=0.1.82" data-also="data-name data-line data-state"></script>
+<script src="js/font.js?v=0.1.82"></script>
 </head>
 <body>
 
@@ -73,10 +73,10 @@
           <label>Shading <select id="shade"></select></label>
           <label>Strength <input type="range" id="strength"><output id="times" for="strength"></output></label>
         </div>
+        <!-- js/update.js reads it too, to know when a newer version is online -->
+        <a href="https://github.com/ODOTAN/aftp/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="version">0.1.82</a>
       </div>
     </div>
-    <!-- js/update.js reads it too, to know when a newer version is online -->
-    <a href="https://github.com/ODOTAN/aftp/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="version">0.1.81</a>
   </section>
 
   <!-- The list of all projects. A loose card: it has no tab of its own, because it belongs to the platform's. js/inside.js fills it. -->
@@ -200,23 +200,25 @@
   </section>
 
   <!-- A project is a section with a name, a mark, one line, how far it is (data-state) and a color. Add one here and it's in the list, and can be found and opened.
-       data-start: its tab is there for people who haven't pinned anything yet. -->
-  <section class="sheet project forest" id="any-network" data-name="ANY network" data-mark="any" data-state="In the making" data-line="Find a person once, reach them anywhere" data-start>
+       data-start: its tab is there for people who haven't pinned anything yet. data-away: put away for now, so nobody finds it, and its links open the first page. Without that word it's back.
+       They stand in this order on the bar. js/tabs.js draws a thin line between two neighbors that are nearly as bright as each other. -->
+  <section class="sheet project madder" id="any-os" data-name="ANY OS" data-mark="os" data-state="In the making" data-line="Any system, on the computer you have" data-start>
     <div class="inside"><div class="first">
       <div class="say">
-        <h2 class="big">First the person, then the network</h2>
-        <p class="lead">A phone book for every way there is to reach someone. You find a person once, then pick how to talk to them, and the right app opens. <a href="https://any.network" target="_blank" rel="noopener">See it at any.network</a></p>
+        <h2 class="big">Any system, on the computer you have</h2>
+        <p class="lead">ANY OS opens Mac, Windows or Linux in a window on your computer. It also has a desktop of its own, in two styles you already know. <a href="https://os.any.network" target="_blank" rel="noopener">Try it at os.any.network</a></p>
         <dl class="ways">
-          <div><dt>Private until you share</dt><dd>You decide who sees your number, your mail or anything else, one by one.</dd></div>
-          <div><dt>Your card is yours</dt><dd>Your own phone makes it, and no company holds it for you.</dd></div>
-          <div><dt>Less noise</dt><dd>A stranger’s phone has to do a little work before it can ask for your details.</dd></div>
+          <div><dt>Two styles, one desktop</dt><dd>One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.</dd></div>
+          <div><dt>Any system in a window</dt><dd>Linux already runs in it. Windows and macOS are still being added.</dd></div>
+          <div><dt>Real macOS only on Apple computers</dt><dd>That’s all Apple allows. Anywhere else you get the desktop that works like a Mac.</dd></div>
           <div><dt>Open code</dt><dd><a class="open-code" href="https://github.com/ODOTAN/ANY.network" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
         </dl>
-        <p class="state">In the making.</p>
+        <p class="state">In the making. Both desktops already run in a browser. The one that starts your whole computer is being built.</p>
       </div>
-      <div class="picture">
-        <div class="comb" id="comb" role="group" aria-label="Ways to reach Maya, an example"></div>
-        <p class="note" id="reach" aria-live="polite">Maya is only an example. Tap one to try it.</p>
+      <div class="picture desktop">
+        <div class="monitor"><div class="screen" id="os-screen" role="group" aria-label="A small ANY OS desktop to try"></div></div>
+        <div class="styles" id="os-style" role="group" aria-label="Style of the desktop"><button type="button" data-style="mac">Like a Mac</button><button type="button" data-style="windows">Like Windows</button></div>
+        <p class="note">A small piece of the real desktops. Press an app.</p>
       </div>
     </div></div>
   </section>
@@ -263,7 +265,27 @@
     </div></div>
   </section>
 
-  <section class="sheet project petrol" id="thanx" data-name="thanx" data-mark="thanx" data-state="An idea" data-line="A way to try to bring Bitcoin to everyone" data-start>
+  <section class="sheet project forest" id="any-network" data-name="ANY network" data-mark="any" data-state="In the making" data-line="Find a person once, reach them anywhere" data-start>
+    <div class="inside"><div class="first">
+      <div class="say">
+        <h2 class="big">First the person, then the network</h2>
+        <p class="lead">A phone book for every way there is to reach someone. You find a person once, then pick how to talk to them, and the right app opens. <a href="https://any.network" target="_blank" rel="noopener">See it at any.network</a></p>
+        <dl class="ways">
+          <div><dt>Private until you share</dt><dd>You decide who sees your number, your mail or anything else, one by one.</dd></div>
+          <div><dt>Your card is yours</dt><dd>Your own phone makes it, and no company holds it for you.</dd></div>
+          <div><dt>Less noise</dt><dd>A stranger’s phone has to do a little work before it can ask for your details.</dd></div>
+          <div><dt>Open code</dt><dd><a class="open-code" href="https://github.com/ODOTAN/ANY.network" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
+        </dl>
+        <p class="state">In the making.</p>
+      </div>
+      <div class="picture">
+        <div class="comb" id="comb" role="group" aria-label="Ways to reach Maya, an example"></div>
+        <p class="note" id="reach" aria-live="polite">Maya is only an example. Tap one to try it.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sheet project petrol" id="thanx" data-away data-name="thanx" data-mark="thanx" data-state="An idea" data-line="A way to try to bring Bitcoin to everyone" data-start>
     <div class="inside"><div class="first">
       <div class="say">
         <h2 class="big">A way to try to bring Bitcoin to everyone</h2>
@@ -279,62 +301,6 @@
         <ul class="form offers" id="offers" aria-label="Three payments, an example"></ul>
         <p class="note says" id="thanx-says" aria-live="polite">These payments are only examples. Press a heart and look at the last four digits.</p>
       </div>
-    </div></div>
-  </section>
-
-  <!-- The app itself is in shawarma/, a page of its own. -->
-  <section class="sheet project bread" id="shawarma" data-name="Get Shawarma" data-mark="spit" data-state="You can use it now" data-line="Places near you by distance, price and quality" data-start>
-    <div class="inside"><div class="first">
-      <div class="say">
-        <h2 class="big">The shawarma around you, and what it costs</h2>
-        <p class="lead">This app finds the shawarma places near you and sorts them by distance, price, quality and reviews. <a href="shawarma/" target="_blank" rel="noopener">Open the app</a></p>
-        <dl class="ways">
-          <div><dt>Prices from people who ate there</dt><dd>We know of no open list of shawarma prices, so you write down what you paid.</dd></div>
-          <div><dt>Send them to a friend</dt><dd>Your prices and marks go into a link, and your friend adds them with one tap.</dd></div>
-          <div><dt>Places from an open map</dt><dd>They come from OpenStreetMap, which anyone can correct. You can add one that’s missing.</dd></div>
-          <div><dt>No account</dt><dd>What you write stays on your phone until you send it.</dd></div>
-          <div><dt>Open code</dt><dd><a href="https://github.com/ODOTAN/aftp/tree/main/shawarma" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
-        </dl>
-        <p class="state">You can use it now. It’s the first version.</p>
-      </div>
-      <div class="picture"><div id="spit" role="img" aria-label="A drawing of a plate that’s also a map: you’re in the middle, with numbered shawarma places around you"></div></div>
-    </div></div>
-  </section>
-
-  <section class="sheet project madder" id="any-os" data-name="ANY OS" data-mark="os" data-state="In the making" data-line="Any system, on the computer you have" data-start>
-    <div class="inside"><div class="first">
-      <div class="say">
-        <h2 class="big">Any system, on the computer you have</h2>
-        <p class="lead">ANY OS opens Mac, Windows or Linux in a window on your computer. It also has a desktop of its own, in two styles you already know. <a href="https://os.any.network" target="_blank" rel="noopener">Try it at os.any.network</a></p>
-        <dl class="ways">
-          <div><dt>Two styles, one desktop</dt><dd>One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.</dd></div>
-          <div><dt>Any system in a window</dt><dd>Linux already runs in it. Windows and macOS are still being added.</dd></div>
-          <div><dt>Real macOS only on Apple computers</dt><dd>That’s all Apple allows. Anywhere else you get the desktop that works like a Mac.</dd></div>
-          <div><dt>Open code</dt><dd><a class="open-code" href="https://github.com/ODOTAN/ANY.network" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
-        </dl>
-        <p class="state">In the making. Both desktops already run in a browser. The one that starts your whole computer is being built.</p>
-      </div>
-      <div class="picture desktop">
-        <div class="monitor"><div class="screen" id="os-screen" role="group" aria-label="A small ANY OS desktop to try"></div></div>
-        <div class="styles" id="os-style" role="group" aria-label="Style of the desktop"><button type="button" data-style="mac">Like a Mac</button><button type="button" data-style="windows">Like Windows</button></div>
-        <p class="note">A small piece of the real desktops. Press an app.</p>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="sheet project plum" id="lost-and-found" data-name="Lost and Found" data-was="lost keys" data-mark="key" data-state="An idea" data-line="You have it before you lose something" data-start>
-    <div class="inside"><div class="first">
-      <div class="say">
-        <h2 class="big">You have it before you lose something</h2>
-        <p class="lead">Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you.</p>
-        <dl class="ways">
-          <div><dt>It knows where you’ve been</dt><dd>The app follows where you go during the day.</dd></div>
-          <div><dt>Say what you lost</dt><dd>Someone else with the app finds it, and says what it is and where it was.</dd></div>
-          <div><dt>The two are matched</dt><dd>What was found in the places where you were that day may well be yours.</dd></div>
-        </dl>
-        <p class="state">An idea. Nobody has started on it yet.</p>
-      </div>
-      <div class="picture"><div id="map" role="img" aria-label="A drawing of a map: someone’s way through the day, and a key that was found beside it"></div></div>
     </div></div>
   </section>
 
@@ -372,6 +338,41 @@
         <p class="state">An idea. Nobody has started on it yet.</p>
       </div>
       <div class="picture"><div id="street" role="img" aria-label="A drawing of a street from above: every spot is taken, one of them will be free in 10 minutes, and a car is on its way there"></div></div>
+    </div></div>
+  </section>
+
+  <section class="sheet project plum" id="lost-and-found" data-name="Lost and Found" data-was="lost keys" data-mark="key" data-state="An idea" data-line="You have it before you lose something" data-start>
+    <div class="inside"><div class="first">
+      <div class="say">
+        <h2 class="big">You have it before you lose something</h2>
+        <p class="lead">Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you.</p>
+        <dl class="ways">
+          <div><dt>It knows where you’ve been</dt><dd>The app follows where you go during the day.</dd></div>
+          <div><dt>Say what you lost</dt><dd>Someone else with the app finds it, and says what it is and where it was.</dd></div>
+          <div><dt>The two are matched</dt><dd>What was found in the places where you were that day may well be yours.</dd></div>
+        </dl>
+        <p class="state">An idea. Nobody has started on it yet.</p>
+      </div>
+      <div class="picture"><div id="map" role="img" aria-label="A drawing of a map: someone’s way through the day, and a key that was found beside it"></div></div>
+    </div></div>
+  </section>
+
+  <!-- The app itself is in shawarma/, a page of its own. -->
+  <section class="sheet project bread" id="shawarma" data-name="Get Shawarma" data-mark="spit" data-state="You can use it now" data-line="Places near you by distance, price and quality" data-start>
+    <div class="inside"><div class="first">
+      <div class="say">
+        <h2 class="big">The shawarma around you, and what it costs</h2>
+        <p class="lead">This app finds the shawarma places near you and sorts them by distance, price, quality and reviews. <a href="shawarma/" target="_blank" rel="noopener">Open the app</a></p>
+        <dl class="ways">
+          <div><dt>Prices from people who ate there</dt><dd>We know of no open list of shawarma prices, so you write down what you paid.</dd></div>
+          <div><dt>Send them to a friend</dt><dd>Your prices and marks go into a link, and your friend adds them with one tap.</dd></div>
+          <div><dt>Places from an open map</dt><dd>They come from OpenStreetMap, which anyone can correct. You can add one that’s missing.</dd></div>
+          <div><dt>No account</dt><dd>What you write stays on your phone until you send it.</dd></div>
+          <div><dt>Open code</dt><dd><a href="https://github.com/ODOTAN/aftp/tree/main/shawarma" target="_blank" rel="noopener">See it on GitHub</a></dd></div>
+        </dl>
+        <p class="state">You can use it now. It’s the first version.</p>
+      </div>
+      <div class="picture"><div id="spit" role="img" aria-label="A drawing of a plate that’s also a map: you’re in the middle, with numbered shawarma places around you"></div></div>
     </div></div>
   </section>
 
@@ -431,22 +432,22 @@
   </section>
 </main>
 <script>LANG.page();</script>
-<script src="js/drawings.js?v=0.1.81"></script>
-<script src="js/shade.js?v=0.1.81"></script>
-<script src="js/rules.js?v=0.1.81"></script>
-<script src="js/looks.js?v=0.1.81"></script>
-<script src="js/work.js?v=0.1.81"></script>
-<script src="js/talk.js?v=0.1.81"></script>
-<script src="js/build.js?v=0.1.81"></script>
-<script src="js/posted.js?v=0.1.81"></script>
-<script src="js/likes.js?v=0.1.81"></script>
-<script src="js/aside.js?v=0.1.81"></script>
-<script src="js/draft.js?v=0.1.81"></script>
-<script src="js/tabs.js?v=0.1.81"></script>
-<script src="js/inside.js?v=0.1.81"></script>
-<script src="js/account.js?v=0.1.81"></script>
-<script src="js/any-os.js?v=0.1.81"></script>
-<script src="js/generator.js?v=0.1.81"></script>
-<script src="js/update.js?v=0.1.81"></script>
+<script src="js/drawings.js?v=0.1.82"></script>
+<script src="js/shade.js?v=0.1.82"></script>
+<script src="js/rules.js?v=0.1.82"></script>
+<script src="js/looks.js?v=0.1.82"></script>
+<script src="js/work.js?v=0.1.82"></script>
+<script src="js/talk.js?v=0.1.82"></script>
+<script src="js/build.js?v=0.1.82"></script>
+<script src="js/posted.js?v=0.1.82"></script>
+<script src="js/likes.js?v=0.1.82"></script>
+<script src="js/aside.js?v=0.1.82"></script>
+<script src="js/draft.js?v=0.1.82"></script>
+<script src="js/tabs.js?v=0.1.82"></script>
+<script src="js/inside.js?v=0.1.82"></script>
+<script src="js/account.js?v=0.1.82"></script>
+<script src="js/any-os.js?v=0.1.82"></script>
+<script src="js/generator.js?v=0.1.82"></script>
+<script src="js/update.js?v=0.1.82"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@ const CODES = Object.keys(new Function('return ' + /ALL = (\{[^}]*\})/.exec(file
 const pages = [{ id: '', title: 'Automatic for the People', words: /<meta name="description" content="([^"]*)"/.exec(page)[1] }];
 for (const [, id, more, inside] of page.matchAll(/<section class="sheet project [^"]*" id="([^"]+)"([^>]*)>([\s\S]*?)<\/section>/g)) {
   if (id === 'my-idea') continue;
+  if (/\bdata-away\b/.test(more)) { pages.push({ ...pages[0], file: id }); continue; }      // put away for now: its old links open the first page
   const of = k => new RegExp(`data-${k}="([^"]*)"`).exec(more)[1], big = plain(/<h2 class="big"[^>]*>([\s\S]*?)<\/h2>/.exec(inside)?.[1]);
   pages.push({ id, title: big || of('name'), words: big ? plain(/<p class="lead"[^>]*>([^<]*)/.exec(inside)[1]) : of('line') });
 }
@@ -21,9 +22,9 @@ for (const code of CODES) {
   let words = {}; if (code !== 'en') new Function('LANG', file(`lang/${code}.js`))({ words: w => { words = w; } });
   const say = t => { if (code !== 'en' && !Object.hasOwn(words, t) && t !== 'Automatic for the People') throw new Error(`${code}: ${t}`); return safe(words[t] ?? t); };
   if (existsSync(at(code))) for (const f of readdirSync(at(code))) rmSync(at(`${code}/${f}`)); else mkdirSync(at(code));
-  for (const { id, title, words } of pages) {
+  for (const { id, title, words, file = id || 'index' } of pages) {
     const to = id ? '#' + id : '';
-    writeFileSync(at(`${code}/${id || 'index'}.html`), `<!DOCTYPE html>
+    writeFileSync(at(`${code}/${file}.html`), `<!DOCTYPE html>
 <html lang="${code}"${RIGHT.includes(code) ? ' dir="rtl"' : ''}>
 <head>
 <meta charset="utf-8">

@@ -9,7 +9,7 @@ const TABS = (() => {
   // The first card is the platform's and the last one is the plus. Their tabs are always on the bar, and the open projects are between them.
   // A loose card has no tab of its own. It belongs to another card's: the list of all projects to the platform's, and the Generator to the plus's, which its data-loose says.
   const cardOf = el => ({ el, i: 0, id: el.id, name: el.dataset.name, was: el.dataset.was || '', mark: el.dataset.mark, line: el.dataset.line || '', state: el.dataset.state || '',
-    loose: 'loose' in el.dataset && (el.dataset.loose || 'platform'), off: 'off' in el.dataset, starts: 'start' in el.dataset, since: Number(el.dataset.since) || 0, color: [...el.classList].find(c => !/^(sheet|project|written)$/.test(c)) });
+    loose: 'loose' in el.dataset && (el.dataset.loose || 'platform'), away: 'away' in el.dataset, off: 'off' in el.dataset || 'away' in el.dataset, starts: 'start' in el.dataset, since: Number(el.dataset.since) || 0, color: [...el.classList].find(c => !/^(sheet|project|written)$/.test(c)) });
   const cards = [...document.querySelectorAll('.sheet')].map(cardOf);
   const byId = new Map(cards.map(p => [p.id, p])), first = cards[0], last = cards[cards.length - 1], projects = cards.filter(p => p !== first && p !== last && !p.loose);
   let front = first;                         // the one whose card is in front
@@ -23,7 +23,7 @@ const TABS = (() => {
   const PINS = 'aftp-pins', KNOWN = 'aftp-known';      // KNOWN: the projects with data-start when a pin was last changed. A newer one still gets its tab.
   const read = key => { try { const l = JSON.parse(localStorage.getItem(key)); return Array.isArray(l) ? l.map(id => byId.get(id)).filter(p => projects.includes(p) && !p.off) : null; } catch { return null; } };
   const write = (key, list) => { try { localStorage.setItem(key, JSON.stringify(list.map(p => p.id))); } catch {} };
-  const starts = projects.filter(p => p.starts), knew = read(KNOWN) || starts;
+  const starts = projects.filter(p => p.starts && !p.away), knew = read(KNOWN) || starts;
   // The site's own ones stand in its own order, and the others in the order they were pinned in
   let pins = read(PINS); pins = pins ? [...starts.filter(p => pins.includes(p) || !knew.includes(p)), ...pins.filter(p => !starts.includes(p))] : starts;
   const keepPins = () => { write(PINS, pins); write(KNOWN, starts); };
@@ -299,7 +299,7 @@ const TABS = (() => {
     move(ms, t => show(c, mix(from, to, t)), () => { if (go) { front = c.b.p; row = c.then; } rest(); }, curveOf);
   }
   function open(id) {
-    let p = byId.get(id) || first; if (p.off) p = last;
+    let p = byId.get(id) || first; if (p.off) p = p.away ? first : last;
     if (run && going === p.id) return;
     settle();
     if (p === front) return;
@@ -356,6 +356,7 @@ const TABS = (() => {
     open(id); if (here) dispatchEvent(new CustomEvent('again', { detail: id }));      // a press on the tab that is open already
   });
   const fromAddress = () => { const id = location.hash.slice(1); const p = byId.get(id) || cards.find(p => id && p.was === id);
+    if (p?.away) { history.replaceState(null, '', addressOf(first.id)); return first.id; }
     if (p && addressOf(p.id) !== '#' + id) history.replaceState(null, '', addressOf(p.id));      // a link from before the project was renamed, or one to the first card by its id
     return (p || first).id; };
   addEventListener('popstate', () => open(fromAddress())); addEventListener('hashchange', () => open(fromAddress()));

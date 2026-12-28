@@ -8,7 +8,7 @@ const QUIET = ['jonemo', 'thanx'], ALSO = { 'hiu-sh': ['hiush', 'hiu'], 'any-os'
 const w = new JSDOM(file('index.html'), { runScripts: 'outside-only' }).window, words = e => e?.textContent.trim().replace(/\s+/g, ' ') ?? '';
 w.eval(file('js/drawings.js') + '\n;window.DRAW = DRAW'); const css = file('css/tabs.css');
 const lead = card => { const l = card.querySelector('.lead').cloneNode(true); l.querySelectorAll('a').forEach(a => a.remove()); return words(l); };
-const cards = [w.document.getElementById('platform'), ...w.document.querySelectorAll('.sheet.project')].filter(c => c.id === 'platform' || (c.querySelector('.say') && !['my-idea', 'your-idea', 'generator'].includes(c.id)));
+const cards = [w.document.getElementById('platform'), ...w.document.querySelectorAll('.sheet.project')].filter(c => !('away' in c.dataset)).filter(c => c.id === 'platform' || (c.querySelector('.say') && !['my-idea', 'your-idea', 'generator'].includes(c.id)));
 const ours = cards.map(c => ({ id: c.id, name: c.dataset.name, says: c.id === 'platform' ? 'A place to bring ideas to life together' : c.dataset.line, what: lead(c), code: c.id === 'platform' ? undefined : c.querySelector('a.open-code')?.href, also: ALSO[c.id], quiet: QUIET.includes(c.id) || undefined }));
 const vars = Object.fromEntries([...css.matchAll(/--([\w-]+): (#[0-9A-Fa-f]{6})/g)].map(m => [m[1], m[2]]));
 const looks = Object.fromEntries(cards.map(c => { const name = c.id === 'platform' ? 'platform' : [...c.classList].find(n => !/^(sheet|project|written)$/.test(n)), rule = new RegExp(`\\.${name} \\{ ([^}]*)\\}`).exec(css.replace('.platform .', ''))[1], get = k => { const v = new RegExp(`--${k}: ([^;]+);`).exec(rule)?.[1]; return v?.replace(/var\(--([\w-]+)\)/, (_, n) => vars[n]); };
