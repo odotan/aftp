@@ -8,7 +8,7 @@ It's a first draft. Nothing on it takes money, makes coins or signs anyone up. O
 
 Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index.html`, or let GitHub Pages serve this folder as it is. The only thing loaded from another site is the hiu.sh game, from hiu.sh itself, when its card is opened.
 
-- `index.html`: every page. They're cards in one deck, all the same size.
+- `index.html`: every page. They’re cards in one deck, all the same size.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
 - `js/tabs.js`: opening, swiping and the arrow keys. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
 - `css/any-os.css` and `js/any-os.js`: the small ANY OS desktop on its card, in its two styles. `pictures/` holds its backgrounds and icons, drawn by the real desktops.
@@ -21,7 +21,15 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 
 ## Adding a project
 
-Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="...">` to `index.html`, after the ones that are there and before Your idea. It can then be found, swiped to and opened. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. The cards work like a set of paper dividers: the platform's tab is the first one, in the top left corner, and Your idea, the plus, is the last section, so its tab always fills the top right corner. The open card's tab is wide, with its mark and name on its left. The ones before it are small on its left, the ones after it small on its right, and they show only their mark, as many as fit. The platform's tab keeps its name while another one is open, where there's room. A project that gets a new name can keep its old `id` in `data-was`, so that old links still open it and a search still finds it.
+Add a `<section class="sheet project COLOR" id="..." data-name="..." data-mark="..." data-line="..." data-state="...">` to `index.html`, after the ones that are there and before Your idea. It's then in the list of all projects, and can be found and opened. `data-state` says in a few words how far it is. `COLOR` is one of the pairs under Colors, and projects next to each other should get different ones. A project that gets a new name can keep its old `id` in `data-was`, so that old links still open it and a search still finds it.
+
+## Tabs
+
+A project has a tab once someone opens it. It stays until they close it or their visit ends, and a pinned one is there again next time. Pins are kept in the visitor's own browser (`aftp-pins`), and so are the open tabs, for as long as the visit lasts (`aftp-open`). Someone who hasn't pinned anything yet sees the projects with `data-start`.
+
+The platform's tab is the first one, in the top left corner, and Your idea, the plus, is the last section, so its tab always fills the top right corner. The open card's tab is wide, with its mark and name on its left. The ones before it are small on its left, the ones after it small on its right, and they show only their mark. The platform's tab keeps its name while another one is open, where there's room. A tab never gets narrower than `--strip`: when they don't all fit, the row scrolls sideways, and goes dark under an arrow where there's more.
+
+A section with `data-loose` has no tab of its own. It belongs to the platform's, like the list of all projects.
 
 ## Colors
 

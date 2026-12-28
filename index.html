@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.29">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.29">
-<link rel="stylesheet" href="css/inside.css?v=0.1.29">
-<link rel="stylesheet" href="css/any-os.css?v=0.1.29">
-<script src="js/font.js?v=0.1.29"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.30">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.30">
+<link rel="stylesheet" href="css/inside.css?v=0.1.30">
+<link rel="stylesheet" href="css/any-os.css?v=0.1.30">
+<script src="js/font.js?v=0.1.30"></script>
 </head>
 <body>
 
@@ -44,6 +44,7 @@
             <ul id="found"></ul>
             <p class="note" id="count" aria-live="polite"></p>
           </form>
+          <p class="go"><a class="button" href="#projects">See all projects</a></p>
         </div>
         <div class="picture" id="rocket"></div>
       </div>
@@ -59,7 +60,7 @@
         <div><dt>Still being worked out</dt><dd>Who gets how many coins from each sale isn’t settled yet.</dd></div>
       </dl>
       <div class="note foot">
-        <p>First draft. Nothing here takes money, makes coins or signs you up. Only the hiu.sh game sends something: your hi, to the person you press. Version 0.1.29</p>
+        <p>First draft. Nothing here takes money, makes coins or signs you up. Only the hiu.sh game sends something: your hi, to the person you press. Version 0.1.30</p>
         <div class="looks">
           <label>Font <select id="font"></select></label>
           <label>Shading <select id="shade"></select></label>
@@ -69,8 +70,23 @@
     </div>
   </section>
 
-  <!-- A project is a section with a name, a mark, one line and a color. Add one here and it can be found, swiped to and opened. -->
-  <section class="sheet project blue" id="jonemo" data-name="Jonemo" data-was="puck-wallet" data-mark="puck" data-line="A little round wallet that never goes online">
+  <!-- The list of all projects. A loose card: it has no tab of its own, because it belongs to the platform's. js/inside.js fills it. -->
+  <section class="sheet platform" id="projects" data-loose data-name="All projects" aria-label="All projects">
+    <div class="inside"><div class="all">
+      <h1>All projects</h1>
+      <p class="lead">Press one, and it opens in a tab of its own. Pin the tabs you want to find here again on your next visit.</p>
+      <form class="find wide" id="look" role="search">
+        <input id="which" type="search" placeholder="Find a project" aria-label="Find a project" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <ul class="list" id="list"></ul>
+        <p class="note" id="many" aria-live="polite"></p>
+      </form>
+      <p class="note">Your pins are kept in this browser, on this device. Nobody else sees them.</p>
+    </div></div>
+  </section>
+
+  <!-- A project is a section with a name, a mark, one line, how far it is (data-state) and a color. Add one here and it's in the list, and can be found and opened.
+       data-start: its tab is there for people who haven't pinned anything yet. -->
+  <section class="sheet project blue" id="jonemo" data-name="Jonemo" data-was="puck-wallet" data-mark="puck" data-state="In the making" data-line="A little round wallet that never goes online" data-start>
     <div class="inside"><div class="first">
       <div class="say">
         <h2 class="big">A little round wallet that never goes online</h2>
@@ -86,7 +102,7 @@
     </div></div>
   </section>
 
-  <section class="sheet project forest" id="any-network" data-name="ANY network" data-mark="any" data-line="Find a person once, reach them anywhere">
+  <section class="sheet project forest" id="any-network" data-name="ANY network" data-mark="any" data-state="In the making" data-line="Find a person once, reach them anywhere" data-start>
     <div class="inside"><div class="first">
       <div class="say">
         <h2 class="big">First the person, then the network</h2>
@@ -105,7 +121,7 @@
     </div></div>
   </section>
 
-  <section class="sheet project raspberry" id="hiu-sh" data-name="hiu.sh" data-mark="hi" data-line="A game of saying hi">
+  <section class="sheet project raspberry" id="hiu-sh" data-name="hiu.sh" data-mark="hi" data-state="You can play it now" data-line="A game of saying hi" data-start>
     <div class="inside"><div class="first">
       <div class="say">
         <h2 class="big">The last one to say hi is winning</h2>
@@ -125,7 +141,7 @@
     </div></div>
   </section>
 
-  <section class="sheet project madder" id="any-os" data-name="ANY OS" data-mark="os" data-line="Any system, on the computer you have">
+  <section class="sheet project madder" id="any-os" data-name="ANY OS" data-mark="os" data-state="In the making" data-line="Any system, on the computer you have" data-start>
     <div class="inside"><div class="first">
       <div class="say">
         <h2 class="big">Any system, on the computer you have</h2>
@@ -164,10 +180,10 @@
   </section>
 </main>
 
-<script src="js/drawings.js?v=0.1.29"></script>
-<script src="js/shade.js?v=0.1.29"></script>
-<script src="js/tabs.js?v=0.1.29"></script>
-<script src="js/inside.js?v=0.1.29"></script>
-<script src="js/any-os.js?v=0.1.29"></script>
+<script src="js/drawings.js?v=0.1.30"></script>
+<script src="js/shade.js?v=0.1.30"></script>
+<script src="js/tabs.js?v=0.1.30"></script>
+<script src="js/inside.js?v=0.1.30"></script>
+<script src="js/any-os.js?v=0.1.30"></script>
 </body>
 </html>

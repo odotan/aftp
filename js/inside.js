@@ -17,22 +17,41 @@
   const MOST = 4, plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const all = TABS.projects.map(p => ({ p, name: plain(p.name), more: plain(`${p.name} ${p.line} ${p.was}`) }));
   const rank = (a, q) => a.name.startsWith(q) ? 0 : (' ' + a.name).includes(' ' + q) ? 1 : a.name.includes(q) ? 2 : a.more.includes(q) ? 3 : 9;
+  const matches = text => { const q = plain(text); return q ? all.map(a => [rank(a, q), a.p]).filter(h => h[0] < 9).sort((a, b) => a[0] - b[0]).map(h => h[1]) : all.map(a => a.p); };
+  function link(p) {                         // a project in a list: its mark, its name and one line
+    const li = document.createElement('li');
+    li.innerHTML = `<a><span class="mark project ${p.color}">${DRAW.mark[p.mark] || ''}</span><span class="words"><b></b><span></span></span></a>`;
+    li.firstChild.href = '#' + p.id; li.querySelector('.mark').style.backgroundImage = SHADE.css(SHADE.on('card', [0, 0, 0]));      // the marks are small tabs, so they get the same shading
+    li.querySelector('b').textContent = p.name; li.querySelector('.words span').textContent = p.line;
+    return li;
+  }
+  function tell(note, hits, most) { note.textContent = !hits.length ? 'No project by that name yet.' : hits.length > most ? `Showing ${most} of ${hits.length.toLocaleString('en-US')}. Type to narrow it down.` : ''; }
+  // the short list, on the first page
   function search() {
-    const shine = SHADE.css(SHADE.on('card', [0, 0, 0]));      // the marks are small tabs, so they get the same shading
-    const q = plain($('ask').value);
-    const hits = q ? all.map(a => [rank(a, q), a.p]).filter(h => h[0] < 9).sort((a, b) => a[0] - b[0]).map(h => h[1]) : all.map(a => a.p);
-    $('found').replaceChildren(...hits.slice(0, MOST).map(p => {
-      const li = document.createElement('li');
-      li.innerHTML = `<a><span class="mark project ${p.color}">${DRAW.mark[p.mark] || ''}</span><span class="words"><b></b><span></span></span></a>`;
-      li.firstChild.href = '#' + p.id; li.querySelector('.mark').style.backgroundImage = shine; li.querySelector('b').textContent = p.name; li.querySelector('.words span').textContent = p.line;
-      return li; }));
-    const n = hits.length.toLocaleString('en-US');
-    $('count').textContent = !hits.length ? 'No project by that name yet.' : hits.length > MOST ? `Showing ${MOST} of ${n}. Type to narrow it down.` : '';
+    const hits = matches($('ask').value);
+    $('found').replaceChildren(...hits.slice(0, MOST).map(link)); tell($('count'), hits, MOST);
     return hits;
   }
-  $('ask').addEventListener('input', search); addEventListener('shade', search);
-  $('find').addEventListener('submit', e => { e.preventDefault(); const h = search(); if ($('ask').value.trim() && h[0]) { $('ask').blur(); TABS.open(h[0].id); } });
-  search();
+  // the page with all of them, each with how far it is and its pin
+  const PAGE = 60, pinIcon = `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon.pin}</svg>`;
+  function list() {
+    const hits = matches($('which').value);
+    $('list').replaceChildren(...hits.slice(0, PAGE).map(p => {
+      const li = link(p), state = document.createElement('i'); state.textContent = p.state; if (p.state) li.querySelector('.words').append(state);
+      if (TABS.canPin(p)) {
+        const b = document.createElement('button'), on = TABS.isPinned(p); b.type = 'button'; b.className = 'pin'; b.dataset.id = p.id; b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `Pin ${p.name}`);
+        b.innerHTML = pinIcon + `<span>${on ? 'Pinned' : 'Pin'}</span>`; li.append(b);
+      }
+      return li; }));
+    tell($('many'), hits, PAGE); return hits;
+  }
+  $('list').addEventListener('click', e => { const b = e.target.closest('.pin'); if (!b) return; TABS.pin(b.dataset.id); $('list').querySelector(`[data-id="${b.dataset.id}"]`)?.focus({ preventScroll: true }); });
+  for (const [form, input, fill] of [['find', 'ask', search], ['look', 'which', list]]) {
+    $(input).addEventListener('input', fill); addEventListener('shade', fill);
+    $(form).addEventListener('submit', e => { e.preventDefault(); const h = fill(); if ($(input).value.trim() && h[0]) { $(input).blur(); TABS.open(h[0].id); } });
+    fill();
+  }
+  addEventListener('pins', list);
 
   $('rocket').innerHTML = DRAW.rocket();
 

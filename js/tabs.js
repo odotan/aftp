@@ -1,16 +1,34 @@
 // The tabs and the deck of cards, like a set of paper dividers: the platform and every project are equal. All the cards are the same size, and one of them is in front.
 // Changing the front card never moves the page: only the edges of the tabs glide, while the chosen card comes up through the one in front.
-// There can be thousands of projects: only the front card and the few tabs that fit are drawn.
+// There can be thousands of projects. Only the ones that someone opened or pinned have a tab, and a tab never gets narrower than a finger can press: a row that is too long scrolls sideways.
 const TABS = (() => {
   const $ = id => document.getElementById(id);
   const box = $('sheets'), bar = document.querySelector('.tabs');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  // The first card is the platform's and the last one is the plus. Their tabs are always on the bar, and the projects are between them.
-  const cards = [...document.querySelectorAll('.sheet')].map((el, i) => ({ el, i, id: el.id, name: el.dataset.name, was: el.dataset.was || '', mark: el.dataset.mark, line: el.dataset.line || '', color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') }));
-  const byId = new Map(cards.map(p => [p.id, p])), first = cards[0], last = cards[cards.length - 1];
+  // The first card is the platform's and the last one is the plus. Their tabs are always on the bar, and the open projects are between them.
+  // A loose card, like the list of all projects, has no tab of its own: it belongs to the platform's.
+  const cards = [...document.querySelectorAll('.sheet')].map(el => ({ el, i: 0, id: el.id, name: el.dataset.name, was: el.dataset.was || '', mark: el.dataset.mark, line: el.dataset.line || '', state: el.dataset.state || '',
+    loose: 'loose' in el.dataset, starts: 'start' in el.dataset, color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') }));
+  const byId = new Map(cards.map(p => [p.id, p])), first = cards[0], last = cards[cards.length - 1], projects = cards.filter(p => p !== first && p !== last && !p.loose);
   let front = first;                         // the one whose card is in front
+  const tabFor = p => p.loose ? first : p;   // the card whose tab is lit while p is in front
+
+  // ---- which projects have a tab ----
+  // Pinned ones are there again on every visit, on this device. The others stay until this visit ends or someone closes them. Before anyone changes a pin, the projects with data-start are the pinned ones.
+  const PINS = 'aftp-pins', OPEN = 'aftp-open';
+  const read = (where, key) => { try { const l = JSON.parse(where.getItem(key)); return Array.isArray(l) ? l.map(id => byId.get(id)).filter(p => projects.includes(p)) : null; } catch { return null; } };
+  const write = (where, key, list) => { try { where.setItem(key, JSON.stringify(list.map(p => p.id))); } catch {} };
+  let pins = read(localStorage, PINS) || projects.filter(p => p.starts);
+  let row = [];                              // the tabs, from left to right. i says where one stands, and a closed one keeps its number until it's gone
+  first.i = 0; last.i = Infinity;
+  const add = p => { if (row.includes(p)) return; p.i = Math.max(...row.slice(0, -1).map(q => q.i)) + 1; row.splice(-1, 0, p); write(sessionStorage, OPEN, row.slice(1, -1)); };
+  const drop = p => { row = row.filter(q => q !== p); write(sessionStorage, OPEN, row.slice(1, -1)); };
+  row = [first, last]; for (const p of new Set([...(read(sessionStorage, OPEN) || []), ...pins])) add(p);
 
   // ---- the tabs themselves ----
+  // The row can be longer than the bar. The bar is what a finger scrolls, and the tabs lie on a sheet that stays in place on it: this file moves them, together with their drawings.
+  bar.innerHTML = '<div class="run"><div class="lane"></div></div>';
+  const lane = bar.querySelector('.lane'), length = bar.querySelector('.run');
   const tabs = new Map();                    // the ones on the bar now, by card
   const TWO_LINES = name => { const [one, ...rest] = name.split(' '); return [one, document.createElement('br'), rest.join(' ')]; };      // the platform's name is a long one
   function tabOf(p) {
@@ -19,15 +37,16 @@ const TABS = (() => {
     a = document.createElement('a'); a.className = 'tab ' + (p === first ? '' : 'project ') + p.color; a.href = '#' + p.id; a.title = p.name;
     a.innerHTML = `<span class="mark">${DRAW.mark[p.mark] || ''}</span><span class="words"></span>`; a.lastChild.append(...(p === first ? TWO_LINES(p.name) : [p.name]));
     const next = [...tabs.keys()].filter(q => q.i > p.i).sort((x, y) => x.i - y.i)[0];
-    bar.insertBefore(a, next ? tabs.get(next) : null); tabs.set(p, a);
+    lane.insertBefore(a, next ? tabs.get(next) : null); tabs.set(p, a);
     return a;
   }
 
   // ---- where everything on the bar goes ----
   // The card in front has a wide tab: it goes up on its left side and down on its right, and its mark and name are on the left.
-  // The tabs before it are small ones on its left, and those after it are small ones on its right. Each shows only its mark, as many as there is room for.
+  // The tabs before it are small ones on its left, and those after it are small ones on its right. Each shows only its mark.
   // The row always runs from the card's top left corner to its top right one. The first tab also keeps its name while another one is open, where there's room.
-  const MOST = 6, NARROWEST = 26, NEVER_CUT = 132;
+  // When they don't all fit, no tab gets narrower: the open one is as wide as its name, and the row scrolls. offset says how far.
+  let offset = 0, most = 0;                  // most: how far it can go
   const px = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
   let W = 0, H = 0, E = 0, T = 0, R = 0, S = 0, G = 0, SIDE = 0, STRIP = 0, END = 0, BIG = 0, SMALL = 0, SPACE = 0;
   function measure() {
@@ -40,26 +59,24 @@ const TABS = (() => {
   // mark and size, its drawing; name, how wide its name may be (0: no name); seen, 0 or 1; l, t, r and b, the box of its shading.
   const small = (x, wide) => ({ l: x - S / 2, t: E, r: x + wide + S / 2, b: T });      // a tab on its own, with half of the S on each side
   const nameOf = p => { const el = tabOf(p).lastElementChild; el.style.maxWidth = 'none'; return Math.ceil(el.getBoundingClientRect().width); };
-  function layout(p) {                       // p: the card in front
-    const leadOf = q => q === first ? SIDE - E : G, whole = q => leadOf(q) + BIG + SPACE + nameOf(q) + G, room = W - 2 * E;
-    const full = whole(p), least = Math.min(full, leadOf(p) + NEVER_CUT + G), ends = [first, last].filter(q => q !== p).length;
-    const list = [...new Set([first, p, last])], most = Math.min(MOST + 1, cards.length);
-    const units = n => n - 1 - ends + ends * END / STRIP, step = n => Math.min(STRIP, (room - least) / units(n));      // how wide a small tab is, when there are n in all
-    for (let d = 1; list.length < most && step(list.length + 1) >= NARROWEST; d++) for (const q of [cards[p.i + d], cards[p.i - d]])
-      if (q && !list.includes(q) && list.length < most && step(list.length + 1) >= NARROWEST) list.push(q);
-    list.sort((a, b) => a.i - b.i);
-    const each = step(list.length), end = each * END / STRIP, rest = room - each * units(list.length);
-    const named = whole(first), says = p !== first && rest - (named - end) >= Math.max(full, named);      // says: the first tab keeps its name, as long as the open one has its own and stays the widest
-    const items = new Map(); let x = E;
-    for (const q of list) {
-      const lead = leadOf(q), open = q === p, wide = open ? rest - (says ? named - end : 0) : q === first && says ? named : q === first || q === last ? end : each, big = open || q === first && says;
+  function layout(card, from = null) {       // card: the one in front. from: how far the row is scrolled, or nothing to bring the open tab into view
+    const p = tabFor(card), leadOf = q => q === first ? SIDE - E : G, whole = q => leadOf(q) + BIG + SPACE + nameOf(q) + G, room = W - 2 * E;
+    const slim = q => q === first || q === last ? END : STRIP, others = row.reduce((sum, q) => q === p ? sum : sum + slim(q), 0);
+    const full = whole(p), least = Math.min(full, room - 2 * STRIP), long = others + least > room, rest = long ? least : room - others;
+    const named = whole(first), says = !long && p !== first && rest - (named - END) >= Math.max(full, named);      // says: the first tab keeps its name, as long as the open one has its own and stays the widest
+    const far = long ? others + rest - room : 0, before = row.slice(0, row.indexOf(p)).reduce((sum, q) => sum + slim(q), 0);
+    let to = from ?? Math.min(before - STRIP, Math.max(before + rest + STRIP - room, offset));      // a small tab beside the open one stays in view
+    to = Math.max(0, Math.min(far, to));
+    const items = new Map(); let x = E - to;
+    for (const q of row) {
+      const lead = leadOf(q), open = q === p, wide = open ? rest - (says ? named - END : 0) : q === first && says ? named : slim(q), big = open || q === first && says;
       items.set(q, { x, wide, at: x + wide, lean: q.i < p.i ? -1 : 1, mark: x + (big ? lead : (wide - SMALL) / 2), size: big ? BIG : SMALL,
         name: big ? Math.min(nameOf(q), wide - lead - BIG - SPACE - G) : 0, seen: 1, ...(open ? { l: E, t: E, r: W - E, b: H - E } : small(x, wide)) });
       x += wide;
     }
     // left and right: how round the front card's own top corners are, where another tab lies behind them
     const mine = items.get(p), round = far => Math.max(0, Math.min(R, far - S / 2));
-    return { p, items, left: p === first ? 0 : round(mine.x - E), right: p === last ? 0 : round(W - E - mine.at) };
+    return { p: card, items, to, far, left: round(Math.max(mine.x - E, E - mine.at)), right: round(Math.max(W - E - mine.at, mine.x - W + E)) };
   }
   // a tab that isn't on the bar in this layout waits, closed, behind the one before it
   function placeOf(l, p) {
@@ -70,6 +87,9 @@ const TABS = (() => {
 
   // ---- drawing the deck ----
   // Everything is painted past the edges of the cards, and #sheets cuts it to one outline with round corners, so no card can stick out.
+  // Where the row goes on (see ends), its dark end also reaches down behind the front card's round corner.
+  let dim = '';
+  const dark = left => { const x = left ? E : W - E - 58; return `<linearGradient id="${left ? 'dim-l' : 'dim-r'}" x1="${left ? 0 : 1}" x2="${left ? 1 : 0}"><stop offset=".34" stop-color="#070707" stop-opacity=".88"/><stop offset="1" stop-color="#070707" stop-opacity="0"/></linearGradient><rect x="${x}" y="${T}" width="58" height="${R}" fill="url(#${left ? 'dim-l' : 'dim-r'})"/>`; };
   const deck = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   deck.setAttribute('class', 'deck'); deck.setAttribute('aria-hidden', 'true'); box.prepend(deck);
   const mix = (a, b, g) => a + (b - a) * g, part = (g, from, to) => Math.max(0, Math.min(1, (g - from) / (to - from)));
@@ -98,10 +118,11 @@ const TABS = (() => {
     let from = 0;
     return list.map(([p, i]) => {
       const start = from; if (i.seen === 1) from = i.at - S / 2;
+      if (i.at < -S || i.x > W + S) return '';      // scrolled out of view
       return paint(p, `M${start} ${E}${p === last ? `H${W}` : curve(i)}V${T + R}H${start}`, i, i.seen);
     }).reverse().join('');
   }
-  const body = (l, left, right, seen) => paint(l.p, `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, l.items.get(l.p), seen);
+  const body = (l, left, right, seen) => paint(l.p, `M0 ${H}V${T + left}H${E}${arc(left, E + left, T)}H${W - E - right}${arc(right, W - E, T + right)}H${W}V${H}`, l.items.get(tabFor(l.p)), seen);
 
   // the desk: every card names the color that goes with its own. It fills the window and the phone's browser bar.
   const browserBar = document.querySelector('meta[name=theme-color]');
@@ -117,7 +138,7 @@ const TABS = (() => {
     const still = calm.matches && a !== b, at = still ? Math.round(g) : g;
     const list = k => all.map(p => [p, between(placeOf(a, p), placeOf(b, p), k)]), tops = k => strips(list(k)), left = mix(a.left, b.left, at), right = mix(a.right, b.right, at);
     shades = 0;
-    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + body(a, left, right, 1) + (a === b ? '' : body(b, left, right, g));
+    deck.innerHTML = (still ? tops(0) + `<g opacity="${g}">${tops(1)}</g>` : tops(g)) + dim + body(a, left, right, 1) + (a === b ? '' : body(b, left, right, g));
     desk(a, b, g);
     for (const [p, i] of list(at)) {
       const was = placeOf(a, p).name, is = placeOf(b, p).name;      // how wide its name was before the change, and how wide it is after it
@@ -132,18 +153,32 @@ const TABS = (() => {
     if (a !== b) { a.p.el.style.opacity = 1 - part(g, 0, .45); b.p.el.style.opacity = part(g, .5, 1); }      // never two texts at once
   }
 
-  // ---- previous and next, at the foot of every card but the first, which has the whole list ----
-  const arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M20 12H4M11 5L4 12L11 19' : 'M4 12H20M13 5L20 12L13 19'}"/></svg>`;
+  // ---- the foot of every project: the tab before it, its pin and its X, and the tab after it ----
+  const arrow = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M20 12H4M11 5L4 12L11 19' : 'M4 12H20M13 5L20 12L13 19'}"/></svg>`, icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon[k]}</svg>`;
   function foot(p) {
-    if (p === first || p.el.querySelector('.near')) return;
-    const nav = document.createElement('nav'), a = cards[p.i - 1], b = cards[p.i + 1];
-    nav.className = 'near'; nav.setAttribute('aria-label', 'Other projects');
-    nav.innerHTML = `<button type="button">${arrow(-1)}<span></span></button>` + (b ? `<button type="button"><span></span>${arrow(1)}</button>` : '');
-    const [x, y] = nav.children;
-    x.querySelector('span').textContent = a === first ? 'All projects' : a.name;
-    x.onclick = () => step(-1);
+    if (tabFor(p) === first) return;
+    const at = row.indexOf(p), a = row[at - 1], b = row[at + 1], nav = document.createElement('nav'), pinned = pins.includes(p);
+    nav.className = 'near'; nav.setAttribute('aria-label', 'Tabs');
+    nav.innerHTML = `<button type="button" class="to">${arrow(-1)}<span></span></button>` + (p === last ? '' : `<div class="own"><button type="button" class="pin" aria-pressed="${pinned}" title="${pinned ? 'This tab is here on every visit' : 'Keep this tab for your next visit'}">${icon('pin')}<span>${pinned ? 'Pinned' : 'Pin this tab'}</span></button><button type="button" class="shut" title="Close this tab">${icon('x')}<span>Close</span></button></div>`)
+      + (b ? `<button type="button" class="to"><span></span>${arrow(1)}</button>` : '');
+    const [x, y] = nav.querySelectorAll('.to');
+    x.querySelector('span').textContent = a === first ? 'All projects' : a.name; x.onclick = () => a === first ? open('projects') : step(-1);
     if (b) { y.querySelector('span').textContent = b.name; y.onclick = () => step(1); }
-    p.el.append(nav);
+    if (p !== last) { nav.querySelector('.pin').onclick = () => { pin(p.id); p.el.querySelector('.pin').focus({ preventScroll: true }); }; nav.querySelector('.shut').onclick = () => shut(p.id); }
+    const old = p.el.querySelector('.near'); old ? old.replaceWith(nav) : p.el.append(nav);
+  }
+  function pin(id) {                         // pins a project, or takes the pin out. A pinned one always has a tab.
+    const p = byId.get(id); if (!projects.includes(p)) return;
+    settle(); pins = pins.includes(p) ? pins.filter(q => q !== p) : [...pins, p]; write(localStorage, PINS, pins);
+    add(p); fit(); dispatchEvent(new Event('pins'));
+  }
+  function shut(id) {                        // closes a tab, and goes to the list of all projects
+    const p = byId.get(id); if (!projects.includes(p) || !row.includes(p)) return;
+    settle(); measure();
+    const a = layout(front, offset), wasFront = p === front;
+    drop(p); if (pins.includes(p)) { pins = pins.filter(q => q !== p); write(localStorage, PINS, pins); }
+    dispatchEvent(new Event('pins'));
+    if (wasFront) finish(begin(byId.get('projects') || first, a), true, 440, ease); else fit();
   }
 
   // ---- one clock for everything that moves. A new change first finishes the one before. ----
@@ -159,19 +194,39 @@ const TABS = (() => {
 
   // ---- the front card, once nothing moves ----
   function rest() {
-    const l = layout(front), top = front.el;
+    const l = layout(front), top = front.el, mine = tabFor(front);
+    offset = l.to; most = l.far; ends(); length.style.width = W + most + 'px'; lane.style.width = W + 'px'; if (Math.abs(bar.scrollLeft - offset) > 1) bar.scrollLeft = offset;
     for (const el of box.querySelectorAll('.sheet.on')) { el.style.opacity = ''; if (el !== top) { el.classList.remove('on'); el.inert = true; } }
     top.classList.add('on'); top.inert = false; dispatchEvent(new CustomEvent('front', { detail: top.id }));
-    for (const [p, a] of tabs) if (!l.items.has(p)) { if (a === document.activeElement) tabOf(front).focus({ preventScroll: true }); a.remove(); tabs.delete(p); }
+    for (const [p, a] of tabs) if (!l.items.has(p)) { if (a === document.activeElement) tabOf(mine).focus({ preventScroll: true }); a.remove(); tabs.delete(p); }
     show({ a: l, b: l, all: [...l.items.keys()] }, 1);
-    for (const [p, a] of tabs) a.setAttribute('aria-current', p === front ? 'page' : 'false');
-    if (bar.contains(document.activeElement)) tabOf(front).focus({ preventScroll: true });      // the keyboard stays with the front card
+    for (const [p, a] of tabs) a.setAttribute('aria-current', p === mine ? 'page' : 'false');
+    if (lane.contains(document.activeElement)) tabOf(mine).focus({ preventScroll: true });      // the keyboard stays with the front card
+  }
+
+  // ---- a row that is longer than the bar ----
+  // A finger, a trackpad or a mouse wheel scrolls it. At each end that has more to show, the row goes dark under an arrow, which can be pressed too.
+  const more = [-1, 1].map(d => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'more ' + (d < 0 ? 'left' : 'right'); b.setAttribute('aria-label', d < 0 ? 'Tabs further left' : 'Tabs further right');
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M15 5L8 12L15 19' : 'M9 5L16 12L9 19'}"/></svg>`;
+    b.onclick = () => { settle(); bar.scrollTo({ left: offset + d * W * .6, behavior: calm.matches ? 'auto' : 'smooth' }); };
+    bar.after(b); return b;
+  });
+  function ends() { more[0].hidden = offset < 2; more[1].hidden = offset > most - 2; dim = (more[0].hidden ? '' : dark(true)) + (more[1].hidden ? '' : dark(false)); }
+  function slide(to) { offset = Math.max(0, Math.min(most, to)); ends(); const l = layout(front, offset); show({ a: l, b: l, all: [...l.items.keys()] }, 1); }
+  bar.addEventListener('scroll', () => { if (!run && !drag && Math.abs(bar.scrollLeft - offset) > .5) slide(bar.scrollLeft); }, { passive: true });
+  bar.addEventListener('wheel', e => { if (most && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); bar.scrollLeft += e.deltaY; } }, { passive: false });
+  // the first time that someone sees a row that scrolls, it moves a little by itself
+  function hint() {
+    const KEY = 'aftp-row-seen';
+    try { if (!most || calm.matches || run || drag || offset || localStorage.getItem(KEY)) return; localStorage.setItem(KEY, '1'); } catch { return; }
+    move(1300, t => slide(Math.sin(Math.PI * t) ** 2 * Math.min(most, STRIP * 1.6)), () => slide(0), t => t);
   }
 
   // ---- changing the front card ----
-  function begin(p) {                        // p: the card to bring up
+  function begin(p, a) {                     // p: the card to bring up. a: how the row was, when its tabs have changed since
     measure();
-    const a = layout(front), b = layout(p), to = p.el;
+    a ??= layout(front, offset); const b = layout(p), to = p.el;
     foot(p);
     to.style.opacity = 0; to.inert = true; to.classList.add('on'); to.querySelector('.inside').scrollTop = 0;
     return { a, b, g: 0, all: [...new Set([...a.items.keys(), ...b.items.keys()])].sort((x, y) => x.i - y.i) };
@@ -188,11 +243,15 @@ const TABS = (() => {
     const p = byId.get(id) || first;
     if (run && going === p.id) return;
     settle();
-    if (p !== front) finish(begin(p), true, 440, ease);
+    if (p === front) return;
+    measure(); const a = layout(front, offset);
+    if (!p.loose) add(p);
+    finish(begin(p, a), true, 440, ease);
   }
+  const beside = dir => front.loose && dir < 0 ? first : row[row.indexOf(tabFor(front)) + dir];
   function step(dir) {
     settle();
-    const p = cards[front.i + dir];
+    const p = beside(dir);
     if (p) open(p.id);
   }
 
@@ -207,19 +266,19 @@ const TABS = (() => {
       if (Math.abs(dx) < 10) return;
       settle(); hold.on = true; hold.x = e.clientX; return;
     }
-    const dir = dx < 0 ? 1 : -1, p = cards[front.i + dir];
+    const dir = dx < 0 ? 1 : -1, p = beside(dir);
     if (hold.dir !== dir) { settle(); hold.dir = dir; if (p) drag = begin(p); }
     if (drag) { drag.g = Math.min(1, Math.abs(dx) / (W * .6)); show(drag, drag.g); }
     hold.v = (e.clientX - (hold.lx ?? hold.x)) / Math.max(1, performance.now() - (hold.lt ?? hold.at)); hold.lx = e.clientX; hold.lt = performance.now();
   });
-  const drop = e => {
+  const letGo = e => {
     if (!hold || e.pointerId !== hold.id) return;
     const h = hold, c = drag; hold = drag = null;
     if (!c) return;
     const speed = performance.now() - h.lt < 90 ? h.v : 0, go = e.type !== 'pointercancel' && (c.g > .5 || -h.dir * speed > .35 && c.g > .1);
     finish(c, go, 120 + 280 * (go ? 1 - c.g : c.g), out);
   };
-  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  addEventListener('pointerup', letGo); addEventListener('pointercancel', letGo);
   let pushed = 0, quiet = 0, spent = false;
   box.addEventListener('wheel', e => {
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
@@ -242,10 +301,11 @@ const TABS = (() => {
   addEventListener('popstate', () => open(fromAddress())); addEventListener('hashchange', () => open(fromAddress()));
 
   // ---- start, and fit again whenever the cards get another size, as when a phone is turned ----
-  const fit = () => { settle(); measure(); deck.setAttribute('viewBox', `0 0 ${W} ${H}`); foot(front); rest(); };
-  front = byId.get(fromAddress());
+  function fit() { settle(); measure(); deck.setAttribute('viewBox', `0 0 ${W} ${H}`); foot(front); rest(); }
+  front = byId.get(fromAddress()); if (!front.loose) add(front);
   cards.forEach(p => { p.el.inert = true; });
   history.replaceState(null, '', '#' + front.id);
   fit(); new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) fit(); }).observe(box); addEventListener('shade', fit); document.fonts?.ready.then(fit);
-  return { projects: cards.slice(1), open, step, get now() { return front.id; } };
+  setTimeout(hint, 1500);
+  return { projects: [...projects, last], open, step, pin, shut, isPinned: p => pins.includes(p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
 })();

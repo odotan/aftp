@@ -32,6 +32,8 @@ const DRAW = (() => {
 
   const hex = `<svg class="hex" viewBox="-3 -3 99 113.3" aria-hidden="true"><path d="${hexPath}"/></svg>`;
   const icon = {
+    pin: '<path d="M8.5 3.5h7l-1 7 3.500 3.500v1.500H6V14l3.500-3.500-1-7ZM12 15.500V21"/>',
+    x: '<path d="M6 6L18 18M18 6L6 18"/>',
     call: '<path d="M6 3.5h4l2 5-2.6 1.8a12 12 0 0 0 5.3 5.3L16.5 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.7 2 2 0 0 1 6 3.500Z"/>',
     mail: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
     chat: '<path d="M4 4.500h16a1.5 1.5 0 0 1 1.5 1.500v9a1.5 1.5 0 0 1-1.5 1.500h-8.500L7 20.500v-4H4A1.5 1.5 0 0 1 2.5 15V6A1.5 1.5 0 0 1 4 4.500Z"/>',

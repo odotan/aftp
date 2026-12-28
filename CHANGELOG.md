@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.30 (2026-12-28)
+
+- A page with all the projects, at aftpeople.net/#projects, with a button for it on the first page. Each one says in one line what it is and how far it is.
+- Press a project and it opens in a tab of its own. Every project has a pin and an X at its foot. A pinned tab is there again on the next visit, on the same device. A tab that isn't pinned stays until it's closed or the visit ends. The pins can also be changed in the list.
+- Someone who hasn't pinned anything yet sees the same tabs as before.
+- Tabs don't get narrower any more when there are many. The open one is as wide as its name, the others keep a size that a finger can press, and the row scrolls sideways with a finger, a trackpad or a mouse wheel.
+- Where there are more tabs, the end of the row goes dark under an arrow, which can be pressed too. The first time, the row also moves a little by itself to show that it can.
+
 ## 0.1.29 (2026-12-27)
 
 - The scroll bar at the right edge of a card is hidden, and only shows while the card scrolls or while the mouse is on it. It fades away a second after the scrolling stops. The words stay where they are.
