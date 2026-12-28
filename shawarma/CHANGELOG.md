@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.9 (2026-12-28)
+A town that nobody looked at before shows up more often at the first try.
+- The map refuses a question that comes right after another one. The site's server now waits a few seconds and asks again, up to three times, and rests for minutes after that, not for an hour.
+- When the server takes longer than eight seconds, the phone asks the map as well, and the first answer counts.
+- The screen says that only the first search for a town is slow. The privacy text says once, not twice, what the server hears.
+
 ## 0.1.8 (2026-12-28)
 Prices that everyone sees, and prices from a photo of the menu, are there for everyone. The first screen says that the people who eat it keep the prices up to date, and My prices says what leaves the phone now.
 - The places come from the site's own server, which keeps what the map told it for everyone. So a search is quick, a busy map stops nobody, and the map hears of fewer people. The map itself is asked only when the server has no answer.

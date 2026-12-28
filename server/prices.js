@@ -9,7 +9,7 @@ const DAY = 864e5, HOUR = 36e5, MAP = 'https://overpass.private.coffee/api/inter
 export const MOST = { photo: 1.6e6, items: 40, readsADay: 30, addsADay: 60, saysADay: 100, mapsADay: 40, allMapsADay: 400, allAddsADay: 3000, checksADay: 200, cells: 9 };
 
 // Blocks of a degree that are read before anyone asks: big cities, and all of the first region, once a week.
-const AHEAD = ['29,34 29,35 30,34 30,35 31,34 31,35 32,34 32,35 33,34 33,35', '41,28 41,29 40,28 40,29', '52,13', '51,-1 51,0', '48,2', '52,4 51,4', '50,4', '48,16', '40,-75 40,-74', '30,31', '33,35', '31,35', '25,55', '48,11', '53,9 53,10', '50,6 51,6 51,7', '50,8', '59,17 59,18', '55,12', '37,23', '44,26', '55,37', '50,30', '41,12', '40,-4', '41,2', '34,-119', '43,-80', '35,139', '19,72', '28,77'].map(x => x.split(' '));
+const AHEAD = ['31,34 31,35', '32,34 32,35', '33,34 33,35', '29,34 29,35 30,34 30,35', '41,28 41,29 40,28 40,29', '52,13', '51,-1 51,0', '48,2', '52,4 51,4', '50,4', '48,16', '40,-75 40,-74', '30,31', '33,35', '31,35', '25,55', '48,11', '53,9 53,10', '50,6 51,6 51,7', '50,8', '59,17 59,18', '55,12', '37,23', '44,26', '55,37', '50,30', '41,12', '40,-4', '41,2', '34,-119', '43,-80', '35,139', '19,72', '28,77'].map(x => x.split(' '));
 
 // ---- reading a menu ----
 // Open models that Cloudflare runs. Its free share is 10,000 neurons a day. What each menu used is added up, and nothing is read once the share is nearly gone, so it can't cost anything.
@@ -136,16 +136,26 @@ export class Prices extends DurableObject {
   async ask(ids) {
     const rest = JSON.parse(this.sql("SELECT v FROM notes WHERE k = 'rest'")[0]?.v ?? 'null'); if (rest && Date.now() < rest.until || !this.count('maps', MOST.allMapsADay)) return false;
     try {
-      const r = await fetch(this.env.MAP || MAP, { method: 'POST', headers: { 'User-Agent': 'aftpeople.net/shawarma' }, body: new URLSearchParams({ data: CORE.sweep(ids) }), signal: AbortSignal.timeout(40e3) }), text = await r.text(); if (!r.ok) throw Object.assign(new Error(r.status), { text });
+      // It refuses at once when another question was just answered, so a quick refusal is asked again a little later.
+      const until = Date.now() + 40e3; let r, text;
+      for (const wait of [4e3, 9e3, 0]) {
+        r = await fetch(this.env.MAP || MAP, { method: 'POST', headers: { 'User-Agent': 'aftpeople.net/shawarma' }, body: new URLSearchParams({ data: CORE.sweep(ids) }), signal: AbortSignal.timeout(Math.max(1e3, until - Date.now())) }); text = await r.text();
+        if (r.ok || !wait || !/^(429|503|504)$/.test(r.status) || /blocked for/i.test(text) || Date.now() + wait > until - 5e3) break;
+        await new Promise(ok => setTimeout(ok, this.env.QUICK ? 50 : wait));
+      }
+      if (!r.ok) throw Object.assign(new Error(r.status), { text });
       const list = CORE.places(JSON.parse(text)), by = Object.groupBy(list, p => CORE.block(CORE.cell(p))), today = this.today();
       this.all(() => { for (const id of ids) this.sql('INSERT INTO blocks VALUES (?, ?, 0, ?) ON CONFLICT DO UPDATE SET day = excluded.day, list = excluded.list', id, today, JSON.stringify(by[id] || [])); this.sql("DELETE FROM notes WHERE k = 'rest'"); });
       return true;
-    } catch (e) { this.sql("INSERT INTO notes VALUES ('rest', ?) ON CONFLICT DO UPDATE SET v = excluded.v", JSON.stringify(CORE.rest(rest, e.text))); return false; }
+    } catch (e) { this.sql("INSERT INTO notes VALUES ('rest', ?) ON CONFLICT DO UPDATE SET v = excluded.v", JSON.stringify(CORE.rest(rest, e.text, Date.now(), [1, 2, 5, 15]))); return false; }
   }
-  // One reading an hour at most: first what was never read, then what is a week old, and what someone looked at this month.
+  // Four readings an hour at most, with a pause between them: first what was never read, then what is a week old, and what someone looked at this month.
   async ahead() {
-    const today = this.today(), next = AHEAD.find(ids => this.held(ids).size < ids.length) || AHEAD.find(ids => [...this.held(ids).values()].some(b => b.day < today - 7)) || this.sql('SELECT id FROM blocks WHERE day < ? AND used > ? ORDER BY day LIMIT 1', today - 10, today - 30).map(b => b.id);
-    if (next.length) await this.sweep(next);
+    for (let n = 0; n < 4; n++) {
+      const today = this.today(), next = AHEAD.find(ids => this.held(ids).size < ids.length) || AHEAD.find(ids => [...this.held(ids).values()].some(b => b.day < today - 7)) || this.sql('SELECT id FROM blocks WHERE day < ? AND used > ? ORDER BY day LIMIT 1', today - 10, today - 30).map(b => b.id);
+      if (!next.length || !await this.sweep(next)) return;
+      await new Promise(ok => setTimeout(ok, this.env.QUICK ? 50 : 20e3));
+    }
   }
 
   // Only places that are on the map count, and where they stand comes from the map too, never from whoever adds a price.

@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.86 (2026-12-28)
+
+- **Get Shawarma** 0.1.9: a town that nobody looked at before shows up more often at the first try. The map refuses a question that comes right after another one, so the site's server waits a few seconds and asks again, and a refusal holds it up for minutes, not for an hour.
+- When the server takes longer than eight seconds, the phone asks the map as well, and the first answer counts. The screen says that only the first search for a town is slow.
+- The server reads up to four areas an hour ahead of time, in place of one.
+- The privacy page says once, not twice, what the server hears.
+- The button for a random idea is dark blue, with its words and its sign in light blue.
+
 ## 0.1.85 (2026-12-28)
 
 - **Get Shawarma** 0.1.8: the places come from the site's own server now. It keeps what the map told it, for everyone, and reads big cities ahead of time. So a search is quick, and a busy map stops nobody. The server hears only which squares of about 25 km someone looks at. The map itself is asked only when the server has no answer.

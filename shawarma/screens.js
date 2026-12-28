@@ -58,9 +58,10 @@ const SCREENS = (() => {
     const fits = last && Date.now() - last.t < 7 * CORE.DAY && CORE.metres(last.asked, here) + view.r <= last.r
     if (!fits) {
       const r = Math.max(view.r, 3000) + 1200; state = 'waiting'; draw()
-      let found = null; try { found = await SOURCES.places(here, r) } catch {} if (aim !== turn) return
-      if (!found && pause && Date.now() < pause.until) return quiet(here)
-      try { found ||= await SOURCES.map(here, r); if (aim !== turn) return; last = { t: Date.now(), asked: here, r, found, reviews: {} }; pause = null; write(KEY + '.rest', pause) } catch (e) { if (aim !== turn) return; if (navigator.onLine !== false) { pause = CORE.rest(pause, e.text); write(KEY + '.rest', pause) } return quiet(here) }
+      try {
+        // The site's server first. The map itself when that has no answer, or takes longer than eight seconds: then whoever is first.
+        let known = false; const ours = SOURCES.places(here, r), slow = Promise.race([ours.then(() => { known = true }, () => {}), new Promise(ok => setTimeout(ok, 8e3))]), map = slow.then(() => { if (known) return ours; if (pause && Date.now() < pause.until) throw Object.assign(new Error('rest'), { rest: true }); return SOURCES.map(here, r) })
+        const found = await Promise.any([ours, map]); if (aim !== turn) return; last = { t: Date.now(), asked: here, r, found, reviews: {} }; pause = null; write(KEY + '.rest', pause) } catch ({ errors: [, e] = [] }) { if (aim !== turn) return; if (navigator.onLine !== false && !e?.rest) { pause = CORE.rest(pause, e?.text); write(KEY + '.rest', pause) } return quiet(here) }
       SOURCES.reviews(here, r).then(list => { last.reviews = CORE.reviewed(list, last.found); write(KEY + '.last', last); if (open === 'near' && state === 'ready') draw(true) }).catch(() => { last.silent = true })
     }
     last.here = { lat: here.lat, lon: here.lon, name: here.name, country: here.country }; state = 'ready'; more = false; write(KEY + '.last', last); draw()
@@ -110,7 +111,7 @@ const SCREENS = (() => {
     near() {
       if (gift) return [top(LANG('Someone sent you prices')), panel(say('p', LANG.many(gift.prices.length, 'It holds {n} price, and the places it belongs to.', 'It holds {n} prices, and the places they belong to.')), button(LANG('Add them'), () => { CORE.take(mine, gift); mine.cur ||= gift.prices[0]?.cur || null; gift = null; save(); draw() }), button(LANG('No thanks'), () => { gift = null; draw() }, 'quiet')), plate([])]
       if (state === 'start') return [top(INSIDE ? '' : LANG('Get Shawarma'), LANG('Prices updated by the people who eat it.')), plate([]), fill(button(LANG('Show what’s around me'), () => find()), say('p', LANG('Your phone asks if the page may see where you are. The map is asked about a spot rounded to about 100 m.'), 'small'), search())]
-      if (state === 'waiting') return [top(aim?.name ? LANG('Looking around {town}', { town: aim.name }) : LANG('Looking around you')), plate([], true), fill(say('p', LANG('This can take half a minute.')))]
+      if (state === 'waiting') return [top(aim?.name ? LANG('Looking around {town}', { town: aim.name }) : LANG('Looking around you')), plate([], true), fill(say('p', LANG('The first search for a town can take half a minute. After that it’s quick, for everyone.')))]
       const wait = state === 'failed' && pause ? pause.until - Date.now() : 0; clearTimeout(waking); if (wait > 0 && wait < 7200e3) waking = setTimeout(() => { if (state === 'failed' && open === 'near') document.hidden || document.activeElement?.tagName === 'INPUT' ? draw(true) : retry() }, wait + 500 + Math.random() * 15e3)
       const again = (title, text) => [top(title), plate([]), fill(say('p', text), button(LANG('Try again'), () => retry()), search())]
       if (state === 'refused') return again(LANG('The page can’t see where you are'), LANG('Allow location for it in your phone’s settings, or type where you are.'))
@@ -188,12 +189,12 @@ const SCREENS = (() => {
           list.length ? say('p', LANG('The link holds your prices, your marks and those places, so whoever has it can see where you ate.'), 'small') : null, friends ? make('div', { className: 'field' }, say('p', LANG.many(friends, 'You also have the prices of {n} friend.', 'You also have the prices of {n} friends.')), button(LANG('Take friends’ prices off'), () => { mine.from = {}; save(); draw() }, 'quiet')) : null),
         panel(say('h2', LANG('Got a link from a friend?')), make('form', { className: 'field', onsubmit: e => { e.preventDefault(); receive(paste.value.trim()) || (note = LANG('That isn’t a link with prices.'), draw(true)) } }, paste, make('button', { textContent: LANG('Add their prices'), className: 'quiet' }))),
         fill(...(INSIDE ? [] : [say('h2', LANG('Language')), make('div', { 'data-lang-menu': '' })]),
-          say('h2', LANG('What leaves this phone')), say('p', LANG('To find places, our own server hears which squares of about 25 km you look at. A spot rounded to about 100 m goes to Open Reviews, and to private.coffee, a free copy of OpenStreetMap, if our server has no answer. A street you type goes to OpenStreetMap, and so does a town that isn’t in our list. Shared prices come from our own server, which hears only which squares of about 25 km you look at. A price you share goes there with its place and day. The photo of a menu goes to Cloudflare to be read, and is dropped right after. The names of the dishes that were read stay on our server for two hours at most, or until you share them, so that nobody can put words of their own on everyone’s list. There’s no account and no name.'), 'small'), credit(),
+          say('h2', LANG('What leaves this phone')), say('p', LANG('To find places, our own server hears which squares of about 25 km you look at. A spot rounded to about 100 m goes to Open Reviews, and to private.coffee, a free copy of OpenStreetMap, if our server has no answer. A street you type goes to OpenStreetMap, and so does a town that isn’t in our list. Shared prices come from our own server too. A price you share goes there with its place and day. The photo of a menu goes to Cloudflare to be read, and is dropped right after. The names of the dishes that were read stay on our server for two hours at most, or until you share them, so that nobody can put words of their own on everyone’s list. There’s no account and no name.'), 'small'), credit(),
           button(sure ? LANG('Yes, forget everything') : LANG('Forget everything'), () => { if (!sure) { sure = true; return draw(true) } sure = false; mine = CORE.fresh(); last = pause = aim = null; typed = ''; state = 'start'; try { for (const k of ['mine', 'last', 'view', 'rest']) localStorage.removeItem(`${KEY}.${k}`) } catch {} go('near') }, 'quiet'), make('p', { className: 'small' }, LANG('Version {n}', { n: VERSION }), ' · ', link('Automatic for the People', 'https://aftpeople.net/#shawarma', '')))]
     }
   }
   let sure = false, waking
-  const VERSION = '0.1.8'
+  const VERSION = '0.1.9'
   const credit = () => make('p', { className: 'credit' }, ...LANG.nodes('Places: © {osm} contributors, under the {odbl}. Reviews: {open}. Towns: {geo}.', { osm: link('OpenStreetMap', 'https://www.openstreetmap.org/copyright', ''), odbl: link('ODbL', 'https://opendatacommons.org/licenses/odbl/', ''), open: link('Open Reviews', 'https://open-reviews.net/', ''), geo: link('GeoNames', 'https://www.geonames.org/', '') }))
 
   // ---- the photo of a menu ----

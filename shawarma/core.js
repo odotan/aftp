@@ -32,9 +32,9 @@ const CORE = (() => {
 
   // The map is a free service, and asking again right after a busy answer gets a phone shut out for hours. So each failure waits longer: 1, 5, 20 minutes, then an hour, or as long as the answer itself says.
   const WAITS = [1, 5, 20, 60]
-  function rest(before, text = '', t = Date.now()) {
+  function rest(before, text = '', t = Date.now(), waits = WAITS) {
     const n = before && t - before.until < 6 * 3600e3 ? before.n + 1 : 0, m = /blocked for ([\d.]+) (minute|hour|day)/i.exec(text), told = m ? m[1] * { minute: 1, hour: 60, day: 1440 }[m[2].toLowerCase()] : 0
-    return { n, until: t + Math.min(Math.max(WAITS[Math.min(n, WAITS.length - 1)], told), 2880) * 60e3 }
+    return { n, until: t + Math.min(Math.max(waits[Math.min(n, waits.length - 1)], told), 2880) * 60e3 }
   }
 
   // Open reviews are about a point and a name: geo:LAT,LON?q=NAME. One belongs to a place that stands there and has that name or that number on the map.

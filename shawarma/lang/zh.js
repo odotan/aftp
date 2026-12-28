@@ -133,7 +133,7 @@ LANG.words({
 "Share these prices": "分享这些价格",
 "Everyone sees the dish, the price and the day, with no name. The photo isn’t kept.": "大家会看到菜名、价格和日期，没有名字。照片不会保留。",
 "What you wrote yourself. It stays on this phone unless you share it.": "你自己写的。除非你分享，否则只留在这部手机上。",
-"To find places, our own server hears which squares of about 25 km you look at. A spot rounded to about 100 m goes to Open Reviews, and to private.coffee, a free copy of OpenStreetMap, if our server has no answer. A street you type goes to OpenStreetMap, and so does a town that isn’t in our list. Shared prices come from our own server, which hears only which squares of about 25 km you look at. A price you share goes there with its place and day. The photo of a menu goes to Cloudflare to be read, and is dropped right after. The names of the dishes that were read stay on our server for two hours at most, or until you share them, so that nobody can put words of their own on everyone’s list. There’s no account and no name.": "为了找地点，我们自己的服务器会知道你在看哪些大约 25 公里见方的区域。取整到大约 100 米的位置会发给 Open Reviews；如果我们的服务器没有答案，也会发给 private.coffee（OpenStreetMap 的免费副本）。你输入的街道会发给 OpenStreetMap，不在我们列表里的城市也一样。大家分享的价格来自我们自己的服务器，它只知道你在看哪些大约 25 公里见方的区域。你分享的价格会连同地点和日期发到那里。菜单照片会发给 Cloudflare 读取，读完立即删除。读出的菜名最多在我们的服务器上保留两小时，或保留到你分享为止，这样谁都不能把自己的话放进大家的列表。没有账号，也没有名字。",
+"To find places, our own server hears which squares of about 25 km you look at. A spot rounded to about 100 m goes to Open Reviews, and to private.coffee, a free copy of OpenStreetMap, if our server has no answer. A street you type goes to OpenStreetMap, and so does a town that isn’t in our list. Shared prices come from our own server too. A price you share goes there with its place and day. The photo of a menu goes to Cloudflare to be read, and is dropped right after. The names of the dishes that were read stay on our server for two hours at most, or until you share them, so that nobody can put words of their own on everyone’s list. There’s no account and no name.": "为了找地点，我们自己的服务器会知道你在看哪些大约 25 公里见方的区域。取整到大约 100 米的位置会发给 Open Reviews；如果我们的服务器没有答案，也会发给 private.coffee（OpenStreetMap 的免费副本）。你输入的街道会发给 OpenStreetMap，不在我们列表里的城市也一样。大家分享的价格也来自我们自己的服务器。你分享的价格会连同地点和日期发到那里。菜单照片会发给 Cloudflare 读取，读完立即删除。读出的菜名最多在我们的服务器上保留两小时，或保留到你分享为止，这样谁都不能把自己的话放进大家的列表。没有账号，也没有名字。",
 "Thank you. Everyone sees it now.": "谢谢。现在大家都能看到了。",
 "Thank you. Everyone sees it once the map has confirmed the place.": "谢谢。地图确认这个地点后，大家就能看到。",
 "This photo was read too long ago. Take it once more.": "这张照片读取的时间太久了。请再拍一次。",
@@ -145,4 +145,5 @@ LANG.words({
 "not real": "不是真的",
 "Looking around {town}": "正在查看{town}周围",
 "The map didn’t answer for {town}": "地图没有回应：{town}",
+"The first search for a town can take half a minute. After that it’s quick, for everyone.": "第一次搜索一个城市可能需要半分钟。之后对所有人都很快。",
 });

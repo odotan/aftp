@@ -41,7 +41,7 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 [hidden] { display: none !important; }
 .button { display: inline-flex; align-items: center; min-height: 54px; padding: 8px 26px; border-radius: 18px; background: var(--night); color: var(--white); font-weight: 700; font-size: 19px; line-height: 1.25; }
 /* the one that stands out on its card */
-.button.loud { background: var(--sky); color: var(--night); }
+.button.loud { color: var(--sky); }
 .button [data-mark] { width: 28px; margin-inline: -6px 12px; }
 .button [data-mark] svg { display: block; width: 100%; height: auto; }
 /* two ways to begin, one as good as the other */
