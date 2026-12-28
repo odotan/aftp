@@ -203,6 +203,7 @@ LANG.words({
 "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "يجد هذا التطبيق أماكن الشاورما القريبة ويرتبها حسب المسافة والسعر والجودة والتقييمات.",
 "See it at any.network": "عرضه على any.network",
 "Make it bigger": "تكبير",
+"Make it smaller": "تصغير",
 "You can play it now.": "يمكنكم أن تلعبوها الآن.",
 "Prices from people who ate there": "أسعار ممن أكلوا هناك",
 "Photograph the menu, check what was read, and everyone sees the prices. Or type what you paid.": "صوّر قائمة الطعام، تحقق مما قُرئ، ثم يرى الجميع الأسعار. أو اكتب ما دفعته.",

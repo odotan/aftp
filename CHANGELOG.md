@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.97 (2026-12-28)
+
+- **Make it smaller**: an app that fills its tab has this sign in the same place where the sign that made it bigger was, with its words on a computer. Back is still there on the other side.
+- Escape makes it small again too, and an app that has the keyboard can pass its Escape on. A reload also brings the app back into its frame.
+- **Cards** 1.0.320: open by itself, it has a link to its tab at the foot.
+
 ## 0.1.96 (2026-12-28)
 
 - **A link to only the app**: aftpeople.net/he/shawarma-app opens Get Shawarma without the row of tabs, in Hebrew, and a message app shows its name, words and picture in Hebrew too. Every language has one, and so do ANY OS, Jonemo, hiu.sh and Cards.

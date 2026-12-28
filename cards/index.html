@@ -12,7 +12,7 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Turn any text into a crypto seed phrase. Open source. Works offline.">
   <!-- What the browser lets this page do: run its own files, and reach these four block explorers and nothing else. tools/release.mjs writes the hashes. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' 'sha256-kYzltI5grL+iM3rSpzuysRRjKNhYODVPsM1lCsfUcdw=' 'sha256-9ADM+kJnEICiFvnindW5rnMLKfyf1gA/JDK3qLAKWCg=' 'sha256-naBJ8PhoswEuKtDRE9LybGon7ogUpsfdKdbKs5VKM70=' 'sha256-9wpy4gQ8HkCMiheZDFHwIqmxoNTuPhmEmylxixkwAAM=' 'sha256-HI1VHqGJKJBL0WFGJKWo9GrQ61UJfxTsur/VSWXZZWY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: https://mempool.space https://litecoinspace.org https://api.blockcypher.com https://ethereum-rpc.publicnode.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval' 'sha256-b9QCjHm0pUyZblFfgnKjEhH2jMJLEKFCwzNTpYfzGE8=' 'sha256-9ADM+kJnEICiFvnindW5rnMLKfyf1gA/JDK3qLAKWCg=' 'sha256-naBJ8PhoswEuKtDRE9LybGon7ogUpsfdKdbKs5VKM70=' 'sha256-9wpy4gQ8HkCMiheZDFHwIqmxoNTuPhmEmylxixkwAAM=' 'sha256-HI1VHqGJKJBL0WFGJKWo9GrQ61UJfxTsur/VSWXZZWY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: https://mempool.space https://litecoinspace.org https://api.blockcypher.com https://ethereum-rpc.publicnode.com; base-uri 'none'; form-action 'none'">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
@@ -21,7 +21,7 @@
     /* Page version: the one place the version is written in code.
        The browser title and the heading are filled in from it. */
     const PAGE_NAME = 'Natural language to BIP39 seed phrase';
-    const PAGE_VERSION = 'v1.0.319';   /* every save gets the next number and its own entry in CHANGELOG.md */
+    const PAGE_VERSION = 'v1.0.320';   /* every save gets the next number and its own entry in CHANGELOG.md */
     document.title = PAGE_NAME + ' (' + PAGE_VERSION + ')';
     document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('pageTitle').textContent = PAGE_NAME + ' (' + PAGE_VERSION + ')';
@@ -493,6 +493,8 @@
     #a_app.goIcon.titleBottom #a_top, #a_app.titleBottom #a_top { grid-template-rows: minmax(140px, 1fr) auto; }
     #a_app.goIcon.titleBottom #a_top:has(#a_txtWrap.hasClear), #a_app.titleBottom #a_top:has(#a_txtWrap.hasClear) { grid-template-rows: auto auto; }
     #a_app #a_title.a_foot { font-size: 12.5px; font-weight: 600; text-align: center; margin: 28px 0 12px; color: #1C2840 !important; opacity: 0.85 !important; }
+    #a_home { margin-left: 14px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }   /* the way to its tab, only where the app is open by itself */
+    .in-tab #a_home { display: none; }
     #a_app #a_title.a_foot span { font-size: 12.5px; font-weight: 600; color: #1C2840 !important; opacity: 1 !important; margin-left: 4px; }
     #a_app #a_seedWrap .a_boxLabel.a_seedLabel { flex-direction: column !important; height: auto !important; line-height: 1.2 !important; gap: 0 !important; align-items: center !important; }
     #a_app #a_seedWrap .a_seedLabel .a_seedWord1 { font-size: 14px; font-weight: 600; opacity: .65; line-height: 18px; }
@@ -569,7 +571,7 @@
 <body>
   <div id="a_app">
    <div id="a_top">
-    <div id="a_title">Phrase to BIP39 mnemonic <span></span></div>
+    <div id="a_title">Phrase to BIP39 mnemonic <span></span><a id="a_home" href="https://aftpeople.net/#cards">aftpeople.net</a></div>
     <div id="a_gogrp">
       <button id="a_go">Generate phrase and BIP39 mnemonic</button>
     </div>

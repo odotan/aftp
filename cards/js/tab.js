@@ -5,7 +5,12 @@
   'use strict';
   // the site's repository holds this folder too, so aftpeople.net/cards/ would open it at the site's own address: the tab opens instead
   if (/^(www\.)?aftpeople\.net$/.test(location.hostname)) { window.stop(); location.replace('/#cards'); return; }
-  if (window.parent === window) return;
+  // open by itself, the foot leads to its tab, in the same language
+  if (window.parent === window) {
+    var code = new URLSearchParams(location.search).get('lang');
+    if (/^[a-z]{2}$/.test(code || '')) document.addEventListener('DOMContentLoaded', function () { document.getElementById('a_home').href = 'https://aftpeople.net/' + code + '/cards'; });
+    return;
+  }
   var root = document.documentElement, told = 0, card = null, top = 0; root.classList.add('in-tab');
   var app = function () { return document.getElementById('a_app'); };
   function tell() {

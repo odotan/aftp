@@ -203,6 +203,7 @@ LANG.words({
 "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "Esta app encuentra los sitios de shawarma cerca de ti y los ordena por distancia, precio, calidad y reseñas.",
 "See it at any.network": "Verlo en any.network",
 "Make it bigger": "Hacer más grande",
+"Make it smaller": "Hacer más pequeño",
 "You can play it now.": "Ya puedes jugar.",
 "Prices from people who ate there": "Precios de quienes comieron ahí",
 "Photograph the menu, check what was read, and everyone sees the prices. Or type what you paid.": "Fotografía el menú, revisa lo que se leyó y todos ven los precios. O escribe lo que pagaste.",

@@ -2,6 +2,10 @@
 
 Versions up to 1.0.317 are in [ODOTAN/cards](https://github.com/ODOTAN/cards), which went on from there as Jonemo.
 
+## v1.0.320 (2026-12-28)
+
+- **Open by itself**, the foot of the page has a link to the app's tab on aftpeople.net, in the same language.
+
 ## v1.0.319 (2026-12-28)
 
 - **In its tab** it tells the page around it whether it holds a phrase, a mnemonic or a key, so that the page doesn't refresh over it. Only yes or no goes out, never what it is.

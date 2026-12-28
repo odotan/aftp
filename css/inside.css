@@ -175,7 +175,7 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .bar a { color: var(--soft); font-weight: 400; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
 .bar svg { width: 24px; height: 24px; fill: none; stroke: var(--bright); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 [dir=rtl] .bar svg { transform: scaleX(-1); }
-.sheet:not(.filled) .back, .filled .big-one, .tall:not(.screen) .big-one, .real iframe[hidden] { display: none; }
+.sheet:not(.filled) :is(.back, .small-one), .filled .big-one, .tall:not(.screen) .big-one, .real iframe[hidden] { display: none; }
 /* one that's as high as what's in it has no edge: it's a part of the page. One that needs a whole screen stands as the others do */
 .tall:not(.screen) { display: flex; flex-direction: column-reverse; }
 .tall:not(.screen) .real { height: var(--high, 560px); margin-inline: -4px; border-radius: 0; }
@@ -194,6 +194,8 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .filled > :is(.inside, .near) { visibility: hidden; }
 .filled .whole { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; gap: 0; }
 .sheet.on.filled .whole { visibility: visible; }
+.filled .bar a { margin-inline: auto 26px; }
+.small-one svg { flex: none; }
 .filled .bar { flex: none; padding: 0 calc(var(--side) - var(--edge)); }
 .filled .whole .real { flex: 1; height: auto; margin: 0; border-radius: 0; }
 /* a frame that js/carry.js can carry: in its card it lies as any other, and on its way it lies in front of everything and takes no touch. .cover takes the first one while it floats */
@@ -321,7 +323,7 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
   .waiter { min-height: 44px; }
   #hi-says { margin-top: 24px; }
 }
-@media (max-width: 700px), (max-height: 520px) { .bar { height: 40px; font-size: 16px; } }
+@media (max-width: 700px), (max-height: 520px) { .bar { height: 40px; font-size: 16px; } .small-one span { display: none; } }
 /* a phone on its side: the words on the left and the drawing beside them, both small enough to see at once */
 @media (max-height: 520px) and (min-width: 561px) {
   :root { --art: clamp(176px, calc(100vh - 134px), 300px); }

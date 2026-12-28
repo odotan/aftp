@@ -203,6 +203,7 @@ LANG.words({
 "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "このアプリは近くのシャワルマのお店を見つけて、距離、値段、おいしさ、レビューの順に並べます。",
 "See it at any.network": "any.networkで見る",
 "Make it bigger": "大きくする",
+"Make it smaller": "小さくする",
 "You can play it now.": "もう遊べます。",
 "Prices from people who ate there": "食べた人が教える値段",
 "Photograph the menu, check what was read, and everyone sees the prices. Or type what you paid.": "メニューを撮り、読み取った内容を確認すると、値段がみんなに見えます。払った値段を書くこともできます。",

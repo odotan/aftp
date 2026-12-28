@@ -203,6 +203,7 @@ LANG.words({
 "This app finds the shawarma places near you and sorts them by distance, price, quality and reviews.": "यह ऐप आपके पास की शवरमा की जगहें ढूँढता है और उन्हें दूरी, दाम, स्वाद और रिव्यू के हिसाब से लगाता है।",
 "See it at any.network": "any.network पर देखें",
 "Make it bigger": "बड़ा करें",
+"Make it smaller": "छोटा करें",
 "You can play it now.": "आप इसे अभी खेल सकते हैं।",
 "Prices from people who ate there": "दाम उनसे, जिन्होंने वहाँ खाया",
 "Photograph the menu, check what was read, and everyone sees the prices. Or type what you paid.": "मेन्यू की फ़ोटो लें, जो पढ़ा गया उसे जाँचें, और सब दाम देखते हैं। या लिखें कि आपने कितना दिया।",
