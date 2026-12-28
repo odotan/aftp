@@ -15,7 +15,9 @@
 
   // ---- find a project: names that start with it, then words that do, then anything that has it ----
   const MOST = 4, plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-  const all = TABS.projects.map(p => ({ p, name: plain(p.name), more: plain(`${p.name} ${p.line} ${p.was}`) }));
+  let all;
+  const learn = () => { all = TABS.projects.map(p => ({ p, name: plain(p.name), more: plain(`${p.name} ${p.line} ${p.was}`) })); };
+  learn();
   const rank = (a, q) => a.name.startsWith(q) ? 0 : (' ' + a.name).includes(' ' + q) ? 1 : a.name.includes(q) ? 2 : a.more.includes(q) ? 3 : 9;
   const matches = text => { const q = plain(text); return q ? all.map(a => [rank(a, q), a.p]).filter(h => h[0] < 9).sort((a, b) => a[0] - b[0]).map(h => h[1]) : all.map(a => a.p); };
   function link(p) {                         // a project in a list: its mark, its name and one line
@@ -51,7 +53,7 @@
     $(form).addEventListener('submit', e => { e.preventDefault(); const h = fill(); if ($(input).value.trim() && h[0]) { $(input).blur(); TABS.open(h[0].id); } });
     fill();
   }
-  addEventListener('pins', list);
+  addEventListener('pins', () => { learn(); search(); list(); });
 
   $('rocket').innerHTML = DRAW.rocket();
 

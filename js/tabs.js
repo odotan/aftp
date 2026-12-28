@@ -8,17 +8,19 @@ const TABS = (() => {
   // The first card is the platform's and the last one is the plus. Their tabs are always on the bar, and the open projects are between them.
   // A loose card, like the list of all projects, has no tab of its own: it belongs to the platform's.
   const cards = [...document.querySelectorAll('.sheet')].map(el => ({ el, i: 0, id: el.id, name: el.dataset.name, was: el.dataset.was || '', mark: el.dataset.mark, line: el.dataset.line || '', state: el.dataset.state || '',
-    loose: 'loose' in el.dataset, starts: 'start' in el.dataset, color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') }));
+    loose: 'loose' in el.dataset, off: 'off' in el.dataset, starts: 'start' in el.dataset, color: [...el.classList].find(c => c !== 'sheet' && c !== 'project') }));
   const byId = new Map(cards.map(p => [p.id, p])), first = cards[0], last = cards[cards.length - 1], projects = cards.filter(p => p !== first && p !== last && !p.loose);
   let front = first;                         // the one whose card is in front
   const tabFor = p => p.loose ? first : p;   // the card whose tab is lit while p is in front
 
   // ---- which projects have a tab ----
   // Pinned ones are there again on every visit, on this device. The others stay until this visit ends or someone closes them. Before anyone changes a pin, the projects with data-start are the pinned ones.
-  const PINS = 'aftp-pins', OPEN = 'aftp-open';
-  const read = (where, key) => { try { const l = JSON.parse(where.getItem(key)); return Array.isArray(l) ? l.map(id => byId.get(id)).filter(p => projects.includes(p)) : null; } catch { return null; } };
+  const PINS = 'aftp-pins', OPEN = 'aftp-open', KNOWN = 'aftp-known';      // KNOWN: the projects with data-start when a pin was last changed. A newer one still gets its tab.
+  const read = (where, key) => { try { const l = JSON.parse(where.getItem(key)); return Array.isArray(l) ? l.map(id => byId.get(id)).filter(p => projects.includes(p) && !p.off) : null; } catch { return null; } };
   const write = (where, key, list) => { try { where.setItem(key, JSON.stringify(list.map(p => p.id))); } catch {} };
-  let pins = read(localStorage, PINS) || projects.filter(p => p.starts);
+  const starts = projects.filter(p => p.starts), knew = read(localStorage, KNOWN) || starts;
+  let pins = read(localStorage, PINS); pins = pins ? [...pins, ...starts.filter(p => !knew.includes(p) && !pins.includes(p))] : starts;
+  const keepPins = () => { write(localStorage, PINS, pins); write(localStorage, KNOWN, starts); };
   let row = [];                              // the tabs, from left to right. i says where one stands, and a closed one keeps its number until it's gone
   first.i = 0; last.i = Infinity;
   const add = p => { if (row.includes(p)) return; p.i = Math.max(...row.slice(0, -1).map(q => q.i)) + 1; row.splice(-1, 0, p); write(sessionStorage, OPEN, row.slice(1, -1)); };
@@ -169,14 +171,23 @@ const TABS = (() => {
   }
   function pin(id) {                         // pins a project, or takes the pin out. A pinned one always has a tab.
     const p = byId.get(id); if (!projects.includes(p)) return;
-    settle(); pins = pins.includes(p) ? pins.filter(q => q !== p) : [...pins, p]; write(localStorage, PINS, pins);
+    settle(); pins = pins.includes(p) ? pins.filter(q => q !== p) : [...pins, p]; keepPins();
     add(p); fit(); dispatchEvent(new Event('pins'));
+  }
+  // js/draft.js fills a card while the page is open: it gets its name, line and color, or is switched off.
+  function change(id, { name, line = '', color, off = false }) {
+    const p = byId.get(id); settle();
+    if (off) { p.off = true; shut(id); dispatchEvent(new Event('pins')); return; }
+    p.el.classList.replace(p.color, color); Object.assign(p, { name, line, color, off });
+    for (const k of known.keys()) if (k.startsWith(id + '-')) known.delete(k);
+    tabs.get(p)?.remove(); tabs.delete(p);
+    if (!pins.includes(p)) pin(id); else { add(p); fit(); dispatchEvent(new Event('pins')); }
   }
   function shut(id) {                        // closes a tab, and goes to the list of all projects
     const p = byId.get(id); if (!projects.includes(p) || !row.includes(p)) return;
     settle(); measure();
     const a = layout(front, offset), wasFront = p === front;
-    drop(p); if (pins.includes(p)) { pins = pins.filter(q => q !== p); write(localStorage, PINS, pins); }
+    drop(p); if (pins.includes(p)) { pins = pins.filter(q => q !== p); keepPins(); }
     dispatchEvent(new Event('pins'));
     if (wasFront) finish(begin(byId.get('projects') || first, a), true, 440, ease); else fit();
   }
@@ -240,7 +251,7 @@ const TABS = (() => {
     move(ms, t => show(c, mix(from, to, t)), () => { if (go) front = c.b.p; rest(); }, curveOf);
   }
   function open(id) {
-    const p = byId.get(id) || first;
+    let p = byId.get(id) || first; if (p.off) p = last;
     if (run && going === p.id) return;
     settle();
     if (p === front) return;
@@ -302,10 +313,10 @@ const TABS = (() => {
 
   // ---- start, and fit again whenever the cards get another size, as when a phone is turned ----
   function fit() { settle(); measure(); deck.setAttribute('viewBox', `0 0 ${W} ${H}`); foot(front); rest(); }
-  front = byId.get(fromAddress()); if (!front.loose) add(front);
+  front = byId.get(fromAddress()); if (front.off) front = last; if (!front.loose) add(front);
   cards.forEach(p => { p.el.inert = true; });
   history.replaceState(null, '', '#' + front.id);
   fit(); new ResizeObserver(() => { if (box.clientWidth !== W || box.clientHeight !== H) fit(); }).observe(box); addEventListener('shade', fit); document.fonts?.ready.then(fit);
   setTimeout(hint, 1500);
-  return { projects: [...projects, last], open, step, pin, shut, isPinned: p => pins.includes(p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
+  return { get projects() { return [...projects.filter(p => !p.off), last]; }, change, open, step, pin, shut, isPinned: p => pins.includes(p), canPin: p => projects.includes(p), hasTab: p => row.includes(p), get now() { return front.id; } };
 })();

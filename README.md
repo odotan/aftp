@@ -11,6 +11,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `index.html`: every page. They’re cards in one deck, all the same size.
 - `css/tabs.css`: colors, type, the tabs and the cards. `css/inside.css`: what's on the cards.
 - `js/tabs.js`: opening, swiping and the arrow keys. `js/inside.js`: finding a project and the examples. `js/drawings.js`: every drawing.
+- `js/draft.js`: a visitor's own idea. The form on the last card makes a page with a tab, `#my-idea`, that only this browser shows (`aftp-idea`). Nothing is sent, and the words go in as plain text.
 - `css/any-os.css` and `js/any-os.js`: the small ANY OS desktop on its card, in its two styles. `pictures/` holds its backgrounds and icons, drawn by the real desktops.
 - `css/fonts.css` and `js/font.js`: the fonts, and the box that changes them.
 - `js/shade.js`: the shading of the cards, the tabs and the background, and the box that changes it.

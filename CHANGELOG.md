@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.34 (2026-12-28)
+
+- The plus has a real form in place of the drawing: a name, what should exist, what you can do yourself, who you're looking for, what people would pay for, and a color. You can speak it in with the microphone on a phone's keyboard.
+- See it as a page turns the answers into a page with a tab of its own, beside the other projects. Its logo is the first letter of its name. It can be changed, copied as text or deleted.
+- All of it stays in the visitor's own browser. Nothing is sent, and nobody else sees it: posting isn't open yet, and the page says so.
+- Someone who changed their pins still gets the tab of a project that is added to the site later.
+
 ## 0.1.33 (2026-12-28)
 
 - thanx has a tab: a marketplace where thanks matters. Its card has three example people to say thanks to, each with a heart to press.

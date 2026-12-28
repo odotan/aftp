@@ -35,6 +35,7 @@ const DRAW = (() => {
 
   const hex = `<svg class="hex" viewBox="-3 -3 99 113.3" aria-hidden="true"><path d="${hexPath}"/></svg>`;
   const icon = {
+    tag: '<path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16v4ZM13.500 6.500l4 4"/>',
     pin: '<path d="M8.5 3.5h7l-1 7 3.500 3.500v1.500H6V14l3.500-3.500-1-7ZM12 15.500V21"/>',
     x: '<path d="M6 6L18 18M18 6L6 18"/>',
     call: '<path d="M6 3.5h4l2 5-2.6 1.8a12 12 0 0 0 5.3 5.3L16.5 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.7 2 2 0 0 1 6 3.500Z"/>',
@@ -89,5 +90,7 @@ const DRAW = (() => {
     salad: plateOf(`<circle cx="60" cy="60" r="42" fill="#5DB64B"/><path d="M34 54Q46 34 60 50Q74 32 88 54Q80 76 60 70Q40 78 34 54Z" fill="#8EDC6D"/><g fill="${ink.coral}"><circle cx="44" cy="72" r="9"/><circle cx="78" cy="68" r="9"/><circle cx="60" cy="42" r="8"/></g><circle cx="60" cy="84" r="7" fill="#FFFFFF"/>`),
     cake: plateOf(`<path d="M28 74L78 32Q96 44 94 72Z" fill="#FFE3EC"/><path d="M28 74H94V90Q60 100 28 90Z" fill="#B5673A"/><path d="M28 74H94V80H28Z" fill="#FFFFFF"/><circle cx="72" cy="50" r="8" fill="#D8433B"/>`),
   };
-  return { mark, puck, hex, icon, rocket, map, dish };
+  // the mark of a project that has no drawing: the first letter of its name
+  const letter = name => { const c = ([...name.trim()][0] || '?').toUpperCase().replace(/[&<>"']/g, k => `&#${k.charCodeAt(0)};`); return svg('0 0 32 32', `<text x="16" y="25.500" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor">${c}</text>`); };
+  return { letter, mark, puck, hex, icon, rocket, map, dish };
 })();

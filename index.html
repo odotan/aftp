@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.33">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.33">
-<link rel="stylesheet" href="css/inside.css?v=0.1.33">
-<link rel="stylesheet" href="css/any-os.css?v=0.1.33">
-<script src="js/font.js?v=0.1.33"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.34">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.34">
+<link rel="stylesheet" href="css/inside.css?v=0.1.34">
+<link rel="stylesheet" href="css/any-os.css?v=0.1.34">
+<script src="js/font.js?v=0.1.34"></script>
 </head>
 <body>
 
@@ -60,7 +60,7 @@
         <div><dt>Still being worked out</dt><dd>Who gets how many coins from each sale isn’t settled yet.</dd></div>
       </dl>
       <div class="note foot">
-        <p>First draft. These pages take no money, make no coins and sign nobody up. Jonemo and the hiu.sh game run from their own sites, inside their tabs. Version 0.1.33</p>
+        <p>First draft. These pages take no money, make no coins and sign nobody up. Jonemo and the hiu.sh game run from their own sites, inside their tabs. Version 0.1.34</p>
         <div class="looks">
           <label>Font <select id="font"></select></label>
           <label>Shading <select id="shade"></select></label>
@@ -220,29 +220,52 @@
     </div></div>
   </section>
 
+  <!-- A visitor's own idea, as a page. js/draft.js fills it from the form on the next card. It has a tab only while there is a draft. -->
+  <section class="sheet project forest" id="my-idea" data-name="My idea" data-mark="mine" data-state="Your draft. Only you can see it." data-off>
+    <div class="inside"><div class="first">
+      <div class="say">
+        <h2 class="big" id="mine-name"></h2>
+        <p class="lead" id="mine-what"></p>
+        <dl class="ways" id="mine-ways"></dl>
+        <p class="state">A draft, kept in this browser. Only you can see it.</p>
+      </div>
+      <div class="picture wide"><div class="form own-idea">
+        <p><b>This is how your page would look.</b> You can’t post it yet. When you can, this draft will be here.</p>
+        <button type="button" class="button" id="mine-change">Change it</button>
+        <button type="button" class="button" id="mine-copy">Copy the text</button>
+        <button type="button" class="button quiet" id="mine-delete">Delete it</button>
+      </div></div>
+    </div></div>
+  </section>
+
   <!-- The plus. It stays the last one, so its tab always stands at the right end. -->
   <section class="sheet project violet" id="your-idea" data-name="Your idea" data-mark="idea" data-line="An empty page, waiting for yours">
     <div class="inside"><div class="first">
       <div class="say">
         <h2 class="big">This one is empty. It could be yours.</h2>
         <p class="lead">Put in what you wish existed, and what you can and can’t do yourself. People who like it can join and make it with you.</p>
-        <p class="lead">Already made something? It gets a page too.</p>
-        <p class="state">Posting isn’t open yet, so the form is only a drawing.</p>
+        <p class="lead">You don’t have to type. Press the microphone on your phone’s keyboard and say it.</p>
+        <p class="state">Posting isn’t open yet. What you write makes a page that only you can see, and stays in this browser.</p>
       </div>
-      <div class="picture wide"><ul class="form" role="img" aria-label="A drawing of a form with four questions and empty lines">
-        <li><span class="sign" data-icon="bulb" style="--c:var(--sky)"></span><p>What should exist?</p></li>
-        <li><span class="sign" data-icon="hand" style="--c:var(--green)"></span><p>What can you do yourself?</p></li>
-        <li><span class="sign" data-icon="people" style="--c:var(--amber)"></span><p>Who are you looking for?</p></li>
-        <li><span class="sign" data-icon="heart" style="--c:var(--coral)"></span><p>What would people pay for?</p></li>
-      </ul></div>
+      <div class="picture wide"><form class="form" id="idea" autocomplete="off">
+        <label><span class="sign" data-icon="tag" style="--c:var(--pink)"></span><span>What’s it called?</span><input name="name" maxlength="40" enterkeyhint="next"></label>
+        <label><span class="sign" data-icon="bulb" style="--c:var(--sky)"></span><span>What should exist?</span><textarea name="what" rows="2" maxlength="600"></textarea></label>
+        <label><span class="sign" data-icon="hand" style="--c:var(--green)"></span><span>What can you do yourself?</span><textarea name="can" rows="1" maxlength="400"></textarea></label>
+        <label><span class="sign" data-icon="people" style="--c:var(--amber)"></span><span>Who are you looking for?</span><textarea name="who" rows="1" maxlength="400"></textarea></label>
+        <label><span class="sign" data-icon="heart" style="--c:var(--coral)"></span><span>What would people pay for?</span><textarea name="pay" rows="1" maxlength="400"></textarea></label>
+        <fieldset><legend>Its color</legend><div id="idea-colors"></div></fieldset>
+        <button class="button">See it as a page</button>
+        <p class="note" id="idea-says" aria-live="polite"></p>
+      </form></div>
     </div></div>
   </section>
 </main>
 
-<script src="js/drawings.js?v=0.1.33"></script>
-<script src="js/shade.js?v=0.1.33"></script>
-<script src="js/tabs.js?v=0.1.33"></script>
-<script src="js/inside.js?v=0.1.33"></script>
-<script src="js/any-os.js?v=0.1.33"></script>
+<script src="js/drawings.js?v=0.1.34"></script>
+<script src="js/shade.js?v=0.1.34"></script>
+<script src="js/draft.js?v=0.1.34"></script>
+<script src="js/tabs.js?v=0.1.34"></script>
+<script src="js/inside.js?v=0.1.34"></script>
+<script src="js/any-os.js?v=0.1.34"></script>
 </body>
 </html>
