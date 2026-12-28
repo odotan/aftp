@@ -1,4 +1,4 @@
-// Two ways to take part, at the end of a project's words: Build it with your AI, and Offer a change.
+// The ways to take part, at the end of a project's words: Build it with your AI, Offer a change, and Try offered changes.
 // Build it with your AI: a button at the end of every project's words. It copies a starting text, which people paste into an AI of their own.
 // This site asks no AI anything. It runs before js/posted.js, which puts the button on the posted projects; the site's own ones get theirs here.
 const BUILD = (() => {
@@ -24,9 +24,9 @@ Please help me build it:
     card.querySelector('.say').append(part);
   }
 
-  // Offer a change: a short guide that folds open, on every project with open code. The change goes in on GitHub, and only when the project's owner says yes.
+  // Offer a change: a short guide that folds open, on every project with open code. The change goes in on GitHub, and only when the project's owner says yes. Try offered changes opens try/, which shows a change before that yes.
   function offer(card, code) {               // code: its address from RULES.code, or nothing
-    card.querySelector('.offer')?.remove(); if (!code) return;
+    card.querySelectorAll('.offer, .offered').forEach(e => e.remove()); if (!code) return;
     const part = document.createElement('details'); part.className = 'offer';
     part.innerHTML = `<summary class="button light">Offer a change</summary>
       <p>Anyone can offer one. Nothing changes until the person behind the project says yes.</p>
@@ -36,9 +36,10 @@ Please help me build it:
         <li><b>Try it.</b> See if it works, and make sure that no password or key is in it.</li>
         <li><b>Send it in.</b> On your copy’s page, press Contribute and open a pull request. Say what’s different and how to try it.</li>
       </ol>
-      <p>Then the person behind the project looks at it. You see the answer <a>in the list of changes</a>.</p>`;
+      <p>Then the person behind the project tries it and answers. You see the answer <a>in the list of changes</a>.</p>`;
     [`${code}/fork`, `${code}/pulls`].forEach((href, i) => Object.assign(part.querySelectorAll('a')[i], { href, target: '_blank', rel: 'noopener nofollow ugc' }));
-    card.querySelector('.build').append(part);
+    const tried = Object.assign(document.createElement('a'), { className: 'button light offered', textContent: 'Try offered changes', href: 'try/#' + code.slice(19) });
+    card.querySelector('.build').append(part, tried);
   }
 
   // what one of the site's own pages says, with the address after each link that leads away from here

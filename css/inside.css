@@ -50,7 +50,8 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .offer { margin-top: 18px; }
 .offer summary { list-style: none; cursor: pointer; }
 .offer summary::-webkit-details-marker { display: none; }
-.build .offer .button { background: none; color: var(--ink); }
+.build .button.light { background: none; color: var(--ink); }
+.offered { margin-top: 12px; }
 .offer p { margin-top: 14px; }
 .offer ol { margin: 10px 0 0; padding: 0; counter-reset: step; list-style: none; }
 .offer li { position: relative; padding: 13px 0 13px 48px; border-top: 2px solid var(--rule); counter-increment: step; }

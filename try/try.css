@@ -1,0 +1,40 @@
+/* One card on the desk, as tall as the window. Colors, corners and type come from css/tabs.css, the buttons from css/inside.css. */
+body { padding: calc(var(--edge) + var(--clear-t)) calc(var(--edge) + var(--clear-r)) calc(var(--edge) + var(--clear-b)) calc(var(--edge) + var(--clear-l)); background: #070707; }
+main { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 26px var(--side) 0; border-radius: var(--round); background: var(--sheet); color: var(--ink); overflow: hidden auto; }
+header { display: flex; align-items: center; gap: 20px; }
+header .button { flex: none; }
+h1 { font-size: clamp(24px, 3vw, 38px); line-height: 1.15; overflow-wrap: anywhere; }
+h1:focus { outline: none; }
+.lead:empty { display: none; }
+#list:empty { display: none; }
+#list { max-width: 760px; padding: 14px 0 40px; }
+#list article { padding: 22px 0; border-top: 2px solid var(--rule); }
+#list article:first-child { border-top: 0; }
+#list h2 { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: 0; overflow-wrap: anywhere; }
+#list p { margin-top: 6px; }
+#list .by { color: var(--soft); }
+#list .close { font-weight: 700; }
+#list .close::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 9px; border-radius: 50%; background: var(--coral); }
+.button { justify-content: center; text-align: center; }
+
+#trial { flex: 1; display: flex; flex-direction: column; min-height: 420px; margin-top: 14px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.row .styles { margin: 0; }
+.row .button { margin-left: auto; }
+.page { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.page select { max-width: 230px; height: 44px; padding: 0 12px; border: 2px solid var(--rule); border-radius: 14px; background: var(--field); color: var(--ink); font: 700 17px var(--font), "Avenir Next", "Segoe UI", sans-serif; }
+#care { margin-top: 12px; color: var(--ink); }
+#frame { flex: 1; display: grid; margin: 14px calc(8px - var(--side)) 8px; border: 2px dashed var(--night); border-radius: calc(var(--round) - 8px); background: var(--white); overflow: hidden; }
+#frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+#frame p { place-self: center; padding: 20px; color: var(--ink); text-align: center; }
+
+@media (max-width: 700px), (max-height: 520px) {
+  main { padding-top: 18px; }
+  header { gap: 14px; }
+  .button { min-height: 48px; padding: 0 20px; font-size: 17px; }
+  .lead { font-size: 18px; }
+  #trial { min-height: 380px; }
+  .row .styles { display: flex; flex: 1 1 100%; }
+  .row .styles button { flex: 1; padding: 0 10px; font-size: 16px; }
+  .row .button { flex: 1; margin: 0; }
+}

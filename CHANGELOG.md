@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.62 (2026-12-28)
+
+- **Try offered changes**, a button on every project with open code. It lists what people have offered on GitHub: what it's called, who made it and how many files it changes. Try it shows the page with the change in it, and one tap switches to the page as it is now. The answer is still given on GitHub.
+- **A try-out is cut off from everything.** Anybody can offer a change, so its code runs in a closed frame: it can't reach what this site keeps in the browser, can't open another page, and can't send anything anywhere. Signing in and posting don't work in it.
+- When a change touches the server, a device's software, code that comes from others or what GitHub does by itself, the list says to look closely. A try-out shows how a change looks, not whether its code is safe.
+- It's a small page of its own, in `try/`. It asks GitHub for its open data with no key, and costs nothing.
+
 ## 0.1.61 (2026-12-28)
 
 - Every project with open code has a new button, Offer a change. It folds open a short guide in four steps: make your own copy, change it, try it, send it in.
