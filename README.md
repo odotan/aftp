@@ -42,6 +42,11 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | ANY network (`forest`) | Dusky Green `#004F46` | Ivory Buff `#EBD3A2` | 94 |
 | hiu.sh (`raspberry`) | Pomegranate Purple `#B71F57` | Cobalt Green `#96D1AA` | 271 |
 | ANY OS (`madder`) | Madder Brown `#762C19` | Cinnamon Buff `#FDC57E` | 323 |
+| thanx (`yellow`) | Yellow `#FFF200` | Hermosa Pink `#F9C1CE` | none |
+| Lost and Found (`plum`) | `#36082E` | Turquoise Green `#B5DECC` | none |
+| Prezzo (`olive`) | `#4C5C00` | Light Pinkish Cinnamon `#FCC79B` | none |
+
+The last three aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring, with backgrounds from the book.
 
 The first page is white on black. The rule for every card: no two tabs look alike, and no background looks like any tab, because every tab can show in front of every background.
 

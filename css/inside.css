@@ -116,6 +116,19 @@ dd, .note, .find li span { color: var(--soft); }
 .form .sign { width: 46px; height: 46px; padding: 10px; border-radius: 50%; background: var(--c); }
 .form svg { fill: none; stroke: var(--night); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
+.picture .says { margin-top: 16px; font-size: 17px; font-weight: 700; text-wrap: balance; }
+.offers { padding-bottom: 18px; }
+.offers .sign { --c: #FFFFFF; border: 2px solid var(--night); }
+.offers .sign[aria-pressed=true] { --c: var(--coral); }
+.offers .sign[aria-pressed=true] svg { fill: var(--night); }
+.offers li:last-child p { border-bottom: 0; }
+#map svg { border-radius: 8.5%; }
+/* a menu in pictures */
+.dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 440px; margin: 0 auto; padding: 18px; background: var(--paper); color: var(--night); border-radius: 22px; font-weight: 700; font-size: 18px; }
+.dish svg { width: 74%; margin: 0 auto 6px; transition: transform .15s; }
+.dish:active svg { transform: scale(.92); }
+.waiter { grid-column: 1 / -1; min-height: 48px; border-radius: 16px; background: var(--night); color: var(--white); }
+
 /* on a low window the drawing starts at the top and stays there while the words scroll */
 @media (min-width: 861px) and (max-height: 860px) {
   .first { align-items: start; }
@@ -139,7 +152,10 @@ dd, .note, .find li span { color: var(--soft); }
   .press { --deep: 7px; font-size: 16px; gap: 0; }
   .picture.wide { max-width: 400px; }
   .form { width: 100%; }
-  #reach, #hi-says { margin-top: 10px; font-size: 15px; }
+  #reach, #hi-says, .picture .says { margin-top: 10px; font-size: 15px; }
+  .dishes { max-width: 340px; padding: 12px; gap: 8px; font-size: 15px; }
+  .dish svg { width: 58%; }
+  .waiter { min-height: 44px; }
   #hi-real.play { height: min(112vw, 56vh); }
   #jonemo-real:not(:empty) { max-width: 58vh; }
   #hi-says { margin-top: 24px; }
@@ -159,6 +175,9 @@ dd, .note, .find li span { color: var(--soft); }
   .cell { font-size: 12px; }
   .cell .icon { width: 24px; height: 24px; }
   .cell.person { font-size: 17px; }
+  .dishes { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 12px; padding: 10px; }
+  .dish svg { width: 90%; }
+  .waiter { min-height: 40px; }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .picture.playing { width: 46vw; }
   #hi-real.play { height: 320px; }

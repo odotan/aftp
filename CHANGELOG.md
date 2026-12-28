@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.33 (2026-12-28)
+
+- thanx has a tab: a marketplace where thanks matters. Its card has three example people to say thanks to, each with a heart to press.
+- Lost and Found has a tab: the app that you have before you lose something. Its card has a drawing of a day on the map, with a key that was found on the way.
+- Prezzo has a tab: a restaurant's menu in pictures, to order from while you sit at the table. Its card has a small menu to tap, and a button that calls the waiter.
+- Each of the three says that it's an idea, and Prezzo that it's on hold for now.
+- Three new colors, for tabs that look like no other: yellow, dark plum and olive.
+
 ## 0.1.32 (2026-12-28)
 
 - In some browsers Jonemo stopped with an error inside its tab, because it measured its circle while the frame had no height yet. The frame has its full size from the start now, and shows as soon as Jonemo is ready.

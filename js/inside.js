@@ -110,6 +110,26 @@
     }, 400);
   });
 
+  // ---- thanx: say thanks to someone ----
+  $('offers').innerHTML = [['Maya', 'fixed my bike'], ['Leo', 'gave me a guitar'], ['Ella', 'taught me to bake bread']].map(([who, what]) =>
+    `<li><button type="button" class="sign" aria-pressed="false" aria-label="Say thanks to ${who}"><svg viewBox="0 0 24 24" aria-hidden="true">${DRAW.icon.heart}</svg></button><p><b>${who}</b> ${what}</p></li>`).join('');
+  $('offers').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true', who = b.nextSibling.firstChild.textContent;
+    b.setAttribute('aria-pressed', on); $('thanx-says').textContent = on ? `You said thanks to ${who}.` : 'Press a heart to say thanks.';
+  });
+
+  // ---- Lost and Found ----
+  $('map').innerHTML = DRAW.map();
+
+  // ---- Prezzo: a menu in pictures ----
+  $('dishes').innerHTML = [['noodles', 'Noodle soup'], ['pizza', 'Pizza'], ['salad', 'Green salad'], ['cake', 'Cherry cake']].map(([k, name]) => `<button type="button" class="dish">${DRAW.dish[k]}<span>${name}</span></button>`).join('') + '<button type="button" class="waiter">Call the waiter</button>';
+  let ordered = 0;
+  $('dishes').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('prezzo-says').textContent = b.matches('.waiter') ? 'The waiter is on the way to your table.' : `${b.textContent} is ordered. ${++ordered === 1 ? 'That’s one dish' : `That’s ${ordered} dishes`} for your table.`;
+  });
+
   // ---- the real thing, from the project's own site, in a frame that loads when its card is opened for the first time ----
   // This page can't look inside the frame. data-needs is a file that says the site is there and ready: without it, the drawing or the example stays.
   function real(box, ready) {
