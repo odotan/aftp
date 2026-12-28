@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.45 (2026-12-28)
+
+- The way to What this is moved from the top of the first page to its foot. The projects come first, and whoever wants to know why this is here finds it below.
+
 ## 0.1.44 (2026-12-28)
 
 - A new idea has a tab: Parking, an app that shows the spots that are about to be free. Nobody has started on it yet.
