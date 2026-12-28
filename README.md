@@ -30,7 +30,7 @@ A project has a tab once someone opens it. It stays until they close it or their
 
 The platform's tab is the first one, in the top left corner, and Your idea, the plus, is the last section, so its tab always fills the top right corner. The open card's tab is wide, with its mark and name on its left. The ones before it are small on its left, the ones after it small on its right, and they show only their mark. The platform's tab keeps its name while another one is open, where there's room. A tab never gets narrower than `--strip`: when they don't all fit, the row scrolls sideways, and goes dark under an arrow where there's more.
 
-A section with `data-loose` has no tab of its own. It belongs to the platform's, like the list of all projects.
+A section with `data-loose` has no tab of its own. It belongs to the platform's, like the list of all projects (`#projects`) and the page What this is (`#vision`).
 
 ## Colors
 

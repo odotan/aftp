@@ -20,11 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.34">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.34">
-<link rel="stylesheet" href="css/inside.css?v=0.1.34">
-<link rel="stylesheet" href="css/any-os.css?v=0.1.34">
-<script src="js/font.js?v=0.1.34"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.35">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.35">
+<link rel="stylesheet" href="css/inside.css?v=0.1.35">
+<link rel="stylesheet" href="css/any-os.css?v=0.1.35">
+<script src="js/font.js?v=0.1.35"></script>
 </head>
 <body>
 
@@ -37,7 +37,7 @@
       <div class="first">
         <div class="say">
           <h1><span>Have an idea?</span> Collaborate with talented people and AI to make it a reality.</h1>
-          <p class="lead">Automatic for the People is a place to bring ideas to life together. Every project has its own page here.</p>
+          <p class="lead">Automatic for the People is a place to bring ideas to life together. Every project has its own page here. <a href="#vision">What this is, and why</a></p>
           <form class="find" id="find" role="search">
             <label for="ask">Find a project</label>
             <input id="ask" type="search" placeholder="Type a name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
@@ -60,7 +60,7 @@
         <div><dt>Still being worked out</dt><dd>Who gets how many coins from each sale isn’t settled yet.</dd></div>
       </dl>
       <div class="note foot">
-        <p>First draft. These pages take no money, make no coins and sign nobody up. Jonemo and the hiu.sh game run from their own sites, inside their tabs. Version 0.1.34</p>
+        <p>First draft. These pages take no money, make no coins and sign nobody up. Jonemo and the hiu.sh game run from their own sites, inside their tabs. Version 0.1.35</p>
         <div class="looks">
           <label>Font <select id="font"></select></label>
           <label>Shading <select id="shade"></select></label>
@@ -81,6 +81,52 @@
         <p class="note" id="many" aria-live="polite"></p>
       </form>
       <p class="note">Your pins are kept in this browser, on this device. Nobody else sees them.</p>
+    </div></div>
+  </section>
+
+  <!-- What this place is, in Ofir's words. A loose card: it belongs to the platform's tab. -->
+  <section class="sheet platform" id="vision" data-loose data-name="What this is" aria-label="What this is">
+    <div class="inside"><div class="letter">
+      <h1>What this is</h1>
+      <p class="lead">It’s all of my ideas, put together in one place.</p>
+      <p>Some of them are partly done. Some I’ve started several times, and there’s a lot of code for them already. Some are only concepts, and some are things I’d still like to do.</p>
+
+      <h2>I just want these things to exist</h2>
+      <p>When you come up with a project, it isn’t always something you want to make yourself. It’s something you want to have in the world.</p>
+      <p>So you throw the idea out to the world. People say, that’s a great idea, let’s work on it, and they do. Six months later you can buy the thing you’ve always wanted, or use the app you’ve always wanted. All you did was post it.</p>
+      <p>That’s how I think about everything here. I’m not putting these up to make money with them. I want them to exist so that I can use them.</p>
+
+      <h2>Anyone can make them</h2>
+      <p>Anybody can take part, and I don’t even need to be a part of it. Maybe you’ll want me to, or maybe I’ll want to. Maybe it will happen with me, and maybe with somebody else.</p>
+      <p>And you can post an idea of your own, say what you’d like to have, and get people to work on it. That part isn’t open yet.</p>
+
+      <h2>I found a magic brush</h2>
+      <p>There are things I’ve always had in my mind and could never have made before. Now there’s a paintbrush that can paint anything I want, and what I paint becomes real, working software. I say it out loud to the computer, we talk about it, and we make it together.</p>
+      <p>That’s how I’ve built what you can already use here. I’ve only just begun using it.</p>
+
+      <h2>Our own devices can be the network</h2>
+      <p>These projects look separate, but to me they’re one vision: things we use every day that run because people use them.</p>
+      <p>I want all of this to run thanks to people opening their phones. Your phone goes online for a few seconds, passes things along, gets what’s waiting for you and goes back to sleep. Those few seconds are what you give.</p>
+      <p>Messages are small, and there are a lot of us, so our own devices can carry it. You don’t have to pay much or stay online for long. And it should keep running without me.</p>
+
+      <h2>Don’t trust, verify</h2>
+      <p>All of it is meant to be open, so anyone can read how it’s made and check it. I want to show that even a whole operating system can be open, made again and made better, by a group of people who share the work. I’d like people to choose it because it’s better.</p>
+
+      <h2>How the pieces fit</h2>
+      <ul class="list pieces">
+        <li><a href="#jonemo"><span class="mark project blue" data-mark="puck"></span><span class="words"><b>Jonemo</b><span>Your keys are yours, written down on paper and kept off the internet.</span></span></a></li>
+        <li><a href="#any-network"><span class="mark project forest" data-mark="any"></span><span class="words"><b>ANY network</b><span>You find a person once and reach them anywhere, whichever app they use.</span></span></a></li>
+        <li><a href="#hiu-sh"><span class="mark project raspberry" data-mark="hi"></span><span class="words"><b>hiu.sh</b><span>A game of saying hi. It’s also meant to be how things travel from one person to another, with no company in the middle.</span></span></a></li>
+        <li><a href="#any-os"><span class="mark project madder" data-mark="os"></span><span class="words"><b>ANY OS</b><span>Any system on any computer. One day I want to sign in from any browser and find my own desktop there.</span></span></a></li>
+        <li><a href="#thanx"><span class="mark project yellow" data-mark="thanx"></span><span class="words"><b>thanx</b><span>A place to give, to get and to say thanks.</span></span></a></li>
+        <li><a href="#lost-and-found"><span class="mark project plum" data-mark="key"></span><span class="words"><b>Lost and Found</b><span>You have it before you lose something.</span></span></a></li>
+        <li><a href="#prezzo"><span class="mark project olive" data-mark="plate"></span><span class="words"><b>Prezzo</b><span>A restaurant’s menu in pictures, to order from at the table.</span></span></a></li>
+        <li><a href="#your-idea"><span class="mark project violet" data-mark="idea"></span><span class="words"><b>Your idea</b><span>The next one doesn’t have to be mine.</span></span></a></li>
+      </ul>
+
+      <h2>One day</h2>
+      <p>One day I’ll have all these things that I’ve always wanted, maybe without having made them myself. I just threw the idea out to the world, and someone else thought it was a good one and made it.</p>
+      <p class="signed">Ofir</p>
     </div></div>
   </section>
 
@@ -261,11 +307,11 @@
   </section>
 </main>
 
-<script src="js/drawings.js?v=0.1.34"></script>
-<script src="js/shade.js?v=0.1.34"></script>
-<script src="js/draft.js?v=0.1.34"></script>
-<script src="js/tabs.js?v=0.1.34"></script>
-<script src="js/inside.js?v=0.1.34"></script>
-<script src="js/any-os.js?v=0.1.34"></script>
+<script src="js/drawings.js?v=0.1.35"></script>
+<script src="js/shade.js?v=0.1.35"></script>
+<script src="js/draft.js?v=0.1.35"></script>
+<script src="js/tabs.js?v=0.1.35"></script>
+<script src="js/inside.js?v=0.1.35"></script>
+<script src="js/any-os.js?v=0.1.35"></script>
 </body>
 </html>
