@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.81 (2026-12-28)
+
+- **Get Shawarma**, on the server: half a portion isn't taken for a whole pita any more, and the model is told to follow each line of a tilted menu.
+- The names of the dishes that were read are deleted as soon as they're shared, and after two hours at most. They're kept that long so that nobody can put words of their own on everyone's list.
+- Said here late: since 0.1.78 one address may add 60 prices a day in place of 30, for the same reason as the photos.
+- The version number stands in the corner of the first page again, small. A press on it opens this list.
+
 ## 0.1.80 (2026-12-28)
 
 - **Get Shawarma** is the name of the shawarma app now, on the site, on the home screen and in the WhatsApp bot. Its addresses stay the same, so links that were already sent keep working.

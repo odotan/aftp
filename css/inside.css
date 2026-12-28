@@ -102,6 +102,8 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .three div { padding: 14px 0 6px; border-top: 2px solid var(--rule); }
 .three dd { margin-top: 4px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 40px; padding: 40px 0 30px; }
+/* the version, in the first card's corner */
+.version { position: absolute; inset-inline-end: calc(var(--edge) + 14px); bottom: calc(var(--edge) + 4px); padding: 6px 10px; border-radius: 10px; background: rgb(248 248 248 / .72); color: var(--soft); font-size: 13px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 /* the boxes that change how the cards look */
 .looks { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
 .looks label { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; font-size: 17px; }
