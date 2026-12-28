@@ -32,6 +32,7 @@ Plain HTML, CSS and JavaScript. There's nothing to install or build: open `index
 - `shawarma/`: the Shawarma app, a page of its own at `/shawarma/`, with its own words in eleven languages. It asks OpenStreetMap (at private.coffee) and Open Reviews for places and reviews, and keeps prices on the phone. See its own README.
 - `open/`: a small page of its own, for the People and Apps widget on the iPhone, which can only open web links. `/open/#mail=ADDRESS` goes on to Mail and `/open/#tel=NUMBER` to Phone. What stands after the # never leaves the browser, and the page saves nothing.
 - `fonts/`: Nunito, Familjen Grotesk, Inter, Outfit, Space Grotesk and Fraunces, from [google/fonts](https://github.com/google/fonts) at commit `d50d12f162efc7bde4ce60f64b03949c56c9f317`, cut down to Latin letters and packed as woff2. Each one's license, the SIL Open Font License, is beside it.
+- `he/`, `es/` and the other nine languages: short links that open a project in that language, like aftpeople.net/he/shawarma, with a preview in it too. `node tools/links.mjs` writes them from `index.html` and `lang/`; nothing in them is changed by hand. Their pictures are `pictures/link*.png`.
 - `link-preview.png`: the picture that shows when someone sends the link. When it changes, change the version after it in `index.html` too, so that apps fetch the new one.
 - `CNAME`: the domain that GitHub Pages serves the site on.
 

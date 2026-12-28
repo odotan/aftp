@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.75 (2026-12-28)
+
+- **Short links.** https://aftpeople.net/he/shawarma opens the Shawarma page in Hebrew, whatever the phone's language is, and its preview in WhatsApp and other apps is in Hebrew too, with a picture. Every project has such a link in each of the eleven languages, and so has the first page: https://aftpeople.net/he/. The address is plain again once it's open.
+- They're small pages that a script writes from the site's own words at every release (`tools/links.mjs`). Search engines are asked to leave them out.
+
 ## 0.1.74 (2026-12-28)
 
 - **The Generator** has one sign now, the refresh sign, on its tab, on its buttons and in the lists. The die is gone, and so is the second, small sign on its tab. A press on its tab opens it, and every press after that turns the sign and makes a new idea. The words in its drawings also stand right in Hebrew and Arabic now.
