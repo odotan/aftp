@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.100 (2026-12-29)
+
+- When a new version is there, the message says both numbers: the new one, large, and the one you have under it, in all eleven languages.
+- **Get Shawarma** 0.1.13: when a place is added, a spot that comes from the phone or from an address after another way was picked is left aside. Before, it could move the pin, or say on the map that it didn't work.
+
 ## 0.1.99 (2026-12-29)
 
 - **The tabs** can be moved. On a computer, drag one. On a phone, hold it for a moment and then drag it. It lifts off the row, the others make room, and a row that's too long scrolls along. A tap or a click still opens a tab.

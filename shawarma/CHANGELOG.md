@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.13 (2026-12-29)
+Adding a place: the phone's answer no longer comes back at the wrong moment.
+- When the spot from the phone or from an address arrives after another way was picked, it's left aside. Before, it moved the pin, or said on the map that it didn't work.
+- "Update price" is upright beside the made-up prices as well.
+
 ## 0.1.12 (2026-12-29)
 Missing places and wrong prices can be put right.
 - "Add a place" stands under the name of the town, next to the search, and also where nothing was found. The spot comes from the phone, from an address, or from a map that's moved under a pin, and a photo of the menu can go along. A new place is on that phone only for now.

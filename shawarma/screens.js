@@ -195,14 +195,14 @@ const SCREENS = (() => {
     add() {
       const a = adding ||= { name: '', how: 'address', address: '', at: null, near: last?.here, photo: null }, box = make('input', { id: 'name', maxLength: 60, autocomplete: 'off', value: a.name, oninput() { a.name = this.value } })
       const where = make('input', { id: 'address', type: 'search', enterKeyHint: 'search', autocomplete: 'off', maxLength: 120, value: a.address, 'aria-label': LANG('Street, number and town'), placeholder: LANG('Street, number and town'), oninput() { a.address = this.value } })
-      const pointed = async f => { note = ''; try { const at = await f(); if (adding !== a || open !== 'add') return; if (!at) note = LANG('The map doesn’t know that address. Try it without the number, or pick the spot on the map.'); else { a.near = at; a.at = CORE.round5(at); a.how = 'map' } } catch { note = a.how === 'here' ? LANG('Your phone couldn’t find the spot') : LANG('It didn’t work. Try once more in a few minutes.') } if (adding === a && open === 'add') draw(true) }
+      const pointed = async f => { note = ''; const asked = a.asked = {}, late = () => adding !== a || open !== 'add' || a.asked !== asked; try { const at = await f(); if (late()) return; if (!at) note = LANG('The map doesn’t know that address. Try it without the number, or pick the spot on the map.'); else { a.near = at; a.at = CORE.round5(at); a.how = 'map' } } catch { if (late()) return; note = a.how === 'here' ? LANG('Your phone couldn’t find the spot') : LANG('It didn’t work. Try once more in a few minutes.') } draw(true) }
       const how = { here: () => LANG('Where I am'), address: () => LANG('An address'), map: () => LANG('On the map') }, start = a.at || a.near
       const file = shoot(a.photo ? LANG('The photo is ready. Take another') : LANG('Add a photo of its menu'), null, 'quiet', f => { a.photo = f; draw(true) })
       return [make('header', { className: 'top' }, button(LANG('Back'), () => { adding = null; go('near') }, 'back'), say('h1', LANG('Add a place'))),
         make('form', { className: 'panel fill', onsubmit(e) { e.preventDefault(); if (!a.name.trim()) { note = LANG('Write its name first.'); draw(true); return document.getElementById('name').focus({ preventScroll: true }) } if (!a.at) { note = LANG('Pick its spot first.'); return draw(true) }
           const k = 'x' + CORE.id(), p = mine.places[k] = { name: a.name.trim(), lat: a.at.lat, lon: a.at.lon, kind: 'shawarma' }; save(); adding = null; seeking = false; show(k); told = LANG('It’s added, on this phone.'); a.photo ? take(a.photo, { id: k, ...p }) : draw() } },
           make('label', { className: 'field' }, LANG('Its name'), box),
-          make('div', { className: 'field' }, say('span', LANG('Where is it?')), pick(Object.keys(how), a.how, k => how[k](), k => { a.how = k; note = ''; draw(true); if (k === 'here') pointed(SOURCES.position) }, LANG('Where is it?'))),
+          make('div', { className: 'field' }, say('span', LANG('Where is it?')), pick(Object.keys(how), a.how, k => how[k](), k => { a.how = k; a.asked = null; note = ''; draw(true); if (k === 'here') pointed(SOURCES.position) }, LANG('Where is it?'))),
           a.how === 'address' ? make('div', { className: 'field' }, where, button(LANG('Find it on the map'), () => a.address.trim() && pointed(() => SOURCES.town(a.address.trim())), 'quiet')) : null,
           a.how === 'here' && !note ? say('p', LANG('Your phone looks for the spot.')) : null,
           a.how === 'map' ? [MAP(start || { lat: 30, lon: 20, z: 3 }, at => { a.at = CORE.round5(at); a.near = at }), say('p', LANG('Move the map until the pin stands on the door.'), 'small')] : null,
@@ -225,7 +225,7 @@ const SCREENS = (() => {
     }
   }
   let sure = false, waking
-  const VERSION = '0.1.12'
+  const VERSION = '0.1.13'
   const credit = () => make('p', { className: 'credit' }, ...LANG.nodes('Places: © {osm} contributors, under the {odbl}. Reviews: {open}. Towns: {geo}.', { osm: link('OpenStreetMap', 'https://www.openstreetmap.org/copyright', ''), odbl: link('ODbL', 'https://opendatacommons.org/licenses/odbl/', ''), open: link('Open Reviews', 'https://open-reviews.net/', ''), geo: link('GeoNames', 'https://www.geonames.org/', '') }))
 
   // ---- the photo of a menu ----

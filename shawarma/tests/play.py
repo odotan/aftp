@@ -59,6 +59,8 @@ STEPS = [
   ('add', "B('Show what').click();return ''", ""),
   ('add1', "B('Another town').click();const n=document.querySelectorAll('#town').length+' '+(document.activeElement===$('#town'));B('Another town').click();return n", "1 true"),
   ('add2', "B('Add a place').click();$('#name').value='My <b>corner</b>';$('#name').oninput();$('#name').form.requestSubmit();return [$('.told').textContent,!!$('.map')].join()", "Pick its spot first.,true"),
+  ('late', "B('Where I am').click();B('On the map').click();return ''", ''),
+  ('late2', "$('#name').form.requestSubmit();return $('.told').textContent", 'Pick its spot first.'),
   ('add3', "const n=document.querySelectorAll('.layer img').length>1;$('.map').dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowUp'}));B('An address').click();$('#address').value='Ringstrasse 1, Vienna';$('#address').oninput();B('Find it').click();return n", "true"),
   ('add4', "const v=$('.map')&&$('#name').value;$('#name').form.requestSubmit();const p=Object.values(SCREENS.mine.places).at(-1);return [v,p.lat,p.lon,$('.told').textContent].join()", "My <b>corner</b>,48.2,16.37,It’s added, on this phone."),
   ('own2', "$('.price button').click();$('#fix').value='40';$('#fix').form.requestSubmit();const t=[...document.querySelectorAll('.price b')].map(b=>b.textContent.replace(/\\s/g,'')).join();return t", "€40"),

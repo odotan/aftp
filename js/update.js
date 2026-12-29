@@ -1,6 +1,6 @@
 // The page refreshes itself when a newer version is online.
 // While it's open and in front, it asks every 5 seconds, and whenever someone comes back to it, whether index.html has changed, and reads the new version number from it.
-// Then it says so and counts down from 30, with a button to refresh now and one to cancel, which leaves the page alone until the next version. Someone who only just opened it, or came back to it, gets the new one at once.
+// Then it says so, with the new number and the one that's open, and counts down from 30, with a button to refresh now and one to cancel, which leaves the page alone until the next version. Someone who only just opened it, or came back to it, gets the new one at once.
 // It never refreshes over something that would be lost. The countdown waits while someone types, while a paper code is still being written down (data-hold), and while an app in a frame holds something.
 // Such an app tells it, and never what it is: { holds: true } or { holds: false }, whenever that changes. One that doesn't tell is taken to hold something once it was used.
 {
@@ -39,14 +39,14 @@
   function count() {
     if (!box || document.hidden) return; const waits = holds();
     if (waits) left = Math.max(left, AFTER); else if (left-- <= 0) { left = WAIT; refresh(); return; }
-    box.children[1].textContent = waits ? LANG('It waits until you’re done.') : LANG.many(Math.max(left, 0), 'Refreshing in 1 second', 'Refreshing in {n} seconds');
+    box.querySelector('span').textContent = waits ? LANG('It waits until you’re done.') : LANG.many(Math.max(left, 0), 'Refreshing in 1 second', 'Refreshing in {n} seconds');
   }
   function offer() {
     if (came && !holds()) { refresh(); return; }
     left = WAIT + 1; if (box) return;
     const make = (tag, text, more) => Object.assign(document.createElement(tag), { textContent: text, ...more }), button = (text, onclick, more = '') => make('button', text, { type: 'button', className: 'button' + more, onclick });
     box = make('div', '', { className: 'newer' }); box.setAttribute('role', 'group'); const title = make('b', ''); title.setAttribute('role', 'status');
-    box.append(title, make('span', ''), button(LANG('Refresh now'), refresh), button(LANG('Cancel'), cancel, ' light')); document.body.append(box); title.textContent = LANG('New version available'); count();
+    box.append(title, make('small', LANG('You have {n}', { n: running })), make('span', ''), button(LANG('Refresh now'), refresh), button(LANG('Cancel'), cancel, ' light')); document.body.append(box); title.textContent = LANG('New version {n}', { n: found }); count();
   }
   setInterval(count, 1000);
   async function check() {
