@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.103 (2026-12-29)
+
+- **ANY OS** is turquoise, and its background is a light orange, both from the Peachy Aquarium palette on Media.io. Jonemo and Cards stand on Jonemo's dark blue and Parking on a dark gray, so no tab blends with what's around the cards.
+- **On a phone,** "Make it bigger" gives an app all of the view, over the tabs too. The bar with Back and the smaller sign stays.
+- The picture of the link that opens ANY OS alone has the new colors.
+
 ## 0.1.102 (2026-12-29)
 
 - **Get Shawarma** 0.1.14: a place that someone adds can be there for everyone. Its name and spot go to the site's server, and the administrator gets an e-mail with them. Until they approve it, only the phone that added it shows it, as "Waiting to be confirmed". Everyone else sees it about a minute after that.

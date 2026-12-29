@@ -84,21 +84,21 @@ Each project's card (`--sheet`) and the background around the deck when it's in 
 | Card | Color | Background | Combination |
 | --- | --- | --- | --- |
 | Your idea (`violet`) | Blue Violet `#6450A1` | Cameo Pink `#E0B3B6` | 116 |
-| Jonemo and Cards (`jonemo`) | Base light blue `#C8D3EA` | `#8FD0D8` | Jonemo's own |
+| Jonemo and Cards (`jonemo`) | Base light blue `#C8D3EA` | Base blue `#1C2840` | Jonemo's own two blues |
 | Posted projects (`blue`) | Blue `#006EB8` | `#CDB380` | none |
 | Generator (`azure`) | Azure `#00B4FC` | `#17F9FF` | see `css/tabs.css` |
 | Posted projects (`yellow`) | Yellow `#FFF200` | `#F9C1CE` | see `css/tabs.css` |
 | ANY network (`forest`) | `#005236` | Ivory Buff `#EBD3A2` | 94, its green a little greener |
 | hiu.sh (`raspberry`) | Pomegranate Purple `#B71F57` | Cobalt Green `#96D1AA` | 271 |
-| ANY OS (`os`) | Base blue `#1C2840` | `#8FD0D8` | the OS's own two blues |
+| ANY OS (`os`) | `#17BEBB` | `#FFCA7A` | Peachy Aquarium |
 | Posted projects (`madder`) | Madder Brown `#762C19` | Cinnamon Buff `#FDC57E` | 323 |
 | thanx (`petrol`) | `#1F3C44` | `#3BB2B8` | Terracotta Surf |
 | Lost and Found (`plum`) | `#36082E` | Turquoise Green `#B5DECC` | none |
 | Prezzo (`olive`) | `#4C5C00` | Light Pinkish Cinnamon `#FCC79B` | none |
-| Parking (`orange`) | `#FF8A2B` | `#9AD0D0` | none |
+| Parking (`orange`) | `#FF8A2B` | `#2E282A` | none |
 | Get Shawarma (`bread`) | `#806044` | `#3A2B21` | Rustic Parchment |
 
-Rustic Parchment is one of [Media.io's beige and brown palettes](https://www.media.io/color-palette/beige-brown-color-palette.html), and Get Shawarma uses the same five colors. Terracotta Surf is a ready-made scheme from [Media.io's color palettes](https://www.media.io/color-palette/orange-turquoise-color-palette.html). On thanx's card the logo is `#3BB2B8` and `#F28F3B`, the lines and marks are those same two, and the words are `#F2EFE9`. Yellow `#FFF200` on Hermosa Pink `#F9C1CE` (`yellow`) is free for a new project. The Generator's azure `#00B4FC` on `#17F9FF`, with `#001449` for its mark, is a scheme from ColourLovers.com.
+Rustic Parchment is one of [Media.io's beige and brown palettes](https://www.media.io/color-palette/beige-brown-color-palette.html), and Get Shawarma uses the same five colors. Terracotta Surf is a ready-made scheme from [Media.io's color palettes](https://www.media.io/color-palette/orange-turquoise-color-palette.html). Peachy Aquarium is on the same page. ANY OS writes on its turquoise in `--black`, on the card and in the app until somebody is logged in. Parking's background is the dark gray of the same scheme, like a road. On thanx's card the logo is `#3BB2B8` and `#F28F3B`, the lines and marks are those same two, and the words are `#F2EFE9`. Yellow `#FFF200` on Hermosa Pink `#F9C1CE` (`yellow`) is free for a new project. The Generator's azure `#00B4FC` on `#17F9FF`, with `#001449` for its mark, is a scheme from ColourLovers.com.
 
 Lost and Found, Prezzo and Parking aren't pairs from the book. No pair in it stays clear of all the others any more, so they're chosen by measuring. All but Parking's background are colors from the book.
 
