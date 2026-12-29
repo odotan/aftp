@@ -340,7 +340,6 @@ LANG.words({
 "Give it a name first.": "पहले इसे एक नाम दीजिए।",
 "Press again to delete it": "मिटाने के लिए फिर से दबाइए",
 "Another idea": "एक और आइडिया",
-"The one before": "पिछला आइडिया",
 "Submit": "भेजें",
 "Edit": "बदलें",
 "Made up by a machine. Some things come from {wikipedia} ({license}), the colors from {palettes}.": "इसे एक मशीन ने सोचा है। कुछ चीज़ें {wikipedia} ({license}) से हैं, और रंग {palettes} से।",

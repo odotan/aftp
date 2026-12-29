@@ -32,7 +32,7 @@ const DRESS = (() => {
     const top = make('div', 'dress-top'), rest = make('div', 'dress-rest'), named = (b, name, svg) => { b.title = name; b.setAttribute('aria-label', name); b.innerHTML = svg; return b; };
     // two rows: another idea, the first of the card's own buttons with Reset before the last of them, and a small arrow to the rest. Then what changes the look, and a small arrow one step back
     main = make('div', 'dress-main'); more = button('more-ideas', LANG('Another idea'), () => on.more());
-    reset = button('', LANG('Reset'), asItStarted); undo = named(button('undo', '', back), LANG('Undo'), sign('M9 4L4 9L9 14M4 9H14.500a5.500 5.500 0 0 1 0 11H9'));
+    reset = button('', LANG('Reset'), asItStarted); undo = named(button('undo', '', back), LANG('Undo'), DRAW.mark.undo);
     turn = button('turn', '', () => stand(on.el.dataset.dress === 'low' ? 'whole' : 'low')); turn.innerHTML = sign('M5 15L12 8L19 15');
     picture = button('new', LANG('New picture'), newPicture); flip = button('new', LANG('Invert colors'), invert);
     main.append(more, reset, turn, button('new font', LANG('New font'), newFont), picture, button('new', LANG('New colors'), newColors), flip, undo);

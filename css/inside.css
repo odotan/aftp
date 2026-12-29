@@ -43,15 +43,11 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .find .note:not(:empty) { margin-top: 6px; }
 [hidden] { display: none !important; }
 .button { display: inline-flex; align-items: center; min-height: 54px; padding: 8px 26px; border-radius: 18px; background: var(--night); color: var(--paper); font-weight: 700; font-size: 19px; line-height: 1.25; }
-.button [data-mark] { width: 28px; margin-inline: -6px 12px; }
+.button [data-mark] { flex: none; width: 28px; margin-inline: -6px 12px; }
 .button [data-mark] svg { display: block; width: 100%; height: auto; }
-/* two ways to begin, one as good as the other */
-.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 520px; margin-top: 24px; }
-.two button { display: grid; justify-items: center; align-content: center; gap: 10px; min-height: 124px; padding: 16px 12px; border-radius: 22px; background: var(--ink); color: var(--sheet); font-weight: 700; font-size: 19px; line-height: 1.2; text-wrap: balance; }
-.two span { width: 38px; height: 38px; }
-.two svg { display: block; width: 100%; height: 100%; }
-.two .sign svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+/* two ways to begin, one as good as the other: the first page's button, with an edge that shows on this color */
+.pair { display: grid; width: max-content; max-width: 100%; margin-top: 24px; } .pair .button { box-shadow: inset 0 0 0 2px var(--white); text-align: start; }
 .note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 /* the work on a project with open code */
 .work { margin: 0 0 24px; }
@@ -76,8 +72,6 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .styles button { min-height: 44px; padding: 0 20px; border-radius: 99px; font-weight: 700; font-size: 17px; white-space: nowrap; }
 .styles [aria-pressed=true] { background: var(--white); color: var(--night); }
 .platform .styles { background: var(--field); }
-#idea-more { flex-wrap: wrap; border-radius: 27px; }
-#idea-more { background: none; box-shadow: inset 0 0 0 2px var(--night); }
 @media (max-width: 700px) { .platform .styles { flex-wrap: wrap; border-radius: 26px; } }
 .platform .styles [aria-pressed=true] { background: var(--night); color: var(--white); }
 
@@ -244,6 +238,7 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .as-link { padding: 8px 0; font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
 .form .button { justify-content: center; width: 100%; margin-top: 18px; }
 .form .note { color: var(--night); }
+#idea-more { margin-top: 12px; } #idea-more [data-mark] { display: inline-block; width: 20px; margin-inline-end: 7px; vertical-align: -5px; }
 .form #idea-says { min-height: 1.4em; margin-top: 10px; }
 .own-idea { padding-top: 24px; }
 .own-idea .button ~ .button { margin-top: 10px; }

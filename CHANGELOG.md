@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.116 (2026-12-29)
+
+- **Write your own** and **Generate a random idea** on the page behind the plus look like the button on the first page: dark blue, with the sign beside the words. All three share one style.
+- At the foot of the form, **Reset** and **Undo** take the place of Start fresh and The one before, with the same buttons as in the box on an idea. Reset empties the form, and Undo brings the words back.
+
 ## 0.1.115 (2026-12-29)
 
 - The button **New look** in the box on an idea is called **New font** now, in every language, because the font is what it changes. Its place stays the same.

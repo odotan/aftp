@@ -340,7 +340,6 @@ LANG.words({
 "Give it a name first.": "קודם תנו לזה שם.",
 "Press again to delete it": "לחצו שוב כדי למחוק",
 "Another idea": "עוד רעיון",
-"The one before": "הרעיון הקודם",
 "Submit": "שליחה",
 "Edit": "עריכה",
 "Made up by a machine. Some things come from {wikipedia} ({license}), the colors from {palettes}.": "הומצא על ידי מכונה. חלק מהדברים באים מ-{wikipedia} ({license}), והצבעים מ-{palettes}.",

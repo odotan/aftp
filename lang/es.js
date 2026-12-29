@@ -340,7 +340,6 @@ LANG.words({
 "Give it a name first.": "Primero ponle un nombre.",
 "Press again to delete it": "Toca otra vez para borrarlo",
 "Another idea": "Otra idea",
-"The one before": "La anterior",
 "Submit": "Enviarla",
 "Edit": "Editar",
 "Made up by a machine. Some things come from {wikipedia} ({license}), the colors from {palettes}.": "Inventado por una máquina. Algunas cosas vienen de {wikipedia} ({license}) y los colores, de {palettes}.",

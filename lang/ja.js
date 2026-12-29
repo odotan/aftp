@@ -340,7 +340,6 @@ LANG.words({
 "Give it a name first.": "先に名前をつけてください。",
 "Press again to delete it": "もう一度押すと削除します",
 "Another idea": "別のアイデア",
-"The one before": "ひとつ前のアイデア",
 "Submit": "投稿する",
 "Edit": "編集",
 "Made up by a machine. Some things come from {wikipedia} ({license}), the colors from {palettes}.": "機械が考えたものです。一部の内容は{wikipedia}（{license}）、色は{palettes}のものです。",

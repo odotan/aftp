@@ -340,7 +340,6 @@ LANG.words({
 "Give it a name first.": "اختاروا له اسمًا أولًا.",
 "Press again to delete it": "اضغطوا مرة أخرى للحذف",
 "Another idea": "فكرة أخرى",
-"The one before": "الفكرة السابقة",
 "Submit": "إرسال",
 "Edit": "تعديل",
 "Made up by a machine. Some things come from {wikipedia} ({license}), the colors from {palettes}.": "من تأليف آلة. بعض الأشياء تأتي من {wikipedia} ({license})، والألوان من {palettes}.",

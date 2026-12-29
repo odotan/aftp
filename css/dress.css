@@ -19,7 +19,7 @@
 .dress-main :is(.send, .more-ideas[hidden] + button) { box-shadow: none; background: var(--amber); }
 .dress-main .new { box-shadow: none; background: var(--sky); }
 .dress-main :is(.turn, .undo) { display: grid; place-items: center; padding: 0; box-shadow: none; } .dress-main .undo svg { width: 20px; height: 20px; }
-.dress-main button:disabled { opacity: .4; cursor: default; } [dir=rtl] .undo svg { transform: scaleX(-1); }
+:is(.dress-main, .tools) button:disabled { opacity: .4; cursor: default; } [dir=rtl] :is(.undo, [data-mark=undo]) svg { transform: scaleX(-1); }
 [data-dress=whole] > .dress .turn svg { transform: scaleY(-1); }
 .dress section { display: flex; flex-direction: column; min-height: 0; }
 .dress section:nth-of-type(1) { flex: 1.25 1 0; } .dress section:nth-of-type(2) { flex: 1 1 0; }

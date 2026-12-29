@@ -340,7 +340,6 @@ LANG.words({
 "Give it a name first.": "先给它取个名字。",
 "Press again to delete it": "再按一次就删除",
 "Another idea": "再来一个点子",
-"The one before": "上一个点子",
 "Submit": "提交",
 "Edit": "编辑",
 "Made up by a machine. Some things come from {wikipedia} ({license}), the colors from {palettes}.": "由机器编出来的。有些内容来自 {wikipedia}（{license}），颜色来自 {palettes}。",

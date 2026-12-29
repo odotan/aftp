@@ -70,11 +70,11 @@ const DRAFT = (() => {
   // One that nobody else can see goes back to its own part of the last card. Its words are never lost here.
   function clear() { if (ASIDE.out(kept)) ASIDE.put({ ...kept, sent: undefined }); try { localStorage.removeItem(KEY); } catch {} kept = {}; seen = null; DRESS.forget('my-idea'); write(kept); growAll(); says.textContent = ''; more(); TABS.change('my-idea', { off: true }); }
 
-  // ---- an empty form again. Words that are nowhere else are kept in this browser, the newest first, and The one before brings them back. ----
+  // ---- an empty form again. Words that are nowhere else are kept in this browser, the newest first, and Undo brings them back. ----
   let was = []; try { const l = JSON.parse(localStorage.getItem(BEFORE)); if (Array.isArray(l)) was = l.filter(p => p && typeof p.name === 'string').slice(0, 9); } catch {}
   const wordsOf = p => FIELDS.map(k => p[k] || '').join('\n'), any = () => !!wordsOf(now()).trim();
   const others = () => was.filter(p => wordsOf(p) !== wordsOf(now())), store = () => { try { localStorage.setItem(BEFORE, JSON.stringify(was)); } catch {} };
-  function more() { $('idea-fresh').hidden = !any(); $('idea-before').hidden = !others().length; $('idea-more').hidden = $('idea-fresh').hidden && $('idea-before').hidden; }
+  function more() { $('idea-fresh').disabled = !any(); $('idea-before').disabled = !others().length; $('idea-more').hidden = $('idea-fresh').disabled && $('idea-before').disabled; }
   const mine = () => any() && !ASIDE.out(kept) && !(kept.id && kept.sent === same(now())) ? [{ ...now(), ...about(kept) }] : [];
   function fresh() { was = [...mine(), ...others()].slice(0, 9); store(); clear(); }
   $('idea-fresh').onclick = $('mine-new').onclick = () => { TABS.open('your-idea'); fresh(); };

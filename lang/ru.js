@@ -340,7 +340,6 @@ LANG.words({
 "Give it a name first.": "Сначала дай название.",
 "Press again to delete it": "Нажми ещё раз, чтобы удалить",
 "Another idea": "Ещё одна идея",
-"The one before": "Предыдущая",
 "Submit": "Отправить",
 "Edit": "Правка",
 "Made up by a machine. Some things come from {wikipedia} ({license}), the colors from {palettes}.": "Придумано машиной. Кое-что взято из {wikipedia} ({license}), цвета из {palettes}.",
