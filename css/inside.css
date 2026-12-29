@@ -1,5 +1,8 @@
 /* What is written on the sheets. */
 h1, .big { font-size: clamp(36px, 4.5vw, 66px); line-height: 1.03; font-weight: 700; letter-spacing: -.022em; text-wrap: balance; }
+/* a project's own font (js/looks.js): --big for the large words, and --font for the rest of its card */
+[data-font] { font-family: var(--font), "Avenir Next", "Segoe UI", sans-serif; }
+[data-font] :is(.big, .brand) { font-family: var(--big), var(--font), "Avenir Next", "Segoe UI", sans-serif; line-height: var(--lines, 1.05); letter-spacing: 0; }
 h1 { font-size: clamp(34px, 3.6vw, 53px); line-height: 1.05; }
 h1 span { display: block; }
 .platform h2 { margin-top: clamp(44px, 6vw, 80px); font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; letter-spacing: -.015em; }
@@ -228,8 +231,9 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 #idea-colors label { position: relative; flex: 1; max-width: 48px; height: 44px; padding: 7px 0; cursor: pointer; }
 #idea-colors input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 #idea-colors span { display: block; width: 30px; height: 30px; margin: 0 auto; border-radius: 50%; background: var(--sheet); }
-#idea-colors :checked + span { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--night); }
+#idea-colors:not(.others) :checked + span { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--night); }
 #idea-colors :focus-visible + span { box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--sky); }
+.as-link { padding: 8px 0; font-weight: 700; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
 .form .button { justify-content: center; width: 100%; margin-top: 18px; }
 .form .note { color: var(--night); }
 .form #idea-says { min-height: 1.4em; margin-top: 10px; }
@@ -318,7 +322,8 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
   .press { --deep: 7px; font-size: 16px; gap: 0; }
   .picture.wide { max-width: 400px; }
   .project:not(.written, #your-idea) > .inside .picture.wide { margin-top: 30px; }      /* a square one starts under the globe */
-  :is(.all, .letter) > h1, :is(.written, #your-idea) .big { padding-inline-end: 22px; }
+  :is(.all, .letter) > h1, :is(.written, #your-idea) .big { padding-right: 22px; }
+  [dir=rtl] :is(:is(.all, .letter) > h1, :is(.written, #your-idea) .big) { padding-right: 0; padding-left: 22px; }
   .form { width: 100%; }
   #reach, #hi-says, .picture .says { margin-top: 10px; font-size: 15px; }
   .dishes { max-width: 340px; padding: 12px; gap: 8px; font-size: 15px; }

@@ -18,6 +18,7 @@ button { flex: 1 1 160px; min-height: 58px; border: 2px solid #FFFFFF; border-ra
 button.yes { background: #FFFFFF; color: #110D1C; }
 button:disabled { opacity: .4; }
 a { color: inherit; }
+.dot { display: inline-block; width: 26px; height: 26px; margin-inline-start: 6px; border: 2px solid #FFFFFF; border-radius: 50%; vertical-align: -6px; }
 #says { min-height: 1.5em; font-weight: 700; }
 </style>
 </head>
@@ -44,6 +45,7 @@ function show(r) {
   $('words').replaceChildren(...Object.entries(NAMES).filter(([k]) => w[k]).flatMap(([k, title]) => { const t = document.createElement('p'); t.textContent = w[k]; if (!title) return [t]; const h = document.createElement('h2'); h.textContent = title; return [h, t]; }));
   $('there').hidden = !r.online; $('there').firstChild.href = `https://${location.hostname.replace(/^api\./, '')}/#${id}`;
   if (w.from) { const t = document.createElement('p'), a = document.createElement('a'); a.href = `https://${location.hostname.replace(/^api\./, '')}/?idea=${w.from}#generator`; a.textContent = 'See the idea it came from'; t.append(`The Generator drew its logo and picture. What’s in it: ${w.from.split('.').slice(1, -1).join(' and ').replace(/[~-]/g, ' ').trim()}. `, a); $('words').append(t); }
+  if (w.wear) { const [font, ...colors] = w.wear.split('.'), h = document.createElement('h2'), t = document.createElement('p'); h.textContent = 'Its look'; t.textContent = `Font: ${font} `; for (const c of colors) { const i = document.createElement('i'); i.className = 'dot'; i.style.background = '#' + c; t.append(i); } $('words').append(h, t); }
   if (w.code) { const h = document.createElement('h2'), t = document.createElement('p'), a = document.createElement('a'); h.textContent = 'Open code'; a.href = a.textContent = w.code; a.rel = 'noopener noreferrer'; t.append(a); $('words').append(h, t); }
   const all = r.waits ? [['yes', 'Approve'], ['no', 'Decline']] : r.online ? [...(r.reports ? [['fine', 'It’s fine']] : []), ['down', 'Take it down']] : [];
   $('buttons').replaceChildren(...all.map(([what, text], i) => { const b = document.createElement('button'); b.textContent = text; b.className = i || what === 'down' ? '' : 'yes'; b.onclick = () => decide(what, b); return b; }));

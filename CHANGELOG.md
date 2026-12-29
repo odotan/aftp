@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.101 (2026-12-29)
+
+- **Every made-up idea has a font of its own**, picked at random from 28. The longer words stay in one that's easy to read, and it keeps its font and colors when it's submitted.
+- **Change its look:** a panel with every font written in itself, 75 ready color schemes from ColourLovers, the colors one by one, and one press for a surprise. The page changes at once: beside the panel on a computer, above it on a phone.
+- The same panel is there for a page that someone writes, also from the form, under the seven colors.
+- Words that would be hard to read on a new background get darker or lighter by themselves. The server only takes fonts from the list and real colors, and a changed look is looked at before everyone sees it, like changed words.
+- On a phone, from right to left, a project's name no longer runs under the globe.
+
 ## 0.1.100 (2026-12-29)
 
 - When a new version is there, the message says both numbers: the new one, large, and the one you have under it, in all eleven languages.

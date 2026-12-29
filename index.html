@@ -20,13 +20,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=0.1.100">
-<link rel="stylesheet" href="lang/lang.css?v=0.1.100">
-<link rel="stylesheet" href="css/tabs.css?v=0.1.100">
-<link rel="stylesheet" href="css/inside.css?v=0.1.100">
-<link rel="stylesheet" href="css/generator.css?v=0.1.100">
-<script src="lang/lang.js?v=0.1.100" data-also="data-name data-line data-state"></script>
-<script src="js/font.js?v=0.1.100"></script>
+<link rel="stylesheet" href="css/fonts.css?v=0.1.101">
+<link rel="stylesheet" href="lang/lang.css?v=0.1.101">
+<link rel="stylesheet" href="css/tabs.css?v=0.1.101">
+<link rel="stylesheet" href="css/inside.css?v=0.1.101">
+<link rel="stylesheet" href="css/generator.css?v=0.1.101">
+<link rel="stylesheet" href="css/dress.css?v=0.1.101">
+<script src="lang/lang.js?v=0.1.101" data-also="data-name data-line data-state"></script>
+<script src="js/font.js?v=0.1.101"></script>
 </head>
 <body>
 
@@ -73,7 +74,7 @@
           <label>Strength <input type="range" id="strength"><output id="times" for="strength"></output></label>
         </div>
         <!-- js/update.js reads it too, to know when a newer version is online -->
-        <a href="https://github.com/ODOTAN/aftp/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="version">0.1.100</a>
+        <a href="https://github.com/ODOTAN/aftp/blob/main/CHANGELOG.md" target="_blank" rel="noopener" class="version">0.1.101</a>
       </div>
     </div>
   </section>
@@ -409,6 +410,7 @@
         <button type="button" class="button" id="mine-post"></button>
         <p class="note" id="mine-says" aria-live="polite"></p>
         <button type="button" class="button quiet" id="mine-change">Change it</button>
+        <button type="button" class="button quiet" id="mine-look">Change its look</button>
         <button type="button" class="button quiet" id="mine-copy">Copy the text</button>
         <button type="button" class="button quiet" id="mine-new">Start fresh</button>
         <button type="button" class="button quiet" id="mine-delete">Delete it</button>
@@ -442,9 +444,10 @@
         <label><span class="sign" data-icon="people" style="--c:var(--sky)"></span><span>Who are you looking for?</span><textarea name="who" rows="1"></textarea></label>
         <label><span class="sign" data-icon="heart" style="--c:var(--sky)"></span><span>What would people pay for?</span><textarea name="pay" rows="1"></textarea></label>
         <label><span class="sign" data-icon="code" style="--c:var(--sky)"></span><span>Is its code open already?</span><input name="code" maxlength="200" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="github.com/name/project"></label>
-        <input type="hidden" name="from">
+        <input type="hidden" name="from"><input type="hidden" name="wear">
         <div class="keeps" id="idea-look" hidden><span></span><p>It keeps the Generator’s logo and picture.</p><button type="button">Take them off</button></div>
         <fieldset><legend>Its color</legend><div id="idea-colors"></div></fieldset>
+        <button type="button" class="as-link" id="idea-dress">More colors, and its font</button>
         <button class="button">See it as a page</button>
         <div class="styles" id="idea-more"><button type="button" id="idea-fresh">Start fresh</button><button type="button" id="idea-before">The one before</button></div>
         <p class="note" id="idea-says" aria-live="polite"></p>
@@ -453,24 +456,25 @@
   </section>
 </main>
 <script>LANG.page();</script>
-<script src="js/drawings.js?v=0.1.100"></script>
-<script src="js/shade.js?v=0.1.100"></script>
-<script src="js/rules.js?v=0.1.100"></script>
-<script src="js/looks.js?v=0.1.100"></script>
-<script src="js/work.js?v=0.1.100"></script>
-<script src="js/talk.js?v=0.1.100"></script>
-<script src="js/build.js?v=0.1.100"></script>
-<script src="js/posted.js?v=0.1.100"></script>
-<script src="js/likes.js?v=0.1.100"></script>
-<script src="js/alone.js?v=0.1.100"></script>
-<script src="js/aside.js?v=0.1.100"></script>
-<script src="js/draft.js?v=0.1.100"></script>
-<script src="js/tabs.js?v=0.1.100"></script>
-<script src="js/carry.js?v=0.1.100"></script>
-<script src="js/inside.js?v=0.1.100"></script>
-<script src="js/app.js?v=0.1.100"></script>
-<script src="js/account.js?v=0.1.100"></script>
-<script src="js/generator.js?v=0.1.100"></script>
-<script src="js/update.js?v=0.1.100"></script>
+<script src="js/drawings.js?v=0.1.101"></script>
+<script src="js/shade.js?v=0.1.101"></script>
+<script src="js/rules.js?v=0.1.101"></script>
+<script src="js/looks.js?v=0.1.101"></script>
+<script src="js/dress.js?v=0.1.101"></script>
+<script src="js/work.js?v=0.1.101"></script>
+<script src="js/talk.js?v=0.1.101"></script>
+<script src="js/build.js?v=0.1.101"></script>
+<script src="js/posted.js?v=0.1.101"></script>
+<script src="js/likes.js?v=0.1.101"></script>
+<script src="js/alone.js?v=0.1.101"></script>
+<script src="js/aside.js?v=0.1.101"></script>
+<script src="js/draft.js?v=0.1.101"></script>
+<script src="js/tabs.js?v=0.1.101"></script>
+<script src="js/carry.js?v=0.1.101"></script>
+<script src="js/inside.js?v=0.1.101"></script>
+<script src="js/app.js?v=0.1.101"></script>
+<script src="js/account.js?v=0.1.101"></script>
+<script src="js/generator.js?v=0.1.101"></script>
+<script src="js/update.js?v=0.1.101"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// The looks that the Generator gives a project: a logo and a picture, both drawn from one short code. A posted project, and a draft, can keep the code of the idea it came from.
+// The looks of a project. The Generator gives it a logo and a picture, both drawn from one short code: a posted project, and a draft, can keep the code of the idea it came from. And each can wear a font and colors of its own (RULES.worn).
 // Only the drawings come from the code. The words on the page are always the ones that somebody wrote or approved.
 const LOOKS = (() => {
   const src = document.currentScript?.src || 'js/looks.js', near = name => src.replace(/looks\.js/, name);
@@ -8,8 +8,25 @@ const LOOKS = (() => {
   let ready = null, here = false;
   const load = () => ready ??= Promise.all(['things', 'shapes', 'icons', 'colors'].map(n => bring(`generator-${n}.js`))).then(() => Promise.all(['ideas', 'art'].map(n => bring(`generator-${n}.js`)))).then(() => { here = true; }).catch(e => { ready = null; throw e; });
 
+  // the color schemes alone, for js/dress.js
+  let few = null; const schemes = () => few ??= Promise.resolve(globalThis.PALETTES || bring('generator-colors.js')).catch(e => { few = null; throw e; });
+  const scheme = n => PALETTES[n % PALETTES.length].split(' ');
+
+  // ---- what a card wears. Small text and marks only get the lively color when it's easy to read ----
+  const colors = ([page, ink, loud, , , desk]) => ({ '--sheet': '#' + page, '--desk': '#' + desk, '--ink': '#' + ink, '--soft': '#' + ink, '--rule': `#${ink}40`, '--bright': '#' + (RULES.contrast(loud, page) >= 5.5 ? loud : ink) });
+  function wear(el, text) {
+    const w = RULES.worn(text), own = w?.colors ? colors(w.colors) : null, s = el.style, [name, words, lines] = w ? RULES.fonts[w.font] : [];
+    el.toggleAttribute('data-font', !!w); for (const [k, v] of [['--big', name && `"${name}"`], ['--font', name && `"${words ? RULES.fonts[words][0] : name}"`], ['--lines', lines]]) v ? s.setProperty(k, v) : s.removeProperty(k);
+    if (typeof TABS !== 'undefined' && TABS.wear(el.id, own)) return;
+    for (const k in own) s.setProperty(k, own[k]); el.own = own;      // the page is just loading: js/tabs.js reads the card after this
+  }
+  // waits a moment for a font, so that a page doesn't change its letters while it's read
+  const font = text => { const w = RULES.worn(text); return w && document.fonts ? Promise.race([document.fonts.load(`700 40px "${RULES.fonts[w.font][0]}"`), new Promise(done => setTimeout(done, 700))]).catch(() => {}) : Promise.resolve(); };
+  // the six colors of a card that wears none of its own
+  const plain = el => { const s = getComputedStyle(el), c = k => s.getPropertyValue(k).trim().slice(1, 7).toLowerCase(); return ['--sheet', '--ink', '--bright', '--rule', '--soft', '--desk'].map(c); };
+
   const idea = p => here && p.from ? IDEAS.picture(p.from, p.name) : null;
-  const logo = p => { const i = idea(p); return i ? ART.logo(i, ART.colors(i.look)) : null; };
+  const logo = p => { const i = idea(p); return i ? ART.logo(i, ART.colors(RULES.worn(p.wear)?.colors || i.look)) : null; };
   // the color of a card, by the name of its class
   const probe = document.createElement('i'), cards = {};
   function cardOf(color) {
@@ -18,9 +35,9 @@ const LOOKS = (() => {
   }
   // puts the picture on a card that js/posted.js has filled, or takes it off again. Everything else on it is like on any other project.
   function dress(card, p) {
-    const i = idea(p), side = card.querySelector('.picture'); side.querySelector('.scene')?.remove();
-    if (i) side.prepend(drawing('scene', ART.scene(i, ART.colors(i.look, cardOf(p.color)))));
+    wear(card, p.wear); const own = RULES.worn(p.wear)?.colors, i = idea(p), side = card.querySelector('.picture'); side.querySelector('.scene')?.remove();
+    if (i) side.prepend(drawing('scene', ART.scene(i, own ? ART.colors(own) : ART.colors(i.look, cardOf(p.color)))));
     else if (p.from && !here) load().then(() => dispatchEvent(new CustomEvent('looks'))).catch(() => {});
   }
-  return { load, logo, drawing, dress };
+  return { load, schemes, scheme, wear, font, plain, logo, drawing, dress };
 })();

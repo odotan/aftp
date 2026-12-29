@@ -1,13 +1,11 @@
 // The two pictures of an idea: its logo, and a scene that goes with its shape. Both are drawn here, from the idea's own things, in its own colors and right on the color of the card.
 globalThis.ART = (() => {
-  const hex = c => [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16));
-  const light = c => { const [r, g, b] = hex(c).map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
-  const contrast = (a, b) => { const x = light(a), y = light(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const hex = c => [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)), { contrast } = RULES;
   const vivid = c => { const v = hex(c); return Math.max(...v) - Math.min(...v); };
   // the colors of one idea. on(c): what to write with on the color c. next(c, not): the liveliest one that stands out from c
-  // card: the color of the card that it's drawn on, when that isn't the idea's own
+  // look: six colors, or the number of an idea's own scheme. card: the color of the card that it's drawn on, when that isn't the idea's own
   function colors(look, card) {
-    let [page, ink, loud, panel, extra, desk] = PALETTES[look % PALETTES.length].split(' ');
+    let [page, ink, loud, panel, extra, desk] = typeof look === 'number' ? LOOKS.scheme(look) : look;
     if (card) {
       const best = [page, ink, loud, panel, extra, '110D1C', 'FFFFFF'].sort((a, b) => contrast(b, card) - contrast(a, card)); ink = best[0];
       [loud, panel, extra] = [page, loud, panel, extra].filter(c => c !== ink).sort((a, b) => (contrast(b, card) > 2) - (contrast(a, card) > 2) || vivid(b) - vivid(a)); page = card;
@@ -148,5 +146,5 @@ globalThis.ART = (() => {
     const ground = C.page, dark = C.ink, fits = c => contrast(c, ground) > 1.5 && contrast(c, dark) > 1.5, loud = [C.loud, C.panel, C.extra].find(fits) || C.loud, other = [C.extra, C.panel].find(c => c !== loud && fits(c)) || loud;
     return svg(400, 300, (SCENES[p.scene] || SCENES.visit)(p, C, { ground, dark, loud, other }), `A picture of ${p.name}: ${p.head}`);
   }
-  return { colors, logo, scene, contrast, put, svg };
+  return { colors, logo, scene, put, svg };
 })();

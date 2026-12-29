@@ -42,7 +42,7 @@ const PAGE = (() => {
   const good = p => p && typeof p.id === 'string' && /^[a-z0-9-]{6,60}$/.test(p.id) && !document.getElementById(p.id)?.matches(':not([data-posted])') && typeof p.name === 'string' && typeof p.what === 'string' && typeof p.by === 'string' && Object.hasOwn(RULES.colors, p.color);
   // the newest list: new projects get a card, changed ones their new words, and those that are gone are taken away
   function bring(list) {
-    list = list.filter(good).map(p => ({ ...p, from: RULES.look(p.from), code: RULES.code(p.code) })); const ids = new Set(list.map(p => p.id));
+    list = list.filter(good).map(p => ({ ...p, from: RULES.look(p.from), wear: RULES.wear(p.wear), code: RULES.code(p.code) })); const ids = new Set(list.map(p => p.id));
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {}
     for (const id of [...kept.keys()]) if (!ids.has(id)) { kept.delete(id); TABS.change(id, { off: true }); }
     for (const p of list) {

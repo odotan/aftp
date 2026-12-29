@@ -10,7 +10,7 @@ const TABS = (() => {
   // The first card is the platform's and the last one is the plus. Their tabs are always on the bar, and the open projects are between them.
   // A loose card has no tab of its own. It belongs to another card's: the list of all projects to the platform's, and the Generator to the plus's, which its data-loose says.
   const cardOf = el => ({ el, i: 0, id: el.id, name: el.dataset.name, was: el.dataset.was || '', mark: el.dataset.mark, line: el.dataset.line || '', state: el.dataset.state || '',
-    loose: 'loose' in el.dataset && (el.dataset.loose || 'platform'), away: 'away' in el.dataset, off: 'off' in el.dataset || 'away' in el.dataset, starts: 'start' in el.dataset, since: Number(el.dataset.since) || 0, color: [...el.classList].find(c => !/^(sheet|project|written)$/.test(c)) });
+    loose: 'loose' in el.dataset && (el.dataset.loose || 'platform'), away: 'away' in el.dataset, off: 'off' in el.dataset || 'away' in el.dataset, starts: 'start' in el.dataset, since: Number(el.dataset.since) || 0, own: el.own || null, color: [...el.classList].find(c => !/^(sheet|project|written)$/.test(c)) });
   const cards = [...document.querySelectorAll('.sheet')].map(cardOf);
   const byId = new Map(cards.map(p => [p.id, p])), first = cards[0], last = cards[cards.length - 1], projects = cards.filter(p => p !== first && p !== last && !p.loose);
   let front = first;                         // the one whose card is in front
@@ -163,7 +163,7 @@ const TABS = (() => {
     for (const [p, i] of list(at)) {
       const was = placeOf(a, p).name, is = placeOf(b, p).name;      // how wide its name was before the change, and how wide it is after it
       const s = tabOf(p).style, name = is || was;
-      const top = at < .5 ? a.p : b.p, own = tabFor(top) === p ? top.own : null; for (const k of OWN) own ? s.setProperty(k, own[k]) : s.removeProperty(k);
+      const top = at < .5 ? a.p : b.p, own = tabFor(top) === p ? top.own : p.own; for (const k of OWN) own ? s.setProperty(k, own[k]) : s.removeProperty(k);
       place(p, i, name, was && is ? 1 : was ? 1 - part(g, 0, .3) : is ? part(g, .6, 1) : 0); s.opacity = still ? i.seen * Math.abs(2 * g - 1) : i.seen;
     }
     if (!same) { a.p.el.style.opacity = 1 - part(g, 0, .45); b.p.el.style.opacity = part(g, .5, 1); }      // never two texts at once
@@ -224,14 +224,15 @@ const TABS = (() => {
     tabs.get(p)?.remove(); tabs.delete(p);
     if (tab && !pins.includes(p)) pin(id); else { if (tab) add(p); fit(); dispatchEvent(new Event('pins')); }
   }
-  // The open tab has its card's color. A card can bring its own ones: own holds them, as in css/tabs.css, and rest is the color of its class, which its tab has while another card is open.
+  // The open tab has its card's color. A card can bring its own ones: own holds them, as in css/tabs.css. One without a tab of its own lends them to the tab that it belongs to while it's open, and rest is what that has otherwise.
   const OWN = ['--sheet', '--desk', '--ink', '--soft', '--rule', '--bright'], worn = (p, open) => tabFor(open) === p ? colorOf(open.el, '--sheet') : p.rest ?? colorOf(p.el, '--sheet');
   function wear(id, own) {
-    const p = byId.get(id), names = ['--sheet', '--desk'], from = names.map(k => colorOf(p.el, k)); if (JSON.stringify(own) === JSON.stringify(p.own)) return;
-    settle(); p.rest ??= from[0]; p.own = own; for (const k in own) p.el.style.setProperty(k, own[k]);
-    names.forEach(k => known.delete(id + k)); const to = names.map(k => colorOf(p.el, k)); if (front !== p) return;
+    const p = byId.get(id); if (!p) return false; if (JSON.stringify(own) === JSON.stringify(p.own)) return true;
+    const names = ['--sheet', '--desk'], from = names.map(k => colorOf(p.el, k)); settle(); if (p.loose) p.rest ??= from[0]; p.own = own; for (const k of OWN) own ? p.el.style.setProperty(k, own[k]) : p.el.style.removeProperty(k);
+    names.forEach(k => known.delete(id + k)); const to = names.map(k => colorOf(p.el, k)); if (front !== p) return true;
     const l = layout(front, offset), all = [...l.items.keys()], at = g => { names.forEach((k, i) => known.set(id + k, from[i].map((v, j) => mix(v, to[i][j], g)))); show({ a: l, b: l, all }, 1); };
     if (calm.matches) at(1); else move(280, at, () => {}, ease);
+    return true;
   }
   // a project has another mark now
   function redraw(id) { const p = byId.get(id), m = tabs.get(p)?.querySelector('.mark'); if (m) m.innerHTML = DRAW.mark[p.mark]; dispatchEvent(new Event('pins')); }

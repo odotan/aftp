@@ -26,7 +26,7 @@
   function link(p, state = '') {             // a project in a list: its mark, its name, one line, and how far it is with how many like it
     const li = document.createElement('li');
     li.innerHTML = `<a><span class="mark project ${p.color}">${DRAW.mark[p.mark] || ''}</span><span class="words"><b></b><span></span></span></a>`;
-    li.firstChild.href = '#' + p.id; li.querySelector('.mark').style.backgroundImage = SHADE.css(SHADE.on('card', [0, 0, 0]));      // the marks are small tabs, so they get the same shading
+    li.firstChild.href = '#' + p.id; for (const k in p.own) li.querySelector('.mark').style.setProperty(k, p.own[k]); li.querySelector('.mark').style.backgroundImage = SHADE.css(SHADE.on('card', [0, 0, 0]));      // the marks are small tabs, so they get the same shading
     li.querySelector('b').textContent = p.name; li.querySelector('.words span').textContent = p.line;
     const says = [state, LIKES.says(p.id)].filter(Boolean).join(' · '); if (says) { const i = document.createElement('i'); i.textContent = says; li.querySelector('.words').append(i); }
     return li;

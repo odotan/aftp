@@ -5,4 +5,28 @@
 @font-face { font-family: "Outfit"; src: url("../fonts/outfit.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Space Grotesk"; src: url("../fonts/space.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Fraunces"; src: url("../fonts/fraunces.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+/* The ones that a project can wear besides those (RULES.fonts in js/rules.js). Each is made as large as the others look, and one that comes in a single weight takes that for bold too. */
+@font-face { font-family: "Bungee"; src: url("../fonts/bungee.woff2") format("woff2"); font-weight: 400 700; size-adjust: 84%; font-display: swap; }
+@font-face { font-family: "Bangers"; src: url("../fonts/bangers.woff2") format("woff2"); font-weight: 400 700; size-adjust: 112%; font-display: swap; }
+@font-face { font-family: "Lobster"; src: url("../fonts/lobster.woff2") format("woff2"); font-weight: 400 700; size-adjust: 108%; font-display: swap; }
+@font-face { font-family: "Pacifico"; src: url("../fonts/pacifico.woff2") format("woff2"); font-weight: 400 700; size-adjust: 88%; font-display: swap; }
+@font-face { font-family: "Righteous"; src: url("../fonts/righteous.woff2") format("woff2"); font-weight: 400 700; size-adjust: 100%; font-display: swap; }
+@font-face { font-family: "Fredoka"; src: url("../fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; size-adjust: 104%; font-display: swap; }
+@font-face { font-family: "Pixelify Sans"; src: url("../fonts/pixelify.woff2") format("woff2"); font-weight: 400 700; size-adjust: 104%; font-display: swap; }
+@font-face { font-family: "Abril Fatface"; src: url("../fonts/abril.woff2") format("woff2"); font-weight: 400 700; size-adjust: 100%; font-display: swap; }
+@font-face { font-family: "Alfa Slab One"; src: url("../fonts/alfa.woff2") format("woff2"); font-weight: 400 700; size-adjust: 86%; font-display: swap; }
+@font-face { font-family: "Audiowide"; src: url("../fonts/audiowide.woff2") format("woff2"); font-weight: 400 700; size-adjust: 86%; font-display: swap; }
+@font-face { font-family: "Patrick Hand"; src: url("../fonts/patrick.woff2") format("woff2"); font-weight: 400 700; size-adjust: 112%; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("../fonts/courier.woff2") format("woff2"); font-weight: 400; size-adjust: 96%; font-display: swap; }
+@font-face { font-family: "DM Serif Display"; src: url("../fonts/dmserif.woff2") format("woff2"); font-weight: 400 700; size-adjust: 104%; font-display: swap; }
+@font-face { font-family: "Bebas Neue"; src: url("../fonts/bebas.woff2") format("woff2"); font-weight: 400 700; size-adjust: 124%; font-display: swap; }
+@font-face { font-family: "Syne"; src: url("../fonts/syne.woff2") format("woff2"); font-weight: 400 800; size-adjust: 94%; font-display: swap; }
+@font-face { font-family: "Grenze Gotisch"; src: url("../fonts/grenze.woff2") format("woff2"); font-weight: 100 900; size-adjust: 122%; font-display: swap; }
+@font-face { font-family: "Titan One"; src: url("../fonts/titan.woff2") format("woff2"); font-weight: 400 700; size-adjust: 92%; font-display: swap; }
+@font-face { font-family: "Shrikhand"; src: url("../fonts/shrikhand.woff2") format("woff2"); font-weight: 400 700; size-adjust: 98%; font-display: swap; }
+@font-face { font-family: "Rye"; src: url("../fonts/rye.woff2") format("woff2"); font-weight: 400 700; size-adjust: 86%; font-display: swap; }
+@font-face { font-family: "Caprasimo"; src: url("../fonts/caprasimo.woff2") format("woff2"); font-weight: 400 700; size-adjust: 98%; font-display: swap; }
+@font-face { font-family: "Comfortaa"; src: url("../fonts/comfortaa.woff2") format("woff2"); font-weight: 300 700; size-adjust: 96%; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; size-adjust: 100%; font-display: swap; }
+@font-face { font-family: "Courier Prime"; src: url("../fonts/courier-bold.woff2") format("woff2"); font-weight: 700; size-adjust: 96%; font-display: swap; }
 :root { --font: "Nunito"; }

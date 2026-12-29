@@ -9,13 +9,15 @@ const DRAFT = (() => {
 
   $('idea-colors').innerHTML = Object.entries(RULES.colors).map(([k, name]) => [k, LANG(name)]).map(([k, name]) => `<label title="${name}"><input type="radio" name="color" value="${k}" aria-label="${name}"><span class="project ${k}"></span></label>`).join('');
   for (const k of FIELDS) form.elements[k].maxLength = RULES.fields[k].most;
-  function write(p) { for (const k of FIELDS) form.elements[k].value = typeof p[k] === 'string' ? p[k] : ''; form.elements.color.value = Object.hasOwn(RULES.colors, p.color) ? p.color : 'forest'; form.elements.from.value = RULES.look(p.from) || ''; form.elements.code.value = typeof p.code === 'string' ? p.code : ''; looks(); }
+  function write(p) { for (const k of FIELDS) form.elements[k].value = typeof p[k] === 'string' ? p[k] : ''; form.elements.color.value = Object.hasOwn(RULES.colors, p.color) ? p.color : 'forest'; form.elements.from.value = RULES.look(p.from) || ''; form.elements.wear.value = RULES.wear(p.wear) || ''; form.elements.code.value = typeof p.code === 'string' ? p.code : ''; looks(); }
   // a draft from the Generator keeps the idea's looks, until someone takes them off
   const row = $('idea-look');
   function looks() {
-    const from = form.elements.from.value; row.hidden = !from; if (!from) return;
-    LOOKS.load().then(() => { row.firstChild.innerHTML = LOOKS.logo({ from: form.elements.from.value, name: form.elements.name.value }) || ''; }).catch(() => {});
+    const from = form.elements.from.value; $('idea-colors').classList.toggle('others', !!RULES.worn(form.elements.wear.value)?.colors); row.hidden = !from; if (!from) return;
+    LOOKS.load().then(() => { row.firstChild.innerHTML = LOOKS.logo({ from: form.elements.from.value, wear: form.elements.wear.value, name: form.elements.name.value }) || ''; }).catch(() => {});
   }
+  // one of the seven colors takes the place of a page's own ones, and its font stays
+  $('idea-colors').addEventListener('click', e => { if (!e.target.matches('input')) return; const w = RULES.worn(form.elements.wear.value); form.elements.wear.value = w ? w.font : ''; looks(); keep(); });
   row.lastChild.onclick = () => { form.elements.from.value = ''; looks(); keep(); };
   addEventListener('looks', () => { if (kept.name && kept.from) { show(false, true); } });
   write(kept);
@@ -27,7 +29,7 @@ const DRAFT = (() => {
   const growAll = () => FIELDS.forEach(k => grow(form.elements[k]));
   addEventListener('front', e => { if (e.detail === 'your-idea') growAll(); }); growAll();
 
-  const now = () => ({ ...Object.fromEntries([...FIELDS, 'color'].map(k => [k, form.elements[k].value.trim()])), from: form.elements.from.value || undefined, code: form.elements.code.value.trim() || undefined }), same = p => JSON.stringify(p);
+  const now = () => ({ ...Object.fromEntries([...FIELDS, 'color'].map(k => [k, form.elements[k].value.trim()])), from: form.elements.from.value || undefined, wear: form.elements.wear.value || undefined, code: form.elements.code.value.trim() || undefined }), same = p => JSON.stringify(p);
   function keep(more = {}) { kept = { ...now(), ...about(kept), ...more }; try { localStorage.setItem(KEY, JSON.stringify(kept)); return true; } catch { return false; } }
 
   // ---- the page, and what its box says and offers ----
@@ -49,6 +51,13 @@ const DRAFT = (() => {
     if (typeof TABS !== 'undefined') { TABS.change('my-idea', { name: kept.name, line: PAGE.line(kept), color: kept.color, tab: front }); return; }
     delete card.dataset.off; Object.assign(card.dataset, { name: kept.name, line: PAGE.line(kept) }); card.className = 'sheet project written ' + kept.color;      // the page is just loading: js/tabs.js reads the card after this
   }
+  // ---- its look, picked on the page itself (js/dress.js) ----
+  function dress(text) { form.elements.wear.value = text; looks(); keep(); show(false, true); box(); }
+  const dressing = () => DRESS.open(card, kept.wear, LOOKS.plain(card), dress);
+  $('mine-look').onclick = dressing;
+  let soon = false;                          // someone asked for it in the form, so it opens with the page
+  $('idea-dress').onclick = () => { form.requestSubmit(); soon = !!kept.name; };
+  addEventListener('front', e => { if (soon && e.detail === 'my-idea') { soon = false; dressing(); } });
   form.addEventListener('input', e => { grow(e.target); looks(); says.textContent = LANG(keep() ? 'Kept in this browser.' : 'This browser doesn’t let the page keep it. Copy your words before you leave.'); more(); });
   form.addEventListener('submit', e => {
     const code = form.elements.code, address = RULES.code(code.value); if (address) code.value = address;

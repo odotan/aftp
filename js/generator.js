@@ -1,11 +1,12 @@
 // The Generator: a page that invents a project. It has no tab of its own: a button on the last card, or on the first one, makes an idea, and the button on its page makes the next. The same idea is there after a reload.
-// Its page is made like every other project's: one background, a few words and a picture. Only the colors change with the idea.
+// Its page is made like every other project's: one background, a few words and a picture. The font and the colors change with the idea, and anyone can pick others (js/dress.js).
 // This file is the page and its buttons. js/looks.js fetches the rest when somebody opens it: things, shapes, icons and colors are the stock, ideas makes the text, and art draws.
 {
-  const $ = id => document.getElementById(id), ID = 'generator', sheet = $(ID), root = $('generated'), KEEP = 'aftp-generator', MOST = 60;
+  const $ = id => document.getElementById(id), ID = 'generator', sheet = $(ID), root = $('generated'), KEEP = 'aftp-generator', WORN = 'aftp-generator-worn', MOST = 60;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const read = () => { try { const l = JSON.parse(localStorage.getItem(KEEP)); return Array.isArray(l) ? l.filter(c => typeof c === 'string').slice(0, MOST) : []; } catch { return []; } };
   const write = () => { try { localStorage.setItem(KEEP, JSON.stringify(was)); } catch {} };
+  let worn = {}; try { worn = JSON.parse(localStorage.getItem(WORN)) || {}; } catch {}      // the looks that somebody picked for an idea, by its code
   let was = read(), page = null, ready = null;      // was: the codes of the ideas that this browser has seen, the newest first
 
   // ---- the internet: new things from Wikipedia, in two questions without a key. Nothing about the visitor is in them ----
@@ -28,41 +29,42 @@
   const flash = (b, says) => { const was = b.textContent; b.textContent = says; clearTimeout(b.timer); b.dataset.sure = 1; b.timer = setTimeout(() => { b.textContent = was; delete b.dataset.sure; }, 3200); };
   const link = (text, href) => Object.assign(el('a', '', text), { href, target: '_blank', rel: 'noopener noreferrer' });
 
-  // the card's own colors, for js/tabs.js. Small text and marks only get the idea's lively color when it's easy to read
-  function colors(p) {
-    const C = ART.colors(p.look), ink = '#' + C.ink;
-    return { '--sheet': '#' + C.page, '--desk': '#' + C.desk, '--ink': ink, '--soft': ink, '--rule': ink + '40', '--bright': ART.contrast(C.loud, C.page) >= 5.5 ? '#' + C.loud : ink };
+  const lookOf = p => RULES.wear(worn[p.code]) || p.wear;
+  function dress(text) {
+    const p = page; if (text === p.wear) delete worn[p.code]; else worn[p.code] = text;
+    for (const k in worn) if (!was.includes(k)) delete worn[k]; try { localStorage.setItem(WORN, JSON.stringify(worn)); } catch {}
+    show(p); place(); LOOKS.font(text);
   }
   function show(p) {
-    page = p; const C = ART.colors(p.look), more = button(LANG('Generate another idea'), next), back = was.indexOf(p.code) < was.length - 1 ? button(LANG('The one before'), before) : null;
+    page = p; const look = lookOf(p), C = ART.colors(RULES.worn(look).colors), more = button(LANG('Generate another idea'), next), back = was.indexOf(p.code) < was.length - 1 ? button(LANG('The one before'), before) : null;
     more.className = 'button more-ideas'; more.insertAdjacentHTML('afterbegin', `<span data-mark="again">${DRAW.mark.again}</span>`);
     root.replaceChildren(
       el('div', 'say',
         el('p', 'brand', LOOKS.drawing('logo', ART.logo(p, C)), p.name), ...[el('h2', 'big', p.head), el('p', 'lead', p.lead), el('p', 'state', p.state)].map(e => Object.assign(e, { lang: 'en', dir: 'ltr' })),
-        el('div', 'styles', button(LANG('Submit it'), b => pass(b, false)), button(LANG('Edit it'), b => pass(b, true)), back, button(LANG('Start fresh'), () => { DRAFT.fresh(true); TABS.open('your-idea'); })),
+        el('div', 'styles', button(LANG('Submit it'), b => pass(b, false)), button(LANG('Edit it'), b => pass(b, true)), button(LANG('Change its look'), () => DRESS.open(sheet, lookOf(page), LOOKS.scheme(page.look), dress)), back, button(LANG('Start fresh'), () => { DRAFT.fresh(true); TABS.open('your-idea'); })),
         el('p', 'note', ...LANG.nodes('Made up by a machine. Some things come from {wikipedia} ({license}), the colors from {palettes}.', { wikipedia: link('Wikipedia', 'https://en.wikipedia.org/'), license: link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'), palettes: link('ColourLovers', 'https://www.colourlovers.com/palettes') }), LANG.now === 'en' ? null : ' ' + LANG('It only makes up ideas in English for now.'))),
       el('div', 'picture', LOOKS.drawing('scene', ART.scene(p, C)), more));
-    TABS.wear(ID, colors(p));
+    LOOKS.wear(sheet, look);
   }
 
   // ---- a new one, the one before, and the address ----
-  const address = code => PAGE.address({ idea: code }, '#' + ID), inLink = () => new URLSearchParams(location.search).get('idea');
+  const inLink = (k = 'idea') => new URLSearchParams(location.search).get(k);
   function put(code) { was = [code, ...was.filter(c => c !== code)].slice(0, MOST); write(); }
-  const place = () => { if (page && TABS.now === ID) history.replaceState(null, '', address(page.code)); };
+  const place = () => { if (page && TABS.now === ID) history.replaceState(null, '', PAGE.address({ idea: page.code, look: lookOf(page) === page.wear ? null : lookOf(page) }, '#' + ID)); };
   let fetched = Promise.resolve(), busy = false, ahead = [];      // ahead: the ones that somebody went back from
   function reveal(p, spin) {
-    const inside = sheet.querySelector('.inside'), go = () => { show(p); place(); inside.scrollTop = 0; };
+    const inside = sheet.querySelector('.inside'), go = () => { show(p); place(); inside.scrollTop = 0; if (DRESS.on === ID) DRESS.follow(lookOf(p)); };
     if (calm.matches || !spin || !root.animate) { go(); return; }
     busy = true; root.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.97)' }], { duration: 130, easing: 'ease-in' }).onfinish = () => { go(); root.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2, .8, .3, 1)' }); busy = false; };
   }
   async function next() {
     if (busy) return; await start(); let p = null;
     for (let i = 0; i < 9 && !p; i++) p = IDEAS.make(IDEAS.invent(was, pool));
-    if (p) { put(p.code); reveal(p, true); }
+    if (p) { put(p.code); await LOOKS.font(lookOf(p)); reveal(p, true); }
   }
   async function before() {
     if (busy) return; const code = was[was.indexOf(page.code) + 1]; if (!code) return;
-    was = was.filter(c => c !== page.code); write(); await learn(code).catch(() => {}); const p = IDEAS.make(code); if (p) reveal(p, true); else if (was.length > 1) { was = was.filter(c => c !== code); write(); }
+    was = was.filter(c => c !== page.code); write(); await learn(code).catch(() => {}); const p = IDEAS.make(code); if (p) { await LOOKS.font(lookOf(p)); reveal(p, true); } else if (was.length > 1) { was = was.filter(c => c !== code); write(); }
   }
 
   // ---- into the form of the last card. It takes a name, some text and one of the site's colors ----
@@ -74,7 +76,7 @@
     if (typeof DRAFT !== 'undefined') DRAFT.fresh();      // what was in the form can be brought back there, and one that was posted before stays posted
     const say = { name: p.name, what: `${p.head.replace(/[.?!]$/, '')}.\n${p.lead}`, can: '', who: '', pay: '' };
     for (const [k, v] of Object.entries(say)) { form.elements[k].value = v; form.elements[k].dispatchEvent(new Event('input', { bubbles: true })); }
-    form.elements.color.value = nearest(ART.colors(p.look).page); form.elements.from.value = p.code; form.elements.code.value = '';
+    const look = lookOf(p); form.elements.color.value = nearest(RULES.worn(look).colors[0]); form.elements.wear.value = look; form.elements.from.value = p.code; form.elements.code.value = '';
     if (edit) { form.dispatchEvent(new Event('input')); addEventListener('front', () => form.scrollIntoView({ block: 'start' }), { once: true }); TABS.open('your-idea'); } else form.requestSubmit();
   }
 
@@ -83,13 +85,14 @@
   let anew = false;                          // someone asked for one on the last card, so it has to be a new one
   for (const b of document.querySelectorAll('[data-anew]')) b.onclick = e => { e.preventDefault(); e.stopPropagation(); anew = true; TABS.open(ID); };
   async function front() {
-    const wanted = anew ? null : inLink(), old = anew ? null : was[0]; if (anew && page) { anew = false; next(); return; } if (!anew && page && (!wanted || wanted === page.code)) { place(); return; }
+    const wanted = anew ? null : inLink(), look = RULES.worn(wanted && inLink('look')); if (look?.colors) worn[wanted] = RULES.wear(look);
+    const old = anew ? null : was[0]; if (anew && page) { anew = false; next(); return; } if (!anew && page && (!wanted || wanted === page.code)) { place(); return; }
     try { await start(); } catch { const b = button(LANG('Try again'), front); b.className = 'button more-ideas'; root.replaceChildren(el('div', 'say', el('p', 'lead', LANG('The Generator didn’t load. Are you online?')), b)); return; }
     let p = null; anew = false;
     for (const code of [wanted, old]) if (!p && code) { await learn(code).catch(() => {}); p = IDEAS.make(code); }
     if (!p) { await Promise.race([fetched, new Promise(done => setTimeout(done, 1500))]); for (let i = 0; i < 9 && !p; i++) p = IDEAS.make(IDEAS.invent(was, pool)); }
-    if (p) { put(p.code); reveal(p, false); }
+    if (p) { put(p.code); await LOOKS.font(lookOf(p)); reveal(p, false); }
   }
-  addEventListener('front', e => { if (e.detail === ID) front(); else if (inLink()) history.replaceState(null, '', PAGE.address({ idea: null })); });
+  addEventListener('front', e => { if (e.detail === ID) front(); else if (inLink()) history.replaceState(null, '', PAGE.address({ idea: null, look: null })); });
   if (TABS.now === ID) front(); else if (inLink()) TABS.open(ID);
 }
