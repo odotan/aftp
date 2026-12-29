@@ -1,9 +1,12 @@
-// The look of a page, changed while you see it: its font, a ready color scheme, or its colors one by one. The same panel for a made-up idea and for one that somebody wrote.
-// On a computer it stands beside the page, on a phone it lies under it, so the page itself is always in view. What was chosen goes to the page as one short text (RULES.wear).
+// The look of a page, changed while you see it: its font, a ready color scheme, its colors one by one, and for a made-up idea its picture too. The same panel for an idea and for a page that somebody writes.
+// Every tool of such a page is on it, so the page itself looks the way it will once it's posted. It's there from the start: whole beside the page on a computer, and as a low strip under the page on a phone, where one tap makes it whole. Put away, a round sign brings it back.
+// What was chosen goes to the page as one short text (RULES.wear).
 const DRESS = (() => {
   const NAMES = Object.keys(RULES.fonts), PARTS = [[0, LANG('Background')], [1, LANG('Words')], [2, LANG('Highlight')], [5, LANG('Around it')]], pick = list => list[Math.floor(Math.random() * list.length)];
+  const small = matchMedia('(max-width: 860px), (max-height: 520px)'), PICTURES = 99, sign = (d, more = '') => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/>${more}</svg>`;
+  const PALETTE = sign('M12 3a9 9 0 1 0 0 18c1.700 0 2.200-1.100 1.800-2.300-.5-1.500.3-2.700 1.900-2.700H18a3 3 0 0 0 3-3C21 7 17 3 12 3Z', [[7.5, 12], [9.5, 7.800], [14.500, 7.500]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.300"/>`).join(''));
   const make = (tag, cls = '', text = '') => Object.assign(document.createElement(tag), { className: cls, textContent: text }), button = (cls, text, act) => { const b = make('button', cls, text); b.type = 'button'; b.onclick = act; return b; };
-  let panel = null, fonts, schemes, singles, on = null;      // on: the card that it's open on, what it wore before, what it wears now, and whom to tell
+  let panel = null, bring, fonts, schemes, singles, more, back, picture, turn, note, on = null;      // on: the card that it's open on, what it wore before, what it wears now, whom to tell, and the tools that are the card's own
   const swap = ([page, ink, loud, a, b, desk]) => [ink, page, loud, a, b, desk === ink ? page : desk];
 
   // Words that are hard to read on a new background move toward black or white until they're easy to read.
@@ -12,11 +15,21 @@ const DRESS = (() => {
     for (let t = 0; RULES.contrast(ink, page) < 4.6 && t < 1; t += .05) ink = from.map(v => Math.round(v + (end - v) * Math.min(1, t + .05)).toString(16).padStart(2, '0')).join('');
     return [page, ink, ...c.slice(2)];
   }
+  // another font, other colors and another picture, all at once
+  const another = () => (on.look.picture || 0) % PICTURES + 1;
+  function anew() { set({ font: pick(LOOKS.lively.filter(k => k !== on.look.font)), colors: (c => Math.random() < .25 ? swap(c) : c)(pick(PALETTES).split(' ')), picture: on.pictures ? another() : undefined }, true); }
 
   function build() {
     panel = make('div', 'dress'); panel.setAttribute('role', 'group'); panel.setAttribute('aria-label', LANG('Its look')); panel.tabIndex = -1;
-    const top = make('div', 'dress-top'), lucky = button('lucky', LANG('Surprise me'), () => set({ font: pick(LOOKS.lively.filter(k => k !== on.look.font)), colors: (c => Math.random() < .25 ? swap(c) : c)(pick(PALETTES).split(' ')) }, true));
-    lucky.insertAdjacentHTML('afterbegin', `<span data-mark="again">${DRAW.mark.again}</span>`); top.append(lucky, button('', LANG('As it was'), () => set(on.was, true)), button('done', LANG('Done'), () => close()));
+    const top = make('div', 'dress-top'), looks = make('div', 'dress-looks'), named = (b, name, svg) => { b.title = name; b.setAttribute('aria-label', name); b.innerHTML = svg; return b; };
+    // another idea, and the ways to fold the panel
+    more = button('more-ideas', LANG('Generate another idea'), () => on.more()); more.insertAdjacentHTML('afterbegin', DRAW.mark.again);
+    back = named(button('back', '', () => on.back()), LANG('The one before'), sign('M20 12H4M11 5L4 12L11 19')); turn = named(button('turn', '', () => stand(on.el.dataset.dress === 'low' ? 'whole' : 'low')), LANG('More choices'), sign('M5 15L12 8L19 15'));
+    top.append(back, more, make('h2', '', LANG('Its look')), turn, named(button('away', '', () => { stand('bare'); bring.focus({ preventScroll: true }); }), LANG('Show only the page'), sign('M6 6L18 18M18 6L6 18')));
+    // everything that changes the look at once
+    const lucky = button('lucky', LANG('New look'), anew); lucky.insertAdjacentHTML('afterbegin', PALETTE); picture = button('', LANG('Change the picture'), () => set({ ...on.look, picture: another() }));
+    looks.append(lucky, picture, button('', LANG('Invert colors'), () => set({ ...on.look, colors: swap(on.six) })), button('', LANG('As it was'), () => set(on.was, true)));
+    bring = named(button('dress-back', '', () => { stand(small.matches ? 'low' : 'whole'); panel.focus({ preventScroll: true }); }), LANG('Its look'), PALETTE);
     fonts = make('div', 'dress-fonts'); schemes = make('div', 'dress-schemes'); singles = make('div', 'dress-singles');
     // each name is written in its own font, which is only fetched when it comes into view
     const seen = new IntersectionObserver(list => { for (const { isIntersecting, target: b } of list) if (isIntersecting) { b.style.fontFamily = `"${RULES.fonts[b.dataset.font][0]}"`; seen.unobserve(b); } }, { root: fonts, rootMargin: '60px' });
@@ -26,13 +39,14 @@ const DRESS = (() => {
       b.style.background = `linear-gradient(90deg, #${c[0]} 46%, #${c[1]} 0 60%, #${c[2]} 0 74%, #${c[3]} 0 87%, #${c[4]} 0)`; schemes.append(b);
     });
     for (const [i, name] of PARTS) { const l = make('label'), box = Object.assign(make('input'), { type: 'color' }); box.dataset.part = i; box.oninput = () => { const c = [...on.six]; c[i] = box.value.slice(1).toLowerCase(); set({ ...on.look, colors: clear(c) }); }; l.append(box, make('span', '', name)); singles.append(l); }
-    singles.append(button('', LANG('Swap background and words'), () => set({ ...on.look, colors: swap(on.six) })));
-    const note = make('p', 'note'), palettes = Object.assign(make('a', '', 'ColourLovers'), { href: 'https://www.colourlovers.com/palettes', target: '_blank', rel: 'noopener noreferrer' }); note.append(...LANG.nodes('The color schemes are from {palettes}.', { palettes }));
+    note = make('p', 'note');
     const part = (title, box) => { const s = make('section'); s.append(make('h3', '', title), box); return s; };
-    panel.append(top, part(LANG('Font'), fonts), part(LANG('Colors'), schemes), part(LANG('One by one'), singles), note);
-    panel.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    panel.append(top, looks, part(LANG('Font'), fonts), part(LANG('Colors'), schemes), part(LANG('One by one'), singles), note);
+    panel.addEventListener('keydown', e => { if (e.key === 'Escape' && on.el.dataset.dress === 'whole') { e.stopPropagation(); if (small.matches) { stand('low'); turn.focus(); } else { stand('bare'); bring.focus({ preventScroll: true }); } } });
     new ResizeObserver(() => on?.el.style.setProperty('--dress', panel.offsetHeight + 'px')).observe(panel);
   }
+  // whole, low (a strip) or bare (put away)
+  function stand(as) { on.el.dataset.dress = as; turn.setAttribute('aria-expanded', as === 'whole'); on.el.style.setProperty('--dress', panel.offsetHeight + 'px'); if (as === 'whole') mark(true); dispatchEvent(new Event('pins')); }
   // shows in the panel what the page wears now. bring: also scrolls to it
   function mark(bring) {
     const now = on.look.colors?.join(' ');
@@ -46,16 +60,18 @@ const DRESS = (() => {
     on.look = look; on.six = look.colors || on.plain; mark(bring);
     cancelAnimationFrame(waits); waits = requestAnimationFrame(() => on?.tell(RULES.wear(look)));
   }
-  // el: the card. text: what it wears. plain: its six colors when it wears none of its own. tell: gets the new look after every change
-  async function open(el, text, plain, tell) {
-    try { await LOOKS.schemes(); } catch { PAGE.tell(LANG('That didn’t load. Are you online?')); return; }
-    if (on) close(); if (!panel) build();
-    const look = RULES.worn(text) || { font: NAMES[0] }; on = { el, was: look, look, plain, six: look.colors || plain, tell };
-    el.append(panel); el.classList.add('dressing'); el.style.setProperty('--dress', panel.offsetHeight + 'px'); el.querySelector('.inside').scrollTop = 0; mark(true); panel.focus({ preventScroll: true });
+  // the page has these looks now. idea: a machine made it up, so it has other pictures too. before: there's an idea to go back to. first: where As it was leads
+  function follow(text, idea, before = false, first = text) {
+    const plain = { font: NAMES[0] }, look = RULES.worn(text) || plain; Object.assign(on, { was: RULES.worn(first) || plain, look, six: look.colors || on.plain, pictures: idea });
+    picture.hidden = !idea; more.hidden = !on.more; back.hidden = !before; note.replaceChildren(...(idea ? LOOKS.credit() : LOOKS.schemesFrom())); if (on.more && LANG.now !== 'en') note.append(' ' + LANG('It only makes up ideas in English for now.')); mark(true);
   }
-  function close() { if (!on) return; const { el } = on; on = null; el.classList.remove('dressing'); panel.remove(); dispatchEvent(new Event('pins')); }
-  // the page has another idea now
-  function follow(text) { if (!on) return; const look = RULES.worn(text); on.was = on.look = look; on.six = look.colors || on.plain; mark(true); }
+  // el: the card. text: what it wears. plain: its six colors when it wears none of its own. tell: gets the new look after every change. tools: the card's own buttons, which are on the panel while it's open, and the first one is on the strip too. more, back: another idea, and the one before. whole: someone asked for all of it
+  async function open(el, { text, plain, idea, tell, tools, more, back, before, first, whole }) {
+    try { await LOOKS.schemes(); } catch { if (whole) PAGE.tell(LANG('That didn’t load. Are you online?')); return; }
+    if (!el.classList.contains('on')) return; if (on) close(); if (!panel) build();
+    on = { el, plain, tell, tools, home: tools.parentNode, more, back }; note.before(tools); el.append(panel, bring); follow(text, idea, before, first); stand(whole || !small.matches ? 'whole' : 'low');
+  }
+  function close() { if (!on) return; const { el, tools, home } = on; on = null; delete el.dataset.dress; if (home) home.append(tools); else tools.remove(); panel.remove(); bring.remove(); dispatchEvent(new Event('pins')); }
   addEventListener('front', e => { if (on && e.detail !== on.el.id) close(); });
   return { open, close, follow, get on() { return on?.el.id; } };
 })();

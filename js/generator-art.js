@@ -83,7 +83,7 @@ globalThis.ART = (() => {
     },
     poster(p, C, w) {
       const { ground: g, dark: A, loud: B, other: D } = w, face = C.on(B), rays = Array.from({ length: 14 }, (_, i) => { const a = i * Math.PI / 7, b = a + Math.PI / 14, q = v => `${(200 + 260 * Math.cos(v)).toFixed(0)} ${(150 + 260 * Math.sin(v)).toFixed(0)}`; return `<path d="M200 150L${q(a)}L${q(b)}Z"/>`; }).join('');
-      return `<clipPath id="paper"><rect x="92" y="14" width="216" height="272" rx="6"/></clipPath><g transform="rotate(-2 200 150)">` + box(98, 22, 216, 272, A, 6, 'opacity=".45"') + `<g clip-path="url(#paper)">${box(92, 14, 216, 272, B)}<g fill="#${face}" opacity=".16">${rays}</g></g>` + words(p.name.toUpperCase(), 200, 48, 28, face, { most: 190 }) + print(p.icons[0], 200, 146, 136, face, C.next(B, face)) + box(112, 226, 176, 2.500, face) + words(p.steps[0], 200, 246, 16, face, { most: 180 }) + words('Made up by a machine', 200, 268, 11.500, face, { heavy: 400 }) + '</g>' + box(178, 4, 46, 17, A, 1, 'transform="rotate(-5 200 12)"') + put(p.sign, 48, 80, 52, A) + put(p.sign, 354, 226, 52, A);
+      return `<clipPath id="paper"><rect x="92" y="14" width="216" height="272" rx="6"/></clipPath><g transform="rotate(-2 200 150)">` + box(98, 22, 216, 272, A, 6, 'opacity=".45"') + `<g clip-path="url(#paper)">${box(92, 14, 216, 272, B)}<g fill="#${face}" opacity=".16">${rays}</g></g>` + words(p.name.toUpperCase(), 200, 48, 28, face, { most: 165 }) + print(p.icons[0], 200, 146, 136, face, C.next(B, face)) + box(112, 226, 176, 2.500, face) + words(p.steps[0], 200, 246, 16, face, { most: 180 }) + words('Made up by a machine', 200, 268, 11.500, face, { heavy: 400 }) + '</g>' + box(178, 4, 46, 17, A, 1, 'transform="rotate(-5 200 12)"') + put(p.sign, 48, 80, 52, A) + put(p.sign, 354, 226, 52, A);
     },
     box(p, C, w) {
       const { ground: g, dark: A, loud: B, other: D } = w, t = p.icons[0], up = [[92, 118, 58, -24], [150, 74, 70, -10], [214, 52, 82, 6], [276, 82, 66, 16], [318, 132, 52, 28]];
@@ -125,6 +125,35 @@ globalThis.ART = (() => {
       return `<path stroke="#${face}" stroke-width=".7" opacity=".28" d="${grid}"/>` + main + (p.shape === 'swap' ? words('until Friday', 122, 212, 15, face) + words('from Monday', 268, 212, 15, face) : note(150, 110, 118, 60, p.steps[0], 'end') + note(248, 176, 284, 214, p.steps[1], 'start') + `<path stroke="#${face}" stroke-width="1.800" d="M136 222H264M136 215V229M264 215V229"/>` + words('about this big', 200, 238, 13, face, { heavy: 400 }))
         + box(250, 258, 136, 28, face, 3) + words(p.name, 318, 272, 14, A, { most: 124 }) + words('Fig. 1, not to scale', 14, 278, 12, face, { at: 'start', heavy: 400 });
     },
+    // ---- these fit every idea ----
+    billboard(p, C, w) {
+      const { dark: A, loud: B, other: D } = w, face = C.on(B), t = p.icons[0];
+      return round(338, 66, 46, D) + box(98, 196, 12, 70, A) + box(290, 196, 12, 70, A) + box(44, 30, 312, 172, A, 8) + box(54, 40, 292, 152, B, 4) + print(t, 124, 116, 112, face, C.next(B, face)) + lines(p.name, 262, 96, 28, face, { most: 148 }) + box(208, 134, 108, 3, face) + words(p.steps[0], 262, 156, 14, face, { most: 148, heavy: 400 })
+        + [104, 200, 296].map(x => `<path fill="none" stroke="#${A}" stroke-width="4" d="M${x} 32V16h${x > 200 ? -16 : 16}"/>${round(x + (x > 200 ? -20 : 20), 18, 6, A)}`).join('') + box(0, 262, 400, 38, A) + Array.from({ length: 6 }, (_, i) => box(14 + i * 68, 279, 38, 4, C.on(A))).join('') + put('car-profile', 200, 240, 62, A);
+    },
+    magazine(p, C, w) {
+      const { dark: A, loud: B, other: D } = w, face = C.on(B), t = p.icons[0];
+      return `<g transform="rotate(-12 200 150)">${box(108, 18, 184, 268, A, 4, 'opacity=".45"')}</g><g transform="rotate(4 200 150)">${box(108, 12, 184, 276, B, 4)}${words(p.name.toUpperCase(), 200, 40, 32, face, { most: 142 })}${box(122, 62, 156, 2, face)}${words('Issue 1', 122, 74, 11, face, { at: 'start' })}${words('The only issue', 278, 74, 11, face, { at: 'end', heavy: 400 })}${print(t, 200, 150, 122, face, C.next(B, face))}${box(108, 222, 184, 66, A)}${words(p.steps[0], 200, 243, 17, C.on(A), { most: 164 })}${words(p.steps[1], 200, 267, 12, C.on(A), { most: 164, heavy: 400 })}</g>`
+        + put(p.sign, 48, 76, 58, A) + put(t, 352, 226, 58, A);
+    },
+    balloon(p, C, w) {
+      const { dark: A, loud: B, other: D } = w, face = C.on(B), t = p.icons[0], small = (x, y, r, c, what) => `<path stroke="#${A}" stroke-width="1.800" d="M${x - r * .4} ${y + r}L${x - r * .2} ${y + r * 1.7}M${x + r * .4} ${y + r}L${x + r * .2} ${y + r * 1.7}"/>` + round(x, y, r, c) + box(x - r * .26, y + r * 1.65, r * .52, r * .36, A, 2) + put(what, x, y, r * 1.1, C.on(c));
+      return round(322, 60, 30, D) + small(58, 92, 30, A, p.sign) + small(344, 142, 24, A, t) + `<path stroke="#${A}" stroke-width="2.500" d="M170 194L184 226M230 194L216 226"/><path fill="#${B}" d="M200 8C258 8 294 48 294 96C294 142 250 176 232 198H168C150 176 106 142 106 96C106 48 142 8 200 8Z"/><path fill="none" stroke="#${face}" stroke-width="2" opacity=".3" d="M200 8C160 40 156 150 184 198M200 8C240 40 244 150 216 198"/>` + print(t, 200, 96, 108, face, C.next(B, face)) + box(178, 224, 44, 30, A, 5)
+        + `<path fill="#${A}" d="M0 300V272Q90 236 180 264T400 254V300Z"/>` + words(p.name, 200, 283, 17, C.on(A), { most: 300 });
+    },
+    monument(p, C, w) {
+      const { ground: g, dark: A, loud: B, other: D } = w, t = p.icons[0], off = contrast(D, g) > 1.3 ? D : A;
+      return round(200, 116, 104, B) + put('tree', 52, 208, 104, A) + put('tree', 352, 220, 84, A) + print(t, 200, 108, 138, A, contrast(B, A) > 1.3 ? off : B) + box(136, 178, 128, 13, A, 2) + box(146, 191, 108, 62, A) + box(126, 253, 148, 13, A, 2) + words(p.name, 200, 215, 17, C.on(A), { most: 96 }) + words('The first of its kind', 200, 235, 11, C.on(A), { most: 92, heavy: 400 })
+        + put('bird', 278, 246, 30, A) + put('bird', 104, 252, 26, A, 'scale(-1 1)') + put('bird', 226, 26, 26, A) + box(0, 266, 400, 34, A, 0, 'opacity=".28"');
+    },
+    shirt(p, C, w) {
+      const { ground: g, dark: A, loud: B, other: D } = w, face = C.on(A), t = p.icons[0];
+      return `<path fill="#${A}" stroke="#${A}" stroke-width="8" stroke-linejoin="round" d="M86 46L124 30Q146 54 168 30L206 46L240 96L208 118L202 110V262H90V110L84 118L52 96Z"/>` + print(t, 146, 146, 86, face, C.next(A, face)) + words(p.name, 146, 208, 15, face, { most: 100 }) + `<path fill="none" stroke="#${B}" stroke-width="13" d="M340 180h8a20 20 0 0 1 20 20v8a20 20 0 0 1-20 20h-8"/>` + box(256, 160, 88, 100, B, 10) + put(t, 300, 210, 60, C.on(B)) + round(306, 80, 46, D) + `<circle cx="306" cy="80" r="39" fill="none" stroke="#${C.on(D)}" stroke-width="2"/>` + put(p.sign, 306, 80, 48, C.on(D)) + box(24, 264, 352, 5, A, 2);
+    },
+    orbit(p, C, w) {
+      const { dark: A, loud: B, other: D } = w, face = C.on(A), t = p.icons[0], hot = C.next(A, face), at = [[34, 40, 2.5], [84, 92, 1.6], [58, 226, 2], [122, 30, 1.6], [262, 28, 2], [366, 44, 2.6], [352, 158, 1.6], [330, 262, 2], [150, 270, 1.6], [28, 142, 1.6], [240, 262, 2.4]];
+      return box(0, 0, 400, 300, A) + at.map(([x, y, r]) => round(x, y, r, face)).join('') + `<ellipse cx="200" cy="142" rx="166" ry="50" fill="none" stroke="#${face}" stroke-width="2.500" stroke-dasharray="2 9" stroke-linecap="round" transform="rotate(-16 200 142)"/>` + round(200, 142, 78, hot) + print(t, 200, 142, 104, C.on(hot), C.next(hot, C.on(hot))) + put('rocket-launch', 350, 96, 56, face) + round(50, 184, 21, face) + put(p.sign, 50, 184, 26, A) + words(p.name, 200, 262, 20, face, { most: 260 });
+    },
     // somebody comes to help, or something old comes back: each in two ways
     visit(p, C, w) {
       const { ground: g, dark: A, loud: B, other: D } = w, [big, small, tool] = p.icons, old = p.shape === 'revival', face = C.on(B), way = (p.look >> 5) % 2, off = C.next(B, face);
@@ -146,5 +175,11 @@ globalThis.ART = (() => {
     const ground = C.page, dark = C.ink, fits = c => contrast(c, ground) > 1.5 && contrast(c, dark) > 1.5, loud = [C.loud, C.panel, C.extra].find(fits) || C.loud, other = [C.extra, C.panel].find(c => c !== loud && fits(c)) || loud;
     return svg(400, 300, (SCENES[p.scene] || SCENES.visit)(p, C, { ground, dark, loud, other }), `A picture of ${p.name}: ${p.head}`);
   }
-  return { colors, logo, scene, put, svg };
+  // Other pictures of the same idea. picture: 0 is its first one, and every number after that is another scene with its things, and another logo.
+  const EVERY = ['shop', 'poster', 'stage', 'box', 'frames', 'plan', 'phone', 'shelf', 'billboard', 'magazine', 'balloon', 'monument', 'shirt', 'orbit'], mix = n => Math.imul(n ^ n >>> 15, 2654435761) >>> 1;
+  function vary(p, picture = 0) {
+    if (!picture) return p; const others = EVERY.filter(s => s !== p.scene).map((s, i) => [mix(p.look + i * 7919), s]).sort((a, b) => a[0] - b[0]).map(x => x[1]), all = [p.scene, ...others];
+    return { ...p, scene: all[picture % all.length], sign: p.sign || p.icons.at(-1), look: mix(p.look + picture) };
+  }
+  return { colors, logo, scene, vary, put, svg };
 })();

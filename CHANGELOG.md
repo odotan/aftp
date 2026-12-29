@@ -1,5 +1,14 @@
 # Change log
 
+## 0.1.104 (2026-12-29)
+
+- **A made-up idea** looks the way it will once it's posted, and every tool is on one panel: beside the page on a computer, and a low strip under it on a phone, where one tap opens the rest. It can be put away, and a round sign brings it back. A page that someone writes has the same panel.
+- **New look** (it was "Surprise me") changes the font, the colors and the picture together. "Change the picture" keeps the rest: six new scenes and eight older ones, with the idea's own things in them, and another logo. "Invert colors" and "As it was" stand beside them. The picture is posted with the project.
+- The sentence about the machine, Wikipedia and ColourLovers is at the foot of that panel, and on a posted project under its buttons.
+- "Make a random one" is now "Generate a random idea".
+- **Open in new tab** opens an app by itself with one tap. Sharing a link to only the app has its own sign beside it.
+- **A new version** says what it waits for, and a tap on the name goes there. An app that doesn't tell whether something is open is waited for until two minutes after someone left it. A frame that takes the focus by itself no longer counts as used.
+
 ## 0.1.103 (2026-12-29)
 
 - **ANY OS** is turquoise, and its background is a light orange, both from the Peachy Aquarium palette on Media.io. Jonemo and Cards stand on Jonemo's dark blue and Parking on a dark gray, so no tab blends with what's around the cards.

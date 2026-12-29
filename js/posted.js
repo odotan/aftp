@@ -34,6 +34,7 @@ const PAGE = (() => {
     el.innerHTML = '<div class="inside"><div class="first"><div class="say"><h2 class="big" dir="auto"></h2><p class="lead" dir="auto"></p><dl class="ways"></dl></div><div class="picture wide"><div class="form own-idea"><p class="who"></p>'
       + '<button type="button" class="button" data-do="copy">' + LANG('Copy the text') + '</button><button type="button" class="button quiet" data-do="report">' + LANG('Something’s wrong with it') + '</button></div></div></div></div>';
     el.querySelector('.who').append(make('b', LANG('Posted by {name}', { name: p.by })), document.createElement('br'), when(p.since));
+    if (p.from) { const from = make('p', '', { className: 'note' }); from.append(...LOOKS.credit()); el.querySelector('.own-idea').append(from); }
     copy(el.querySelector('[data-do=copy]'), () => kept.get(p.id));
     twice(el.querySelector('[data-do=report]'), LANG('Press again to report it'), b => dispatchEvent(new CustomEvent('report', { detail: { id: p.id, b } })));
     BUILD.add(el, () => { const p = kept.get(el.id); return { name: p.name, text: text(p), code: RULES.code(p.code) }; });

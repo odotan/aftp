@@ -53,11 +53,9 @@ const DRAFT = (() => {
   }
   // ---- its look, picked on the page itself (js/dress.js) ----
   function dress(text) { form.elements.wear.value = text; looks(); keep(); show(false, true); box(); }
-  const dressing = () => DRESS.open(card, kept.wear, LOOKS.plain(card), dress);
-  $('mine-look').onclick = dressing;
-  let soon = false;                          // someone asked for it in the form, so it opens with the page
+  let soon = false;                          // someone asked for all of it in the form
   $('idea-dress').onclick = () => { form.requestSubmit(); soon = !!kept.name; };
-  addEventListener('front', e => { if (soon && e.detail === 'my-idea') { soon = false; dressing(); } });
+  addEventListener('front', e => { if (e.detail !== 'my-idea') return; DRESS.open(card, { text: kept.wear, plain: LOOKS.plain(card), idea: !!kept.from, tell: dress, tools: $('mine-tools'), whole: soon }); soon = false; });
   form.addEventListener('input', e => { grow(e.target); looks(); says.textContent = LANG(keep() ? 'Kept in this browser.' : 'This browser doesn’t let the page keep it. Copy your words before you leave.'); more(); });
   form.addEventListener('submit', e => {
     const code = form.elements.code, address = RULES.code(code.value); if (address) code.value = address;

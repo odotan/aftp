@@ -21,12 +21,14 @@ globalThis.RULES = {
   // how well two colors stand out from each other, from 1 to 21
   light: c => { const [r, g, b] = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; },
   contrast: (a, b) => { const x = RULES.light(a), y = RULES.light(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); },
-  // A project's look is a font, or a font and six colors, with points between them: the background, the words, a lively one, two more for its drawings, and what's around the page. Words that are hard to read on their background aren't taken.
+  // A project's look is a font, and maybe six colors and another picture, with points between them. The colors: the background, the words, a lively one, two more for its drawings, and what's around the page. Words that are hard to read on their background aren't taken. The picture is a number: which drawing of the same idea it is.
   worn(text) {
     const [font, ...colors] = typeof text === 'string' && text.length < 80 ? text.split('.') : []; if (!Object.hasOwn(RULES.fonts, font)) return undefined;
-    return colors.length === 6 && colors.every(c => /^[0-9a-f]{6}$/.test(c)) && RULES.contrast(colors[0], colors[1]) >= 4.5 ? { font, colors } : { font };
+    const look = { font }, picture = /^p([1-9]\d?)$/.exec(colors.at(-1)); if (picture) { look.picture = +picture[1]; colors.pop(); }
+    if (colors.length === 6 && colors.every(c => /^[0-9a-f]{6}$/.test(c)) && RULES.contrast(colors[0], colors[1]) >= 4.5) look.colors = colors;
+    return look;
   },
-  wear(look) { const w = RULES.worn(typeof look === 'string' ? look : [look?.font].concat(look?.colors || []).join('.')); return w && [w.font, ...(w.colors || [])].join('.'); },
+  wear(look) { const w = RULES.worn(typeof look === 'string' ? look : [look?.font].concat(look?.colors || [], look?.picture ? 'p' + look.picture : []).join('.')); return w && [w.font, ...(w.colors || []), ...(w.picture ? ['p' + w.picture] : [])].join('.'); },
   // The address of a project's open code: a public one on GitHub, written in any usual way. Answers it in one form, https://github.com/WHO/WHAT, or nothing.
   code(text) {
     const m = /^(?:https?:\/\/)?(?:www\.)?github\.com\/([a-z\d](?:[a-z\d-]{0,37}[a-z\d])?)\/([\w.-]{1,100}?)(?:\.git)?(?:[\/?#]\S*)?$/i.exec(typeof text === 'string' ? text.trim() : '');

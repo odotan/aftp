@@ -26,8 +26,13 @@ const LOOKS = (() => {
   // the six colors of a card that wears none of its own
   const plain = el => { const s = getComputedStyle(el), c = k => s.getPropertyValue(k).trim().slice(1, 7).toLowerCase(); return ['--sheet', '--ink', '--bright', '--rule', '--soft', '--desk'].map(c); };
 
+  // where a made-up idea comes from
+  const link = (text, href) => Object.assign(document.createElement('a'), { textContent: text, href, target: '_blank', rel: 'noopener noreferrer' }), palettes = () => link('ColourLovers', 'https://www.colourlovers.com/palettes');
+  const credit = () => { const wikipedia = link('Wikipedia', 'https://en.wikipedia.org/'), license = link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'); return LANG.nodes('Made up by a machine. Some things come from {wikipedia} ({license}), the colors from {palettes}.', { wikipedia, license, palettes: palettes() }); };
+  const schemesFrom = () => LANG.nodes('The color schemes are from {palettes}.', { palettes: palettes() });
+
   const idea = p => here && p.from ? IDEAS.picture(p.from, p.name) : null;
-  const logo = p => { const i = idea(p); return i ? ART.logo(i, ART.colors(RULES.worn(p.wear)?.colors || i.look)) : null; };
+  const logo = p => { const i = idea(p); if (!i) return null; const w = RULES.worn(p.wear); return ART.logo(ART.vary(i, w?.picture), ART.colors(w?.colors || i.look)); };
   // the color of a card, by the name of its class
   const probe = document.createElement('i'), cards = {};
   function cardOf(color) {
@@ -36,9 +41,9 @@ const LOOKS = (() => {
   }
   // puts the picture on a card that js/posted.js has filled, or takes it off again. Everything else on it is like on any other project.
   function dress(card, p) {
-    wear(card, p.wear); const own = RULES.worn(p.wear)?.colors, i = idea(p), side = card.querySelector('.picture'); side.querySelector('.scene')?.remove();
-    if (i) side.prepend(drawing('scene', ART.scene(i, own ? ART.colors(own) : ART.colors(i.look, cardOf(p.color)))));
+    wear(card, p.wear); const { colors: own, picture } = RULES.worn(p.wear) || {}, i = idea(p), side = card.querySelector('.picture'); side.querySelector('.scene')?.remove();
+    if (i) side.prepend(drawing('scene', ART.scene(ART.vary(i, picture), own ? ART.colors(own) : ART.colors(i.look, cardOf(p.color)))));
     else if (p.from && !here) load().then(() => dispatchEvent(new CustomEvent('looks'))).catch(() => {});
   }
-  return { load, schemes, scheme, lively, wear, font, plain, logo, drawing, dress };
+  return { load, schemes, scheme, lively, wear, font, plain, credit, schemesFrom, logo, drawing, dress };
 })();
