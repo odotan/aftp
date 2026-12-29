@@ -42,7 +42,7 @@
     LOOKS.wear(sheet, look);
   }
   // ---- its tools, on the panel with the looks ----
-  const tools = el('div', 'tools', button(LANG('Submit it'), b => pass(b, false)), button(LANG('Edit it'), b => pass(b, true)), button(LANG('Start fresh'), () => { DRAFT.fresh(true); TABS.open('your-idea'); }));
+  const tools = el('div', 'tools', button(LANG('Submit'), b => pass(b, false)), button(LANG('Edit it'), b => pass(b, true)), button(LANG('Start fresh'), () => { DRAFT.fresh(true); TABS.open('your-idea'); }));
   const older = () => was.indexOf(page.code) < was.length - 1;
   function panel() { if (DRESS.on === ID) DRESS.follow(lookOf(page), true, older(), page.wear); else DRESS.open(sheet, { text: lookOf(page), plain: LOOKS.scheme(page.look), idea: true, tell: dress, tools, more: next, back: before, before: older(), first: page.wear }); }
 

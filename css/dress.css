@@ -1,18 +1,25 @@
-/* The panel with every tool of a page that somebody is making (js/dress.js). Whole, it stands beside the page on a computer and lies under it on a phone. Low, it's a strip under the page. Bare, it's away, and a round sign brings it back. */
+/* The panel with every tool of a page that somebody is making (js/dress.js). Whole, it stands beside the page on a computer and lies under it on a phone. Low, it's only the six buttons used most, which are in the same place both ways. Bare, it's away, and a round sign brings it back. */
 .dress { position: absolute; z-index: 3; top: calc(var(--tab-h) + 14px); bottom: calc(var(--edge) + 14px); inset-inline-start: calc(var(--edge) + 14px); width: 332px; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: 24px; background: var(--paper); color: var(--night); font: 400 16px/1.35 "Nunito", "Avenir Next", "Segoe UI", sans-serif; box-shadow: 0 0 0 2px var(--night), 0 12px 30px rgb(0 0 0 / .3); outline: none; }
 @media (prefers-reduced-motion: no-preference) { :is(.dress, .dress-back) { animation: dress .28s cubic-bezier(.2, .8, .3, 1); } @keyframes dress { from { opacity: 0; transform: translateY(20px); } } }
 [data-dress=whole] > :is(.inside, .near) { inset-inline-start: calc(var(--edge) + 346px); }
 .dress svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; } .dress svg circle { fill: currentColor; stroke: none; }
 
+.dress-rest { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
 .dress-top { flex: none; display: flex; align-items: center; gap: 6px; }
-.dress-top h2 { flex: 1; margin: 0; font-size: 20px; } .more-ideas:not([hidden]) + h2 { display: none; }
-.dress-top button { flex: none; display: grid; place-items: center; width: 40px; height: 48px; border-radius: 14px; }
-.dress-top .more-ideas { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; padding: 0 10px; background: var(--night); color: var(--paper); font-weight: 700; font-size: 16px; line-height: 1.15; }
-.dress-top .more-ideas svg { width: 19px; height: 19px; }
-.dress-looks { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.dress-looks button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 2px 8px; border-radius: 14px; font-weight: 700; font-size: 15px; line-height: 1.15; box-shadow: inset 0 0 0 2px var(--night); }
-.dress-looks .lucky { box-shadow: none; background: var(--sky); }
-.dress-looks [hidden] ~ :last-child { grid-column: 1 / -1; }
+.dress-top h2 { flex: 1; margin: 0; font-size: 20px; }
+.dress-top :is(.back, .away) { flex: none; display: grid; place-items: center; width: 40px; height: 44px; border-radius: 14px; }
+:is(.dress-main, .tools) button, .dress-top .was { min-height: 44px; padding: 2px 6px; border-radius: 14px; font-weight: 700; font-size: 15px; line-height: 1.15; box-shadow: inset 0 0 0 2px var(--night); }
+.dress-top .was { padding-inline: 12px; }
+
+/* the six used most, two rows of three */
+.dress-main { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.dress-main button { padding-inline: 3px; font-size: 14.5px; }
+.dress-main .more-ideas { background: var(--night); color: var(--paper); }
+.dress-main .lucky { box-shadow: none; background: var(--sky); }
+.dress-main .more-ideas + button { box-shadow: none; background: var(--amber); }
+.dress-main > [hidden] + .lucky { grid-column: span 2; }
+.dress-main .turn { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.dress-main .turn svg { width: 17px; height: 17px; } [data-dress=whole] > .dress .turn svg { transform: scaleY(-1); }
 .dress section { display: flex; flex-direction: column; min-height: 0; }
 .dress section:nth-of-type(1) { flex: 1.25 1 0; } .dress section:nth-of-type(2) { flex: 1 1 0; }
 .dress h3 { flex: none; margin: 0 0 4px; font-size: 16px; }
@@ -27,47 +34,43 @@
 .dress-singles label { display: grid; justify-items: center; align-content: start; gap: 4px; cursor: pointer; }
 .dress-singles input { width: 42px; height: 42px; padding: 0; border: 2px solid var(--night); border-radius: 50%; background: none; overflow: hidden; cursor: pointer; -webkit-appearance: none; appearance: none; }
 .dress-singles input::-webkit-color-swatch-wrapper { padding: 0; } .dress-singles input::-webkit-color-swatch { border: 0; border-radius: 50%; } .dress-singles input::-moz-color-swatch { border: 0; }
-.dress > .note { flex: none; margin: 0; font-size: 13px; color: inherit; } .dress .note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.dress-rest .note { flex: none; margin: 0; font-size: 13px; color: inherit; } .dress .note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 /* the page's own buttons */
 .tools { flex: none; display: flex; gap: 6px; }
-.tools button { flex: 1 1 auto; min-width: min-content; min-height: 44px; padding: 2px 8px; border-radius: 14px; font-weight: 700; font-size: 15px; line-height: 1.15; box-shadow: inset 0 0 0 2px var(--night); }
-.dress .tools button:first-child { box-shadow: none; background: var(--amber); }
+.tools button { flex: 1 1 auto; min-width: min-content; }
 .dress-back { position: absolute; z-index: 3; inset-inline-start: calc(var(--edge) + 14px); bottom: calc(var(--edge) + var(--bar) + 12px); display: none; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--paper); color: var(--night); box-shadow: 0 0 0 2px var(--night), 0 8px 20px rgb(0 0 0 / .3); }
 .dress-back svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; } .dress-back circle { fill: currentColor; stroke: none; }
 [data-dress=bare] > .dress { display: none; } [data-dress=bare] > .dress-back { display: grid; }
 @media (max-width: 1240px) { [data-dress=whole] > .inside > .first { grid-template-columns: minmax(0, 1fr); row-gap: 26px; align-content: start; } [data-dress=whole] .picture { position: static; max-width: 460px; } }
-@media (min-width: 861px) and (min-height: 521px) { .dress-top .turn { display: none; } }
 
-/* a strip under the page: another idea, a new look, and the first of the page's own buttons */
-[data-dress=low] > .dress { top: auto; bottom: calc(var(--edge) + var(--bar) + 6px); inset-inline: calc(var(--edge) + 6px); width: auto; flex-direction: row; gap: 6px; padding: 7px; border-radius: 20px; }
-[data-dress=low] > .inside { bottom: calc(var(--edge) + var(--bar) + var(--dress, 62px) + 12px); }
-[data-dress=low] > .dress :is(.dress-top, .dress-looks, .tools) { display: contents; }
-[data-dress=low] > .dress :is(section, .note, h2, .back, .away, .dress-looks button:not(.lucky), .tools button:not(:first-child)) { display: none; }
-[data-dress=low] > .dress :is(.more-ideas, .lucky, .tools button) { flex: 1 1 0; min-width: min-content; height: auto; min-height: 48px; padding: 3px 6px; gap: 6px; font-size: 15px; }
-[data-dress=low] > .dress .dress-top .more-ideas { flex-grow: 2; } [data-dress=low] > .dress .turn { order: 9; width: 36px; }
-[data-dress=low] > .dress .lucky svg { display: none; } [data-dress=low] > .dress .tools button { white-space: nowrap; }
-[data-dress=whole] > .dress .turn svg { transform: scaleY(-1); }
+/* only the six: on a computer in the corner where they are on the whole panel, on a phone under the page */
+[data-dress=low] > .dress { top: auto; } [data-dress=low] .dress-rest { display: none; }
+[data-dress=low] > .near { inset-inline-start: calc(var(--edge) + 346px); }
+[data-dress=low] > .inside { bottom: calc(var(--dress, 122px) + var(--edge) + 20px); }
 
 @media (max-width: 860px) {
-  [data-dress=whole] > .dress { top: auto; bottom: calc(var(--edge) + 6px); inset-inline: calc(var(--edge) + 6px); width: auto; max-height: calc(100% - var(--tab-h) - var(--edge) - 120px); gap: 7px; padding: 10px 0; border-radius: 20px; overflow: hidden auto; scrollbar-width: none; }
-  [data-dress=whole] > .near { visibility: hidden; }
-  [data-dress=whole] > .inside { inset-inline-start: var(--edge); bottom: calc(var(--dress, 380px) + var(--edge) + 14px); }
+  .dress { top: auto; bottom: calc(var(--edge) + var(--bar) + 4px); inset-inline: calc(var(--edge) + 4px); width: auto; max-height: calc(100% - var(--tab-h) - var(--edge) - var(--bar) - 96px); gap: 7px; padding: 7px 0; border-radius: 20px; }
+  .dress-main { margin-inline: 7px; }
+  .dress-rest { flex: 0 1 auto; gap: 7px; overflow: hidden auto; scrollbar-width: none; }
+  .sheet[data-dress] > .near { inset-inline-start: var(--edge); }
+  :is([data-dress=whole], [data-dress=low]) > .inside { inset-inline-start: var(--edge); bottom: calc(var(--edge) + var(--bar) + var(--dress, 108px) + 8px); }
   [data-dress=whole] > .inside .picture { order: 1; max-width: var(--art); }
-  [data-dress=whole] > .dress > :not(section) { margin-inline: 12px; }
-  [data-dress=whole] > .dress section:nth-of-type(n) { flex: none; }
+  .dress-rest > * { flex: none; } .dress-rest > :not(section) { margin-inline: 12px; }
+  .dress section:nth-of-type(n) { flex: none; }
   .dress h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .dress-fonts { display: flex; overflow: auto hidden; padding: 0 12px; border-radius: 0; background: none; scrollbar-width: none; gap: 6px; }
   .dress-fonts button { flex: none; border-radius: 14px; } .dress-fonts button:not([aria-pressed=true]) { background: var(--field); }
   .dress-schemes { grid-template-columns: none; grid-template-rows: repeat(2, 34px); grid-auto-rows: auto; grid-auto-flow: column; grid-auto-columns: 64px; margin: 0; padding: 5px 12px; overflow: auto hidden; scrollbar-width: none; }
   .dress-singles { gap: 4px; margin-inline: 12px; font-size: 12px; } .dress-singles input { width: 38px; height: 38px; }
-  .dress > .note { font-size: 12px; line-height: 1.3; }
+  .dress-rest .note { margin-inline: 12px; font-size: 12px; line-height: 1.3; }
 }
-@media (max-height: 520px) and (min-width: 561px) {      /* a phone on its side: beside the page, and it scrolls as a whole */
-  [data-dress=whole] > .dress { top: calc(var(--tab-h) + 6px); bottom: calc(var(--edge) + 6px); inset-inline: calc(var(--edge) + 6px) auto; width: 310px; max-height: none; padding: 10px 0; overflow: hidden auto; }
-  [data-dress=whole] > .dress > * { margin-inline: 10px; } [data-dress=whole] > .dress section:nth-of-type(n) { flex: none; }
+@media (max-width: 370px) { .dress-main { gap: 5px; margin-inline: 6px; } .dress-main button { padding-inline: 2px; font-size: 13.5px; } .dress-main .turn { gap: 2px; } }
+@media (max-height: 520px) and (min-width: 561px) {      /* a phone on its side: the whole panel beside the page, and the six in one row under it */
+  [data-dress=whole] > .dress { top: calc(var(--tab-h) + 6px); bottom: calc(var(--edge) + 6px); inset-inline: calc(var(--edge) + 6px) auto; width: 310px; max-height: none; }
+  .dress-rest { flex: 1; }
   [data-dress=whole] > .inside { inset-inline-start: calc(var(--edge) + 322px); bottom: var(--edge); }
-  :is([data-dress=whole], [data-dress=low]) > .near { visibility: hidden; }
-  [data-dress=low] > .dress { bottom: calc(var(--edge) + 4px); padding: 4px 6px; } [data-dress=low] > .dress :is(.more-ideas, .lucky, .tools button) { min-height: 40px; } [data-dress=low] > .dress .turn { height: 40px; }
-  [data-dress=low] > .inside { bottom: calc(var(--edge) + var(--dress, 50px) + 8px); }
+  .sheet:is([data-dress=whole], [data-dress=low]) > .near { visibility: hidden; }
+  [data-dress=low] > .dress { bottom: calc(var(--edge) + 4px); padding: 4px 0; } [data-dress=low] .dress-main { grid: auto / auto-flow minmax(0, 1fr); margin-inline: 4px; }
+  [data-dress=low] > .inside { bottom: calc(var(--edge) + var(--dress, 52px) + 8px); }
 }

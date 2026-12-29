@@ -1,5 +1,13 @@
 # Change log
 
+## 0.1.113 (2026-12-29)
+
+- The box on a made-up idea has two rows when it's small: **Another idea**, **Submit** and **Expand**, then **New picture**, **New look** and **Invert colors**.
+- When it opens, those six stay where they are, and everything else comes up above them: the font, the colors, how it was, the idea before, changing the words and starting fresh.
+- On a computer the box can be small too, in the corner of the page.
+- The box on a page that somebody writes works the same way, with **Change it** and **Copy the text**.
+- The buttons to the next and the previous page stay in view on a phone while the box is open.
+
 ## 0.1.112 (2026-12-29)
 
 - **Cards** 1.0.322: a new wallet starts from a silly story instead of a poem, the same as in Jonemo: four short sentences, or eight for 24 words. Any word can be changed. A phrase or poem from before still opens the same wallet.
