@@ -145,7 +145,7 @@ LANG.words({
 "These people are only examples. Press one to say hi.": "Diese Leute sind nur Beispiele. Drück auf jemanden, um Hi zu sagen.",
 "Your own OS, on any device": "Dein OS, auf jedem Gerät",
 "It opens in any browser, saves itself online and follows you to every device.": "Es öffnet sich in jedem Browser, speichert sich von selbst online und kommt auf jedes Gerät mit.",
-"It’s free. The first time, you get 12 words to write on paper: they are your login.": "Es kostet nichts. Beim ersten Mal bekommst du 12 Wörter, die du auf Papier schreibst: Sie sind dein Zugang.",
+"It’s free. Log in with a passkey, or with 12 words on paper.": "Es kostet nichts. Melde dich mit einem Passkey an, oder mit 12 Wörtern auf Papier.",
 "Two styles, one OS": "Zwei Stile, ein OS",
 "One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.": "Einer funktioniert wie ein Mac, der andere wie Windows. Name, Symbole und Bilder sind unsere eigenen, nicht die von Apple oder Microsoft.",
 "Any system in a window": "Jedes System in einem Fenster",

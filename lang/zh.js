@@ -145,7 +145,7 @@ LANG.words({
 "These people are only examples. Press one to say hi.": "这些人只是例子。按一个，打个招呼。",
 "Your own OS, on any device": "你的系统，任何设备都能用",
 "It opens in any browser, saves itself online and follows you to every device.": "它能在任何浏览器里打开，自动保存到网上，并跟着你到每台设备。",
-"It’s free. The first time, you get 12 words to write on paper: they are your login.": "免费。第一次使用时，你会得到 12 个词，请写在纸上：它们就是你的登录方式。",
+"It’s free. Log in with a passkey, or with 12 words on paper.": "免费。用通行密钥登录，或用写在纸上的 12 个词登录。",
 "Two styles, one OS": "两种风格，一个系统",
 "One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.": "一种用起来像 Mac，另一种像 Windows。名字、图标和图片都是我们自己的，不是 Apple 或 Microsoft 的。",
 "Any system in a window": "在窗口里运行任何系统",

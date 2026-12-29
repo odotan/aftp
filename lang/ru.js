@@ -145,7 +145,7 @@ LANG.words({
 "These people are only examples. Press one to say hi.": "Эти люди здесь только для примера. Нажми на любого, чтобы сказать привет.",
 "Your own OS, on any device": "Твоя система, везде",
 "It opens in any browser, saves itself online and follows you to every device.": "Она открывается в любом браузере, сама сохраняется в сети и следует за тобой на каждое устройство.",
-"It’s free. The first time, you get 12 words to write on paper: they are your login.": "Это бесплатно. В первый раз ты получишь 12 слов, которые нужно записать на бумаге: это твой вход.",
+"It’s free. Log in with a passkey, or with 12 words on paper.": "Это бесплатно. Входи с ключом доступа или с 12 словами на бумаге.",
 "Two styles, one OS": "Два стиля, одна система",
 "One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.": "Один работает как Mac, другой как Windows. Название, значки и картинки наши собственные, а не от Apple или Microsoft.",
 "Any system in a window": "Любая система в окне",

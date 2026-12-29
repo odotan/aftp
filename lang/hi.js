@@ -145,7 +145,7 @@ LANG.words({
 "These people are only examples. Press one to say hi.": "ये लोग सिर्फ़ मिसाल हैं। हाय कहने के लिए किसी एक को दबाइए।",
 "Your own OS, on any device": "आपका OS, हर डिवाइस पर",
 "It opens in any browser, saves itself online and follows you to every device.": "यह किसी भी ब्राउज़र में खुलता है, अपने-आप ऑनलाइन सेव होता है और हर डिवाइस पर आपके साथ रहता है।",
-"It’s free. The first time, you get 12 words to write on paper: they are your login.": "यह मुफ़्त है। पहली बार आपको 12 शब्द मिलते हैं, उन्हें काग़ज़ पर लिखिए: वही आपका लॉगिन हैं।",
+"It’s free. Log in with a passkey, or with 12 words on paper.": "यह मुफ़्त है। पासकी से लॉग इन कीजिए, या काग़ज़ पर लिखे 12 शब्दों से।",
 "Two styles, one OS": "दो स्टाइल, एक OS",
 "One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.": "एक Mac की तरह चलता है, दूसरा Windows की तरह। नाम, आइकन और तस्वीरें हमारी अपनी हैं, Apple या Microsoft की नहीं।",
 "Any system in a window": "कोई भी सिस्टम एक विंडो में",

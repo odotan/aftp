@@ -145,7 +145,7 @@ LANG.words({
 "These people are only examples. Press one to say hi.": "この人たちは例です。誰かを押して、あいさつしてみてください。",
 "Your own OS, on any device": "自分のOSを、どの端末でも",
 "It opens in any browser, saves itself online and follows you to every device.": "どのブラウザでも開き、自動でオンラインに保存され、どの端末でも続きから使えます。",
-"It’s free. The first time, you get 12 words to write on paper: they are your login.": "無料です。はじめに12語が表示されるので、紙に書いてください。それがあなたのログインです。",
+"It’s free. Log in with a passkey, or with 12 words on paper.": "無料です。パスキーか、紙に書いた12語でログインします。",
 "Two styles, one OS": "2つのスタイル、1つのOS",
 "One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.": "ひとつはMacのように、もうひとつはWindowsのように使えます。名前、アイコン、画像は私たちのもので、AppleやMicrosoftのものではありません。",
 "Any system in a window": "どんなシステムもウィンドウの中で",

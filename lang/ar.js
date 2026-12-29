@@ -145,7 +145,7 @@ LANG.words({
 "These people are only examples. Press one to say hi.": "هؤلاء الأشخاص مجرد أمثلة. اضغطوا على أحدهم لإلقاء التحية.",
 "Your own OS, on any device": "نظامكم، على أي جهاز",
 "It opens in any browser, saves itself online and follows you to every device.": "يُفتح في أي متصفح، ويُحفظ على الإنترنت من تلقاء نفسه، ويرافقكم إلى كل جهاز.",
-"It’s free. The first time, you get 12 words to write on paper: they are your login.": "مجاني. في المرة الأولى تحصلون على 12 كلمة تكتبونها على ورقة: هي دخولكم.",
+"It’s free. Log in with a passkey, or with 12 words on paper.": "مجاني. ادخلوا بمفتاح مرور، أو بـ 12 كلمة على ورقة.",
 "Two styles, one OS": "أسلوبان، نظام واحد",
 "One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.": "أحدهما يعمل مثل Mac، والآخر مثل Windows. الاسم والأيقونات والصور من عندنا، وليست من Apple أو Microsoft.",
 "Any system in a window": "أي نظام في نافذة",

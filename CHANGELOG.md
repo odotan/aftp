@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.107 (2026-12-29)
+
+- **ANY OS** logs in with a passkey, or with 12 words on paper. Its page says so now, and a browser that allows it asks for the passkey right in the tab.
+- **The picture that shows with a link** to the site has the tabs as they are now: Cards is among them, and ANY OS is turquoise.
+
 ## 0.1.106 (2026-12-29)
 
 - **ANY network's card** leads to any.network/about, since the front page there is ANY OS now.

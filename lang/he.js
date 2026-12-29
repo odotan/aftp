@@ -145,7 +145,7 @@ LANG.words({
 "These people are only examples. Press one to say hi.": "האנשים האלה הם רק דוגמאות. לחצו על מישהו כדי להגיד היי.",
 "Your own OS, on any device": "ה-OS שלכם, בכל מכשיר",
 "It opens in any browser, saves itself online and follows you to every device.": "הוא נפתח בכל דפדפן, נשמר ברשת מעצמו ובא אתכם לכל מכשיר.",
-"It’s free. The first time, you get 12 words to write on paper: they are your login.": "זה בחינם. בפעם הראשונה מקבלים 12 מילים שכותבים על נייר: הן הכניסה שלכם.",
+"It’s free. Log in with a passkey, or with 12 words on paper.": "זה בחינם. נכנסים עם מפתח גישה, או עם 12 מילים על נייר.",
 "Two styles, one OS": "שני סגנונות, OS אחד",
 "One works like a Mac, the other like Windows. The name, icons and pictures are our own, not Apple’s or Microsoft’s.": "אחד עובד כמו Mac, והשני כמו Windows. השם, הסמלים והתמונות הם שלנו, לא של Apple ולא של Microsoft.",
 "Any system in a window": "כל מערכת בחלון",
