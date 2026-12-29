@@ -1,5 +1,15 @@
 # Change log
 
+## 0.1.114 (2026-12-29)
+
+- The small box on a made-up idea has two rows. On top is what's about the idea: **Another idea**, **Edit**, **Reset**, **Submit** and a small arrow that opens the rest. Below is what's about its look: **New look**, **New picture**, **New colors**, **Invert colors** and a small arrow for **Undo**.
+- Each button changes one thing: New look only the letters, New colors only the colors.
+- **Invert colors** stays on for new colors and for the next idea, until it's pressed again.
+- **Undo** goes back one step at a time, a Reset and a changed text too, and then to the idea before.
+- **Reset** puts an idea's look back to how it started. It takes the place of As it was. An empty page to write on is still on Your idea.
+- The box on a page that somebody writes has the same rows, with **Change it**, **Copy the text** and **Start fresh**.
+- A second tap while the next idea is on its way does nothing.
+
 ## 0.1.113 (2026-12-29)
 
 - The box on a made-up idea has two rows when it's small: **Another idea**, **Submit** and **Expand**, then **New picture**, **New look** and **Invert colors**.

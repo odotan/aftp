@@ -46,8 +46,9 @@ const DRAFT = (() => {
     $('mine-title').textContent = title; $('mine-text').textContent = text; $('mine-post').hidden = $('mine-rules').hidden = !post; if (post) $('mine-post').textContent = post;
     $('mine-delete').hidden = !!kept.id && !ASIDE.out(kept); $('mine-says').textContent = '';
   }
+  let seen = null;                           // what its page showed last
   function show(front = true, again = false) {
-    PAGE.fill(card, kept); if (again) { TABS.redraw('my-idea'); return; } box();
+    seen = now(); PAGE.fill(card, kept); if (again) { TABS.redraw('my-idea'); return; } box();
     if (typeof TABS !== 'undefined') { TABS.change('my-idea', { name: kept.name, line: PAGE.line(kept), color: kept.color, tab: front }); return; }
     delete card.dataset.off; Object.assign(card.dataset, { name: kept.name, line: PAGE.line(kept) }); card.className = 'sheet project written ' + kept.color;      // the page is just loading: js/tabs.js reads the card after this
   }
@@ -55,29 +56,29 @@ const DRAFT = (() => {
   function dress(text) { form.elements.wear.value = text; looks(); keep(); show(false, true); box(); }
   let soon = false;                          // someone asked for all of it in the form
   $('idea-dress').onclick = () => { form.requestSubmit(); soon = !!kept.name; };
-  addEventListener('front', e => { if (e.detail !== 'my-idea') return; DRESS.open(card, { text: kept.wear, plain: LOOKS.plain(card), idea: !!kept.from, tell: dress, tools: $('mine-tools'), whole: soon }); soon = false; });
+  addEventListener('front', e => { if (e.detail !== 'my-idea') return; DRESS.open(card, { key: () => 'my-idea', text: kept.wear, plain: LOOKS.plain(card), idea: !!kept.from, tell: dress, tools: $('mine-tools'), whole: soon }); soon = false; });
   form.addEventListener('input', e => { grow(e.target); looks(); says.textContent = LANG(keep() ? 'Kept in this browser.' : 'This browser doesn’t let the page keep it. Copy your words before you leave.'); more(); });
   form.addEventListener('submit', e => {
     const code = form.elements.code, address = RULES.code(code.value); if (address) code.value = address;
     e.preventDefault(); keep();
     if (!kept.name) { says.textContent = LANG('Give it a name first.'); form.elements.name.focus(); return; }
     if (kept.code && !address) { says.textContent = LANG(RULES.noCode); code.focus(); return; }
+    const old = seen; if (old && same(old) !== same(now())) DRESS.step('my-idea', { back() { write(old); keep(); show(false, true); box(); DRESS.follow(kept.wear, !!kept.from); } });
     document.activeElement?.blur(); show(); TABS.open('my-idea');
   });
 
   // One that nobody else can see goes back to its own part of the last card. Its words are never lost here.
-  function clear() { if (ASIDE.out(kept)) ASIDE.put({ ...kept, sent: undefined }); try { localStorage.removeItem(KEY); } catch {} kept = {}; write(kept); growAll(); says.textContent = ''; more(); TABS.change('my-idea', { off: true }); }
+  function clear() { if (ASIDE.out(kept)) ASIDE.put({ ...kept, sent: undefined }); try { localStorage.removeItem(KEY); } catch {} kept = {}; seen = null; DRESS.forget('my-idea'); write(kept); growAll(); says.textContent = ''; more(); TABS.change('my-idea', { off: true }); }
 
-  // ---- an empty form again. Words that are nowhere else are kept in this browser, the newest first, and The one before brings them back. After a made-up idea it leads to that idea first ----
-  let was = [], idea = false; try { const l = JSON.parse(localStorage.getItem(BEFORE)); if (Array.isArray(l)) was = l.filter(p => p && typeof p.name === 'string').slice(0, 9); } catch {}
+  // ---- an empty form again. Words that are nowhere else are kept in this browser, the newest first, and The one before brings them back. ----
+  let was = []; try { const l = JSON.parse(localStorage.getItem(BEFORE)); if (Array.isArray(l)) was = l.filter(p => p && typeof p.name === 'string').slice(0, 9); } catch {}
   const wordsOf = p => FIELDS.map(k => p[k] || '').join('\n'), any = () => !!wordsOf(now()).trim();
   const others = () => was.filter(p => wordsOf(p) !== wordsOf(now())), store = () => { try { localStorage.setItem(BEFORE, JSON.stringify(was)); } catch {} };
-  function more() { $('idea-fresh').hidden = !any(); $('idea-before').hidden = !idea && !others().length; $('idea-more').hidden = $('idea-fresh').hidden && $('idea-before').hidden; }
+  function more() { $('idea-fresh').hidden = !any(); $('idea-before').hidden = !others().length; $('idea-more').hidden = $('idea-fresh').hidden && $('idea-before').hidden; }
   const mine = () => any() && !ASIDE.out(kept) && !(kept.id && kept.sent === same(now())) ? [{ ...now(), ...about(kept) }] : [];
-  function fresh(made = false) { was = [...mine(), ...others()].slice(0, 9); store(); idea = made; clear(); }
+  function fresh() { was = [...mine(), ...others()].slice(0, 9); store(); clear(); }
   $('idea-fresh').onclick = $('mine-new').onclick = () => { TABS.open('your-idea'); fresh(); };
   $('idea-before').onclick = () => {
-    if (idea) { idea = false; TABS.open('generator'); more(); return; }
     const [p, ...rest] = others(); if (!p) return; was = [...rest, ...mine()]; store(); clear();
     kept = p; write(p); keep(); growAll(); if (kept.name) show(); more();
   };

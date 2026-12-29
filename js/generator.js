@@ -29,10 +29,10 @@
   const flash = (b, says) => { const was = b.textContent; b.textContent = says; clearTimeout(b.timer); b.dataset.sure = 1; b.timer = setTimeout(() => { b.textContent = was; delete b.dataset.sure; }, 3200); };
 
   const lookOf = p => RULES.wear(worn[p.code]) || p.wear;
+  function keep() { for (const k in worn) if (!was.includes(k)) delete worn[k]; try { localStorage.setItem(WORN, JSON.stringify(worn)); } catch {} }
   function dress(text) {
     const p = page; if (text === p.wear) delete worn[p.code]; else worn[p.code] = text;
-    for (const k in worn) if (!was.includes(k)) delete worn[k]; try { localStorage.setItem(WORN, JSON.stringify(worn)); } catch {}
-    show(p); place(); LOOKS.font(text);
+    keep(); show(p); place(); LOOKS.font(text);
   }
   function show(p) {
     page = p; const look = lookOf(p), w = RULES.worn(look), C = ART.colors(w.colors), drawn = ART.vary(p, w.picture);
@@ -42,9 +42,9 @@
     LOOKS.wear(sheet, look);
   }
   // ---- its tools, on the panel with the looks ----
-  const tools = el('div', 'tools', button(LANG('Submit'), b => pass(b, false)), button(LANG('Edit it'), b => pass(b, true)), button(LANG('Start fresh'), () => { DRAFT.fresh(true); TABS.open('your-idea'); }));
+  const tools = el('div', 'tools', button(LANG('Edit'), b => pass(b, true)), Object.assign(button(LANG('Submit'), b => pass(b, false)), { className: 'send' }));
   const older = () => was.indexOf(page.code) < was.length - 1;
-  function panel() { if (DRESS.on === ID) DRESS.follow(lookOf(page), true, older(), page.wear); else DRESS.open(sheet, { text: lookOf(page), plain: LOOKS.scheme(page.look), idea: true, tell: dress, tools, more: next, back: before, before: older(), first: page.wear }); }
+  function panel() { if (DRESS.on === ID) DRESS.follow(lookOf(page), true, older(), page.wear); else DRESS.open(sheet, { key: () => page.code, text: lookOf(page), plain: LOOKS.scheme(page.look), idea: true, tell: dress, tools, more: next, back: before, before: older(), first: page.wear }); }
 
   // ---- a new one, the one before, and the address ----
   const inLink = (k = 'idea') => new URLSearchParams(location.search).get(k);
@@ -56,15 +56,17 @@
     if (calm.matches || !spin || !root.animate) { go(); return; }
     busy = true; root.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.97)' }], { duration: 130, easing: 'ease-in' }).onfinish = () => { go(); root.animate([{ opacity: 0, transform: 'translateY(26px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2, .8, .3, 1)' }); busy = false; };
   }
-  async function next() {
-    if (busy) return; await start(); let p = null;
+  // one at a time: a second tap while an idea is on its way does nothing
+  let going = false; const alone = work => async () => { if (busy || going) return; going = true; try { await work(); } finally { going = false; } };
+  const next = alone(async () => {
+    await start(); let p = null;
     for (let i = 0; i < 9 && !p; i++) p = IDEAS.make(IDEAS.invent(was, pool));
-    if (p) { put(p.code); await LOOKS.font(lookOf(p)); reveal(p, true); }
-  }
-  async function before() {
-    if (busy) return; const code = was[was.indexOf(page.code) + 1]; if (!code) return;
+    if (p) { const look = page ? DRESS.like(p.wear, lookOf(page)) : p.wear; put(p.code); if (look !== p.wear) worn[p.code] = look; keep(); await LOOKS.font(lookOf(p)); reveal(p, true); }
+  });
+  const before = alone(async () => {
+    const code = was[was.indexOf(page.code) + 1]; if (!code) return;
     was = was.filter(c => c !== page.code); write(); await learn(code).catch(() => {}); const p = IDEAS.make(code); if (p) { await LOOKS.font(lookOf(p)); reveal(p, true); } else if (was.length > 1) { was = was.filter(c => c !== code); write(); }
-  }
+  });
 
   // ---- into the form of the last card. It takes a name, some text and one of the site's colors ----
   const NEAR = { blue: '006EB8', forest: '005236', raspberry: 'B71F57', madder: '762C19', plum: '36082E', olive: '4C5C00' };
