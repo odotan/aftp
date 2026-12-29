@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.108 (2026-12-29)
+
+- **Parking** works right in its tab, as a try-out: a map of spots about to be free, a day with the car from parking to driving off, and thanx for whoever left you a spot. The trip, the spots and the people are made up, and nothing is sent.
+- It opens by itself too, and a link to only the app has a picture of its own.
+
 ## 0.1.107 (2026-12-29)
 
 - **ANY OS** logs in with a passkey, or with 12 words on paper. Its page says so now, and a browser that allows it asks for the passkey right in the tab.

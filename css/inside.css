@@ -275,7 +275,7 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .offers .paid { display: block; text-align: start; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
 .offers .paid b { margin-inline-start: 4px; padding: 0 5px; border-radius: 7px; }
 .offers .sign[aria-pressed=true] + p .paid b { background: var(--bright); }
-#map svg, #street svg { border-radius: 8.5%; }
+#map svg { border-radius: 8.5%; }
 /* a menu in pictures */
 .dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 440px; margin: 0 auto; padding: 18px; background: var(--paper); color: var(--night); border-radius: 22px; font-weight: 700; font-size: 18px; }
 .dish svg { width: 74%; margin: 0 auto 6px; transition: transform .15s; }

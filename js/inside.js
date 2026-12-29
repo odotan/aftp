@@ -124,9 +124,6 @@
   // ---- Lost and Found ----
   $('map').innerHTML = DRAW.map();
 
-  // ---- Parking ----
-  $('street').innerHTML = DRAW.street();
-
   // ---- Prezzo: a menu in pictures ----
   $('dishes').innerHTML = [['noodles', 'Noodle soup'], ['pizza', 'Pizza'], ['salad', 'Green salad'], ['cake', 'Cherry cake']].map(([k, name]) => `<button type="button" class="dish">${DRAW.dish[k]}<span>${LANG(name)}</span></button>`).join('') + `<button type="button" class="waiter">${LANG('Call the waiter')}</button>`;
   let ordered = 0;

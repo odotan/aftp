@@ -76,14 +76,6 @@ const DRAW = (() => {
     + `<path d="M52 46V84H212V200H316V152" fill="none" stroke="${ink.night}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/><circle cx="52" cy="44" r="13" fill="${ink.sky}" stroke="${ink.night}" stroke-width="6"/><circle cx="316" cy="148" r="13" fill="${ink.sky}" stroke="${ink.night}" stroke-width="6"/>`
     + `<path d="M172 262C126 214 116 192 116 170A56 56 0 0 1 228 170C228 192 218 214 172 262Z" fill="${ink.coral}" stroke="${ink.night}" stroke-width="7" stroke-linejoin="round"/><g fill="none" stroke="${ink.night}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="157" cy="184" r="15"/><path d="M168 173L198 143M184 157L195 168"/></g>`);
 
-  // a street from above: the spots are full, one of them says when it will be free, and a car is already on its way there
-  const car = (x, y, turn, body) => `<g transform="translate(${x} ${y}) rotate(${turn})"><rect x="-23" y="-42" width="46" height="84" rx="15" fill="${body}" stroke="${ink.night}" stroke-width="5"/><path d="M-14 -16Q0 -25 14 -16L11 -3H-11ZM-12 26Q0 32 12 26L10 16H-10Z" fill="${ink.night}"/></g>`;
-  const street = () => svg('0 0 400 400', `<rect width="400" height="400" rx="34" fill="#F4EDE2"/><path d="M24 24H376V74H24ZM24 346H376V376H24Z" fill="#A9DDB4"/><path d="M0 216H400V320H0Z" fill="#8B8794"/><path d="M20 106H380V216H20Z" fill="#8B8794"/>`
-    + `<path d="M20 108V212M92 108V212M164 108V212M236 108V212M308 108V212M380 108V212" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>`
-    + car(56, 160, 0, ink.sky) + car(128, 160, 180, ink.amber) + car(200, 160, 0, ink.coral) + car(272, 160, 180, '#FFFFFF') + car(344, 160, 0, ink.green)
-    + `<path d="M108 268H190Q200 268 200 256V222" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/>` + car(56, 268, 90, ink.pink)
-    + `<path d="M112 22H288Q304 22 304 38V74Q304 90 288 90H214L200 108L186 90H112Q96 90 96 74V38Q96 22 112 22Z" fill="${ink.night}"/><text x="200" y="65" text-anchor="middle" font-size="${LANG.now === 'en' ? 26 : 24}" font-weight="700" fill="#FFFFFF">${LANG('Free in 10 min')}</text>`);
-
   // a plate as the map, as in the app itself: the spit in the middle is you
   const spit = () => svg('0 0 300 300', '<circle cx="150" cy="150" r="148" fill="#E1D2B8"/><circle cx="150" cy="150" r="138" fill="#F5ECDD"/><circle cx="150" cy="150" r="82" fill="none" stroke="#3A2B21" stroke-width="2" stroke-dasharray=".1 8" stroke-linecap="round"/>'
     + '<g transform="translate(-37.500 -37.500) scale(1.25)"><path d="M150 119V181M141 182H159" stroke="#3A2B21" stroke-width="5" stroke-linecap="round"/><path d="M134 130Q150 121 166 130L159 168Q150 174 141 168Z" fill="#806044"/><path d="M135 137Q150 144 165 137M137 147Q150 154 163 147M139 157Q150 163 161 157" fill="none" stroke="#F5ECDD" stroke-width="3.500" stroke-linecap="round"/></g>'
@@ -99,5 +91,5 @@ const DRAW = (() => {
   };
   // the mark of a project that has no drawing: the first letter of its name
   const letter = name => { const c = ([...name.trim()][0] || '?').toUpperCase().replace(/[&<>"']/g, k => `&#${k.charCodeAt(0)};`); return svg('0 0 32 32', `<text x="16" y="25.500" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor">${c}</text>`); };
-  return { letter, mark, hex, icon, rocket, map, street, spit, dish };
+  return { letter, mark, hex, icon, rocket, map, spit, dish };
 })();
