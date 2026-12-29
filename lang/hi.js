@@ -27,6 +27,8 @@ LANG.words({
 "Strength": "गहराई",
 "All projects": "सभी प्रोजेक्ट",
 "Press one to open it. The pinned ones have a tab at the top, and it’s there again on your next visit.": "खोलने के लिए किसी एक को दबाइए। पिन किए हुए प्रोजेक्ट का टैब ऊपर रहता है, और अगली बार आने पर भी वहीं मिलता है।",
+"Drag a tab to move it. With a finger, hold it for a moment first.": "टैब को खींचकर उसकी जगह बदलिए। उँगली से, पहले उसे ज़रा देर दबाए रखिए।",
+"The usual order again": "फिर से सामान्य क्रम",
 "Newest": "सबसे नए",
 "Most liked": "सबसे ज़्यादा लाइक",
 "Most added": "सबसे ज़्यादा पिन",

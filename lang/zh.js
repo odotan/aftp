@@ -27,6 +27,8 @@ LANG.words({
 "Strength": "强度",
 "All projects": "全部项目",
 "Press one to open it. The pinned ones have a tab at the top, and it’s there again on your next visit.": "点一个就能打开。固定的项目在顶部有标签，下次来时它还在。",
+"Drag a tab to move it. With a finger, hold it for a moment first.": "拖动标签可以移动它。用手指时，先按住片刻。",
+"The usual order again": "恢复原来的顺序",
 "Newest": "最新",
 "Most liked": "最多赞",
 "Most added": "最多人固定",

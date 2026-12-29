@@ -65,7 +65,8 @@
     $(form).addEventListener('submit', e => { e.preventDefault(); const h = fill(); if ($(input).value.trim() && h[0]) { $(input).blur(); TABS.open(h[0].id); } });
     fill();
   }
-  addEventListener('pins', () => { learn(); search(); list(); fresh(); }); addEventListener('likes', () => { search(); list(); fresh(); });
+  const straight = $('straighten'), own = () => { straight.hidden = !TABS.moved; }; straight.onclick = () => TABS.straighten(); own();      // the way back from an order of one's own
+  addEventListener('pins', () => { learn(); search(); list(); fresh(); own(); }); addEventListener('likes', () => { search(); list(); fresh(); });
 
   $('rocket').innerHTML = DRAW.rocket();
 

@@ -27,6 +27,8 @@ LANG.words({
 "Strength": "الشدة",
 "All projects": "كل المشاريع",
 "Press one to open it. The pinned ones have a tab at the top, and it’s there again on your next visit.": "اضغطوا على مشروع لفتحه. للمشاريع المثبّتة تبويب في الأعلى، وستجدونه في مكانه في زيارتكم القادمة.",
+"Drag a tab to move it. With a finger, hold it for a moment first.": "اسحبوا تبويبًا لنقله. بالإصبع، اضغطوا عليه لحظة أولًا.",
+"The usual order again": "العودة إلى الترتيب المعتاد",
 "Newest": "الأحدث",
 "Most liked": "الأكثر إعجابًا",
 "Most added": "الأكثر تثبيتًا",

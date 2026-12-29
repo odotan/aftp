@@ -27,6 +27,8 @@ LANG.words({
 "Strength": "Stärke",
 "All projects": "Alle Projekte",
 "Press one to open it. The pinned ones have a tab at the top, and it’s there again on your next visit.": "Drück auf eins, um es zu öffnen. Die angepinnten haben oben einen Tab, und der ist auch bei deinem nächsten Besuch wieder da.",
+"Drag a tab to move it. With a finger, hold it for a moment first.": "Zieh einen Tab, um ihn zu verschieben. Mit dem Finger halte ihn vorher kurz gedrückt.",
+"The usual order again": "Wieder die übliche Reihenfolge",
 "Newest": "Neueste",
 "Most liked": "Meiste Likes",
 "Most added": "Am meisten angepinnt",

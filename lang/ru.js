@@ -27,6 +27,8 @@ LANG.words({
 "Strength": "Сила",
 "All projects": "Все проекты",
 "Press one to open it. The pinned ones have a tab at the top, and it’s there again on your next visit.": "Нажми на любой, чтобы открыть. У закреплённых есть вкладка сверху, и в следующий раз она будет на месте.",
+"Drag a tab to move it. With a finger, hold it for a moment first.": "Перетащи вкладку, чтобы переставить её. Если пальцем, сначала немного подержи.",
+"The usual order again": "Вернуть обычный порядок",
 "Newest": "Новые",
 "Most liked": "Самые любимые",
 "Most added": "Чаще закрепляют",

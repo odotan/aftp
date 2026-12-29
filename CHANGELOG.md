@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.99 (2026-12-29)
+
+- **The tabs** can be moved. On a computer, drag one. On a phone, hold it for a moment and then drag it. It lifts off the row, the others make room, and a row that's too long scrolls along. A tap or a click still opens a tab.
+- The order stays in that browser. The first tab and the plus keep their places, and a new project of ours still comes in before the plus.
+- With the keyboard, Shift and an arrow key move the open tab, and Escape puts back one that's being dragged.
+- The page with all projects says how, and leads back to the usual order.
+
 ## 0.1.98 (2026-12-28)
 
 - **The tabs** stand in a new order: ANY OS, Jonemo, hiu.sh, ANY network, Parking, Lost and Found, Cards, Prezzo and Get Shawarma. The names at the foot of each page follow it.

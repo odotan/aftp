@@ -27,6 +27,8 @@ LANG.words({
 "Strength": "עוצמה",
 "All projects": "כל הפרויקטים",
 "Press one to open it. The pinned ones have a tab at the top, and it’s there again on your next visit.": "לחצו על פרויקט כדי לפתוח אותו. לפרויקטים המוצמדים יש לשונית למעלה, והיא תחכה לכם שם גם בביקור הבא.",
+"Drag a tab to move it. With a finger, hold it for a moment first.": "אפשר לגרור לשונית למקום אחר. באצבע, לוחצים עליה רגע לפני שגוררים.",
+"The usual order again": "לחזור לסדר הרגיל",
 "Newest": "הכי חדשים",
 "Most liked": "הכי אהובים",
 "Most added": "הכי מוצמדים",

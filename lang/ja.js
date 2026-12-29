@@ -27,6 +27,8 @@ LANG.words({
 "Strength": "強さ",
 "All projects": "すべてのプロジェクト",
 "Press one to open it. The pinned ones have a tab at the top, and it’s there again on your next visit.": "押すと開きます。ピン留めしたものは上にタブが出て、次に来たときも残っています。",
+"Drag a tab to move it. With a finger, hold it for a moment first.": "タブはドラッグで動かせます。指なら、少し長押ししてから動かします。",
+"The usual order again": "元の順番に戻す",
 "Newest": "新しい順",
 "Most liked": "いいねが多い順",
 "Most added": "ピン留めが多い順",

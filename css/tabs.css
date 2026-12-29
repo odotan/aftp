@@ -73,6 +73,9 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .more[hidden] { display: none; }
 .more svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .tab { position: absolute; top: 0; inset-inline-start: 0; height: var(--tab-h); color: var(--ink); font-weight: 700; font-size: 20px; line-height: 1.1; white-space: nowrap; }
+.tab { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.lifted { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }      /* a tab that's being moved, over the others */
+.moving, .moving .tab { cursor: grabbing; }
 .tab .mark, .tab .words { position: absolute; transform-origin: 0 50%; }
 [dir=rtl] :is(.tab .mark, .tab .words) { transform-origin: 100% 50%; }
 .tab .mark { inset-inline-start: 0; top: calc((var(--edge) + var(--tab-h) - var(--mark)) / 2); width: var(--mark); height: var(--mark); color: var(--bright); }
@@ -86,7 +89,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .sheet { position: absolute; top: 0; left: 0; width: 100%; height: 100%; color: var(--ink); visibility: hidden; touch-action: pan-y pinch-zoom; }
 .sheet.on { visibility: visible; }
 .deck { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-[dir=rtl] :is(.deck, .more svg, .near .to svg) { transform: scaleX(-1); }      /* a mirror image, from right to left */
+[dir=rtl] :is(.deck, .lifted, .more svg, .near .to svg) { transform: scaleX(-1); }      /* a mirror image, from right to left */
 .inside { position: absolute; top: var(--tab-h); left: var(--edge); right: var(--edge); bottom: var(--edge); overflow: hidden auto; overscroll-behavior: contain; border-radius: 0 0 var(--round) var(--round); padding: 0 calc(var(--side) - var(--edge)); }
 /* a quiet scroll bar that stays clear of the round corners. It only shows while the card scrolls (js/inside.js), or while the mouse is on it. It keeps its room beside the words, so they never move. */
 @property --thumb { syntax: "<color>"; inherits: true; initial-value: transparent; }
