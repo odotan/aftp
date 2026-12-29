@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.14 (2026-12-29)
+A place that someone adds can be there for everyone.
+- "Everyone sees it, once it's confirmed" stands above "Add it", and can be switched off. The name and the spot then go to the site's server, and the administrator gets an e-mail with them. Until they say yes, the place is on that phone only, as "Waiting to be confirmed".
+- Once it's confirmed, everyone sees it within about a minute, and it takes prices like any other. The phone that sent it in says so.
+- A place can't be added for everyone within 30 metres of one that is there already. The app names that one and opens it.
+- It can be taken back while it waits. One that nobody decides on is gone from the server after 30 days.
+
 ## 0.1.13 (2026-12-29)
 Adding a place: the phone's answer no longer comes back at the wrong moment.
 - When the spot from the phone or from an address arrives after another way was picked, it's left aside. Before, it moved the pin, or said on the map that it didn't work.

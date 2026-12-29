@@ -87,7 +87,7 @@ globalThis.IDEAS = (() => {
     const say = x => { const t = Array.isArray(x) ? one(r, x) : x; return up(fill(t, w)); };
     const names = some(r, s.name, s.name.length).map(x => fill(x, w)).filter(n => n.length <= 34);
     const page = { code, shape: c.shape, scene: s.scene, sign: s.sign, icons, about, name: names[0] || w.S || w.H || w.O, head: say(s.head), lead: say(s.lead), steps: s.steps.map(say), state: say(states) };
-    page.look = Math.floor(r() * 1e9); page.wear = RULES.wear({ font: one(r, Object.keys(RULES.fonts)), colors: LOOKS.scheme(page.look) });      // its own font and colors, until somebody picks others
+    page.look = Math.floor(r() * 1e9); page.wear = RULES.wear({ font: one(r, LOOKS.lively), colors: LOOKS.scheme(page.look) });      // its own font and colors, until somebody picks others
     return page;
   }
 

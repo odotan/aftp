@@ -86,6 +86,8 @@ const CORE = (() => {
   // ---- what people add themselves ----
   const id = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(36).padStart(2, '0')).join('')
   const fresh = () => ({ v: 1, me: id(), places: {}, prices: [], marks: {}, from: {} })
+  // The name of a place that someone adds: words, and no address on the web.
+  const title = text => { const t = String(text ?? '').replace(/\s+/g, ' ').trim().slice(0, 60); return /\p{L}/u.test(t) && !/https?:|www\.|@|\d{6}|\p{L}{2}\.\p{L}{2}/iu.test(t) ? t : null }
   const today = (t = Date.now()) => new Date(t).toISOString().slice(0, 10)
   const age = (d, t = Date.now()) => Math.max(0, Math.round((Date.parse(today(t)) - Date.parse(d)) / DAY))
   const lists = mine => [mine, ...Object.values(mine.from)]
@@ -94,6 +96,8 @@ const CORE = (() => {
   const mean = list => list.length ? list.reduce((a, b) => a + b, 0) / list.length : null
   const keep = p => ({ name: p.name, lat: p.lat, lon: p.lon, kind: p.kind })
   function price(mine, place, form, amount, cur, day = today()) { mine.places[place.id] = keep(place); mine.prices = mine.prices.filter(p => !(p.place === place.id && p.form === form && p.day === day)); mine.prices.push({ place: place.id, form, amount, cur, day }); return mine }
+  // Someone else's place stands for this one now: prices and marks move there.
+  function merge(mine, from, to) { mine.places[to] ||= mine.places[from]; mine.prices.forEach(p => { if (p.place === from) p.place = to }); if (mine.marks[from]) mine.marks[to] ||= mine.marks[from]; delete mine.places[from]; delete mine.marks[from]; delete mine.sent?.[from]; return mine }
   function mark(mine, place, n) { if (n) { mine.places[place.id] = keep(place); mine.marks[place.id] = n } else delete mine.marks[place.id]; return mine }
 
   // ---- what everyone shares: place → [dish, form, amount, currency, day, how many said so] ----
@@ -120,6 +124,7 @@ const CORE = (() => {
   }
 
   // ---- the list, sorted ----
+  // found: from the map, and what people added that everyone sees
   function board({ found, mine, shared, reviews = {}, here, r, sort, form, cur, like, tests }) {
     const own = Object.entries(mine.places).filter(([k]) => k[0] === 'x').map(([k, p]) => ({ id: k, ...p })), sent = Object.values(mine.from).flatMap(l => Object.entries(l.places).filter(([k]) => k[0] === 'x').map(([k, p]) => ({ id: k, ...p })))
     const rows = [...found, ...own, ...sent].filter((p, i, all) => all.findIndex(o => o.id === p.id) === i).map(place => {
@@ -178,6 +183,6 @@ const CORE = (() => {
   const clock = (zone = Intl.DateTimeFormat().resolvedOptions().timeZone) => Object.values(MONEY).join(' ').split(' ').find(c => { try { const l = new Intl.Locale('und-' + c); return (l.getTimeZones?.() || l.timeZones || []).includes(zone) } catch { return false } }) || null
   const money = languages => { for (const l of languages) { const c = /-([A-Z]{2})\b/.exec(l)?.[1]; const m = c && Object.keys(MONEY).find(k => MONEY[k].split(' ').includes(c)); if (m) return m } return null }
 
-  return { spread, room, flat, globe, round5, FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, block, sweep, places, rest, reviewed, fresh, id, today, age, prices, marks, mean, price, mark, shelf, best, sample, join, script, towns, suggest, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
+  return { spread, room, flat, globe, round5, FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, block, sweep, places, rest, reviewed, fresh, id, title, plain, today, age, prices, marks, mean, price, mark, merge, shelf, best, sample, join, script, towns, suggest, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
 })()
 if (typeof module !== 'undefined') module.exports = CORE

@@ -12,6 +12,7 @@
 .dress-fonts { position: relative; flex: 1; display: grid; align-content: start; overflow: hidden auto; border-radius: 14px; background: var(--field); }
 .dress-fonts button { height: 46px; padding: 0 14px; text-align: start; font-size: 22px; line-height: 46px; white-space: nowrap; }
 .dress-fonts [aria-pressed=true] { background: var(--night); color: var(--paper); border-radius: 14px; }
+.dress-fonts, .dress-schemes { scrollbar-width: thin; scrollbar-color: #8F8C99 transparent; }
 .dress-schemes { position: relative; flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 40px; gap: 8px; padding: 5px; margin: -5px; overflow: hidden auto; }
 .dress-schemes button { border-radius: 12px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2); }
 .dress-schemes [aria-pressed=true] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 5px var(--night); }

@@ -59,3 +59,9 @@ Safari clears what a page keeps after seven days of use without a visit, except 
 - https://explore.wolt.com/en/srb/terms
 - https://openfoodfacts.github.io/open-prices/add-a-price
 - https://bugs.webkit.org/show_bug.cgi?id=209501 (found in a search, not opened)
+
+## Who says what is true: later
+For now one administrator confirms new places. The plan is that people do it: whoever is there says that a place or a price is right, and the more who say so, the more prominent it gets, a bit like testing two versions against each other to see which one holds.
+- `server/spots.js` is ready for that: everyone who says that a place is there, or isn't, has a line of their own in `confirms`, and the administrator's is one of them. Two people who add the same place count as two lines already.
+- Prices have it in part: `current()` in `server/prices.js` weighs how many said the same and how long ago.
+- What's missing: a button on the place itself, how many lines make a place show, and what someone's earlier right answers are worth. The server tells people apart for one day only, so the last one needs an account or a key on the phone.

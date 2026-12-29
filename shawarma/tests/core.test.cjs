@@ -101,6 +101,13 @@ test('on the round map no number covers another, and the distance stands where i
   }
   is.deepEqual(CORE.spread([{ x: 40, y: 0, big: true }, { x: 41, y: 0 }], 33, 124).map(d => d.x), [40, 41]); is.deepEqual(CORE.room([], 62, 26), { x: 0, y: 62 })
 })
+test('the name of a place is words, and no address on the web', () => {
+  for (const [from, to] of [['  Shawarma   Eli ', 'Shawarma Eli'], ['שווארמה 24', 'שווארמה 24'], ['Dr. Shawarma', 'Dr. Shawarma'], ['St. J.B. Grill', 'St. J.B. Grill'], ['bad.example', null], ['see www.x', null], ['a@b', null], ['12', null], ['', null], [undefined, null], ['call 0501234567', null]]) is.equal(CORE.title(from), to, from)
+})
+test('a place that another one stands for hands over its prices and its mark', () => {
+  const m = CORE.fresh(), p = { id: 'xaaaaaaaa1', name: 'A', lat: 1, lon: 2, kind: 'shawarma' }; CORE.price(m, p, 'pita', 40, 'ILS'); CORE.mark(m, p, 4); m.sent = { [p.id]: 'waits' }; CORE.merge(m, p.id, 'xbbbbbbbb1')
+  is.deepEqual([Object.keys(m.places), m.prices.map(x => x.place), m.marks, m.sent], [['xbbbbbbbb1'], ['xbbbbbbbb1'], { xbbbbbbbb1: 4 }, {}])
+})
 test('the flat map and back', () => {
   is.deepEqual(CORE.flat({ lat: 0, lon: 0 }, 0), { x: 128, y: 128 })
   for (const at of [{ lat: 52.09123, lon: 5.12345 }, { lat: -33.9, lon: -179.9 }, { lat: 70, lon: 179 }]) is.deepEqual(CORE.round5(CORE.globe(CORE.flat(at, 17), 17)), at)

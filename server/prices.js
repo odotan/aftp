@@ -4,6 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import '../js/rules.js';
 import CORE from '../shawarma/core.js';
 import { random, hash } from './passkey.js';
+import { Spots, TABLES } from './spots.js';
 
 const DAY = 864e5, HOUR = 36e5, MAP = 'https://overpass.private.coffee/api/interpreter';
 export const MOST = { photo: 1.6e6, items: 40, readsADay: 30, addsADay: 60, saysADay: 100, mapsADay: 40, allMapsADay: 400, allAddsADay: 3000, checksADay: 200, cells: 9 };
@@ -69,7 +70,7 @@ export function likely(list) {
   return list.filter(x => { const m = middle(x.form + x.cur); return !m || x.n > 1 || x.amount > m / 4 && x.amount < m * 4; });
 }
 
-export class Prices extends DurableObject {
+export class Prices extends Spots(DurableObject) {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = (q, ...v) => ctx.storage.sql.exec(q, ...v).toArray();
@@ -85,7 +86,7 @@ export class Prices extends DurableObject {
       'blocks (id TEXT PRIMARY KEY, day INTEGER NOT NULL, used INTEGER NOT NULL, list TEXT NOT NULL)',
       'notes (k TEXT PRIMARY KEY, v TEXT NOT NULL)',
       'salts (day INTEGER PRIMARY KEY, salt TEXT NOT NULL)',
-      'days (day INTEGER, what TEXT, n INTEGER NOT NULL, PRIMARY KEY (day, what))',
+      'days (day INTEGER, what TEXT, n INTEGER NOT NULL, PRIMARY KEY (day, what))', ...TABLES,
     ]) this.sql(`CREATE TABLE IF NOT EXISTS ${t}`);
     this.sql('CREATE INDEX IF NOT EXISTS around ON places (cell, state)');
   }
@@ -106,7 +107,7 @@ export class Prices extends DurableObject {
   keepMenu(dishes) { const id = random(12); this.sql('DELETE FROM menus WHERE until < ?', Date.now()); this.sql('INSERT INTO menus VALUES (?, ?, ?)', id, JSON.stringify(dishes), Date.now() + HOUR); return id; }
 
   async put(who, b) {
-    const place = String(b.place), cur = String(b.cur); if (!/^[nwr]\d{1,15}$/.test(place) || !/^[A-Z]{3}$/.test(cur) || !Array.isArray(b.items) || !b.items.length || b.items.length > MOST.items) return { error: 'no' };
+    const place = String(b.place), cur = String(b.cur); if (!/^([nwr]\d{1,15}|x[a-z0-9]{8,16})$/.test(place) || !/^[A-Z]{3}$/.test(cur) || !Array.isArray(b.items) || !b.items.length || b.items.length > MOST.items) return { error: 'no' };
     const dishes = b.menu ? JSON.parse(this.sql('SELECT dishes FROM menus WHERE id = ? AND until >= ?', String(b.menu), Date.now())[0]?.dishes ?? 'null') : []; if (!dishes) return { error: 'late' };
     const rows = [];
     for (const x of b.items) {
@@ -114,6 +115,7 @@ export class Prices extends DurableObject {
       if (!(amount > 0 && amount < 1e7) || typeof dish !== 'string' || ![...CORE.FORMS, 'other'].includes(form) || !dish && form === 'other') return { error: 'no' };
       rows.push([place, dish, form, amount, cur, this.today(), who, Date.now()]);
     }
+    if (place[0] === 'x' && this.spot(place)?.yes !== 1) return { error: 'place' };
     if (!this.count('adds ' + who, MOST.addsADay) || !this.count('adds', MOST.allAddsADay)) return { error: 'many' };
     if (this.sql('SELECT state FROM places WHERE id = ?', place)[0]?.state === -1) return { error: 'place' };
     this.all(() => { this.sql('INSERT INTO places VALUES (?, NULL, 0, 0) ON CONFLICT DO NOTHING', place); if (b.menu) this.sql('DELETE FROM menus WHERE id = ?', String(b.menu)); for (const r of rows) this.sql('INSERT INTO prices VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET amount = excluded.amount, cur = excluded.cur, at = excluded.at', ...r); });
@@ -162,9 +164,10 @@ export class Prices extends DurableObject {
   }
   async alarm() { const next = this.next(); if (!next.length) return; await this.sweep(next); await this.later(); }
 
-  // Only places that are on the map count, and where they stand comes from the map too, never from whoever adds a price.
+  // Only places count that are on the map or were confirmed, and where they stand comes from there too, never from whoever adds a price.
   async check(id) {
     const p = this.sql('SELECT * FROM places WHERE id = ?', id)[0]; if (p.state) return p.state;
+    if (id[0] === 'x') { this.sql('UPDATE places SET state = 1, cell = ? WHERE id = ?', this.spot(id).cell, id); return 1; }
     const [b] = this.sql('SELECT list FROM blocks WHERE instr(list, ?) LIMIT 1', `"id":"${id}"`); if (b) { this.sql('UPDATE places SET state = 1, cell = ? WHERE id = ?', CORE.cell(JSON.parse(b.list).find(x => x.id === id)), id); return 1; }
     if (Date.now() - p.tried < HOUR || !this.count('checks', MOST.checksADay)) return 0;
     this.sql('UPDATE places SET tried = ? WHERE id = ?', Date.now(), id);
@@ -175,7 +178,7 @@ export class Prices extends DurableObject {
       this.sql('UPDATE places SET state = 1, cell = ? WHERE id = ?', CORE.cell(found), id); return 1;
     } catch { return 0; }
   }
-  async waiting() { if (this.next().length) await this.later(); this.sql('DELETE FROM menus WHERE until < ?', Date.now()); for (const p of this.sql('SELECT id FROM places WHERE state = 0 AND tried < ? ORDER BY tried LIMIT 5', Date.now() - HOUR)) if (!await this.check(p.id)) break; this.sql('DELETE FROM prices WHERE day < ?', this.today() - 730); this.sql('DELETE FROM wrong WHERE day < ?', this.today() - 60); }
+  async waiting() { this.oldSpots(); if (this.next().length) await this.later(); this.sql('DELETE FROM menus WHERE until < ?', Date.now()); for (const p of this.sql('SELECT id FROM places WHERE state = 0 AND tried < ? ORDER BY tried LIMIT 5', Date.now() - HOUR)) if (!await this.check(p.id)) break; this.sql('DELETE FROM prices WHERE day < ?', this.today() - 730); this.sql('DELETE FROM wrong WHERE day < ?', this.today() - 60); }
 
   // Does everyone see these prices now? One can wait for others who say the same: when more people said something else lately, or when it's far from what the places around take.
   seen(rows, onMap) {
@@ -196,21 +199,23 @@ export class Prices extends DurableObject {
     } else return { error: 'no' };
     return { ok: true };
   }
-  // place → its dishes as [dish, form, amount, currency, day, how many said so]
+  // prices: place → its dishes as [dish, form, amount, currency, day, how many said so]. added: the places there that people added. They're here and not with the map's, since this answer is a minute old at most.
   around(cells) {
     const list = [];
     for (const cell of cells) for (const { id } of this.sql('SELECT id FROM places WHERE cell = ? AND state = 1 LIMIT 2000', cell)) list.push(...current(this.sql('SELECT * FROM prices WHERE place = ?', id), this.sql('SELECT * FROM wrong WHERE place = ?', id)));
     const out = {}; for (const x of likely(list)) (out[x.place] ||= []).push([x.dish, x.form, x.amount, x.cur, new Date(x.day * DAY).toISOString().slice(0, 10), x.n]);
-    return { prices: out, reads: this.spent('share') + MODELS[0].least <= SHARE };
+    return { prices: out, added: this.spotsIn(cells), reads: this.spent('share') + MODELS[0].least <= SHARE };
   }
 }
 
 const shelf = env => env.PRICES.get(env.PRICES.idFromName('all'));
 export const hourly = async env => shelf(env).waiting();
-// What the app asks for, under /shawarma/. The door to the site itself was checked before this.
-export async function shawarma(what, request, env, ctx, answer) {
+export const spots = { mail: (env, clock) => shelf(env).spotMail(clock), mailed: (env, ids) => shelf(env).spotsMailed(ids), read: (env, b) => shelf(env).lookSpots(b.key), decide: (env, b) => shelf(env).decideSpot(b.key, b.place, b.yes) };
+// What the app asks for, under /shawarma/. The door to the site itself was checked before this. added is called when there's a new place to look at.
+export async function shawarma(what, request, env, ctx, answer, added) {
   const s = shelf(env), url = new URL(request.url), address = request.headers.get('CF-Connecting-IP') || 'here';
   if (request.method === 'GET') {
+    if (what === 'spots') return answer({ spots: await s.howSpots((url.searchParams.get('ids') || '').split(';').slice(0, 30)) });
     const cells = [...new Set((url.searchParams.get('at') || '').split(';'))].filter(c => /^-?\d{1,4},-?\d{1,4}$/.test(c)).sort(); if (!/^(prices|places)$/.test(what) || !cells.length || cells.length > MOST.cells) return answer({ error: 'no' }, 400);
     const key = `${url.origin}/shawarma/${what}?at=${cells.join(';')}`, kept = await caches.default.match(key), list = kept ? await kept.json() : what === 'places' ? await s.places(cells, await s.who(address)) : await s.around(cells);
     if (list.error) return answer(list, list.error === 'no' ? 400 : 503);
@@ -222,6 +227,8 @@ export async function shawarma(what, request, env, ctx, answer) {
   const who = await s.who(address), end = r => answer(r, r.error ? 400 : 200);
   if (what === 'add') return end(await s.put(who, b));
   if (what === 'say') return end(await s.say(who, b));
+  if (what === 'spot') { const r = await s.addSpot(who, b); if (r.ok) ctx.waitUntil(added()); return end(r); }
+  if (what === 'unspot') return end(await s.dropSpot(b.id));
   if (what !== 'read') return answer({ error: 'no' }, 404);
   if (!/^data:image\/jpeg;base64,\/9j\/[\w+/=]+$/.test(b.photo)) return end({ error: 'no' });
   for (const [i, m] of MODELS.entries()) {

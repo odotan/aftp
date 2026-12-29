@@ -41,6 +41,8 @@ const SOURCES = (() => {
 
   // Prices that everyone shares, on the site's own server (server/prices.js). A refusal comes back as { error: 'one word' }.
   const shared = (here, r) => get(`${SHARED}prices?${new URLSearchParams({ at: CORE.cells(here, r).sort().join(';') })}`)
+  // How the places stand that this phone sent in: id → waits, on, no, or the id of one that stands for it.
+  const spots = ids => get(`${SHARED}spots?${new URLSearchParams({ ids: ids.join(';') })}`)
   const tell = async (what, body, wait = 30e3) => { const r = await fetch(SHARED + what, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(wait) }); return await r.json() }
   // The photo is drawn again, smaller, so nothing that the camera wrote into the file goes along, like the spot where it was taken.
   async function read(file) {
@@ -49,5 +51,5 @@ const SOURCES = (() => {
     return { photo, got: await tell('read', { photo }, 90e3) }
   }
 
-  return { tile, position, places, map, reviews, signed, town, towns, list, shared, tell, read }
+  return { tile, position, places, map, reviews, signed, town, towns, list, shared, spots, tell, read }
 })()

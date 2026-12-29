@@ -6,7 +6,7 @@
   Object.defineProperty(navigator, 'geolocation', { value: { getCurrentPosition: (yes, no) => window.refuse ? no({ code: 1 }) : setTimeout(() => yes({ coords: HERE }), 20) } })
   window.fetch = async (url, o = {}) => {
     asked.push(String(url) + ' ' + (o.body || '')); const ours = /api\.aftpeople\.net\/shawarma\/(\w+)/.exec(url)?.[1]; if (window.broken) return { ok: false, status: 504, text: async () => 'busy' }
-    if (ours) { if (ours === 'places' && !window.held) return { ok: false, status: 503, text: async () => '{"error":"busy"}' }; const x = { places: { places: window.held }, prices: said, read: menu, add: window.no || { ok: true, shown: true }, say: { ok: true, shown: true } }[ours]; return { ok: true, json: async () => x, text: async () => JSON.stringify(x) } }
+    if (ours) { if (ours === 'places' && !window.held) return { ok: false, status: 503, text: async () => '{"error":"busy"}' }; const x = { places: { places: window.held }, prices: said, read: menu, add: window.no || { ok: true, shown: true }, say: { ok: true, shown: true }, spot: window.nospot || { ok: true, state: 'waits' }, unspot: { ok: true }, spots: { spots: window.how || {} } }[ours]; return { ok: true, json: async () => x, text: async () => JSON.stringify(x) } }
     const json = /overpass/.test(url) ? { elements: T.map(([type, id, x, y, tags]) => ({ type, id, tags: { amenity: 'fast_food', ...tags }, ...(type === 'node' ? far(x, y) : { center: far(x, y) }) })) } : /mangrove/.test(url) ? { reviews: [{ jwt: 'not.signed.x' }] } : [{ lat: '48.2', lon: '16.37', name: 'Vienna', address: { country_code: 'at' } }]
     return { ok: true, text: async () => JSON.stringify(json) }
   }

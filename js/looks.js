@@ -10,6 +10,7 @@ const LOOKS = (() => {
 
   // the color schemes alone, for js/dress.js
   let few = null; const schemes = () => few ??= Promise.resolve(globalThis.PALETTES || bring('generator-colors.js')).catch(e => { few = null; throw e; });
+  const lively = Object.keys(RULES.fonts).slice(4);      // for one picked at random: the plainest ones stay for those who choose them
   const scheme = n => PALETTES[n % PALETTES.length].split(' ');
 
   // ---- what a card wears. Small text and marks only get the lively color when it's easy to read ----
@@ -39,5 +40,5 @@ const LOOKS = (() => {
     if (i) side.prepend(drawing('scene', ART.scene(i, own ? ART.colors(own) : ART.colors(i.look, cardOf(p.color)))));
     else if (p.from && !here) load().then(() => dispatchEvent(new CustomEvent('looks'))).catch(() => {});
   }
-  return { load, schemes, scheme, wear, font, plain, logo, drawing, dress };
+  return { load, schemes, scheme, lively, wear, font, plain, logo, drawing, dress };
 })();

@@ -3,7 +3,7 @@
 import '../js/rules.js';
 import { made, used } from './passkey.js';
 import LOOK from './look.html';
-import { shawarma, hourly } from './prices.js';
+import { shawarma, hourly, spots } from './prices.js';
 import { cards } from './cards.js';
 export { Store } from './store.js';
 export { Prices } from './prices.js';
@@ -12,12 +12,22 @@ const RULES = globalThis.RULES;
 const store = env => env.STORE.get(env.STORE.idFromName('all'));
 
 // ---- the e-mail: this is the only place that sends one, and nothing that a visitor sends can say where it goes ----
-async function mail(env, { id, key, no }, name, why) {
+async function send(env, subject, text, at) {
   if (!env.MAIL_TO) throw new Error('MAIL_TO is missing');
-  const link = `https://api.${new URL(env.SITE).hostname}/look#${id}.${key}`, one = name.replace(/\s+/g, ' ');
+  await env.EMAIL.send({ to: env.MAIL_TO, from: env.FROM, subject, text: `${text}\n${`https://api.${new URL(env.SITE).hostname}/look#${at}`}\n\nOpening it changes nothing. The link is only for you, so don’t pass it on.` });
+}
+async function mail(env, { id, key, no }, name, why) {
+  const one = name.replace(/\s+/g, ' ');
   const [subject, first] = { new: [`New project: ${one}`, `Someone posted “${one}”. Nobody sees it before you approve it.`], change: [`Changed: ${one}`, `Someone changed “${one}”. Everyone sees the old words until you approve the new ones.`], report: [`Reported: ${one}`, `Someone says that something is wrong with “${one}”.`] }[why];
-  await env.EMAIL.send({ to: env.MAIL_TO, from: env.FROM, subject, text: `${first}\n\nOpen it to read it and decide:\n${link}\n\nOpening it changes nothing. The link is only for you, so don’t pass it on.` });
+  await send(env, subject, `${first}\n\nOpen it to read it and decide:`, `${id}.${key}`);
   if (no) await store(env).mailed(id, no);
+}
+// new places in the Shawarma app, all that wait in one e-mail
+async function mailSpots(env, clock) {
+  const { key, places } = await spots.mail(env, clock) || {}; if (!key) return;
+  const fresh = places.filter(p => p.fresh).length, older = places.length - fresh, one = places.length === 1;
+  await send(env, fresh === 1 ? `New shawarma place: ${places[0].name}` : `${fresh} new shawarma places`, `${one ? 'Someone added a place to Get Shawarma. Nobody else sees it before you approve it.' : `${fresh === 1 ? 'A new place was' : `${fresh} new places were`} added to Get Shawarma${older ? `, and ${older} from before still wait${older === 1 ? 's' : ''}` : ''}. Nobody else sees them before you approve them.`}\n\n${places.map(p => `${p.name}\nhttps://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=19/${p.lat}/${p.lon}`).join('\n\n')}\n\nApprove or decline here. The same page takes a place off again later:`, `places.${key}`);
+  await spots.mailed(env, places.map(p => p.id));
 }
 
 // ---- what the site can ask for ----
@@ -48,7 +58,7 @@ const own = {
   leave: (s, who) => s.leave(who),
 };
 // the page behind the e-mail's link
-const looking = { read: (s, b) => s.look(b.id, b.key), decide: (s, b) => s.decide(b.id, b.key, b.no, b.what) };
+const looking = { read: (s, b, env) => b.id === 'places' ? spots.read(env, b) : s.look(b.id, b.key), decide: (s, b, env) => b.id === 'places' ? spots.decide(env, b) : s.decide(b.id, b.key, b.no, b.what) };
 
 const SAFE = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex' };
 const json = (what, status = 200, more = {}) => new Response(JSON.stringify(what), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SAFE, ...more } });
@@ -63,7 +73,7 @@ export default {
     if (url.pathname.startsWith('/shawarma/') && /^(GET|POST)$/.test(request.method)) {
       const reply = (what, status = 200) => json(what, status, cors);
       if (request.method === 'POST' && from !== env.SITE) return reply({ error: 'no' }, 403);
-      return shawarma(url.pathname.slice(10), request, env, ctx, reply).catch(() => reply({ error: 'busy' }, 500));
+      return shawarma(url.pathname.slice(10), request, env, ctx, reply, () => mailSpots(env).catch(() => {})).catch(() => reply({ error: 'busy' }, 500));
     }
     if (request.method === 'GET' || request.method === 'HEAD') {
       if (url.pathname === '/look') { const nonce = crypto.randomUUID(); return new Response(LOOK.replaceAll('NONCE', nonce), { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': `default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`, ...SAFE } }); }
@@ -82,7 +92,7 @@ export default {
     const later = job => ctx.waitUntil(job.catch(() => {}));      // an e-mail that fails is sent again by the clock below
     const answer = r => json(r, r.error ? 400 : 200, cors);
     try {
-      if (look) return Object.hasOwn(looking, what) ? answer(await looking[what](s, b)) : json({ error: 'There’s nothing here.' }, 404);
+      if (look) return Object.hasOwn(looking, what) ? answer(await looking[what](s, b, env)) : json({ error: 'There’s nothing here.' }, 404);
       if (Object.hasOwn(open, first)) return answer(await open[first](s, b, env, later));
       if (!Object.hasOwn(own, first)) return json({ error: 'There’s nothing here.' }, 404, cors);
       const token = (request.headers.get('Authorization') || '').replace(/^Bearer /, ''), who = token && await s.who(token);
@@ -90,5 +100,5 @@ export default {
       return answer(await own[first](s, who, b, env, later, token));
     } catch { return json({ error: 'That didn’t work. Try once more.' }, 400, cors); }
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(hourly(env)); const s = store(env); for (const r of await s.unsent()) { const l = await s.look(r.id, r.key); if (!l.error) await mail(env, r, l.words.name, l.online ? 'change' : 'new'); } },
+  async scheduled(event, env, ctx) { ctx.waitUntil(hourly(env)); ctx.waitUntil(mailSpots(env, true)); const s = store(env); for (const r of await s.unsent()) { const l = await s.look(r.id, r.key); if (!l.error) await mail(env, r, l.words.name, l.online ? 'change' : 'new'); } },
 };

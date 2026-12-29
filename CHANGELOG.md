@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.102 (2026-12-29)
+
+- **Get Shawarma** 0.1.14: a place that someone adds can be there for everyone. Its name and spot go to the site's server, and the administrator gets an e-mail with them. Until they approve it, only the phone that added it shows it, as "Waiting to be confirmed". Everyone else sees it about a minute after that.
+- The e-mail's link opens the same page as for posted projects, with Approve and Decline for each place, and later "Take it off again". Places that come within an hour go together in one e-mail.
+- Three new places a day for one person, none within 30 metres of one that's there already, and one that nobody decides on is gone after 30 days. The privacy page says what is sent.
+- **Generator:** a random font is always one with character. The plainest ones are still there for those who choose them. The lists in the look panel have quieter scroll bars.
+
 ## 0.1.101 (2026-12-29)
 
 - **Every made-up idea has a font of its own**, picked at random from 28. The longer words stay in one that's easy to read, and it keeps its font and colors when it's submitted.

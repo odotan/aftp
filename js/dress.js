@@ -15,7 +15,7 @@ const DRESS = (() => {
 
   function build() {
     panel = make('div', 'dress'); panel.setAttribute('role', 'group'); panel.setAttribute('aria-label', LANG('Its look')); panel.tabIndex = -1;
-    const top = make('div', 'dress-top'), lucky = button('lucky', LANG('Surprise me'), () => set({ font: pick(NAMES.filter(k => k !== on.look.font)), colors: (c => Math.random() < .25 ? swap(c) : c)(pick(PALETTES).split(' ')) }, true));
+    const top = make('div', 'dress-top'), lucky = button('lucky', LANG('Surprise me'), () => set({ font: pick(LOOKS.lively.filter(k => k !== on.look.font)), colors: (c => Math.random() < .25 ? swap(c) : c)(pick(PALETTES).split(' ')) }, true));
     lucky.insertAdjacentHTML('afterbegin', `<span data-mark="again">${DRAW.mark.again}</span>`); top.append(lucky, button('', LANG('As it was'), () => set(on.was, true)), button('done', LANG('Done'), () => close()));
     fonts = make('div', 'dress-fonts'); schemes = make('div', 'dress-schemes'); singles = make('div', 'dress-singles');
     // each name is written in its own font, which is only fetched when it comes into view
