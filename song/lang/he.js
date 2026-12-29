@@ -102,5 +102,14 @@ LANG.words({
 "Send it to a friend": "לשלוח לחבר",
 "Find a song": "למצוא שיר",
 "Help others": "לעזור לאחרים",
-"Back": "חזרה"
+"Back": "חזרה",
+"This is a try-out: the people and their answers are made up. To name a song, Apple gets a fingerprint of the sound, never the recording.": "זה ניסיון: האנשים והתשובות מומצאים. כדי לזהות שיר, אפל מקבלת טביעת אצבע של הצליל, אף פעם לא את ההקלטה.",
+"Open the settings": "לפתוח את ההגדרות",
+"Listen on Apple Music": "לשמוע ב־Apple Music",
+"The app isn’t allowed to listen. You can change that in the phone’s settings, or describe the song.": "לאפליקציה אין רשות להקשיב. אפשר לשנות את זה בהגדרות הטלפון, או לתאר את השיר.",
+"First it asks Shazam, Apple’s music recognition. Then it compares your voice with {n} old tunes. When nobody knows it, it asks people.": "קודם היא שואלת את Shazam, זיהוי המוזיקה של אפל. אחר כך היא משווה את הקול שלכם ל־{n} מנגינות ישנות. כשאף אחד לא מכיר, היא שואלת אנשים.",
+"Recognized by Shazam": "זוהה על ידי Shazam",
+"Shazam couldn’t be asked just now, and it isn’t one of the {n} old tunes that I know.": "אי אפשר היה לשאול עכשיו את Shazam, וזו לא אחת מ־{n} המנגינות הישנות שמוכרות לי.",
+"Shazam doesn’t know it, and it isn’t one of the {n} old tunes that I know. Someone else may.": "Shazam לא מכיר אותו, וזו לא אחת מ־{n} המנגינות הישנות שמוכרות לי. אולי מישהו אחר מכיר.",
+"Your list and recordings are only on this phone. To name a song, Apple gets a fingerprint of the sound, never the recording. A recording goes to someone only when you send it to a friend.": "הרשימה וההקלטות נמצאות רק בטלפון הזה. כדי לזהות שיר, אפל מקבלת טביעת אצבע של הצליל, אף פעם לא את ההקלטה. הקלטה מגיעה למישהו רק כששולחים אותה לחבר."
 });

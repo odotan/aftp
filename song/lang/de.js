@@ -102,5 +102,14 @@ LANG.words({
 "Send it to a friend": "An Freunde schicken",
 "Find a song": "Ein Lied finden",
 "Help others": "Anderen helfen",
-"Back": "Zurück"
+"Back": "Zurück",
+"This is a try-out: the people and their answers are made up. To name a song, Apple gets a fingerprint of the sound, never the recording.": "Das ist ein Versuch: Die Leute und ihre Antworten sind erfunden. Um ein Lied zu erkennen, bekommt Apple einen Fingerabdruck vom Klang, nie die Aufnahme.",
+"Open the settings": "Einstellungen öffnen",
+"Listen on Apple Music": "Auf Apple Music anhören",
+"The app isn’t allowed to listen. You can change that in the phone’s settings, or describe the song.": "Die App darf nicht zuhören. Das kannst du in den Einstellungen des Handys ändern, oder du beschreibst das Lied.",
+"First it asks Shazam, Apple’s music recognition. Then it compares your voice with {n} old tunes. When nobody knows it, it asks people.": "Zuerst fragt sie Shazam, die Musikerkennung von Apple. Dann vergleicht sie deine Stimme mit {n} alten Melodien. Wenn niemand das Lied kennt, fragt sie Leute.",
+"Recognized by Shazam": "Erkannt von Shazam",
+"Shazam couldn’t be asked just now, and it isn’t one of the {n} old tunes that I know.": "Shazam war gerade nicht zu erreichen, und es ist keine der {n} alten Melodien, die ich kenne.",
+"Shazam doesn’t know it, and it isn’t one of the {n} old tunes that I know. Someone else may.": "Shazam kennt es nicht, und es ist keine der {n} alten Melodien, die ich kenne. Vielleicht kennt es jemand anders.",
+"Your list and recordings are only on this phone. To name a song, Apple gets a fingerprint of the sound, never the recording. A recording goes to someone only when you send it to a friend.": "Deine Liste und deine Aufnahmen sind nur auf diesem Handy. Um ein Lied zu erkennen, bekommt Apple einen Fingerabdruck vom Klang, nie die Aufnahme. Eine Aufnahme bekommt nur jemand, wenn du sie an Freunde schickst."
 });

@@ -57,7 +57,7 @@ input::placeholder, textarea::placeholder { color: var(--ink); opacity: .72; }
 .record .groove { fill: none; stroke: var(--lime); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .record .label { fill: var(--lime); } .record .sign { fill: none; stroke: var(--black); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; } .record .sign .full { fill: var(--black); }
 .record .ring { fill: none; stroke: var(--ink); stroke-width: 5; transform-origin: 150px 150px; transform: scale(1); opacity: 0; }
-.record.hears .ring { opacity: 1; transform: scale(calc(1.02 + var(--loud) * .1)); transition: transform .08s linear; }
+.record.hears .ring { opacity: 1; transform: scale(calc(1.02 + var(--loud) * .05)); transition: transform .08s linear; }
 .record .disc { transform-origin: 150px 150px; }
 .record.turns .disc { animation: turn 3.6s linear infinite; }
 .record.small .groove { stroke-width: 9; } .record.small .line { stroke-width: 0; } .record.small .label { r: 64px; } .record.small .sign { transform: scale(1.35); transform-origin: 150px 150px; }

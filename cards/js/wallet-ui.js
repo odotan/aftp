@@ -770,22 +770,10 @@
       closeBtn(card, 'Not now');
     });
   }
-  /* new poems may hold BIP39 words, rhymes included. The way to leave them out is one quiet line in
-     Create a wallet, not a setting on the main screen. The choice is kept on this device (it is not a key). */
-  const BIPKEY = 'cards.bipWords';
-  const bipRadio = v => document.querySelector('input[name="bipMode"][value="' + v + '"]');
-  function setBip(v) { const r = bipRadio(v); if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } try { localStorage.setItem(BIPKEY, v); } catch (e) {} }
-  function bipToggle() {
-    const b = el('button', 'w_link w_center'); b.type = 'button';
-    const draw = () => { const none = bipRadio('none') && bipRadio('none').checked; b.textContent = none ? 'BIP39 words are left out of new poems. Allow them' : 'New poems may hold BIP39 words. Leave them out'; };
-    b.onclick = () => { setBip(bipRadio('none') && bipRadio('none').checked ? 'allow' : 'none'); draw(); };
-    draw(); return b;
-  }
-  window.addEventListener('DOMContentLoaded', () => { try { const v = localStorage.getItem(BIPKEY); if (v === 'none' || v === 'allow') setBip(v); } catch (e) {} });
   function openUseCase(kind, mode) {
     const make = kind === 'create';
     const PHONE = 'On this phone', PUCK = 'On Jonemo', OLD = 'On the old phone';
-    const own = make ? 'tap New phrase for a poem, or write a phrase of your own. You can change the poem as you like; it only needs to be long enough, and the bar under the box shows when it is.'
+    const own = make ? 'tap New phrase for a story, or write a phrase of your own. You can change the story as you like; it only needs to be long enough, and the bar under the box shows when it is.'
       : 'type your phrase into the box, or your 12 or 24 words.';
     const paper = 'write the phrase on paper, and its 12 words too, in case this page is ever gone.';
     const steps = {
@@ -815,11 +803,10 @@
       card.append(ol);
       const box = $('a_txt');
       if (mode === 'phone' || mode === 'old') {
-        const go = btn(make ? 'Make a poem' : 'Type it in');
+        const go = btn(make ? 'Make a story' : 'Type it in');
         go.onclick = () => { close(); if (make) { const d = $('a_dice'); if (d) d.click(); } else if (box) box.focus(); };
         card.append(go);
-        if (make) card.append(bipToggle());
-        if (make) { const hw = btn('Make a hidden wallet', 'w_soft', 'One poem, two wallets: the words as written, and the same words in your own order.'); hw.onclick = () => openHidden(); card.append(hw); }
+        if (make) { const hw = btn('Make a hidden wallet', 'w_soft', 'One story, two wallets: the words as written, and the same words in your own order.'); hw.onclick = () => openHidden(); card.append(hw); }
         if (mode === 'old') { const sc = btn('Scan the watch key', 'w_soft', 'On this phone, once the old phone shows it'); sc.onclick = () => scanIntoBox(); card.append(sc); }
       } else { const sc = btn('Scan Jonemo\u2019s watch key'); sc.onclick = () => scanIntoBox(); card.append(sc); }
       closeBtn(card, 'Back').onclick = () => openStart(kind);
@@ -828,10 +815,10 @@
   const EXPLAIN = [
     ['BIP39 words or a phrase of your own', 'Almost every wallet uses BIP39: 12 or 24 words from one list of 2,048. This app lets you write a phrase that is anything you want, not just words from that list, and it turns that phrase into the 12 or 24 words for you.'],
     ['The phrase makes the seed, never the other way', 'The same phrase always gives the same 12 or 24 words, on any device and at any time. You can\u2019t go back: the 12 or 24 words never tell anyone your phrase.'],
-    ['Why a phrase is better than the seed alone', 'You choose it, so it can be a sentence you like, a poem you edited, or anything long enough. If you lose the 12 or 24 words, type the phrase here again and they come back, for this wallet or any other.'],
+    ['Why a phrase is better than the seed alone', 'You choose it, so it can be a sentence you like, a story you edited, or anything long enough. If you lose the 12 or 24 words, type the phrase here again and they come back, for this wallet or any other.'],
     ['Keep both on paper', 'Write down the phrase and its 12 or 24 words, by hand or printed, and keep them safe. If this page ever goes offline, the words still work in any BIP39 wallet. Keep a copy of the page from GitHub too (Download for offline use, below).'],
     ['A simple function anyone can rebuild', 'The phrase becomes the seed in three steps: make it lower case with single spaces, run PBKDF2-HMAC-SHA256 with the salt hiu-phrase-v1 and 200,000 rounds, and turn the first 16 bytes (32 for 24 words) into BIP39 words. Verify it yourself, below, has the same steps in a few lines of Python.'],
-    ['Use a phrase of your own', 'The poems are there for ideas. Change any word, or write your own. It only needs to be long enough, and the bar under the box shows when it is.'],
+    ['Use a phrase of your own', 'The stories are there for ideas. Change any word, or write your own. It only needs to be long enough, and the bar under the box shows when it is.'],
   ];
   function openExplainer() {
     sheet(colorsOf($('a_phraseCard')), card => {
@@ -959,12 +946,12 @@
   }
 
   /* ---------- Hidden wallet ----------
-     One poem, two wallets. Its words as written are the apparent wallet; the same words in the order you
+     One story, two wallets. Its words as written are the apparent wallet; the same words in the order you
      chose are the actual wallet. Both are valid BIP39 mnemonics: the last word of each is its own checksum.
      A new one always has 24 words: with 12, someone
-     who has the poem could try every order in under a minute; with 24 there are about 2 to the 71. A shorter one that somebody already has
-     still opens with its poem and its order, but none is made. The checksum has length/3 bits, so one poem in 256 fits at 24 words, and
-     Generate tries poems until one does.
+     who has the story could try every order in under a minute; with 24 there are about 2 to the 71. A shorter one that somebody already has
+     still opens with its story and its order, but none is made. The checksum has length/3 bits, so one story in 256 fits at 24 words, and
+     Generate tries stories until one does.
      The order is kept only while the page is open (never stored): it belongs on its own paper. */
   const MADE = 24, OPENS = [12, 15, 18, 21, 24];
   // A new order is random (the browser's secure random source): a pattern is the first thing someone would try.
@@ -985,7 +972,7 @@
   // Called by index.html each time it works out the seed: returns the words of the wallet to show.
   function walletWords(seed) {
     hidden.apparent = seed;
-    if (seed !== hidden.last) {   // new words: show the apparent wallet, unless they are the poem the hidden wallet search just made
+    if (seed !== hidden.last) {   // new words: show the apparent wallet, unless they are the story the hidden wallet search just made
       hidden.show = seed === hidden.expect ? 'hidden' : 'decoy'; hidden.expect = ''; hidden.last = seed; hidden.cacheKey = '';
     }
     const key = seed + '|' + (hidden.order || []).join(' ');
@@ -1010,7 +997,7 @@
     [...bar.children].forEach(b => b.classList.toggle('on', b.dataset.k === hidden.show));
   }
   const HIDDEN = {
-    ABOUT: 'One poem, two wallets. Its words as written open the apparent wallet. The same words in your own order open the actual wallet. Someone who finds the poem sees only the apparent wallet. To keep this secure, a hidden wallet always has ' + MADE + ' words.',
+    ABOUT: 'One story, two wallets. Its words as written open the apparent wallet. The same words in your own order open the actual wallet. Someone who finds the story sees only the apparent wallet. To keep this secure, a hidden wallet always has ' + MADE + ' words.',
     MADE, random: () => randomOrder(MADE).join(' '), average: 1 << (MADE / 3),
     start: () => hidden.order ? hidden.order.join(' ') : HIDDEN.random(),   // what Your order opens with: the order in use, or a new one
     // a phrase of fewer words is open, or is what the page is set to make: said before a new one is made
@@ -1026,30 +1013,30 @@
       hidden.order = o; hidden.count = String(n); hidden.show = 'hidden'; hidden.cacheKey = ''; window.RECOLOR = true;
     },
     check(text) { if (String(text).trim().split(/[\s,]+/).filter(Boolean).length < MADE) throw new Error('A hidden wallet always has ' + MADE + ' words: use each number from 1 to ' + MADE + ' once.'); return parseOrder(text, MADE); },   // the order for a new one
-    // tries poems until one fits the order, and shows that one; tell(tries, seconds) after each. false when stopped() says so
+    // tries stories until one fits the order, and shows that one; tell(tries, seconds) after each. false when stopped() says so
     async search(text, tell, stopped) {
       const n = MADE, o = HIDDEN.check(text), avg = HIDDEN.average, t0 = Date.now();
       for (let tries = 1; tries <= avg * 16; tries++) {
         if (stopped()) return false;
-        const g = window.APP_MAKE_POEM(n), words = await window.APP_PHRASE_WORDS(g.text, n);
+        const g = window.APP_MAKE_STORY(n), words = await window.APP_PHRASE_WORDS(g.text, n);
         tell(tries, Math.round((Date.now() - t0) / 1000)); if (stopped()) return false;
         if (words && fits(words, o)) { hidden.order = o; hidden.count = String(n); hidden.expect = words; hidden.cacheKey = ''; $('count').value = String(n); window.APP_SHOW_GENERATED(g); return true; }
       }
-      throw new Error('No poem fitted after ' + avg * 16 + ' tries. Try again, or try another order.');
+      throw new Error('No story fitted after ' + avg * 16 + ' tries. Try again, or try another order.');
     },
   };
   function openHidden() {
-    if (!window.HIU || !window.APP_MAKE_POEM) return;
+    if (!window.HIU || !window.APP_MAKE_STORY) return;
     sheet(colorsOf($('a_phraseCard')), card => {
       card.append(el('h2', null, 'Hidden wallet'));
       card.append(el('p', 'w_text', HIDDEN.ABOUT)); if (HIDDEN.note()) card.append(el('p', 'w_text', HIDDEN.note()));
       card.append(el('p', 'w_small', 'Your order: which word comes first, second and so on. The last number is the actual wallet\u2019s checksum word. It starts as a random order, which is much harder to guess than a pattern; you can type your own.'));
       const field = el('textarea', 'w_field w_mono'); field.rows = 2; field.spellcheck = false; field.autocapitalize = 'off'; card.append(field);
       const shuffle = btn('Another random order', 'w_soft'); card.append(shuffle);
-      const w = el('div', 'w_warn'); w.innerHTML = ICON.warn; w.append(el('span', null, 'Write the order on its own paper, kept apart from the poem. Without it, the actual wallet can\u2019t be found or opened, and this page doesn\u2019t keep it.')); card.append(w);
+      const w = el('div', 'w_warn'); w.innerHTML = ICON.warn; w.append(el('span', null, 'Write the order on its own paper, kept apart from the story. Without it, the actual wallet can\u2019t be found or opened, and this page doesn\u2019t keep it.')); card.append(w);
       const err = el('div', 'w_err'); card.append(err);
       const prog = el('div', 'w_prog'); prog.hidden = true; const fill = el('i'); prog.append(fill); const progText = el('div', 'w_small'); progText.hidden = true; card.append(prog, progText);
-      const gen = btn('Generate a hidden wallet', null, 'Tries poems until one fits your order: about ' + HIDDEN.average + ' on average'); card.append(gen);
+      const gen = btn('Generate a hidden wallet', null, 'Tries stories until one fits your order: about ' + HIDDEN.average + ' on average'); card.append(gen);
       const useBox = btn('Check the phrase in the box', 'w_soft'); card.append(useBox);
       const cancel = closeBtn(card, 'Cancel');
       field.value = HIDDEN.start(); useBox.hidden = !HIDDEN.has(); shuffle.onclick = () => { field.value = HIDDEN.random(); };
@@ -1064,7 +1051,7 @@
         try {
           await HIDDEN.search(field.value, (tries, secs) => {
             fill.style.width = Math.min(100, tries / avg * 70) + '%';   // a rough guide: avg tries is the average
-            progText.textContent = 'Tried ' + tries + (tries === 1 ? ' poem' : ' poems') + ', ' + secs + ' s';
+            progText.textContent = 'Tried ' + tries + (tries === 1 ? ' story' : ' stories') + ', ' + secs + ' s';
           }, () => stop || !$('w_sheet'));   // Stop, or the pop-up was closed
           close();
         } catch (e) { err.textContent = e.message; gen.disabled = false; field.disabled = false; shuffle.disabled = false; }
@@ -1120,7 +1107,7 @@
       oc.dataset.k = ok; const b = oc.querySelector('.w_body'); b.replaceChildren();
       const grid = el('div', 'w_grid');
       (hidden.order || []).forEach((n, i) => { const d = el('div'); d.append(el('small', null, (i + 1) + '.'), document.createTextNode(' ' + n)); grid.append(d); });
-      b.append(grid, el('p', 'w_note2', 'The words of the poem in this order open the actual wallet. Keep this on its own paper, apart from the poem.'));
+      b.append(grid, el('p', 'w_note2', 'The words of the story in this order open the actual wallet. Keep this on its own paper, apart from the story.'));
     }
     if (pc.dataset.k !== pass.text) {
       pc.dataset.k = pass.text; const b = pc.querySelector('.w_body'); b.replaceChildren();

@@ -1,5 +1,15 @@
 # Change log
 
+## 0.1.0 (2026-12-29)
+
+The first version that's also an app for iPhone and Android. The tab and the app are made from the same files.
+
+- **In the app, Shazam is asked first**, through Apple's ShazamKit, after 4 and 8 seconds and at the end. As soon as it knows the song, the microphone goes off. Apple gets a fingerprint of the sound, never the recording.
+- When Shazam doesn't know it, the same recording goes on to the old tunes, and then to people. The people are still made up and say so.
+- A song that Shazam named leads to Apple Music, as Apple asks.
+- The app is called Which Song for now: Apple doesn't allow Shazam in the name of an app.
+- In the tab, the ring around the record stays clear of the title.
+
 ## 0.0.2 (2026-12-29)
 
 - Listening and playing stop when another page of the site around it is opened, also while the phone is still asking for the microphone.

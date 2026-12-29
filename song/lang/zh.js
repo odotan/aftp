@@ -102,5 +102,14 @@ LANG.words({
 "Send it to a friend": "发给朋友",
 "Find a song": "找一首歌",
 "Help others": "帮助别人",
-"Back": "返回"
+"Back": "返回",
+"This is a try-out: the people and their answers are made up. To name a song, Apple gets a fingerprint of the sound, never the recording.": "这是试用版：里面的人和回答都是编的。为了认出歌曲，Apple 会收到声音的指纹，但绝不会收到录音。",
+"Open the settings": "打开设置",
+"Listen on Apple Music": "在 Apple Music 上听",
+"The app isn’t allowed to listen. You can change that in the phone’s settings, or describe the song.": "应用没有权限听声音。你可以在手机设置里更改，或者描述这首歌。",
+"First it asks Shazam, Apple’s music recognition. Then it compares your voice with {n} old tunes. When nobody knows it, it asks people.": "先问 Shazam，也就是 Apple 的音乐识别，再把你的声音和 {n} 首老曲子比较。都认不出来，就去问大家。",
+"Recognized by Shazam": "由 Shazam 识别",
+"Shazam couldn’t be asked just now, and it isn’t one of the {n} old tunes that I know.": "现在没能问到 Shazam，它也不在我知道的 {n} 首老曲子里。",
+"Shazam doesn’t know it, and it isn’t one of the {n} old tunes that I know. Someone else may.": "Shazam 不知道这首歌，它也不在我知道的 {n} 首老曲子里。也许别人知道。",
+"Your list and recordings are only on this phone. To name a song, Apple gets a fingerprint of the sound, never the recording. A recording goes to someone only when you send it to a friend.": "你的列表和录音只在这部手机上。为了认出歌曲，Apple 会收到声音的指纹，但绝不会收到录音。只有你发给朋友，录音才会到别人那里。"
 });

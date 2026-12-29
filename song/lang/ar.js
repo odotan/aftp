@@ -102,5 +102,14 @@ LANG.words({
 "Send it to a friend": "إرسال إلى صديق",
 "Find a song": "البحث عن أغنية",
 "Help others": "مساعدة الآخرين",
-"Back": "رجوع"
+"Back": "رجوع",
+"This is a try-out: the people and their answers are made up. To name a song, Apple gets a fingerprint of the sound, never the recording.": "هذه تجربة: الأشخاص وإجاباتهم من الخيال. للتعرف على أغنية، تحصل Apple على بصمة للصوت، وليس على التسجيل أبدًا.",
+"Open the settings": "فتح الإعدادات",
+"Listen on Apple Music": "الاستماع على Apple Music",
+"The app isn’t allowed to listen. You can change that in the phone’s settings, or describe the song.": "لا يُسمح للتطبيق بالاستماع. يمكن تغيير ذلك في إعدادات الهاتف، أو وصف الأغنية.",
+"First it asks Shazam, Apple’s music recognition. Then it compares your voice with {n} old tunes. When nobody knows it, it asks people.": "يسأل أولًا Shazam، خدمة Apple للتعرف على الموسيقى. ثم يقارن صوتك بألحان قديمة عددها {n}. وإن لم يعرفها أحد، يسأل الناس.",
+"Recognized by Shazam": "تعرّف عليها Shazam",
+"Shazam couldn’t be asked just now, and it isn’t one of the {n} old tunes that I know.": "لم يكن ممكنًا سؤال Shazam الآن، وهي ليست من الألحان القديمة التي أعرفها، وعددها {n}.",
+"Shazam doesn’t know it, and it isn’t one of the {n} old tunes that I know. Someone else may.": "لا يعرفها Shazam، وليست من الألحان القديمة التي أعرفها، وعددها {n}. ربما يعرفها شخص آخر.",
+"Your list and recordings are only on this phone. To name a song, Apple gets a fingerprint of the sound, never the recording. A recording goes to someone only when you send it to a friend.": "قائمتك وتسجيلاتك موجودة على هذا الهاتف فقط. للتعرف على أغنية، تحصل Apple على بصمة للصوت، وليس على التسجيل أبدًا. لا يصل التسجيل إلى أحد إلا عند إرساله إلى صديق."
 });

@@ -102,5 +102,14 @@ LANG.words({
 "Send it to a friend": "友だちに送る",
 "Find a song": "曲を探す",
 "Help others": "人を助ける",
-"Back": "戻る"
+"Back": "戻る",
+"This is a try-out: the people and their answers are made up. To name a song, Apple gets a fingerprint of the sound, never the recording.": "これはお試し版です。出てくる人も答えも架空のものです。曲を調べるとき、Appleには音の指紋だけが届き、録音は届きません。",
+"Open the settings": "設定を開く",
+"Listen on Apple Music": "Apple Musicで聞く",
+"The app isn’t allowed to listen. You can change that in the phone’s settings, or describe the song.": "アプリは音を聞くことを許可されていません。スマホの設定で変えるか、曲を言葉で説明してください。",
+"First it asks Shazam, Apple’s music recognition. Then it compares your voice with {n} old tunes. When nobody knows it, it asks people.": "まずAppleの音楽認識、Shazamに聞きます。次に、あなたの声を昔の{n}曲とくらべます。それでもわからないときは、みんなに聞きます。",
+"Recognized by Shazam": "Shazamが見つけました",
+"Shazam couldn’t be asked just now, and it isn’t one of the {n} old tunes that I know.": "今はShazamに聞けませんでした。知っている昔の{n}曲の中にもありません。",
+"Shazam doesn’t know it, and it isn’t one of the {n} old tunes that I know. Someone else may.": "Shazamも知らない曲で、知っている昔の{n}曲の中にもありません。ほかの人なら知っているかもしれません。",
+"Your list and recordings are only on this phone. To name a song, Apple gets a fingerprint of the sound, never the recording. A recording goes to someone only when you send it to a friend.": "リストと録音は、このスマホの中だけにあります。曲を調べるとき、Appleには音の指紋だけが届き、録音は届きません。録音がだれかに届くのは、あなたが友だちに送ったときだけです。"
 });

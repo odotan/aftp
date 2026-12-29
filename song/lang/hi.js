@@ -102,5 +102,14 @@ LANG.words({
 "Send it to a friend": "दोस्त को भेजें",
 "Find a song": "गाना ढूँढें",
 "Help others": "दूसरों की मदद करें",
-"Back": "वापस"
+"Back": "वापस",
+"This is a try-out: the people and their answers are made up. To name a song, Apple gets a fingerprint of the sound, never the recording.": "यह एक ट्रायल है: लोग और उनके जवाब काल्पनिक हैं। गाना पहचानने के लिए Apple को आवाज़ का एक फ़िंगरप्रिंट मिलता है, रिकॉर्डिंग कभी नहीं।",
+"Open the settings": "सेटिंग खोलें",
+"Listen on Apple Music": "Apple Music पर सुनें",
+"The app isn’t allowed to listen. You can change that in the phone’s settings, or describe the song.": "ऐप को सुनने की इजाज़त नहीं है। इसे फ़ोन की सेटिंग में बदलें, या गाने के बारे में बताएँ।",
+"First it asks Shazam, Apple’s music recognition. Then it compares your voice with {n} old tunes. When nobody knows it, it asks people.": "पहले यह Shazam से पूछता है, जो Apple की संगीत पहचान है। फिर आपकी आवाज़ को {n} पुरानी धुनों से मिलाता है। किसी को पता न हो, तो लोगों से पूछता है।",
+"Recognized by Shazam": "Shazam ने पहचाना",
+"Shazam couldn’t be asked just now, and it isn’t one of the {n} old tunes that I know.": "अभी Shazam से पूछा नहीं जा सका, और यह उन {n} पुरानी धुनों में नहीं है जो ऐप जानता है।",
+"Shazam doesn’t know it, and it isn’t one of the {n} old tunes that I know. Someone else may.": "Shazam इसे नहीं जानता, और यह उन {n} पुरानी धुनों में नहीं है जो ऐप जानता है। शायद कोई और जानता हो।",
+"Your list and recordings are only on this phone. To name a song, Apple gets a fingerprint of the sound, never the recording. A recording goes to someone only when you send it to a friend.": "आपकी सूची और रिकॉर्डिंग सिर्फ़ इस फ़ोन पर हैं। गाना पहचानने के लिए Apple को आवाज़ का एक फ़िंगरप्रिंट मिलता है, रिकॉर्डिंग कभी नहीं। रिकॉर्डिंग किसी के पास तभी जाती है जब आप उसे दोस्त को भेजते हैं।"
 });

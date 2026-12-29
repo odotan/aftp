@@ -102,5 +102,14 @@ LANG.words({
 "Send it to a friend": "Отправить другу",
 "Find a song": "Найти песню",
 "Help others": "Помочь другим",
-"Back": "Назад"
+"Back": "Назад",
+"This is a try-out: the people and their answers are made up. To name a song, Apple gets a fingerprint of the sound, never the recording.": "Это проба: люди и их ответы выдуманы. Чтобы узнать песню, Apple получает отпечаток звука, а не саму запись.",
+"Open the settings": "Открыть настройки",
+"Listen on Apple Music": "Послушать в Apple Music",
+"The app isn’t allowed to listen. You can change that in the phone’s settings, or describe the song.": "Приложению нельзя слушать. Это можно изменить в настройках телефона, или опиши песню.",
+"First it asks Shazam, Apple’s music recognition. Then it compares your voice with {n} old tunes. When nobody knows it, it asks people.": "Сначала приложение спрашивает Shazam, распознавание музыки от Apple. Потом сравнивает твой голос со старыми мелодиями, их {n}. Если никто не знает песню, спрашивает людей.",
+"Recognized by Shazam": "Узнано через Shazam",
+"Shazam couldn’t be asked just now, and it isn’t one of the {n} old tunes that I know.": "Сейчас не получилось спросить Shazam, а среди старых мелодий, которые знает приложение ({n}), её нет.",
+"Shazam doesn’t know it, and it isn’t one of the {n} old tunes that I know. Someone else may.": "Shazam её не знает, и среди старых мелодий, которые знает приложение ({n}), её нет. Может быть, знает кто-то другой.",
+"Your list and recordings are only on this phone. To name a song, Apple gets a fingerprint of the sound, never the recording. A recording goes to someone only when you send it to a friend.": "Твой список и записи есть только на этом телефоне. Чтобы узнать песню, Apple получает отпечаток звука, а не саму запись. Запись попадёт к кому-то, только если отправить её другу."
 });

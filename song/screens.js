@@ -1,8 +1,8 @@
 // What the app shows. It listens and tries to name the song by itself (core.js). When it can't, it asks people, with the same recording.
 // In this try-out there's no server: the people who answer are made up and say so, or someone answers on this same phone.
 const SCREENS = (() => {
-  const VERSION = '0.0.2', NAME = 'Human Shazam';      // a working name: it stands only here, in index.html and in manifest.webmanifest
-  const LISTEN = 15, TELL = 40;                        // seconds: a song, and someone who describes one
+  const VERSION = '0.1.0', APP = PHONE.real, NAME = APP ? 'Which Song' : 'Human Shazam';      // both are working names. Shazam is a trademark of Apple, and Apple doesn't allow it in an app's name
+  const LISTEN = APP ? 12 : 15, TELL = 40;                        // seconds: a song, and someone who describes one
   const PART = new URLSearchParams(location.search).has('part'), page = document.getElementById('page'), tabs = document.getElementById('tabs');
   if (PART) { document.documentElement.classList.add('part'); new ResizeObserver(() => parent.postMessage({ height: document.body.offsetHeight }, '*')).observe(document.body); }
 
@@ -60,49 +60,51 @@ const SCREENS = (() => {
   // ---- the screens ----
   let open = 'start', song = null, note = '', ear = null, wait = [];
   const later = (f, ms) => wait.push(setTimeout(f, ms));
-  function go(to, more = {}) { wait.forEach(clearTimeout); wait = []; SOUND.silence(); note = ''; open = to; Object.assign(state, more); draw(); if (PART) parent.postMessage({ top: true }, '*'); else page.scrollTop = 0; page.querySelector('h1')?.focus({ preventScroll: true }); }
+  function go(to, more = {}) { wait.forEach(clearTimeout); wait = []; SOUND.silence(); note = ''; state.barred = false; open = to; Object.assign(state, more); draw(); if (PART) parent.postMessage({ top: true }, '*'); else page.scrollTop = 0; page.querySelector('h1')?.focus({ preventScroll: true }); }
   const state = {};
-  const TRY = () => say('p', LANG('This is a try-out: the people and their answers are made up. Nothing leaves your phone unless you send it to a friend.'), { className: 'small' });
+  const TRY = () => say('p', APP ? LANG('This is a try-out: the people and their answers are made up. To name a song, Apple gets a fingerprint of the sound, never the recording.') : LANG('This is a try-out: the people and their answers are made up. Nothing leaves your phone unless you send it to a friend.'), { className: 'small' });
+  const settings = () => state.barred && button(LANG('Open the settings'), () => PHONE.ask('settings'), 'slim quiet');
+  const listen = (title, by, at) => at ? link(LANG('Listen on Apple Music'), at) : link(LANG('Listen on YouTube'), where(title, by));      // a song that Shazam named leads to Apple Music: Apple asks for that
 
-  async function hear(seconds, then) {
+  async function hear(seconds, then, find) {
     if (ear) { ear.stop(); return; }
-    note = ''; SOUND.silence(); const disc = page.querySelector('.record.main'), told = page.querySelector('.told');
+    note = ''; state.barred = false; SOUND.silence(); const disc = page.querySelector('.record.main'), told = page.querySelector('.told');
     const no = text => { note = text; draw(); };
     if (!SOUND.can()) return no(LANG('This browser doesn’t let the page listen. You can still describe the song.'));
-    let on, left = false; const busy = ear = { stop: () => { left = true; on?.stop(); } }; told.textContent = LANG('Your phone may ask if the page can use the microphone.');
+    let on, left = false; const busy = ear = { stop: () => { left = true; on?.stop(); } }; told.textContent = APP ? '' : LANG('Your phone may ask if the page can use the microphone.');
     try {
       on = await SOUND.listen(seconds, (line, loud, t) => {
         if (!disc.isConnected) return on?.stop(); disc.classList.add('hears'); if (disc.dataset.sign !== 'stop') { disc.dataset.sign = 'stop'; sign(disc, 'stop'); disc.setAttribute('aria-label', LANG('Stop')); told.textContent = LANG('Listening. Tap the record when you’re done.'); }
         disc.style.setProperty('--loud', Math.min(1, loud * 9).toFixed(2)); disc.querySelector('.groove').setAttribute('d', groove(line, Math.min(1, t / seconds)));
-      });
+      }, find);
       if (left) on.stop(); tell(); const got = await on.done; if (ear === busy) ear = null; tell(); if (!disc.isConnected) return;
       if (got.loud < .004) return no(LANG('I didn’t hear anything. Try once more, closer to the phone.'));
       then(got);
-    } catch (e) { if (ear === busy) ear = null; tell(); if (disc.isConnected) no(e.name === 'NotAllowedError' ? LANG('The page isn’t allowed to listen. You can change that in your browser’s settings, or describe the song.') : LANG('The microphone didn’t start. Try once more, or describe the song.')); }
+    } catch (e) { if (ear === busy) ear = null; tell(); if (disc.isConnected) no(e.name === 'NotAllowedError' ? APP ? (state.barred = true, LANG('The app isn’t allowed to listen. You can change that in the phone’s settings, or describe the song.')) : LANG('The page isn’t allowed to listen. You can change that in your browser’s settings, or describe the song.') : LANG('The microphone didn’t start. Try once more, or describe the song.')); }
   }
 
   const views = {
     start: () => [
       say('h1', LANG('Which song is it?')),
       record({ sign: 'mic', name: LANG('Listen'), go: () => hear(LISTEN, got => {
-        song = { ...fresh(), line: thin(got.line), blob: got.blob }; go('think'); later(() => { const r = CORE.name(got.line); r.found.length ? go('found', { tunes: r.found }) : go('ask', { missed: true }); }, 700);
-      }) }),
+        song = { ...fresh(), line: thin(got.line), blob: got.blob }; if (got.known) return go('found', { tunes: [got.known] }); go('think'); later(() => { const r = CORE.name(got.line); r.found.length ? go('found', { tunes: r.found }) : go('ask', { missed: true, unreached: got.unreached }); }, 700);
+      }, APP) }),
       say('p', note || LANG('Tap the record, then play the song, hum it or sing it.'), { className: 'told', role: 'status' }),
-      button(LANG('I can only describe it'), () => { song = fresh(); go('ask', { missed: false }); }, 'quiet'),
-      say('p', LANG('First the app tries to name it by itself. When it can’t, it asks people.')), TRY(),
+      settings(), button(LANG('I can only describe it'), () => { song = fresh(); go('ask', { missed: false }); }, 'quiet'),
+      say('p', APP ? LANG('First it asks Shazam, Apple’s music recognition. Then it compares your voice with {n} old tunes. When nobody knows it, it asks people.', { n: CORE.tunes.length }) : LANG('First the app tries to name it by itself. When it can’t, it asks people.')), TRY(),
     ],
     think: () => [say('h1', LANG('Looking for it')), Object.assign(record({ line: song.line }), { className: 'record turns' }), say('p', LANG('Comparing it with the {n} tunes that it knows by itself.', { n: CORE.tunes.length }), { className: 'told', role: 'status' })],
     found: () => [
       say('h1', state.tunes.length > 1 ? LANG('Is it one of these?') : LANG('Is it this one?')),
-      ...state.tunes.map(t => box('one', tuned(t, true), box('words', say('h2', nice(t.name)), say('p', nice(t.by))), box('pair', button(LANG('Yes, that’s it'), () => settle({ title: t.name, by: t.by, how: 'app' })), link(LANG('Listen on YouTube'), where(t.name, ''))))),
+      ...state.tunes.map(t => box('one', t.shazam ? own(song, true) : tuned(t, true), box('words', say('h2', nice(t.name)), t.by && say('p', nice(t.by)), t.shazam && say('p', LANG('Recognized by Shazam'), { className: 'small' })), box('pair', button(LANG('Yes, that’s it'), () => settle({ title: t.name, by: t.by, how: t.shazam ? 'shazam' : 'app', link: t.link })), listen(t.name, t.shazam ? t.by : '', t.link)))),
       button(LANG('No, ask people'), () => go('ask', { missed: false }), 'quiet'),
     ],
     ask: () => [
       say('h1', LANG('Let’s ask people')),
-      state.missed && say('p', LANG('I didn’t recognize it. So far I know only {n} old tunes by myself, so someone else may know it.', { n: CORE.tunes.length })),
+      state.missed && say('p', !APP ? LANG('I didn’t recognize it. So far I know only {n} old tunes by myself, so someone else may know it.', { n: CORE.tunes.length }) : state.unreached ? LANG('Shazam couldn’t be asked just now, and it isn’t one of the {n} old tunes that I know.', { n: CORE.tunes.length }) : LANG('Shazam doesn’t know it, and it isn’t one of the {n} old tunes that I know. Someone else may.', { n: CORE.tunes.length })),
       song.line.length ? own(song) : record({ sign: 'mic', name: LANG('Record it'), go: () => again() }),
       say('p', note || (song.line.length ? LANG('This is what people will hear.') : LANG('Tap the record to say or sing what you remember, or write it below.')), { className: 'told', role: 'status' }),
-      song.line.length > 0 && button(LANG('Record it again'), () => { SOUND.drop(song.id); song.line = []; song.blob = null; go('ask', { missed: false }); }, 'slim quiet'),
+      settings(), song.line.length > 0 && button(LANG('Record it again'), () => { SOUND.drop(song.id); song.line = []; song.blob = null; go('ask', { missed: false }); }, 'slim quiet'),
       say('label', [say('b', LANG('What do you remember?')), say('textarea', [], { value: song.text, maxLength: 400, rows: 3, dir: 'auto', placeholder: LANG('A few words of it, who sings it, where you heard it'), oninput: e => { song.text = e.target.value; tell(); } })], { className: 'field' }),
       box('field', say('b', LANG('What kind of music is it?')), choose(KINDS, k => song.kinds.includes(k), k => { song.kinds = song.kinds.includes(k) ? song.kinds.filter(x => x !== k) : [...song.kinds, k]; }, LANG('What kind of music is it?'))),
       box('field', say('b', LANG('When is it from?')), choose(TIMES, k => song.time === k, k => { song.time = song.time === k ? '' : k; }, LANG('When is it from?'))),
@@ -131,7 +133,7 @@ const SCREENS = (() => {
     done: () => [
       say('h1', LANG('Found it')),
       box('one', box('words', say('h2', song.found.made ? song.found.title : nice(song.found.title)), song.found.by && say('p', song.found.made ? song.found.by : nice(song.found.by)))),
-      song.found.made ? say('p', LANG('This answer was made up for the try-out, so there’s no such song.')) : link(LANG('Listen on YouTube'), where(song.found.title, song.found.how === 'people' ? song.found.by : '')),
+      song.found.made ? say('p', LANG('This answer was made up for the try-out, so there’s no such song.')) : listen(song.found.title, song.found.how === 'app' ? '' : song.found.by, song.found.link),
       say('p', LANG('Your recording is deleted now. The song stays in Your songs.'), { className: 'small' }),
       button(LANG('Find another song'), () => go('start')),
     ],
@@ -147,11 +149,11 @@ const SCREENS = (() => {
     mine: () => [
       say('h1', LANG('Your songs')),
       ...songs.map(s => box('one', s.found ? null : own(s, true), box('words', say('h2', s.found ? s.found.made ? s.found.title : nice(s.found.title) : LANG('Still looking')), say('p', s.found ? s.found.made ? LANG('{by}, made up', { by: s.found.by }) : nice(s.found.by || '') : kinds(s) || LANG('Any kind of music')), !s.found && s.text && say('p', s.text, { dir: 'auto', translate: false, className: 'quote' }), say('p', LANG.date(s.at, { day: 'numeric', month: 'long' }), { className: 'small' })),
-        box('pair', s.found ? s.found.made ? null : link(LANG('Listen on YouTube'), where(s.found.title, s.found.how === 'people' ? s.found.by : '')) : button(LANG('Open'), () => { song = s; go('asked'); }), button(LANG('Delete'), () => { songs = songs.filter(x => x !== s); save(); SOUND.drop(s.id); SOUND.silence(); draw(); }, 'quiet')))),
+        box('pair', s.found ? s.found.made ? null : listen(s.found.title, s.found.how === 'app' ? '' : s.found.by, s.found.link) : button(LANG('Open'), () => { song = s; go('asked'); }), button(LANG('Delete'), () => { songs = songs.filter(x => x !== s); save(); SOUND.drop(s.id); SOUND.silence(); draw(); }, 'quiet')))),
       !songs.length && say('p', LANG('Songs that you find or ask about are listed here.')),
       songs.length > 1 && button(state.sure ? LANG('Yes, delete everything') : LANG('Delete everything'), () => { if (!state.sure) { state.sure = true; return draw(); } state.sure = false; songs = []; save(); SOUND.clear(); draw(); }, 'quiet'),
-      box('panel', say('h2', LANG('What’s kept')), say('p', LANG('Your list and recordings are only in this browser, on this phone. The page can’t send them anywhere by itself. A recording goes to someone only when you send it to a friend.'))),
-      say('p', [say('a', LANG('Version {n}', { n: VERSION }), { href: 'CHANGELOG.md', target: '_blank', rel: 'noopener' }), ...PART ? [] : [' · ', say('a', 'aftpeople.net', { href: `https://aftpeople.net/${LANG.now}/song`, translate: false })]], { className: 'small' }),
+      box('panel', say('h2', LANG('What’s kept')), say('p', APP ? LANG('Your list and recordings are only on this phone. To name a song, Apple gets a fingerprint of the sound, never the recording. A recording goes to someone only when you send it to a friend.') : LANG('Your list and recordings are only in this browser, on this phone. The page can’t send them anywhere by itself. A recording goes to someone only when you send it to a friend.'))),
+      say('p', [APP ? LANG('Version {n}', { n: VERSION }) : say('a', LANG('Version {n}', { n: VERSION }), { href: 'CHANGELOG.md', target: '_blank', rel: 'noopener' }), ...PART ? [] : [' · ', say('a', 'aftpeople.net', { href: `https://aftpeople.net/${LANG.now}/song`, translate: false })]], { className: 'small' }),
     ],
   };
 
@@ -174,12 +176,13 @@ const SCREENS = (() => {
   function settle(found) { SOUND.drop(song.id); delete song.blob; song.found = found; song.line = []; song.answers = []; if (!songs.includes(song)) songs.unshift(song); save(); go('done'); }
 
   // Sending it to a friend is real: the phone's own share menu opens, and nothing goes out before a person is picked there. Where a browser can't share a recording, it can be saved.
-  const file = blob => new File([blob], /mp4/.test(blob.type) ? 'song.m4a' : /ogg/.test(blob.type) ? 'song.ogg' : 'song.webm', { type: blob.type.split(';')[0] });
+  const file = blob => new File([blob], /wav/.test(blob.type) ? 'song.wav' : /mp4/.test(blob.type) ? 'song.m4a' : /ogg/.test(blob.type) ? 'song.ogg' : 'song.webm', { type: blob.type.split(';')[0] });
   const words = () => [LANG('Do you know this song?'), song.text.trim()].filter(Boolean).join('\n');
   function friend() {
     const told = say('p', '', { className: 'small', role: 'status' });
     const send = async () => {
       const blob = song.blob || (song.line.length ? await SOUND.read(song.id) : null), what = blob ? { files: [file(blob)], text: words() } : { text: words() };
+      if (PHONE.real) { await PHONE.ask('share', { text: words(), ...blob && { file: await PHONE.text(blob), name: file(blob).name } }); return; }
       if (navigator.share && (!blob || navigator.canShare?.(what))) { try { await navigator.share(what); } catch {} return; }
       if (blob) { const url = URL.createObjectURL(blob), a = say('a', '', { href: url, download: file(blob).name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 9000); told.textContent = LANG('The recording is saved, so you can send it yourself.'); return; }
       try { await navigator.clipboard.writeText(words()); told.textContent = LANG('Copied, so you can paste it into a message.'); } catch {}
@@ -199,6 +202,9 @@ const SCREENS = (() => {
   }
   // Another page of the site is in front: nothing listens or plays behind it.
   addEventListener('message', e => { if (e.source === parent && e.origin === location.origin && e.data?.front === false) { ear?.stop(); SOUND.silence(); } });
+  // The phone's own way back: true when there was somewhere to go.
+  const back = () => { const b = page.querySelector('.back'); if (b) b.click(); else if (open !== 'start') { ear?.stop(); go('start'); } else return false; return true; };
+  if (APP) PHONE.ask('ready');
   document.title = NAME; if (!PART) document.getElementById('name').textContent = NAME; LANG.page(); draw();
-  return { VERSION, go, get song() { return song; }, get songs() { return songs; }, get open() { return open; } };
+  return { VERSION, go, back, get song() { return song; }, get songs() { return songs; }, get open() { return open; } };
 })();

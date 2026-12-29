@@ -102,5 +102,14 @@ LANG.words({
 "Send it to a friend": "Mandar para um amigo",
 "Find a song": "Achar uma música",
 "Help others": "Ajudar os outros",
-"Back": "Voltar"
+"Back": "Voltar",
+"This is a try-out: the people and their answers are made up. To name a song, Apple gets a fingerprint of the sound, never the recording.": "Isto é um teste: as pessoas e as respostas são inventadas. Para reconhecer uma música, a Apple recebe uma impressão digital do som, nunca a gravação.",
+"Open the settings": "Abrir os ajustes",
+"Listen on Apple Music": "Ouvir no Apple Music",
+"The app isn’t allowed to listen. You can change that in the phone’s settings, or describe the song.": "O app não tem permissão para ouvir. Você pode mudar isso nos ajustes do celular ou descrever a música.",
+"First it asks Shazam, Apple’s music recognition. Then it compares your voice with {n} old tunes. When nobody knows it, it asks people.": "Primeiro ele pergunta ao Shazam, o reconhecimento de música da Apple. Depois compara sua voz com {n} melodias antigas. Se ninguém conhecer, pergunta às pessoas.",
+"Recognized by Shazam": "Reconhecida pelo Shazam",
+"Shazam couldn’t be asked just now, and it isn’t one of the {n} old tunes that I know.": "Não deu para perguntar ao Shazam agora, e não é uma das {n} melodias antigas que eu conheço.",
+"Shazam doesn’t know it, and it isn’t one of the {n} old tunes that I know. Someone else may.": "O Shazam não conhece, e não é uma das {n} melodias antigas que eu conheço. Talvez outra pessoa saiba.",
+"Your list and recordings are only on this phone. To name a song, Apple gets a fingerprint of the sound, never the recording. A recording goes to someone only when you send it to a friend.": "Sua lista e suas gravações ficam só neste celular. Para reconhecer uma música, a Apple recebe uma impressão digital do som, nunca a gravação. Uma gravação só chega a alguém quando você manda para um amigo."
 });

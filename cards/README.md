@@ -19,13 +19,14 @@ This is the look that Jonemo had before it became round, version 1.0.317 of [ODO
 | Path | What it holds |
 | --- | --- |
 | `index.html` | The page, its version (PAGE_VERSION), and the list of files it loads |
-| `js/page.js` | From phrase to words, the poems, the coins and addresses |
+| `js/page.js` | From phrase to words, the stories, the coins and addresses |
 | `js/wallet.js`, `js/wallet-ui.js` | Payments, signing, balances, the watch key and the pop-ups |
 | `js/sound.js` | Plays a payment as sound for a Jonemo that's offline |
 | `js/tab.js`, `css/tab.css` | How the page stands inside its tab: as tall as what's in it, with the tab's own background |
 | `js/update.js` | Loads a newer version when nothing is in progress |
 | `js/libraries.js`, `external/` | The outside libraries, exact copies, with their sources and hashes |
-| `dictionaries/` | Words for the poems. They play no part in turning a phrase into a wallet |
+| `shared/story.js` | The story's sentences and words, the same file as Jonemo's. They play no part in turning a phrase into a wallet |
+| `js/story.js` | Makes a story out of them, the same file as Jonemo's |
 
 ## An address of its own
 

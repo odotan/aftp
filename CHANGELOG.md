@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.112 (2026-12-29)
+
+- **Cards** 1.0.322: a new wallet starts from a silly story instead of a poem, the same as in Jonemo: four short sentences, or eight for 24 words. Any word can be changed. A phrase or poem from before still opens the same wallet.
+- **Jonemo**'s page says that a wallet is a story now.
+- **Human Shazam** 0.1.0: the ring around the record stays clear of the title. The app for phones is made from the same files.
+
 ## 0.1.111 (2026-12-29)
 
 - **Lost and Found** works right in its tab, as a try-out: a day on a map, saying what you lost, and the finds that fit where you were. Whoever found something keeps one thing back and asks for it, and both write to each other without a name or a number. The day, the finds and the people are made up, and nothing is sent.
