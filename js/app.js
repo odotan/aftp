@@ -1,5 +1,5 @@
 // A project's app, at work inside its own card. Every project that has one shows it in the same way: a short description, the app, and then the rest of the page.
-// The card's empty box with class "whole" stands where the app belongs. data-from: the site, or nothing for this one; data-path: its page there; data-own: the address where the app fills a whole window; data-allow: what it may ask the browser for.
+// The card's empty box with class "whole" stands where the app belongs. data-from: the site, or nothing for this one; data-path: its page there; data-own: the address where the app fills a whole window, if the page should show it; data-allow: what it may ask the browser for.
 // The app loads when its card is opened for the first time, and stays loaded and in its place, so nothing in it is lost: neither another page of the site nor filling the card touches it. There's no sandbox: ANY OS opens a small window for its login. The box gets an event, "frame", before the page loads.
 // An app that can say how high it is has class "tall": then it's a part of the page, there's one thing to scroll, and it's see-through. When it says that it needs a whole screen, as ANY OS does once it's open, it's as high as the others. Every other one is a bit lower than the card, so that the page can be scrolled past it. Its sign makes it fill the card, under a bar that stays in view.
 // The ways back into the frame: Back, the same sign in the same place, Escape, a press on the card's own tab, the browser's back button and a reload. An app that has the keyboard tells this page about an Escape that it had no use for itself: { smaller: true }.
@@ -18,11 +18,11 @@ for (const whole of document.querySelectorAll('.whole')) {
   const sheet = whole.closest('.sheet'), inside = sheet.querySelector('.inside'), { from = '', path: first, own, allow } = whole.dataset, tall = whole.matches('.tall');
   const sign = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   whole.innerHTML = `<div class="bar"><button type="button" class="back">${sign('M20 12H4M11 5L4 12L11 19')}<span>${LANG('Back')}</span></button><a target="_blank" rel="noopener" translate="no" dir="ltr"></a><button type="button" class="big-one" aria-label="${LANG('Make it bigger')}" title="${LANG('Make it bigger')}">${sign('M14 4H20V10M20 4L13.500 10.500M10 20H4V14M4 20L10.500 13.500')}</button><button type="button" class="small-one" title="${LANG('Make it smaller')}"><span>${LANG('Make it smaller')}</span>${sign('M20 10H14V4M14 10L20.500 3.500M4 14H10V20M10 14L3.500 20.500')}</button></div><div class="real"></div>`;
-  const [back, link, bigger, smaller] = whole.firstChild.children, box = whole.lastChild; link.href = own; link.textContent = link.href.replace(/^https?:\/\/|\/$/g, '');
+  const [back, link, bigger, smaller] = whole.firstChild.children, box = whole.lastChild; link.hidden = !own; if (own) { link.href = own; link.textContent = link.href.replace(/^https?:\/\/|\/$/g, ''); }
   const frames = new Map();                  // one for each page of it that was opened
   let shown = null, by = null, place = 0;
   function show(path) {
-    if (path === shown) return; shown = path; link.hidden = path !== first;
+    if (path === shown) return; shown = path; link.hidden = !own || path !== first;
     for (const [is, frame] of frames) frame.hidden = is !== path; if (frames.has(path)) return;
     const frame = Object.assign(document.createElement('iframe'), { src: `${from}${path}${path.includes('?') ? '&' : '?'}lang=${LANG.now}`, title: sheet.dataset.name, allow });
     frames.set(path, frame); if (tall && !from) frame.onload = () => {

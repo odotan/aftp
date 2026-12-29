@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.105 (2026-12-29)
+
+- **ANY OS** no longer has its address above it: "Open in new tab" at the foot does that.
+- **On a phone,** a page with an app has only arrows to its neighbors, since their names had no room beside the four signs.
+- **Cards** 1.0.321: nothing flashes behind it while it loads in its tab.
+
 ## 0.1.104 (2026-12-29)
 
 - **A made-up idea** looks the way it will once it's posted, and every tool is on one panel: beside the page on a computer, and a low strip under it on a phone, where one tap opens the rest. It can be put away, and a round sign brings it back. A page that someone writes has the same panel.

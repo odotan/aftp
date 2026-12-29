@@ -12,6 +12,8 @@
     return;
   }
   var root = document.documentElement, told = 0, card = null, top = 0; root.classList.add('in-tab');
+  // from the first moment on: css/tab.css, which says the same, is only read after the page's own background
+  document.head.append(Object.assign(document.createElement('style'), { textContent: 'html.in-tab, html.in-tab body { background: transparent !important; }' }));
   var app = function () { return document.getElementById('a_app'); };
   function tell() {
     if (!app()) return;

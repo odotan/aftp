@@ -2,6 +2,10 @@
 
 Versions up to 1.0.317 are in [ODOTAN/cards](https://github.com/ODOTAN/cards), which went on from there as Jonemo.
 
+## v1.0.321 (2026-12-29)
+
+- **In its tab** the app has no background of its own from the first moment on, so nothing flashes while it loads.
+
 ## v1.0.320 (2026-12-28)
 
 - **Open by itself**, the foot of the page has a link to the app's tab on aftpeople.net, in the same language.

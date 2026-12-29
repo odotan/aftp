@@ -177,6 +177,7 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .sheet:not(.on) .whole iframe { transform: translateX(-300vw); }      /* out of view, so the browser lets it rest */
 .bar { display: flex; align-items: center; justify-content: space-between; height: 48px; font-size: 17px; font-weight: 700; }
 .bar > * { display: flex; align-items: center; gap: 10px; height: 100%; }
+.bar .big-one { margin-inline-start: auto; }
 .bar a { color: var(--soft); font-weight: 400; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
 .bar svg { width: 24px; height: 24px; fill: none; stroke: var(--bright); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 [dir=rtl] .bar svg { transform: scaleX(-1); }

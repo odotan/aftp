@@ -130,6 +130,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   .own :is(button, a) { min-width: 42px; justify-content: center; }
   .near b { margin-inline-start: 5px; }
   .own span { display: none; }
+  .near:has(.alone) .to span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }      /* four signs leave no room for the neighbors' names */
 }
 /* on its side there's little height and a lot of width */
 @media (max-height: 520px) { :root { --round: 22px; --tab-h: 56px; --curve: 38px; --bar: 42px; } }
