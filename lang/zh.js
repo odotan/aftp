@@ -169,12 +169,10 @@ LANG.words({
 "You have it before you lose something": "东西还没丢，你就已经装好了它",
 "Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you.": "谁都认识丢过钥匙的人。这个失物招领应用一开始就在你的手机里，等你真的丢了东西，它就能帮上忙。",
 "It knows where you’ve been": "它知道你去过哪里",
-"The app follows where you go during the day.": "这个应用会记录你一天走过的地方。",
 "Say what you lost": "说说你丢了什么",
 "Someone else with the app finds it, and says what it is and where it was.": "另一个用这个应用的人捡到了它，说明是什么、在哪里捡到的。",
 "The two are matched": "把两边对上",
 "What was found in the places where you were that day may well be yours.": "在你那天去过的地方捡到的东西，很可能就是你的。",
-"An idea. Nobody has started on it yet.": "这是一个点子，还没有人开始做。",
 "See the food, then tap to order": "看到菜的样子，点一下就下单",
 "Prezzo is a menu that you use while you sit in the restaurant. Every dish has a picture. You tap what you want, and the kitchen gets your order right away.": "Prezzo 是你坐在餐厅里用的菜单。每道菜都有图片。想吃什么就点什么，厨房马上就能收到。",
 "Call the waiter": "叫服务员",
@@ -266,7 +264,6 @@ LANG.words({
 "People to say hi to, an example": "可以打招呼的人（例子）",
 "An idea": "一个点子",
 "Three payments, an example": "三笔付款（例子）",
-"A drawing of a map: someone’s way through the day, and a key that was found beside it": "一张手绘地图：某人一天走过的路线，路边有一把被人捡到的钥匙",
 "An idea, on hold": "一个点子，先放着",
 "A restaurant’s menu in pictures, to order from": "带图片的餐厅菜单，可以直接点菜",
 "A menu in pictures, an example": "带图片的菜单（例子）",
@@ -560,5 +557,11 @@ LANG.words({
 "They’ll get a notification, listen and answer. For now the people here are made up.": "他们会收到通知，听完再回答。目前这里的人是编的。",
 "It stays on your phone": "都留在你的手机里",
 "Nothing is sent. You can send your recording to a friend yourself.": "什么都不会发送。你可以自己把录音发给朋友。",
-"You can try it now. It’s the first version.": "现在就可以试用。这是第一个版本。"
+"You can try it now. It’s the first version.": "现在就可以试用。这是第一个版本。",
+"A try-out with made-up finds": "用虚构失物的试用版",
+"The app follows where you go during the day. That stays on your phone, and nobody else sees it.": "这个应用会记录你一天走过的地方。记录只留在你的手机里，别人看不到。",
+"Only the owner can answer": "只有失主答得出来",
+"Whoever found it keeps one thing back, and asks for it.": "捡到的人留一个细节不说，再拿它来问。",
+"No names, no numbers": "没有名字，没有号码",
+"You write to each other in the app, and it’s deleted once the thing is back.": "你们在应用里互相写消息，东西归还后全部删除。"
 });

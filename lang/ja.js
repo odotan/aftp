@@ -169,12 +169,10 @@ LANG.words({
 "You have it before you lose something": "なくす前から、手元にある",
 "Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you.": "鍵をなくした人は、誰のまわりにもいます。この落とし物アプリは最初からスマホに入っているので、いざ自分がなくしたときに役に立ちます。",
 "It knows where you’ve been": "どこにいたかを知っている",
-"The app follows where you go during the day.": "その日に行った場所を、アプリがたどっておきます。",
 "Say what you lost": "なくしたものを伝える",
 "Someone else with the app finds it, and says what it is and where it was.": "アプリを使っているほかの人が見つけて、何がどこにあったかを知らせます。",
 "The two are matched": "2つを照らし合わせる",
 "What was found in the places where you were that day may well be yours.": "その日あなたがいた場所で見つかったものなら、あなたのものかもしれません。",
-"An idea. Nobody has started on it yet.": "アイデアです。まだ誰も始めていません。",
 "See the food, then tap to order": "料理を見て、タップで注文",
 "Prezzo is a menu that you use while you sit in the restaurant. Every dish has a picture. You tap what you want, and the kitchen gets your order right away.": "Prezzoは、レストランの席で使うメニューです。どの料理にも写真があります。ほしいものをタップすると、すぐに厨房へ注文が届きます。",
 "Call the waiter": "店員さんを呼ぶ",
@@ -266,7 +264,6 @@ LANG.words({
 "People to say hi to, an example": "あいさつする相手（例）",
 "An idea": "アイデア",
 "Three payments, an example": "3つの支払い（例）",
-"A drawing of a map: someone’s way through the day, and a key that was found beside it": "地図の絵：ある人が一日に通った道と、そのそばで見つかった鍵",
 "An idea, on hold": "アイデア、お休み中",
 "A restaurant’s menu in pictures, to order from": "写真で見て注文できるレストランのメニュー",
 "A menu in pictures, an example": "写真つきのメニュー（例）",
@@ -560,5 +557,11 @@ LANG.words({
 "They’ll get a notification, listen and answer. For now the people here are made up.": "通知を受け取り、聞いて答えます。今のところ、ここに出てくる人は架空です。",
 "It stays on your phone": "スマホの中に残ります",
 "Nothing is sent. You can send your recording to a friend yourself.": "何も送信されません。録音は自分で友だちに送れます。",
-"You can try it now. It’s the first version.": "もう試せます。最初のバージョンです。"
+"You can try it now. It’s the first version.": "もう試せます。最初のバージョンです。",
+"A try-out with made-up finds": "作りものの落とし物でお試し",
+"The app follows where you go during the day. That stays on your phone, and nobody else sees it.": "その日に行った場所を、アプリがたどっておきます。記録はスマホの中だけに残り、ほかの人には見えません。",
+"Only the owner can answer": "答えられるのは持ち主だけ",
+"Whoever found it keeps one thing back, and asks for it.": "見つけた人はひとつだけ伏せておき、それを質問します。",
+"No names, no numbers": "名前も番号も出さない",
+"You write to each other in the app, and it’s deleted once the thing is back.": "アプリの中でやり取りをして、ものが戻ったらすべて削除されます。"
 });

@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.111 (2026-12-29)
+
+- **Lost and Found** works right in its tab, as a try-out: a day on a map, saying what you lost, and the finds that fit where you were. Whoever found something keeps one thing back and asks for it, and both write to each other without a name or a number. The day, the finds and the people are made up, and nothing is sent.
+- A link to Lost and Found by itself has its own picture.
+
 ## 0.1.110 (2026-12-29)
 
 - **Human Shazam** (a working name) is new, after Get Shawarma: hum, sing or play a song, and the app tries to name it by itself, from 79 old tunes. When it can't, it asks people. This is a try-out: those people and their answers are made up, and recordings stay on the phone.

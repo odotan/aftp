@@ -169,12 +169,10 @@ LANG.words({
 "You have it before you lose something": "היא אצלכם עוד לפני שאיבדתם משהו",
 "Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you.": "כולם מכירים מישהו שאיבד את המפתחות. אפליקציית האבדות והמציאות הזאת נמצאת בטלפון מההתחלה, אז היא יכולה לעזור כשזה קורה לכם.",
 "It knows where you’ve been": "היא יודעת איפה הייתם",
-"The app follows where you go during the day.": "האפליקציה עוקבת אחרי המקומות שבהם אתם עוברים במשך היום.",
 "Say what you lost": "ספרו מה איבדתם",
 "Someone else with the app finds it, and says what it is and where it was.": "מישהו אחר עם האפליקציה מוצא את זה, ומספר מה זה ואיפה זה היה.",
 "The two are matched": "מחברים בין השניים",
 "What was found in the places where you were that day may well be yours.": "מה שנמצא במקומות שבהם הייתם באותו יום, יכול מאוד להיות שלכם.",
-"An idea. Nobody has started on it yet.": "רעיון. אף אחד עוד לא התחיל לעבוד עליו.",
 "See the food, then tap to order": "רואים את האוכל, ומזמינים בהקשה",
 "Prezzo is a menu that you use while you sit in the restaurant. Every dish has a picture. You tap what you want, and the kitchen gets your order right away.": "Prezzo הוא תפריט שמשתמשים בו כשיושבים במסעדה. לכל מנה יש תמונה. מקישים על מה שרוצים, והמטבח מקבל את ההזמנה מיד.",
 "Call the waiter": "לקרוא למלצר",
@@ -266,7 +264,6 @@ LANG.words({
 "People to say hi to, an example": "אנשים להגיד להם היי, דוגמה",
 "An idea": "רעיון",
 "Three payments, an example": "שלושה תשלומים, דוגמה",
-"A drawing of a map: someone’s way through the day, and a key that was found beside it": "ציור של מפה: הדרך שמישהו עבר במשך היום, ומפתח שנמצא לידה",
 "An idea, on hold": "רעיון, בהמתנה",
 "A restaurant’s menu in pictures, to order from": "תפריט של מסעדה בתמונות, שאפשר להזמין ממנו",
 "A menu in pictures, an example": "תפריט בתמונות, דוגמה",
@@ -560,5 +557,11 @@ LANG.words({
 "They’ll get a notification, listen and answer. For now the people here are made up.": "הם יקבלו התראה, יקשיבו ויענו. בינתיים האנשים כאן מומצאים.",
 "It stays on your phone": "זה נשאר בטלפון שלכם",
 "Nothing is sent. You can send your recording to a friend yourself.": "שום דבר לא נשלח. אפשר לשלוח את ההקלטה לחבר בעצמכם.",
-"You can try it now. It’s the first version.": "כבר אפשר לנסות. זו הגרסה הראשונה."
+"You can try it now. It’s the first version.": "כבר אפשר לנסות. זו הגרסה הראשונה.",
+"A try-out with made-up finds": "התנסות עם מציאות מומצאות",
+"The app follows where you go during the day. That stays on your phone, and nobody else sees it.": "האפליקציה עוקבת אחרי המקומות שבהם אתם עוברים במשך היום. זה נשאר בטלפון שלכם, ואף אחד אחר לא רואה את זה.",
+"Only the owner can answer": "רק הבעלים יודעים לענות",
+"Whoever found it keeps one thing back, and asks for it.": "מי שמצא שומר לעצמו פרט אחד, ושואל עליו.",
+"No names, no numbers": "בלי שמות, בלי מספרים",
+"You write to each other in the app, and it’s deleted once the thing is back.": "כותבים זה לזה באפליקציה, והכול נמחק כשהדבר חוזר."
 });

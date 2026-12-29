@@ -71,12 +71,6 @@ const DRAW = (() => {
     + person({ x: 150, y: 452, look: 1, skin: skins[1], hair: ink.night, style: 'curls', top: ink.green, bottom: ink.deep, legs: 'M138 380L142 428M162 380L176 402L172 428', back: null, front: 'M168 330Q200 344 236 374' }) + limb('M226 364L262 398', ink.night, 8) + `<rect x="254" y="384" width="34" height="26" rx="6" fill="${ink.white}" stroke="${ink.night}" stroke-width="5" transform="rotate(45 271 397)"/>`
     + person({ x: 62, y: 584, look: 1, skin: skins[0], hair: ink.coral, style: 'long', top: ink.amber, bottom: ink.violet, front: 'M44 466Q20 420 40 366M82 466Q108 420 88 366' }) + `<circle cx="64" cy="336" r="40" fill="${ink.amber}"/><circle cx="64" cy="336" r="27" fill="#BFF3FF"/><path d="M50 338Q52 322 66 320" fill="none" stroke="${ink.white}" stroke-width="6" stroke-linecap="round"/>`
     + `<g class="fin">` + person({ x: 508, y: 584, look: -1, skin: skins[2], hair: ink.night, style: 'bun', top: ink.pink, bottom: ink.deep }) + `<path d="M396 400C438 424 456 470 454 530L390 500Z" fill="${ink.coral}"/>` + limb('M490 464Q470 500 440 482M526 466Q520 530 446 512', skins[2], 17) + `</g>`);
-  // a map of someone's day: their way through town, and a key that was found beside it
-  const map = () => svg('0 0 400 400', `<rect width="400" height="400" rx="34" fill="#F4EDE2"/><path d="M-10 268C90 244 130 330 230 306S360 250 410 262V410H-10Z" fill="#8FD8F2"/><path d="M232 26H372V128H232Z" fill="#A9DDB4"/>`
-    + `<path d="M0 84H400M0 200H400M96 0V252M212 0V288M316 0V262" stroke="#FFFFFF" stroke-width="17"/>`
-    + `<path d="M52 46V84H212V200H316V152" fill="none" stroke="${ink.night}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 15"/><circle cx="52" cy="44" r="13" fill="${ink.sky}" stroke="${ink.night}" stroke-width="6"/><circle cx="316" cy="148" r="13" fill="${ink.sky}" stroke="${ink.night}" stroke-width="6"/>`
-    + `<path d="M172 262C126 214 116 192 116 170A56 56 0 0 1 228 170C228 192 218 214 172 262Z" fill="${ink.coral}" stroke="${ink.night}" stroke-width="7" stroke-linejoin="round"/><g fill="none" stroke="${ink.night}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="157" cy="184" r="15"/><path d="M168 173L198 143M184 157L195 168"/></g>`);
-
   // a plate as the map, as in the app itself: the spit in the middle is you
   const spit = () => svg('0 0 300 300', '<circle cx="150" cy="150" r="148" fill="#E1D2B8"/><circle cx="150" cy="150" r="138" fill="#F5ECDD"/><circle cx="150" cy="150" r="82" fill="none" stroke="#3A2B21" stroke-width="2" stroke-dasharray=".1 8" stroke-linecap="round"/>'
     + '<g transform="translate(-37.500 -37.500) scale(1.25)"><path d="M150 119V181M141 182H159" stroke="#3A2B21" stroke-width="5" stroke-linecap="round"/><path d="M134 130Q150 121 166 130L159 168Q150 174 141 168Z" fill="#806044"/><path d="M135 137Q150 144 165 137M137 147Q150 154 163 147M139 157Q150 163 161 157" fill="none" stroke="#F5ECDD" stroke-width="3.500" stroke-linecap="round"/></g>'
@@ -92,5 +86,5 @@ const DRAW = (() => {
   };
   // the mark of a project that has no drawing: the first letter of its name
   const letter = name => { const c = ([...name.trim()][0] || '?').toUpperCase().replace(/[&<>"']/g, k => `&#${k.charCodeAt(0)};`); return svg('0 0 32 32', `<text x="16" y="25.500" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor">${c}</text>`); };
-  return { letter, mark, hex, icon, rocket, map, spit, dish };
+  return { letter, mark, hex, icon, rocket, spit, dish };
 })();

@@ -169,12 +169,10 @@ LANG.words({
 "You have it before you lose something": "يكون معكم قبل أن تفقدوا شيئًا",
 "Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you.": "كلنا نعرف شخصًا أضاع مفاتيحه. تطبيق المفقودات هذا موجود على هاتفكم من البداية، فيستطيع أن يساعد عندما يحدث ذلك لكم.",
 "It knows where you’ve been": "يعرف أين كنتم",
-"The app follows where you go during the day.": "يتابع التطبيق الأماكن التي تذهبون إليها خلال اليوم.",
 "Say what you lost": "قولوا ماذا فقدتم",
 "Someone else with the app finds it, and says what it is and where it was.": "يجده شخص آخر عنده التطبيق، ويقول ما هو وأين كان.",
 "The two are matched": "ثم يُربط بين الاثنين",
 "What was found in the places where you were that day may well be yours.": "ما عُثر عليه في الأماكن التي كنتم فيها ذلك اليوم قد يكون لكم فعلًا.",
-"An idea. Nobody has started on it yet.": "فكرة. لم يبدأ أحد العمل عليها بعد.",
 "See the food, then tap to order": "شاهدوا الطعام، ثم اضغطوا للطلب",
 "Prezzo is a menu that you use while you sit in the restaurant. Every dish has a picture. You tap what you want, and the kitchen gets your order right away.": "Prezzo قائمة طعام تستخدمونها وأنتم جالسون في المطعم. لكل طبق صورة. تضغطون على ما تريدون، فيصل طلبكم إلى المطبخ فورًا.",
 "Call the waiter": "نداء النادل",
@@ -266,7 +264,6 @@ LANG.words({
 "People to say hi to, an example": "أشخاص لإلقاء التحية عليهم، مثال",
 "An idea": "فكرة",
 "Three payments, an example": "ثلاث دفعات، مثال",
-"A drawing of a map: someone’s way through the day, and a key that was found beside it": "رسم لخريطة: طريق شخص خلال يومه، ومفتاح عُثر عليه بجانبه",
 "An idea, on hold": "فكرة، متوقفة الآن",
 "A restaurant’s menu in pictures, to order from": "قائمة طعام بالصور، للطلب منها",
 "A menu in pictures, an example": "قائمة بالصور، مثال",
@@ -560,5 +557,11 @@ LANG.words({
 "They’ll get a notification, listen and answer. For now the people here are made up.": "سيصلهم إشعار، فيستمعون ويجيبون. حاليًا الأشخاص هنا من الخيال.",
 "It stays on your phone": "تبقى على هاتفك",
 "Nothing is sent. You can send your recording to a friend yourself.": "لا يُرسل أي شيء. يمكنك إرسال التسجيل إلى صديق بنفسك.",
-"You can try it now. It’s the first version.": "يمكن تجربته الآن. هذه هي النسخة الأولى."
+"You can try it now. It’s the first version.": "يمكن تجربته الآن. هذه هي النسخة الأولى.",
+"A try-out with made-up finds": "تجربة بأغراض خيالية",
+"The app follows where you go during the day. That stays on your phone, and nobody else sees it.": "يتابع التطبيق الأماكن التي تذهبون إليها خلال اليوم. يبقى ذلك على هاتفكم ولا يراه أحد غيركم.",
+"Only the owner can answer": "صاحب الغرض وحده يعرف الجواب",
+"Whoever found it keeps one thing back, and asks for it.": "من وجده يحتفظ بتفصيل واحد لنفسه، ويسأل عنه.",
+"No names, no numbers": "لا أسماء ولا أرقام",
+"You write to each other in the app, and it’s deleted once the thing is back.": "تتراسلون داخل التطبيق، ويُحذف كل شيء حين يعود الغرض."
 });

@@ -20,7 +20,7 @@
 <script>
 // The language holds for this visit, so the address can stay without it. A browser that keeps nothing gets it in the address.
 document.documentElement.className = 'js';
-let kept = false; try { sessionStorage.setItem('lang', 'de'); kept = sessionStorage.getItem('lang') === 'de'; } catch {}
+let kept = false; try { sessionStorage.setItem('lang', 'de'); kept = sessionStorage.getItem('lang') === 'de'; sessionStorage.setItem('aftp-to', 'app'); } catch {}
 location.replace('/' + (kept ? '' : '?lang=de') + '#lost-and-found');
 </script>
 </head>

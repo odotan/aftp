@@ -1,0 +1,81 @@
+/* Colors: Plum Wine and Gold, a palette on media.io (2B0F1D 5B1F3B 8C2F5A D2A24C F6E6C8), named by what each one is for. Every screen and drawing takes them from here. */
+:root {
+  --night: #2B0F1D; --plum: #5B1F3B; --wine: #8C2F5A; --gold: #D2A24C; --cream: #F6E6C8;
+  --paper: var(--night); --ink: var(--cream); --side: max(20px, 50vw - 270px);
+  --lang-ink: var(--ink); --lang-line: var(--ink); --lang-paper: transparent;
+}
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+html { background: var(--paper); }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 500 17px/1.4 var(--font, Nunito), ui-rounded, system-ui, sans-serif; }
+header { overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: calc(8px + env(safe-area-inset-top)) var(--side) 0; font-size: 18px; }
+main { padding: 16px var(--side) 24px; display: flex; flex-direction: column; gap: 16px; }
+footer { padding: 0 var(--side) calc(24px + env(safe-area-inset-bottom)); font-size: 15px; margin-top: auto; }
+h1 { font-size: 30px; line-height: 1.12; font-weight: 700; text-wrap: balance; outline: none; }
+h2 { font-size: 19px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+b, dt { font-weight: 700; }
+p, dd { text-wrap: pretty; overflow-wrap: anywhere; }
+ol, ul { list-style: none; padding: 0; }
+button, input { font: inherit; font-weight: 700; min-height: 48px; border-radius: 14px; border: 2.5px solid var(--gold); padding: 8px 16px; width: 100%; color: var(--ink); background: none; }
+button { background: var(--gold); color: var(--night); cursor: pointer; }
+.quiet { background: none; color: var(--ink); border-color: var(--ink); }
+.slim { width: auto; min-height: 44px; padding: 4px 14px; font-size: 16px; }
+.back { width: auto; align-self: start; justify-self: start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+input { font-weight: 500; background: var(--cream); border-color: var(--cream); color: var(--night); }
+:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+.small { font-size: 15px; }
+.note { font-weight: 700; border-inline-start: 5px solid var(--gold); padding-inline-start: 12px; }
+.field, .form, .words { display: grid; gap: 8px; align-content: start; }
+.form { gap: 12px; }
+.words { gap: 3px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { width: auto; min-height: 44px; padding: 4px 14px; font-size: 16px; background: none; color: var(--ink); border-color: var(--ink); display: inline-flex; align-items: center; gap: 8px; text-align: start; }
+.chips [aria-pressed=true] { background: var(--gold); border-color: var(--gold); color: var(--night); }
+.chips i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--cream); }
+.chips [aria-pressed=true] i { border-color: var(--night); }
+/* a thing that was found, on its own card */
+.card { display: grid; grid-template-columns: auto 1fr; gap: 12px 14px; align-items: start; background: var(--cream); color: var(--night); border-radius: 18px; padding: 14px; }
+.card > button { grid-column: 1 / -1; background: var(--night); border-color: var(--night); color: var(--cream); }
+.badge { width: 48px; height: 48px; padding: 10px; border-radius: 14px; background: var(--wine); color: var(--cream); direction: ltr; }
+.badge svg { display: block; }
+.fit { font-weight: 700; color: var(--wine); }
+.quote { font-weight: 700; }
+/* the stops of the day */
+.stops li { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 2px solid var(--wine); }
+.stops li:first-child { border-top: 0; }
+.stops li > b { width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: var(--night); display: grid; place-items: center; }
+.stops .words { gap: 0; }
+.stops .out .words { text-decoration: line-through; } .stops .out > b { background: none; color: var(--ink); box-shadow: inset 0 0 0 2.500px var(--ink); }
+/* the map */
+.map { direction: ltr; border-radius: 20px; overflow: hidden; width: 100%; max-width: 480px; }
+.map svg { display: block; width: 100%; }
+.land { fill: var(--plum); } .green { fill: var(--wine); } .trees { fill: var(--plum); } .street { fill: none; stroke: var(--night); stroke-width: 15; }
+.way { fill: none; stroke: var(--gold); stroke-width: 4.500; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .1 9; }
+.stop rect { fill: var(--gold); stroke: var(--night); stroke-width: 3; } .stop text { fill: var(--night); font-weight: 700; font-size: 15px; text-anchor: middle; }
+.stop.out rect { fill: var(--night); stroke: var(--cream); } .stop.out text { fill: var(--cream); }
+.drop { color: var(--night); } .drop > path { fill: var(--cream); stroke: var(--night); stroke-width: 3; }
+/* what only a try-out has */
+.try { border: 2.5px dashed var(--gold); border-radius: 18px; padding: 12px 14px 14px; display: grid; gap: 8px; }
+.try > span { font-weight: 700; color: var(--gold); }
+.pairs { display: grid; gap: 12px; } .pairs dt { color: var(--gold); } .pairs dd { font-size: 20px; line-height: 1.3; font-weight: 700; }
+.talk { display: grid; gap: 10px; } .talk li { justify-self: start; max-width: 85%; padding: 10px 14px; border-radius: 18px; border-end-start-radius: 4px; background: var(--cream); color: var(--night); overflow-wrap: anywhere; }
+.talk .mine { justify-self: end; background: var(--gold); border-radius: 18px; border-end-end-radius: 4px; }
+.smile { width: 120px; } .smile circle { fill: var(--gold); } .smile path { fill: none; stroke: var(--night); stroke-width: 7; stroke-linecap: round; }
+nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 10px var(--side) 0; }
+nav button { background: none; border-color: var(--ink); color: var(--ink); padding: 4px 6px; line-height: 1.15; font-size: 16px; overflow-wrap: anywhere; }
+nav button[aria-current] { background: var(--cream); border-color: var(--cream); color: var(--night); }
+
+/* inside its card on the site (?part): as high as what's in it, and see-through, so the card's own color and shading are its background */
+.part { --side: 4px; background: none; }
+.part body { background: none; min-height: 0; overflow: hidden; }
+.part header { display: none; }
+.part nav { padding-top: 4px; }
+.part footer { padding-bottom: 6px; }
+@media (min-width: 820px) {
+  :root { --side: max(24px, 50vw - 480px); } .part { --side: 4px; }
+  nav { max-width: calc(560px + 2 * var(--side)); }
+  main > * { max-width: 560px; }
+  main:has(> .map) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); column-gap: 48px; align-content: start; }
+  main:has(> .map) > * { grid-column: 1; } main > .map { grid-column: 2; grid-row: 1 / span 12; align-self: start; }
+  main > button:not(.back) { max-width: 360px; }
+}

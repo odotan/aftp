@@ -169,12 +169,10 @@ LANG.words({
 "You have it before you lose something": "Оно у тебя есть ещё до того, как что-то потеряется",
 "Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you.": "У каждого есть знакомый, который терял ключи. Это бюро находок стоит в телефоне с самого начала, поэтому сможет помочь, когда такое случится с тобой.",
 "It knows where you’ve been": "Оно знает, где прошёл твой день",
-"The app follows where you go during the day.": "Приложение запоминает, куда ты ходишь в течение дня.",
 "Say what you lost": "Скажи, что потерялось",
 "Someone else with the app finds it, and says what it is and where it was.": "Кто-то другой с этим приложением находит вещь и пишет, что это и где она была.",
 "The two are matched": "Пропажа встречается с находкой",
 "What was found in the places where you were that day may well be yours.": "Если вещь нашли там, где ты бываешь в тот же день, она вполне может быть твоей.",
-"An idea. Nobody has started on it yet.": "Это идея. За неё пока никто не взялся.",
 "See the food, then tap to order": "Смотри на блюда и заказывай одним нажатием",
 "Prezzo is a menu that you use while you sit in the restaurant. Every dish has a picture. You tap what you want, and the kitchen gets your order right away.": "Prezzo работает как меню, пока ты сидишь в ресторане. У каждого блюда есть фото. Нажимаешь на то, что хочется, и кухня сразу получает заказ.",
 "Call the waiter": "Позвать официанта",
@@ -266,7 +264,6 @@ LANG.words({
 "People to say hi to, an example": "Кому сказать привет, пример",
 "An idea": "Идея",
 "Three payments, an example": "Три платежа, пример",
-"A drawing of a map: someone’s way through the day, and a key that was found beside it": "Рисунок карты: чей-то путь за день и ключ, найденный рядом с ним",
 "An idea, on hold": "Идея, на паузе",
 "A restaurant’s menu in pictures, to order from": "Меню ресторана в картинках, по нему можно заказать",
 "A menu in pictures, an example": "Меню в картинках, пример",
@@ -560,5 +557,11 @@ LANG.words({
 "They’ll get a notification, listen and answer. For now the people here are made up.": "Они получат уведомление, послушают и ответят. Пока люди здесь выдуманы.",
 "It stays on your phone": "Всё остаётся на твоём телефоне",
 "Nothing is sent. You can send your recording to a friend yourself.": "Ничего не отправляется. Запись можно отправить другу самостоятельно.",
-"You can try it now. It’s the first version.": "Уже можно попробовать. Это первая версия."
+"You can try it now. It’s the first version.": "Уже можно попробовать. Это первая версия.",
+"A try-out with made-up finds": "Проба с придуманными находками",
+"The app follows where you go during the day. That stays on your phone, and nobody else sees it.": "Приложение запоминает, куда ты ходишь в течение дня. Это остаётся в твоём телефоне, и никто другой этого не видит.",
+"Only the owner can answer": "Ответ знает только хозяин",
+"Whoever found it keeps one thing back, and asks for it.": "Нашедший оставляет одну деталь при себе и спрашивает о ней.",
+"No names, no numbers": "Ни имён, ни номеров",
+"You write to each other in the app, and it’s deleted once the thing is back.": "Вы пишете друг другу в приложении, и всё удаляется, когда вещь вернулась."
 });

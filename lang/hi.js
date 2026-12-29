@@ -169,12 +169,10 @@ LANG.words({
 "You have it before you lose something": "कुछ खोने से पहले ही यह आपके पास होता है",
 "Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you.": "हर कोई किसी ऐसे को जानता है जिसकी चाबियाँ खो गई थीं। यह खोया-पाया ऐप शुरू से आपके फ़ोन में रहता है, ताकि जब आपके साथ ऐसा हो, तो काम आ सके।",
 "It knows where you’ve been": "इसे पता है कि आप कहाँ-कहाँ गए",
-"The app follows where you go during the day.": "दिन भर आप जहाँ जाते हैं, ऐप उसे याद रखता है।",
 "Say what you lost": "बताइए क्या खोया",
 "Someone else with the app finds it, and says what it is and where it was.": "इसी ऐप वाले किसी और को वह चीज़ मिलती है, और वे बताते हैं कि क्या मिला और कहाँ मिला।",
 "The two are matched": "दोनों का मिलान होता है",
 "What was found in the places where you were that day may well be yours.": "उस दिन आप जहाँ-जहाँ थे, वहाँ मिली चीज़ आपकी ही हो सकती है।",
-"An idea. Nobody has started on it yet.": "एक आइडिया। इसे अभी किसी ने शुरू नहीं किया है।",
 "See the food, then tap to order": "खाना देखिए, फिर टैप करके ऑर्डर कीजिए",
 "Prezzo is a menu that you use while you sit in the restaurant. Every dish has a picture. You tap what you want, and the kitchen gets your order right away.": "Prezzo एक मेन्यू है जिसे आप रेस्टोरेंट में बैठे-बैठे इस्तेमाल करते हैं। हर डिश की तस्वीर है। जो चाहिए उस पर टैप कीजिए, और ऑर्डर तुरंत किचन में पहुँच जाता है।",
 "Call the waiter": "वेटर को बुलाइए",
@@ -266,7 +264,6 @@ LANG.words({
 "People to say hi to, an example": "हाय कहने के लिए लोग, एक मिसाल",
 "An idea": "एक आइडिया",
 "Three payments, an example": "तीन पेमेंट, एक मिसाल",
-"A drawing of a map: someone’s way through the day, and a key that was found beside it": "नक्शे का चित्र: किसी के दिन भर का रास्ता, और उसके पास मिली एक चाबी",
 "An idea, on hold": "एक आइडिया, अभी रुका हुआ",
 "A restaurant’s menu in pictures, to order from": "रेस्टोरेंट का तस्वीरों वाला मेन्यू, जिससे ऑर्डर कर सकें",
 "A menu in pictures, an example": "तस्वीरों वाला मेन्यू, एक मिसाल",
@@ -560,5 +557,11 @@ LANG.words({
 "They’ll get a notification, listen and answer. For now the people here are made up.": "उन्हें सूचना मिलेगी, वे सुनकर जवाब देंगे। अभी यहाँ के लोग काल्पनिक हैं।",
 "It stays on your phone": "यह आपके फ़ोन पर रहता है",
 "Nothing is sent. You can send your recording to a friend yourself.": "कुछ भी भेजा नहीं जाता। आप रिकॉर्डिंग ख़ुद किसी दोस्त को भेज सकते हैं।",
-"You can try it now. It’s the first version.": "आप इसे अभी आज़मा सकते हैं। यह पहला संस्करण है।"
+"You can try it now. It’s the first version.": "आप इसे अभी आज़मा सकते हैं। यह पहला संस्करण है।",
+"A try-out with made-up finds": "काल्पनिक चीज़ों के साथ आज़माइश",
+"The app follows where you go during the day. That stays on your phone, and nobody else sees it.": "दिन भर आप जहाँ जाते हैं, ऐप उसे याद रखता है। यह आपके फ़ोन में ही रहता है, और कोई दूसरा इसे नहीं देखता।",
+"Only the owner can answer": "जवाब सिर्फ़ मालिक जानता है",
+"Whoever found it keeps one thing back, and asks for it.": "जिसे चीज़ मिली, वह एक बात छिपाकर रखता है और वही पूछता है।",
+"No names, no numbers": "न नाम, न नंबर",
+"You write to each other in the app, and it’s deleted once the thing is back.": "आप ऐप में एक-दूसरे को लिखते हैं, और चीज़ लौटते ही सब मिटा दिया जाता है।"
 });

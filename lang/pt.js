@@ -169,12 +169,10 @@ LANG.words({
 "You have it before you lose something": "Você já tem o app antes de perder alguma coisa",
 "Everyone knows someone who lost their keys. This lost and found app is on your phone from the start, so it can help when it happens to you.": "Todo mundo conhece alguém que perdeu as chaves. Este app de achados e perdidos está no seu celular desde o começo, então pode ajudar quando acontecer com você.",
 "It knows where you’ve been": "Ele sabe por onde você andou",
-"The app follows where you go during the day.": "O app acompanha por onde você passa durante o dia.",
 "Say what you lost": "Diga o que você perdeu",
 "Someone else with the app finds it, and says what it is and where it was.": "Outra pessoa com o app encontra e diz o que é e onde estava.",
 "The two are matched": "O app compara os dois",
 "What was found in the places where you were that day may well be yours.": "O que foi achado nos lugares onde você esteve naquele dia pode muito bem ser seu.",
-"An idea. Nobody has started on it yet.": "Uma ideia. Ninguém começou ainda.",
 "See the food, then tap to order": "Veja a comida e toque para pedir",
 "Prezzo is a menu that you use while you sit in the restaurant. Every dish has a picture. You tap what you want, and the kitchen gets your order right away.": "Prezzo é um cardápio para usar na mesa do restaurante. Cada prato tem uma foto. Você toca no que quer, e a cozinha recebe seu pedido na hora.",
 "Call the waiter": "Chame o garçom",
@@ -266,7 +264,6 @@ LANG.words({
 "People to say hi to, an example": "Pessoas para dar oi, um exemplo",
 "An idea": "Uma ideia",
 "Three payments, an example": "Três pagamentos, um exemplo",
-"A drawing of a map: someone’s way through the day, and a key that was found beside it": "Desenho de um mapa: o caminho de uma pessoa durante o dia e uma chave que foi achada ao lado dele",
 "An idea, on hold": "Uma ideia, em pausa",
 "A restaurant’s menu in pictures, to order from": "O cardápio de um restaurante em fotos, para pedir",
 "A menu in pictures, an example": "Um cardápio em fotos, um exemplo",
@@ -560,5 +557,11 @@ LANG.words({
 "They’ll get a notification, listen and answer. For now the people here are made up.": "Elas vão receber um aviso, ouvir e responder. Por enquanto, as pessoas daqui são inventadas.",
 "It stays on your phone": "Fica no seu celular",
 "Nothing is sent. You can send your recording to a friend yourself.": "Nada é enviado. Você mesmo pode mandar a gravação para um amigo.",
-"You can try it now. It’s the first version.": "Você já pode testar. É a primeira versão."
+"You can try it now. It’s the first version.": "Você já pode testar. É a primeira versão.",
+"A try-out with made-up finds": "Um teste com achados inventados",
+"The app follows where you go during the day. That stays on your phone, and nobody else sees it.": "O app acompanha por onde você passa durante o dia. Isso fica no seu celular, e ninguém mais vê.",
+"Only the owner can answer": "Só o dono sabe responder",
+"Whoever found it keeps one thing back, and asks for it.": "Quem achou guarda um detalhe e pergunta por ele.",
+"No names, no numbers": "Sem nomes, sem números",
+"You write to each other in the app, and it’s deleted once the thing is back.": "Vocês se escrevem no app, e tudo é apagado quando a coisa volta."
 });

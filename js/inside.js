@@ -121,9 +121,6 @@
     $('thanx-says').textContent = on ? LANG('{name} can see how happy you are: 9999.', { name: who }) : LANG('Press a heart and look at the last four digits.');
   });
 
-  // ---- Lost and Found ----
-  $('map').innerHTML = DRAW.map();
-
   // ---- Prezzo: a menu in pictures ----
   $('dishes').innerHTML = [['noodles', 'Noodle soup'], ['pizza', 'Pizza'], ['salad', 'Green salad'], ['cake', 'Cherry cake']].map(([k, name]) => `<button type="button" class="dish">${DRAW.dish[k]}<span>${LANG(name)}</span></button>`).join('') + `<button type="button" class="waiter">${LANG('Call the waiter')}</button>`;
   let ordered = 0;
