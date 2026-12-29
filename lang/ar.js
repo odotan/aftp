@@ -549,5 +549,16 @@ LANG.words({
 "Whoever gets a spot sends one thanx to whoever left it. With none left, you see spots five minutes later.": "من يحصل على موقف يرسل thanx واحدًا إلى من تركه. إذا لم يبقَ لديك شيء، ترى المواقف بعد خمس دقائق.",
 "Nothing leaves before your yes": "لا شيء يخرج قبل موافقتك",
 "Where you go stays on your phone. After a yes, others see the spot and its time, not who you are.": "تنقلاتك تبقى على هاتفك. بعد موافقتك يرى الآخرون الموقف ووقته، لا من أنت.",
-"You can try it here. The app for phones isn’t out yet.": "يمكن تجربته هنا. تطبيق الهاتف لم يصدر بعد."
+"You can try it here. The app for phones isn’t out yet.": "يمكن تجربته هنا. تطبيق الهاتف لم يصدر بعد.",
+"Hum a song you can’t name, and someone tells you.": "دندن أغنية لا تعرف اسمها، وسيخبرك أحدهم.",
+"Someone knows the song you can’t name": "هناك من يعرف الأغنية التي تبحث عنها",
+"Hum it, or say what you remember": "دندنها، أو قل ما تتذكره",
+"The app listens and tries to name the song by itself. When it can’t, it asks people who know that kind of music.": "يستمع التطبيق ويحاول التعرف على الأغنية وحده. وإن لم يستطع، يسأل أشخاصًا يعرفون هذا النوع من الموسيقى.",
+"A small piece is enough": "يكفي مقطع صغير",
+"Play it, hum it or sing it. If you can’t, describe it.": "شغّلها أو دندنها أو غنّها. وإن لم يكن ذلك ممكنًا، صفها.",
+"People who may know it": "أشخاص قد يعرفونها",
+"They’ll get a notification, listen and answer. For now the people here are made up.": "سيصلهم إشعار، فيستمعون ويجيبون. حاليًا الأشخاص هنا من الخيال.",
+"It stays on your phone": "تبقى على هاتفك",
+"Nothing is sent. You can send your recording to a friend yourself.": "لا يُرسل أي شيء. يمكنك إرسال التسجيل إلى صديق بنفسك.",
+"You can try it now. It’s the first version.": "يمكن تجربته الآن. هذه هي النسخة الأولى."
 });

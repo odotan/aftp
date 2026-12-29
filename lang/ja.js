@@ -549,5 +549,16 @@ LANG.words({
 "Whoever gets a spot sends one thanx to whoever left it. With none left, you see spots five minutes later.": "場所に停めた人は、空けてくれた人にthanxを1つ送ります。1つも残っていないと、場所は5分遅れて見えます。",
 "Nothing leaves before your yes": "「はい」の前には何も送りません",
 "Where you go stays on your phone. After a yes, others see the spot and its time, not who you are.": "移動の記録はスマホの中だけにあります。「はい」のあと、ほかの人に見えるのは場所と時間で、あなたがだれかは見えません。",
-"You can try it here. The app for phones isn’t out yet.": "ここで試せます。スマホのアプリはまだ出ていません。"
+"You can try it here. The app for phones isn’t out yet.": "ここで試せます。スマホのアプリはまだ出ていません。",
+"Hum a song you can’t name, and someone tells you.": "名前がわからない曲をハミングすると、だれかが教えてくれます。",
+"Someone knows the song you can’t name": "探しているその曲、だれかが知っています",
+"Hum it, or say what you remember": "ハミングするか、覚えていることを話してください",
+"The app listens and tries to name the song by itself. When it can’t, it asks people who know that kind of music.": "アプリが聞いて、まず自分で曲を当ててみます。わからないときは、その音楽にくわしい人に聞きます。",
+"A small piece is enough": "ほんの少しで大丈夫",
+"Play it, hum it or sing it. If you can’t, describe it.": "曲を流すか、ハミングするか、歌ってください。むずかしければ、言葉で説明してください。",
+"People who may know it": "知っているかもしれない人たち",
+"They’ll get a notification, listen and answer. For now the people here are made up.": "通知を受け取り、聞いて答えます。今のところ、ここに出てくる人は架空です。",
+"It stays on your phone": "スマホの中に残ります",
+"Nothing is sent. You can send your recording to a friend yourself.": "何も送信されません。録音は自分で友だちに送れます。",
+"You can try it now. It’s the first version.": "もう試せます。最初のバージョンです。"
 });

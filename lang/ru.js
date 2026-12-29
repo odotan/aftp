@@ -549,5 +549,16 @@ LANG.words({
 "Whoever gets a spot sends one thanx to whoever left it. With none left, you see spots five minutes later.": "Кто занял место, отправляет один thanx тому, кто его освободил. Если их не осталось, места видны на пять минут позже.",
 "Nothing leaves before your yes": "Ничего не уходит до твоего «да»",
 "Where you go stays on your phone. After a yes, others see the spot and its time, not who you are.": "Твои маршруты остаются на телефоне. После «да» другие видят место и время, но не кто ты.",
-"You can try it here. The app for phones isn’t out yet.": "Можно попробовать здесь. Приложения для телефонов ещё нет."
+"You can try it here. The app for phones isn’t out yet.": "Можно попробовать здесь. Приложения для телефонов ещё нет.",
+"Hum a song you can’t name, and someone tells you.": "Напой песню, название которой не вспомнить, и кто-нибудь подскажет.",
+"Someone knows the song you can’t name": "Кто-то знает песню, которую ты ищешь",
+"Hum it, or say what you remember": "Напой её или расскажи, что помнишь",
+"The app listens and tries to name the song by itself. When it can’t, it asks people who know that kind of music.": "Приложение слушает и пробует узнать песню само. Если не выходит, спрашивает людей, которые знают такую музыку.",
+"A small piece is enough": "Хватит маленького кусочка",
+"Play it, hum it or sing it. If you can’t, describe it.": "Включи её, напой или спой. Если не выходит, опиши.",
+"People who may know it": "Люди, которые могут её знать",
+"They’ll get a notification, listen and answer. For now the people here are made up.": "Они получат уведомление, послушают и ответят. Пока люди здесь выдуманы.",
+"It stays on your phone": "Всё остаётся на твоём телефоне",
+"Nothing is sent. You can send your recording to a friend yourself.": "Ничего не отправляется. Запись можно отправить другу самостоятельно.",
+"You can try it now. It’s the first version.": "Уже можно попробовать. Это первая версия."
 });

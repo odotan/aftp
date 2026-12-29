@@ -549,5 +549,16 @@ LANG.words({
 "Whoever gets a spot sends one thanx to whoever left it. With none left, you see spots five minutes later.": "जिसे जगह मिलती है, वह जगह छोड़ने वाले को एक thanx भेजता है। एक भी न बचे, तो जगहें पाँच मिनट बाद दिखती हैं।",
 "Nothing leaves before your yes": "आपकी हाँ से पहले कुछ नहीं जाता",
 "Where you go stays on your phone. After a yes, others see the spot and its time, not who you are.": "आप कहाँ जाते हैं, यह आपके फ़ोन पर रहता है। हाँ के बाद दूसरे जगह और समय देखते हैं, यह नहीं कि आप कौन हैं।",
-"You can try it here. The app for phones isn’t out yet.": "आप इसे यहाँ आज़मा सकते हैं। फ़ोन का ऐप अभी नहीं आया है।"
+"You can try it here. The app for phones isn’t out yet.": "आप इसे यहाँ आज़मा सकते हैं। फ़ोन का ऐप अभी नहीं आया है।",
+"Hum a song you can’t name, and someone tells you.": "जिस गाने का नाम याद नहीं, उसे गुनगुनाएँ, और कोई आपको बता देगा।",
+"Someone knows the song you can’t name": "कोई उस गाने को जानता है जिसे आप ढूँढ रहे हैं",
+"Hum it, or say what you remember": "गुनगुनाएँ, या बताएँ कि क्या याद है",
+"The app listens and tries to name the song by itself. When it can’t, it asks people who know that kind of music.": "ऐप सुनता है और ख़ुद गाना पहचानने की कोशिश करता है। न पहचान पाए, तो ऐसा संगीत जानने वालों से पूछता है।",
+"A small piece is enough": "छोटा सा हिस्सा काफ़ी है",
+"Play it, hum it or sing it. If you can’t, describe it.": "बजाएँ, गुनगुनाएँ या गाएँ। न हो सके, तो उसके बारे में बताएँ।",
+"People who may know it": "लोग जो शायद जानते हों",
+"They’ll get a notification, listen and answer. For now the people here are made up.": "उन्हें सूचना मिलेगी, वे सुनकर जवाब देंगे। अभी यहाँ के लोग काल्पनिक हैं।",
+"It stays on your phone": "यह आपके फ़ोन पर रहता है",
+"Nothing is sent. You can send your recording to a friend yourself.": "कुछ भी भेजा नहीं जाता। आप रिकॉर्डिंग ख़ुद किसी दोस्त को भेज सकते हैं।",
+"You can try it now. It’s the first version.": "आप इसे अभी आज़मा सकते हैं। यह पहला संस्करण है।"
 });

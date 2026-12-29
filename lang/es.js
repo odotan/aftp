@@ -549,5 +549,16 @@ LANG.words({
 "Whoever gets a spot sends one thanx to whoever left it. With none left, you see spots five minutes later.": "Quien consigue un sitio envía un thanx a quien lo dejó. Si no te queda ninguno, ves los sitios cinco minutos más tarde.",
 "Nothing leaves before your yes": "Nada sale antes de tu sí",
 "Where you go stays on your phone. After a yes, others see the spot and its time, not who you are.": "Por dónde vas se queda en tu teléfono. Después de un sí, los demás ven el sitio y la hora, no quién eres.",
-"You can try it here. The app for phones isn’t out yet.": "Puedes probarlo aquí. La app para teléfonos todavía no ha salido."
+"You can try it here. The app for phones isn’t out yet.": "Puedes probarlo aquí. La app para teléfonos todavía no ha salido.",
+"Hum a song you can’t name, and someone tells you.": "Tararea una canción que no sabes cuál es, y alguien te lo dice.",
+"Someone knows the song you can’t name": "Alguien sabe qué canción es",
+"Hum it, or say what you remember": "Tararéala o cuenta lo que recuerdas",
+"The app listens and tries to name the song by itself. When it can’t, it asks people who know that kind of music.": "La app escucha e intenta reconocer la canción sola. Si no puede, pregunta a gente que conoce ese tipo de música.",
+"A small piece is enough": "Basta un trocito",
+"Play it, hum it or sing it. If you can’t, describe it.": "Ponla, tararéala o cántala. Si no puedes, descríbela.",
+"People who may know it": "Gente que quizá la conozca",
+"They’ll get a notification, listen and answer. For now the people here are made up.": "Recibirán un aviso, la escucharán y responderán. Por ahora, las personas de aquí son inventadas.",
+"It stays on your phone": "Se queda en tu teléfono",
+"Nothing is sent. You can send your recording to a friend yourself.": "No se envía nada. Puedes mandar tú la grabación a un amigo.",
+"You can try it now. It’s the first version.": "Ya puedes probarla. Es la primera versión."
 });

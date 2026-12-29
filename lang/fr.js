@@ -549,5 +549,16 @@ LANG.words({
 "Whoever gets a spot sends one thanx to whoever left it. With none left, you see spots five minutes later.": "Qui obtient une place envoie un thanx à la personne qui l’a laissée. Quand tu n’en as plus, tu vois les places cinq minutes plus tard.",
 "Nothing leaves before your yes": "Rien ne part avant ton oui",
 "Where you go stays on your phone. After a yes, others see the spot and its time, not who you are.": "Tes trajets restent sur ton téléphone. Après un oui, les autres voient la place et l’heure, pas qui tu es.",
-"You can try it here. The app for phones isn’t out yet.": "Tu peux l’essayer ici. L’app pour téléphones n’est pas encore sortie."
+"You can try it here. The app for phones isn’t out yet.": "Tu peux l’essayer ici. L’app pour téléphones n’est pas encore sortie.",
+"Hum a song you can’t name, and someone tells you.": "Fredonne une chanson dont tu ne sais plus le nom, et quelqu’un te le dit.",
+"Someone knows the song you can’t name": "Quelqu’un connaît la chanson que tu cherches",
+"Hum it, or say what you remember": "Fredonne-la, ou dis ce dont tu te souviens",
+"The app listens and tries to name the song by itself. When it can’t, it asks people who know that kind of music.": "L’appli écoute et essaie de reconnaître la chanson seule. Si elle n’y arrive pas, elle demande à des gens qui connaissent ce genre de musique.",
+"A small piece is enough": "Un petit bout suffit",
+"Play it, hum it or sing it. If you can’t, describe it.": "Passe-la, fredonne-la ou chante-la. Sinon, décris-la.",
+"People who may know it": "Des gens qui la connaissent peut-être",
+"They’ll get a notification, listen and answer. For now the people here are made up.": "Ils recevront une notification, écouteront et répondront. Pour l’instant, les gens ici sont inventés.",
+"It stays on your phone": "Ça reste sur ton téléphone",
+"Nothing is sent. You can send your recording to a friend yourself.": "Rien n’est envoyé. Tu peux envoyer toi-même l’enregistrement à un ami.",
+"You can try it now. It’s the first version.": "Tu peux déjà l’essayer. C’est la première version."
 });

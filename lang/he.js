@@ -549,5 +549,16 @@ LANG.words({
 "Whoever gets a spot sends one thanx to whoever left it. With none left, you see spots five minutes later.": "מי שמקבל חניה שולח thanx אחד למי שפינה אותה. כשלא נשארו לכם, אתם רואים חניות חמש דקות מאוחר יותר.",
 "Nothing leaves before your yes": "שום דבר לא יוצא לפני שאמרתם כן",
 "Where you go stays on your phone. After a yes, others see the spot and its time, not who you are.": "המסלולים שלכם נשארים בטלפון. אחרי כן, אחרים רואים את החניה ואת השעה, לא מי אתם.",
-"You can try it here. The app for phones isn’t out yet.": "אפשר לנסות כאן. האפליקציה לטלפונים עוד לא יצאה."
+"You can try it here. The app for phones isn’t out yet.": "אפשר לנסות כאן. האפליקציה לטלפונים עוד לא יצאה.",
+"Hum a song you can’t name, and someone tells you.": "זמזמו שיר שלא זוכרים את שמו, ומישהו יגיד לכם.",
+"Someone knows the song you can’t name": "מישהו מכיר את השיר שאתם מחפשים",
+"Hum it, or say what you remember": "זמזמו אותו, או ספרו מה זכור לכם",
+"The app listens and tries to name the song by itself. When it can’t, it asks people who know that kind of music.": "האפליקציה מקשיבה ומנסה לזהות את השיר לבד. כשהיא לא מצליחה, היא שואלת אנשים שמכירים מוזיקה כזאת.",
+"A small piece is enough": "מספיק קטע קטן",
+"Play it, hum it or sing it. If you can’t, describe it.": "השמיעו אותו, זמזמו או שירו. אם אי אפשר, תארו אותו.",
+"People who may know it": "אנשים שאולי מכירים",
+"They’ll get a notification, listen and answer. For now the people here are made up.": "הם יקבלו התראה, יקשיבו ויענו. בינתיים האנשים כאן מומצאים.",
+"It stays on your phone": "זה נשאר בטלפון שלכם",
+"Nothing is sent. You can send your recording to a friend yourself.": "שום דבר לא נשלח. אפשר לשלוח את ההקלטה לחבר בעצמכם.",
+"You can try it now. It’s the first version.": "כבר אפשר לנסות. זו הגרסה הראשונה."
 });

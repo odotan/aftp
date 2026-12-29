@@ -549,5 +549,16 @@ LANG.words({
 "Whoever gets a spot sends one thanx to whoever left it. With none left, you see spots five minutes later.": "停到车位的人会送一个 thanx 给让出车位的人。一个也没有时，你会晚五分钟看到车位。",
 "Nothing leaves before your yes": "你说“是”之前，什么都不会发出",
 "Where you go stays on your phone. After a yes, others see the spot and its time, not who you are.": "你去过哪里只留在手机上。说“是”以后，别人看到车位和时间，看不到你是谁。",
-"You can try it here. The app for phones isn’t out yet.": "可以在这里试用。手机 App 还没有推出。"
+"You can try it here. The app for phones isn’t out yet.": "可以在这里试用。手机 App 还没有推出。",
+"Hum a song you can’t name, and someone tells you.": "哼一首叫不出名字的歌，会有人告诉你。",
+"Someone knows the song you can’t name": "总有人知道你在找的那首歌",
+"Hum it, or say what you remember": "哼出来，或者说说你记得什么",
+"The app listens and tries to name the song by itself. When it can’t, it asks people who know that kind of music.": "应用会听，并先自己认这首歌。认不出来，就去问懂这类音乐的人。",
+"A small piece is enough": "一小段就够了",
+"Play it, hum it or sing it. If you can’t, describe it.": "播放、哼唱或者唱出来。不行的话，就描述一下。",
+"People who may know it": "可能知道的人",
+"They’ll get a notification, listen and answer. For now the people here are made up.": "他们会收到通知，听完再回答。目前这里的人是编的。",
+"It stays on your phone": "都留在你的手机里",
+"Nothing is sent. You can send your recording to a friend yourself.": "什么都不会发送。你可以自己把录音发给朋友。",
+"You can try it now. It’s the first version.": "现在就可以试用。这是第一个版本。"
 });

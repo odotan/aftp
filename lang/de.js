@@ -549,5 +549,16 @@ LANG.words({
 "Whoever gets a spot sends one thanx to whoever left it. With none left, you see spots five minutes later.": "Wer einen Platz bekommt, schickt der Person, die ihn freigemacht hat, ein thanx. Hast du keins mehr, siehst du Plätze fünf Minuten später.",
 "Nothing leaves before your yes": "Nichts geht raus vor deinem Ja",
 "Where you go stays on your phone. After a yes, others see the spot and its time, not who you are.": "Deine Wege bleiben auf deinem Handy. Nach einem Ja sehen andere den Platz und die Zeit, nicht, wer du bist.",
-"You can try it here. The app for phones isn’t out yet.": "Du kannst es hier ausprobieren. Die App für Handys gibt es noch nicht."
+"You can try it here. The app for phones isn’t out yet.": "Du kannst es hier ausprobieren. Die App für Handys gibt es noch nicht.",
+"Hum a song you can’t name, and someone tells you.": "Summ ein Lied, dessen Namen du nicht weißt, und jemand sagt ihn dir.",
+"Someone knows the song you can’t name": "Jemand kennt das Lied, das du suchst",
+"Hum it, or say what you remember": "Summ es oder sag, was du noch weißt",
+"The app listens and tries to name the song by itself. When it can’t, it asks people who know that kind of music.": "Die App hört zu und versucht, das Lied selbst zu erkennen. Wenn das nicht klappt, fragt sie Leute, die solche Musik kennen.",
+"A small piece is enough": "Ein kleines Stück reicht",
+"Play it, hum it or sing it. If you can’t, describe it.": "Spiel es, summ es oder sing es. Wenn das nicht geht, beschreib es.",
+"People who may know it": "Leute, die es kennen könnten",
+"They’ll get a notification, listen and answer. For now the people here are made up.": "Sie bekommen eine Mitteilung, hören zu und antworten. Im Moment sind die Leute hier erfunden.",
+"It stays on your phone": "Es bleibt auf deinem Handy",
+"Nothing is sent. You can send your recording to a friend yourself.": "Nichts wird gesendet. Du kannst die Aufnahme selbst an Freunde schicken.",
+"You can try it now. It’s the first version.": "Du kannst es schon ausprobieren. Es ist die erste Version."
 });

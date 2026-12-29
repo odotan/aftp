@@ -549,5 +549,16 @@ LANG.words({
 "Whoever gets a spot sends one thanx to whoever left it. With none left, you see spots five minutes later.": "Quem pega uma vaga manda um thanx para quem saiu dela. Sem nenhum, você vê as vagas cinco minutos depois.",
 "Nothing leaves before your yes": "Nada sai antes do seu sim",
 "Where you go stays on your phone. After a yes, others see the spot and its time, not who you are.": "Por onde você anda fica no seu celular. Depois de um sim, os outros veem a vaga e a hora, não quem você é.",
-"You can try it here. The app for phones isn’t out yet.": "Você pode testar aqui. O app para celular ainda não saiu."
+"You can try it here. The app for phones isn’t out yet.": "Você pode testar aqui. O app para celular ainda não saiu.",
+"Hum a song you can’t name, and someone tells you.": "Cantarole uma música que você não sabe qual é, e alguém conta.",
+"Someone knows the song you can’t name": "Alguém sabe que música é essa",
+"Hum it, or say what you remember": "Cantarole ou conte o que você lembra",
+"The app listens and tries to name the song by itself. When it can’t, it asks people who know that kind of music.": "O app ouve e tenta reconhecer a música sozinho. Quando não consegue, pergunta a quem conhece esse tipo de música.",
+"A small piece is enough": "Um pedacinho já basta",
+"Play it, hum it or sing it. If you can’t, describe it.": "Ponha para tocar, cantarole ou cante. Se não der, descreva.",
+"People who may know it": "Pessoas que talvez conheçam",
+"They’ll get a notification, listen and answer. For now the people here are made up.": "Elas vão receber um aviso, ouvir e responder. Por enquanto, as pessoas daqui são inventadas.",
+"It stays on your phone": "Fica no seu celular",
+"Nothing is sent. You can send your recording to a friend yourself.": "Nada é enviado. Você mesmo pode mandar a gravação para um amigo.",
+"You can try it now. It’s the first version.": "Você já pode testar. É a primeira versão."
 });

@@ -1,5 +1,11 @@
 # Change log
 
+## 0.1.110 (2026-12-29)
+
+- **Human Shazam** (a working name) is new, after Get Shawarma: hum, sing or play a song, and the app tries to name it by itself, from 79 old tunes. When it can't, it asks people. This is a try-out: those people and their answers are made up, and recordings stay on the phone.
+- An app in a tab hears when its page is left, so listening and playing stop there at once.
+- The picture for links to the site shows all ten projects, and Human Shazam has one of its own.
+
 ## 0.1.109 (2026-12-29)
 
 - **Get Shawarma** 0.1.15: the first real prices. Three places show what a shawarma costs there, read on their own websites, each with a link to its page and the day. A price that someone gives later takes its place.

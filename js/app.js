@@ -3,6 +3,7 @@
 // The app loads when its card is opened for the first time, and stays loaded and in its place, so nothing in it is lost: neither another page of the site nor filling the card touches it. There's no sandbox: ANY OS opens a small window for its login. The box gets an event, "frame", before the page loads.
 // An app that can say how high it is has class "tall": then it's a part of the page, there's one thing to scroll, and it's see-through. When it says that it needs a whole screen, as ANY OS does once it's open, it's as high as the others. Every other one is a bit lower than the card, so that the page can be scrolled past it. Its sign makes it fill the card, under a bar that stays in view.
 // The ways back into the frame: Back, the same sign in the same place, Escape, a press on the card's own tab, the browser's back button and a reload. An app that has the keyboard tells this page about an Escape that it had no use for itself: { smaller: true }.
+// An app in a folder of this site hears when its card is left and when it's in front again, { front: false } and { front: true }, so that it can stop listening or playing: the browser itself only says that when the whole page is left.
 // A button with data-opens fills the card with another page of the project's site.
 // A sentence that names another card leads there, in every language: data-leads says which card.
 for (const words of document.querySelectorAll('[data-leads]')) {
@@ -53,5 +54,6 @@ for (const whole of document.querySelectorAll('.whole')) {
   const load = e => { if (e.detail !== sheet.id) return; removeEventListener('front', load); if (shown === null) show(first); if (straight()) inside.scrollTop = whole.offsetTop - 12; };
   // Jonemo is round, and all of it shows without scrolling, with free space around it: its class says so, and --room is what the words above leave free
   if (whole.matches('.round')) { const fit = new ResizeObserver(() => { if (!open()) whole.style.setProperty('--room', inside.clientHeight - whole.offsetTop - 28 + 'px'); }); fit.observe(inside); fit.observe(whole.parentElement); }
+  if (!from) addEventListener('front', e => { for (const f of frames.values()) f.contentWindow?.postMessage({ front: e.detail === sheet.id }, location.origin); });
   addEventListener('front', load); load({ detail: TABS.now }); look();
 }
