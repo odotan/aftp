@@ -181,7 +181,7 @@ dd, .note, .find li span, .pieces li span { color: var(--soft); }
 .bar a { color: var(--soft); font-weight: 400; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
 .bar svg { width: 24px; height: 24px; fill: none; stroke: var(--bright); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 [dir=rtl] .bar svg { transform: scaleX(-1); }
-.sheet:not(.filled) :is(.back, .small-one), .filled .big-one, .tall:not(.screen) .big-one, .real iframe[hidden] { display: none; }
+.sheet:not(.filled) :is(.back, .small-one), .filled .big-one, .sheet:not(.filled) .tall:not(.screen) .bar, .real iframe[hidden] { display: none; }
 /* one that's as high as what's in it has no edge: it's a part of the page. One that needs a whole screen stands as the others do */
 .tall:not(.screen) { display: flex; flex-direction: column-reverse; }
 .tall:not(.screen) .real { height: var(--high, 560px); margin-inline: -4px; border-radius: 0; }

@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.106 (2026-12-29)
+
+- **ANY network's card** leads to any.network/about, since the front page there is ANY OS now.
+- **ANY OS's first window** has no empty line below it any more.
+
 ## 0.1.105 (2026-12-29)
 
 - **ANY OS** no longer has its address above it: "Open in new tab" at the foot does that.
