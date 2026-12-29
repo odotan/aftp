@@ -1,5 +1,9 @@
 # Change log
 
+## 0.1.115 (2026-12-29)
+
+- The button **New look** in the box on an idea is called **New font** now, in every language, because the font is what it changes. Its place stays the same.
+
 ## 0.1.114 (2026-12-29)
 
 - The small box on a made-up idea has two rows. On top is what's about the idea: **Another idea**, **Edit**, **Reset**, **Submit** and a small arrow that opens the rest. Below is what's about its look: **New look**, **New picture**, **New colors**, **Invert colors** and a small arrow for **Undo**.

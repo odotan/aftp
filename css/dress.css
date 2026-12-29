@@ -14,7 +14,7 @@
 .dress-main { flex: none; display: grid; grid: repeat(2, minmax(44px, auto)) / repeat(4, minmax(min-content, 1fr)) 28px; gap: 6px; }
 .dress-main button { padding-inline: 3px; font-size: 14px; }
 .dress-main:is(:lang(ru), :lang(fr)) button { font-size: 12.5px; letter-spacing: -.01em; }
-.dress-main.few .look { grid-column: span 2; }
+.dress-main.few .font { grid-column: span 2; }
 .dress-main .more-ideas { background: var(--night); color: var(--paper); }
 .dress-main :is(.send, .more-ideas[hidden] + button) { box-shadow: none; background: var(--amber); }
 .dress-main .new { box-shadow: none; background: var(--sky); }

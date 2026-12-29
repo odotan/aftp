@@ -237,7 +237,7 @@ LANG.words({
 "Take them off": "外す",
 "Its look": "見た目",
 "More colors, and its font": "ほかの色とフォント",
-"New look": "新しい見た目",
+"New font": "新しい書体",
 "New picture": "新しい絵",
 "New colors": "新しい色",
 "Invert colors": "色を反転",

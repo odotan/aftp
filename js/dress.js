@@ -22,7 +22,7 @@ const DRESS = (() => {
   }
   // each of these changes one thing and leaves the others alone
   const newPicture = () => set({ ...on.look, picture: (on.look.picture || 0) % PICTURES + 1 });
-  const newLook = () => set({ ...on.look, font: pick(LOOKS.lively.filter(k => k !== on.look.font)) }, { bring: true });
+  const newFont = () => set({ ...on.look, font: pick(LOOKS.lively.filter(k => k !== on.look.font)) }, { bring: true });
   const newColors = () => set({ ...on.look, colors: facing(pick(PALETTES.filter(t => t !== facing(on.six).join(' '))).split(' ')) }, { bring: true });
   const invert = () => set({ ...on.look, colors: swap(on.six) }, { is: !on.inverted });
   const asItStarted = () => set(on.was, { bring: true, is: inverted(on.was.colors) });
@@ -35,7 +35,7 @@ const DRESS = (() => {
     reset = button('', LANG('Reset'), asItStarted); undo = named(button('undo', '', back), LANG('Undo'), sign('M9 4L4 9L9 14M4 9H14.500a5.500 5.500 0 0 1 0 11H9'));
     turn = button('turn', '', () => stand(on.el.dataset.dress === 'low' ? 'whole' : 'low')); turn.innerHTML = sign('M5 15L12 8L19 15');
     picture = button('new', LANG('New picture'), newPicture); flip = button('new', LANG('Invert colors'), invert);
-    main.append(more, reset, turn, button('new look', LANG('New look'), newLook), picture, button('new', LANG('New colors'), newColors), flip, undo);
+    main.append(more, reset, turn, button('new font', LANG('New font'), newFont), picture, button('new', LANG('New colors'), newColors), flip, undo);
     top.append(make('h2', '', LANG('Its look')), named(button('away', '', () => { stand('bare'); bring.focus({ preventScroll: true }); }), LANG('Show only the page'), sign('M6 6L18 18M18 6L6 18')));
     bring = named(button('dress-back', '', () => { stand(small.matches ? 'low' : 'whole'); panel.focus({ preventScroll: true }); }), LANG('Its look'), PALETTE);
     fonts = make('div', 'dress-fonts'); schemes = make('div', 'dress-schemes'); singles = make('div', 'dress-singles');

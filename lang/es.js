@@ -237,7 +237,7 @@ LANG.words({
 "Take them off": "Quitarlos",
 "Its look": "Su aspecto",
 "More colors, and its font": "Más colores y su fuente",
-"New look": "Nuevo aspecto",
+"New font": "Letra nueva",
 "New picture": "Imagen nueva",
 "New colors": "Colores nuevos",
 "Invert colors": "Invertir colores",

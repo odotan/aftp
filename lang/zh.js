@@ -237,7 +237,7 @@ LANG.words({
 "Take them off": "去掉它们",
 "Its look": "它的外观",
 "More colors, and its font": "更多颜色和字体",
-"New look": "换个新外观",
+"New font": "换个新字体",
 "New picture": "换张新图",
 "New colors": "换套新颜色",
 "Invert colors": "反转颜色",
