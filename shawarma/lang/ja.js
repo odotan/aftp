@@ -174,6 +174,7 @@ LANG.words({
 "Find it on the map": "地図で探す",
 "Your phone looks for the spot.": "スマホが場所を探しています。",
 "Move the map until the pin stands on the door.": "ピンが入口に来るまで地図を動かしてください。",
+"On its website, {when}": "お店のサイトより、{when}",
 "Waiting to be confirmed": "確認待ち",
 "Its prices stay on this phone until the place is confirmed.": "お店が確認されるまで、値段はこのスマホだけに残ります。",
 "Someone added this place here, and it was confirmed.": "だれかがここに追加し、確認されたお店です。",

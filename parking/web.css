@@ -1,4 +1,6 @@
 /* The app in a browser: one column on a phone, the drawing beside the words on a computer. style.css stays the app's own. */
+/* nothing shows before the made-up day has begun */
+html:not(.ready) body { visibility: hidden; }
 :root { --card: var(--paper); --text: var(--night); --side: 22px; }
 html, body { height: auto; }
 body { font-family: var(--font, ui-rounded), "SF Pro Rounded", Nunito, system-ui, sans-serif; overflow: visible; max-width: 1080px; margin: 0 auto; padding: 14px var(--side) 40px; background: var(--sky); color: var(--text); -webkit-user-select: auto; user-select: auto; }

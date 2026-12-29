@@ -65,3 +65,12 @@ For now one administrator confirms new places. The plan is that people do it: wh
 - `server/spots.js` is ready for that: everyone who says that a place is there, or isn't, has a line of their own in `confirms`, and the administrator's is one of them. Two people who add the same place count as two lines already.
 - Prices have it in part: `current()` in `server/prices.js` weighs how many said the same and how long ago.
 - What's missing: a button on the place itself, how many lines make a place show, and what someone's earlier right answers are worth. The server tells people apart for one day only, so the last one needs an account or a key on the phone.
+
+## Prices on the places' own websites (2026-12-29)
+In the first region, 12 places name a website of their own on the map, fewer than one in ten. Three of those show shawarma prices as text, and they are in `sites.js`.
+- No prices on the page: yoni71.co.il, dabush.co.il (says that the price in the restaurant counts), viennahotel.ps.
+- No shawarma in a pita, rolled up or on a plate: m25meat.co.il, rubenisrael.co.il, lazaward.ps (a salad only).
+- Couldn't be reached: shemesh-rg.co.il, tabon.co.il, zinc.ps.
+- Left out, as they are ordering or directory sites: order.plweb.online, moshiko.rest.co.il, karmieli.co.il, israelbusinessguide.com. Prices for delivery can be higher than at the counter.
+- Prices, but no place on the map yet: menu.tafryt.co.il/cca109, laffa.co.il/menu, shawarmahatzelaadom.com/menu-prices.
+So websites give few prices. Photos of the menu, taken by people who eat there, reach every place.

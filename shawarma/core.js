@@ -101,8 +101,14 @@ const CORE = (() => {
   function mark(mine, place, n) { if (n) { mine.places[place.id] = keep(place); mine.marks[place.id] = n } else delete mine.marks[place.id]; return mine }
 
   // ---- what everyone shares: place → [dish, form, amount, currency, day, how many said so] ----
-  const shelf = (shared, place) => (shared?.[place] || []).filter(x => Array.isArray(x) && typeof x[0] === 'string' && x[2] > 0 && /^[A-Z]{3}$/.test(x[3]) && /^\d{4}-\d\d-\d\d$/.test(x[4])).map(([dish, form, amount, cur, day, n]) => ({ dish: dish.slice(0, 60), form, amount, cur, day, n: n || 1, all: true })).filter((x, i, all) => x.dish || !all.some(o => o.dish && o.form === x.form && o.amount === x.amount && o.cur === x.cur)).sort((a, b) => ORDER.indexOf(a.form) - ORDER.indexOf(b.form) || a.amount - b.amount)
+  const shelf = (shared, place) => (shared?.[place] || []).filter(x => Array.isArray(x) && typeof x[0] === 'string' && x[2] > 0 && /^[A-Z]{3}$/.test(x[3]) && /^\d{4}-\d\d-\d\d$/.test(x[4])).map(([dish, form, amount, cur, day, n, page]) => ({ dish: dish.slice(0, 60), form, amount, cur, day, n: n || 1, all: !page, page })).filter((x, i, all) => x.dish || !all.some(o => o.dish && o.form === x.form && o.amount === x.amount && o.cur === x.cur)).sort((a, b) => ORDER.indexOf(a.form) - ORDER.indexOf(b.form) || a.amount - b.amount)
   const ORDER = [...FORMS, 'other']
+  // Prices from the places' own websites stand among everyone's, until someone gives a price for that form on the same day or later.
+  function sites(shared, list, t = Date.now()) {
+    const out = { ...shared }
+    for (const [place, { page, seen, cur, items }] of Object.entries(list)) if (age(seen, t) <= 183) out[place] = [...shared?.[place] || [], ...items.filter(x => !(shared?.[place] || []).some(o => o[1] === x[1] && o[4] >= seen)).map(([dish, form, amount]) => [dish, form, amount, cur, seen, 1, page])]
+    return out
+  }
   // The price of a pita, a roll or a plate: the cheapest one on the newest menu, or what someone here paid after that.
   function best(mine, shared, place, form) {
     const all = shelf(shared, place).filter(x => x.form === form), newest = Math.max(...all.map(x => Date.parse(x.day))), menu = all.find(x => newest - Date.parse(x.day) <= 14 * DAY), own = prices(mine, place, form)[0]
@@ -183,6 +189,6 @@ const CORE = (() => {
   const clock = (zone = Intl.DateTimeFormat().resolvedOptions().timeZone) => Object.values(MONEY).join(' ').split(' ').find(c => { try { const l = new Intl.Locale('und-' + c); return (l.getTimeZones?.() || l.timeZones || []).includes(zone) } catch { return false } }) || null
   const money = languages => { for (const l of languages) { const c = /-([A-Z]{2})\b/.exec(l)?.[1]; const m = c && Object.keys(MONEY).find(k => MONEY[k].split(' ').includes(c)); if (m) return m } return null }
 
-  return { spread, room, flat, globe, round5, FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, block, sweep, places, rest, reviewed, fresh, id, title, plain, today, age, prices, marks, mean, price, mark, merge, shelf, best, sample, join, script, towns, suggest, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
+  return { spread, room, flat, globe, round5, FORMS, SORTS, DAY, metres, kind, round, cell, cells, query, block, sweep, places, rest, reviewed, fresh, id, title, plain, today, age, prices, marks, mean, price, mark, merge, shelf, sites, best, sample, join, script, towns, suggest, ORDER, digits, amount, board, pack, unpack, take, money, currency, clock }
 })()
 if (typeof module !== 'undefined') module.exports = CORE

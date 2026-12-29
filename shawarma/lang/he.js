@@ -174,6 +174,7 @@ LANG.words({
 "Find it on the map": "למצוא על המפה",
 "Your phone looks for the spot.": "הטלפון מחפש את הנקודה.",
 "Move the map until the pin stands on the door.": "הזיזו את המפה עד שהסיכה עומדת על הדלת.",
+"On its website, {when}": "באתר שלו, {when}",
 "Waiting to be confirmed": "מחכה לאישור",
 "Its prices stay on this phone until the place is confirmed.": "המחירים שלו נשארים בטלפון הזה עד שהמקום מאושר.",
 "Someone added this place here, and it was confirmed.": "מישהו הוסיף את המקום הזה כאן, והוא אושר.",

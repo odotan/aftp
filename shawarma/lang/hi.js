@@ -174,6 +174,7 @@ LANG.words({
 "Find it on the map": "नक्शे पर ढूँढें",
 "Your phone looks for the spot.": "आपका फ़ोन जगह ढूँढ रहा है।",
 "Move the map until the pin stands on the door.": "नक्शा खिसकाएँ जब तक पिन दरवाज़े पर न आ जाए।",
+"On its website, {when}": "इसकी वेबसाइट पर, {when}",
 "Waiting to be confirmed": "पुष्टि का इंतज़ार है",
 "Its prices stay on this phone until the place is confirmed.": "जगह की पुष्टि होने तक इसके दाम इसी फ़ोन पर रहते हैं।",
 "Someone added this place here, and it was confirmed.": "किसी ने यह जगह यहाँ जोड़ी, और इसकी पुष्टि हो गई।",

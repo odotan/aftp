@@ -76,7 +76,7 @@ const take = m => {
 const waited = window.TRYOUT || []
 window.TRYOUT = { push: take }
 STEPS.drive(); others()
-waited.forEach(take); up(); SCREENS.go('find')
+waited.forEach(take); up(); SCREENS.go('find'); document.documentElement.classList.add('ready')
 
 /* The clock goes on as on a wall. */
 setInterval(() => { if (document.hidden) { real = Date.now(); return } go(Date.now() - real); real = Date.now(); event({ type: 'tick' }); others(); up() }, 5000)

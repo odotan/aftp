@@ -174,6 +174,7 @@ LANG.words({
 "Find it on the map": "Найти на карте",
 "Your phone looks for the spot.": "Телефон ищет точку.",
 "Move the map until the pin stands on the door.": "Двигай карту, пока булавка не встанет на дверь.",
+"On its website, {when}": "На его сайте, {when}",
 "Waiting to be confirmed": "Ждёт подтверждения",
 "Its prices stay on this phone until the place is confirmed.": "Его цены остаются на этом телефоне, пока место не подтвердят.",
 "Someone added this place here, and it was confirmed.": "Кто-то добавил это место здесь, и его подтвердили.",

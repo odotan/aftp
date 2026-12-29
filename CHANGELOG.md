@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.109 (2026-12-29)
+
+- **Get Shawarma** 0.1.15: the first real prices. Three places show what a shawarma costs there, read on their own websites, each with a link to its page and the day. A price that someone gives later takes its place.
+- **Parking** 0.4.1: a press is never lost when the page draws itself anew, and the keyboard keeps its place. The try-out shows itself once it's ready, so no other page flashes by first.
+
 ## 0.1.108 (2026-12-29)
 
 - **Parking** works right in its tab, as a try-out: a map of spots about to be free, a day with the car from parking to driving off, and thanx for whoever left you a spot. The trip, the spots and the people are made up, and nothing is sent.

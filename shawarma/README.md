@@ -20,6 +20,7 @@ It's online at https://aftpeople.net/shawarma/. This folder is the whole app and
 
 - **Prices that everyone sees**: `../server/prices.js`, a part of the site's own server. Kept there: place, dish, form, price, currency and day. A place counts only if the map has it as a shawarma place, or if it was added and confirmed.
 - **New places**: `../server/spots.js`. Someone adds a place, the site's administrator gets an e-mail with every one that waits, and the page behind its link has Approve and Decline for each. Nobody else sees a place before that, and the same page takes it off again later. Three a day for one person, none within 30 metres of one that is there, and gone after 30 days without an answer.
+- **Prices from a place's own website** stand in `sites.js`, each with its page and the day it was seen. They're read by hand, and only where the page itself says the price. Delivery, review and directory sites aren't used.
 - **A photo of a menu** is read by an open model, Gemma 4, that Cloudflare runs. When it can't, a second one is asked, Mistral Small 3.1. The free share for a day is counted, and reading stops before it's used up, so it costs nothing.
 
 Which shared price counts: everyone who said the same one counts together, and a word loses half its weight in 60 days. Three people who say a price is wrong hide it. One that is four times higher or lower than what's usual around there waits for a second person.

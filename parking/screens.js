@@ -148,13 +148,21 @@ const SCREENS = (() => {
   let skipped = false
   const go = id => { if (open !== id) { FINDER.close(); open = id; page.scrollTop = 0; if (id !== 'car') got = 0; if (id === 'find' && PHONE.seen.sharing) FINDER.open() } draw() }
   const NAMES = () => [['car', LANG('My car')], ['find', LANG('Find')], ['settings', LANG('Settings')]]
+  /* A finger that is down keeps its button, and the keyboard keeps its place. */
+  let held = 0, owed = false
+  addEventListener('pointerdown', () => { held = Date.now() }, true)
+  for (const end of ['pointerup', 'pointercancel']) addEventListener(end, () => { held = 0; if (owed) setTimeout(draw) }, true)
+  const places = () => [...tabs.querySelectorAll('button'), ...page.querySelectorAll('button, input, select, [tabindex]')]
   const draw = () => {
+    owed = Date.now() - held < 2000; if (owed) return
+    const was = document.body.dataset.page, place = places().indexOf(document.activeElement)
     if (document.activeElement?.id === 'leaving' && open === 'car') return
     if (page.contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return
     const first = !skipped && PHONE.seen.allowed.location && steps().some(s => !s[3])
     const top = page.scrollTop; page.replaceChildren(...pages[first ? 'start' : open]().filter(Boolean)); page.scrollTop = top
     tabs.hidden = !!first; document.body.dataset.page = first ? 'start' : open
     tabs.replaceChildren(...NAMES().map(([id, name]) => { const b = button(name, () => go(id)); if (id === open) b.setAttribute('aria-current', 'page'); return b }))
+    if (place >= 0 && (place < 3 || was === document.body.dataset.page)) places()[place]?.focus({ preventScroll: true })
   }
   const words = () => Object.fromEntries(Object.entries(BRAIN.WORDS).map(([k, v]) => [k, LANG(v)]))
   THANX.open({ net: PHONE.net, key: BRAIN.thanxKey, save: wallet => PHONE.event({ type: 'thanx', wallet }) })

@@ -174,6 +174,7 @@ LANG.words({
 "Find it on the map": "在地图上找",
 "Your phone looks for the spot.": "手机正在找位置。",
 "Move the map until the pin stands on the door.": "移动地图，直到图钉落在门口。",
+"On its website, {when}": "来自它的网站，{when}",
 "Waiting to be confirmed": "等待确认",
 "Its prices stay on this phone until the place is confirmed.": "在这家店得到确认之前，它的价格只留在这部手机上。",
 "Someone added this place here, and it was confirmed.": "有人在这里添加了这家店，并且已经确认。",

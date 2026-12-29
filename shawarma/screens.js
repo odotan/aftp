@@ -76,7 +76,8 @@ const SCREENS = (() => {
     draw()
   }
   const known = () => [...last?.found || [], ...last?.added || []]
-  const rows = () => CORE.board({ found: known(), mine, shared: last?.shared, reviews: last?.reviews, here: last.here, r: view.r, sort: view.sort, form: view.form, cur: cur(), like: view.like, tests: TESTS })
+  const shared = () => CORE.sites(last?.shared, SITES)
+  const rows = () => CORE.board({ found: known(), mine, shared: shared(), reviews: last?.reviews, here: last.here, r: view.r, sort: view.sort, form: view.form, cur: cur(), like: view.like, tests: TESTS })
   const place = id => known().find(p => p.id === id) || [mine, ...Object.values(mine.from)].map(l => l.places[id] && { id, ...l.places[id] }).find(Boolean)
   const show = id => { if (open === 'near') scroll = page.scrollTop; shown = from = id; go('place') }
   const set = (k, v) => { view[k] = v; write(KEY + '.view', view); k === 'r' && last?.here ? look(last.here) : draw(true) }
@@ -139,7 +140,7 @@ const SCREENS = (() => {
     place() {
       const p = place(shown); if (!p) return go('near'), []
       const at = last?.here, reviews = last?.reviews?.[p.id] || [], my = mine.marks[p.id], them = CORE.marks(mine, p.id)
-      const menuList = CORE.shelf(last?.shared, p.id), own = CORE.FORMS.map(f => CORE.prices(mine, p.id, f)[0]).filter(x => x && !menuList.some(s => s.form === x.form && s.amount === x.amount && s.cur === x.cur && s.day >= x.day))
+      const menuList = CORE.shelf(shared(), p.id), own = CORE.FORMS.map(f => CORE.prices(mine, p.id, f)[0]).filter(x => x && !menuList.some(s => s.form === x.form && s.amount === x.amount && s.cur === x.cur && s.day >= x.day))
       const all = [...own, ...menuList], list = more ? all : all.slice(0, 8), onMap = everyone(p.id)
       const alone = waits(p.id) ? LANG('Its prices stay on this phone until the place is confirmed.') : LANG('Prices are shared for places that the map has. This one is only on your phone.'), share = onMap ? LANG('Everyone sees it, with the day and no name.') : alone
       // when it was last said, and how often. The server can't tell whether the same person came back another day, so it counts times and not people
@@ -147,7 +148,7 @@ const SCREENS = (() => {
       const priced = x => {
         const key = [x.dish || '', x.form].join('|'), on = fixing?.key === key, title = say('span', x.dish || FORM[x.form]()); if (x.dish) Object.assign(title, { dir: 'auto', translate: false })
         const press = button(x.amount ? LANG('Update price') : LANG('Add price'), () => { fixing = on ? null : { key, text: '' }; note = told = ''; draw(true); if (!on) document.getElementById('fix').focus({ preventScroll: true }) }, 'quiet slim'); press.setAttribute('aria-expanded', on)
-        return [make('div', { className: x.test ? 'price made' : 'price' }, title, x.amount ? make('b', { textContent: cash(x.amount, x.cur) }) : say('span', LANG('No price yet'), 'small'), x.amount ? say('span', when(x), 'small') : say('span', ''), press), on ? fix(x) : null]
+        return [make('div', { className: x.test ? 'price made' : 'price' }, title, x.amount ? make('b', { textContent: cash(x.amount, x.cur) }) : say('span', LANG('No price yet'), 'small'), x.page ? make('span', { className: 'small' }, link(LANG('On its website, {when}', { when: ago(x.day) }), x.page, '')) : x.amount ? say('span', when(x), 'small') : say('span', ''), press), on ? fix(x) : null]
       }
       // Putting a price right: the new one is typed or photographed, or the one that stands there is confirmed.
       const fix = x => {
@@ -228,7 +229,7 @@ const SCREENS = (() => {
     }
   }
   let sure = false, waking
-  const VERSION = '0.1.14'
+  const VERSION = '0.1.15'
   const credit = () => make('p', { className: 'credit' }, ...LANG.nodes('Places: © {osm} contributors, under the {odbl}. Reviews: {open}. Towns: {geo}.', { osm: link('OpenStreetMap', 'https://www.openstreetmap.org/copyright', ''), odbl: link('ODbL', 'https://opendatacommons.org/licenses/odbl/', ''), open: link('Open Reviews', 'https://open-reviews.net/', ''), geo: link('GeoNames', 'https://www.geonames.org/', '') }))
 
   // ---- the photo of a menu ----

@@ -174,6 +174,7 @@ LANG.words({
 "Find it on the map": "Achar no mapa",
 "Your phone looks for the spot.": "Seu celular procura o ponto.",
 "Move the map until the pin stands on the door.": "Mova o mapa até o alfinete ficar na porta.",
+"On its website, {when}": "No site dele, {when}",
 "Waiting to be confirmed": "Aguardando confirmação",
 "Its prices stay on this phone until the place is confirmed.": "Os preços dele ficam neste celular até o lugar ser confirmado.",
 "Someone added this place here, and it was confirmed.": "Alguém adicionou este lugar aqui, e ele foi confirmado.",

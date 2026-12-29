@@ -108,6 +108,16 @@ test('a place that another one stands for hands over its prices and its mark', (
   const m = CORE.fresh(), p = { id: 'xaaaaaaaa1', name: 'A', lat: 1, lon: 2, kind: 'shawarma' }; CORE.price(m, p, 'pita', 40, 'ILS'); CORE.mark(m, p, 4); m.sent = { [p.id]: 'waits' }; CORE.merge(m, p.id, 'xbbbbbbbb1')
   is.deepEqual([Object.keys(m.places), m.prices.map(x => x.place), m.marks, m.sent], [['xbbbbbbbb1'], ['xbbbbbbbb1'], { xbbbbbbbb1: 4 }, {}])
 })
+test('prices from a website stand until someone gives a newer one', () => {
+  const list = { n1: { page: 'https://a.example/', seen: '2026-12-29', cur: 'ILS', items: [['A', 'pita', 60], ['B', 'pita', 65], ['C', 'plate', 85]] } }, t = Date.parse('2027-01-02'), best = (shared, form) => CORE.best(CORE.fresh(), CORE.sites(shared, list, t), 'n1', form)
+  is.equal(best({}, 'pita').amount, 60); is.equal(best(undefined, 'plate').page, 'https://a.example/'); is.equal(best({}, 'roll'), null); is.equal(CORE.shelf(CORE.sites({}, list, t), 'n1')[0].all, false)
+  const newer = { n1: [['', 'pita', 58, 'ILS', '2026-12-30', 1]] }; is.equal(best(newer, 'pita').amount, 58); is.equal(CORE.shelf(CORE.sites(newer, list, t), 'n1').length, 2); is.equal(best({ n1: [['', 'pita', 40, 'ILS', '2026-11-01', 1]] }, 'pita').amount, 60)
+  is.equal(CORE.sites({}, list, Date.parse('2027-08-01')).n1, undefined)
+})
+test('every price from a website has its page, its day and a form', () => {
+  const list = require('../sites.js'); is.ok(Object.keys(list).length)
+  for (const [id, x] of Object.entries(list)) { is.match(id, /^[nwr]\d+$/); is.match(x.page, /^https:\/\//); is.match(x.seen, /^\d{4}-\d\d-\d\d$/); is.match(x.cur, /^[A-Z]{3}$/); for (const [dish, form, amount] of x.items) is.ok(dish && CORE.FORMS.includes(form) && amount > 0, dish) }
+})
 test('the flat map and back', () => {
   is.deepEqual(CORE.flat({ lat: 0, lon: 0 }, 0), { x: 128, y: 128 })
   for (const at of [{ lat: 52.09123, lon: 5.12345 }, { lat: -33.9, lon: -179.9 }, { lat: 70, lon: 179 }]) is.deepEqual(CORE.round5(CORE.globe(CORE.flat(at, 17), 17)), at)

@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.15 (2026-12-29)
+The first real prices, from the places' own websites.
+- Three places show what a shawarma costs there, with a link to the page it was read on and the day. The made-up ones are gone from them.
+- A price that someone gives on that day or later takes its place, and after half a year it's no longer shown.
+
 ## 0.1.14 (2026-12-29)
 A place that someone adds can be there for everyone.
 - "Everyone sees it, once it's confirmed" stands above "Add it", and can be switched off. The name and the spot then go to the site's server, and the administrator gets an e-mail with them. Until they say yes, the place is on that phone only, as "Waiting to be confirmed".
