@@ -86,7 +86,7 @@ const DRESS = (() => {
   // the page has these looks now. idea: a machine made it up, so it has other pictures too. before: there's an idea to go back to. first: where Reset leads
   function follow(text, idea, before = false, first = RULES.wear(on.was)) {
     const plain = { font: NAMES[0] }, look = RULES.worn(text) || plain; Object.assign(on, { was: RULES.worn(first) || plain, look, six: look.colors || on.plain, inverted: inverted(look.colors), pictures: idea, before });
-    picture.hidden = !idea; main.classList.toggle('few', !idea); more.hidden = !on.more; note.replaceChildren(...(idea ? LOOKS.credit() : LOOKS.schemesFrom())); if (on.more && LANG.now !== 'en') note.append(' ' + LANG('It only makes up ideas in English for now.')); mark(true); ready();
+    picture.hidden = !idea; main.classList.toggle('few', !idea); more.hidden = !on.more; note.replaceChildren(...(idea ? LOOKS.credit() : LOOKS.schemesFrom())); if (on.more) note.append(' ' + LANG('When you post it, the house rules go for you too.') + ' ', Object.assign(make('a', '', LANG('Read the house rules')), { href: '#rules' })); if (on.more && LANG.now !== 'en') note.append(' ' + LANG('It only makes up ideas in English for now.')); mark(true); ready();
   }
   // el: the card. key: answers which page is on it, for its steps back. text: what it wears. plain: its six colors when it wears none of its own. tell: gets the new look after every change. tools: the card's own buttons, which are on the panel while it's open, the first of them in the upper row. more, back: another idea, and the one before. whole: someone asked for all of it
   async function open(el, { key, text, plain, idea, tell, tools, more, back, before, first, whole }) {

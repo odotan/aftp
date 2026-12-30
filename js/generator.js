@@ -68,17 +68,18 @@
     was = was.filter(c => c !== page.code); write(); await learn(code).catch(() => {}); const p = IDEAS.make(code); if (p) { await LOOKS.font(lookOf(p)); reveal(p, true); } else if (was.length > 1) { was = was.filter(c => c !== code); write(); }
   });
 
-  // ---- into the form of the last card. It takes a name, some text and one of the site's colors ----
+  // ---- into the form of the last card, which takes a name, some text and one of the site's colors. Edit stops there. Submit goes on and posts it, the same way as the button on its page (js/account.js) ----
   const NEAR = { blue: '006EB8', forest: '005236', raspberry: 'B71F57', madder: '762C19', plum: '36082E', olive: '4C5C00' };
   function nearest(c) { const v = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)), a = v(c); return Object.entries(NEAR).map(([k, h]) => [k, v(h).reduce((s, x, i) => s + (x - a[i]) ** 2, 0)]).sort((x, y) => x[1] - y[1])[0][0]; }
   function pass(b, edit) {
-    const form = $('idea'), p = page, mine = form.elements.name.value.trim();
-    if (mine && mine !== p.name && !b.dataset.sure) { flash(b, LANG('Replace your draft?')); return; }
-    if (typeof DRAFT !== 'undefined') DRAFT.fresh();      // what was in the form can be brought back there, and one that was posted before stays posted
+    const form = $('idea'), p = page;
+    if (!edit && DRAFT.id && !DRAFT.alone && DRAFT.words.from === p.code && DRAFT.words.wear === lookOf(p)) { dispatchEvent(new Event('post')); return; }      // it's posted already: only shows it
+    if (DRAFT.alone && DRAFT.words.name !== p.name && !b.dataset.sure) { flash(b, LANG('Replace your draft?')); return; }
+    DRAFT.fresh();      // what was in the form can be brought back there, and one that was posted before stays posted
     const say = { name: p.name, what: `${p.head.replace(/[.?!]$/, '')}.\n${p.lead}`, can: '', who: '', pay: '' };
     for (const [k, v] of Object.entries(say)) { form.elements[k].value = v; form.elements[k].dispatchEvent(new Event('input', { bubbles: true })); }
     const look = lookOf(p); form.elements.color.value = nearest(RULES.worn(look).colors[0]); form.elements.wear.value = look; form.elements.from.value = p.code; form.elements.code.value = '';
-    if (edit) { form.dispatchEvent(new Event('input')); addEventListener('front', () => form.scrollIntoView({ block: 'start' }), { once: true }); TABS.open('your-idea'); } else form.requestSubmit();
+    if (edit) { form.dispatchEvent(new Event('input')); addEventListener('front', () => form.scrollIntoView({ block: 'start' }), { once: true }); TABS.open('your-idea'); } else { form.requestSubmit(); dispatchEvent(new Event('post')); }
   }
 
   // ---- start: the first time that its page is in front ----

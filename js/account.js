@@ -75,17 +75,22 @@
   PAGE.twice($('you-leave'), LANG('Press again: everything goes'), async () => { const mine = me?.projects.map(p => p.id) || [], r = await ask('leave'); if (r.error) { says(r.error); return; } mine.forEach(id => gone.add(id)); if (DRAFT.id) DRAFT.clear(); ASIDE.clear(); visit(null); keep(SEEN, null); says(LANG('Your account and your projects are gone.')); sync(); });
 
   // ---- posting ----
+  // How it went stands in the card's own box, which can be below the fold on a phone, so the page moves there: once the card is in front and its tools have come up
+  let aim = false, soon = 0; const point = () => { aim = true; if (TABS.now === 'my-idea') there(); };
+  function there() { clearTimeout(soon); soon = setTimeout(() => { aim = false; $('mine-title').closest('.form').scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 250); }
+  addEventListener('front', e => { if (aim && e.detail === 'my-idea') there(); else { aim = false; clearTimeout(soon); } });
   async function post() {
-    const b = $('mine-post'), note = $('mine-says');
+    const b = $('mine-post'), note = $('mine-says'), end = words => { note.textContent = words; point(); };
     if (!DRAFT.any) { pending = null; return; }
-    const { error } = RULES.project(DRAFT.words); if (error) { pending = null; TABS.open('my-idea'); note.textContent = LANG(error); return; }
+    if (b.hidden) { pending = null; TABS.open('my-idea'); point(); return; }      // it's posted already
+    const { error } = RULES.project(DRAFT.words); if (error) { pending = null; TABS.open('my-idea'); end(LANG(error)); return; }
     if (!token) { signUpFor({ post: true }); return; }
-    pending = null; TABS.open('my-idea'); b.disabled = true; note.textContent = LANG('One moment.');
+    pending = null; TABS.open('my-idea'); b.disabled = true; end(LANG('One moment.'));
     const r = await ask('post', { id: DRAFT.id, project: DRAFT.words }); b.disabled = false;
     if (r.out) { signUpFor({ post: true }, LANG('Sign in once more, and it’s posted.')); return; }
-    if (r.gone) { DRAFT.lost(); note.textContent = LANG('It was removed, so this would be a new one. Press again to post it.'); return; }
-    if (r.error) { note.textContent = r.error; return; }
-    DRAFT.posted(r.id, me?.name); sync();
+    if (r.gone) { DRAFT.lost(); end(LANG('It was removed, so this would be a new one. Press again to post it.')); return; }
+    if (r.error) { end(r.error); return; }
+    DRAFT.posted(r.id, me?.name); point(); sync();
   }
   $('mine-post').onclick = post; addEventListener('post', post);
   addEventListener('report', async ({ detail: { id, b } }) => { const r = await ask('report', { id }); PAGE.flash(b, r.error || LANG('Thanks. Someone will look at it.')); });

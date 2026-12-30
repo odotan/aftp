@@ -1,5 +1,12 @@
 # Change log
 
+## 0.1.117 (2026-12-30)
+
+- **Submit** on a random idea posts it right away. Until now it only opened the idea's own page, where a second button had to be pressed, so nothing was sent and nobody was told about it. An idea that was edited first goes the same way as before, and both use the same code.
+- On a phone, the page moves to the line that says how it went: posted, or why not. It used to be out of sight below the drawing.
+- The next idea is posted with one press too. It no longer asks about replacing a draft when the one in the form was posted already, and submitting the same idea twice only shows its page.
+- The box on a random idea says that the house rules go for what is posted, with a link to them.
+
 ## 0.1.116 (2026-12-29)
 
 - **Write your own** and **Generate a random idea** on the page behind the plus look like the button on the first page: dark blue, with the sign beside the words. All three share one style.
