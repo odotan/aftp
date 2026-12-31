@@ -1,5 +1,10 @@
 # Change log
 
+## 0.1.118 (2026-12-31)
+
+- An open page looks once a minute whether a newer version is online, instead of every 5 seconds.
+- A tab that's out of sight doesn't look at all, so the browser can put it to sleep. Coming back to it looks at once.
+
 ## 0.1.117 (2026-12-30)
 
 - **Submit** on a random idea posts it right away. Until now it only opened the idea's own page, where a second button had to be pressed, so nothing was sent and nobody was told about it. An idea that was edited first goes the same way as before, and both use the same code.

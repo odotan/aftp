@@ -1,11 +1,11 @@
 // The page refreshes itself when a newer version is online.
-// While it's open and in front, it asks every 5 seconds, and whenever someone comes back to it, whether index.html has changed, and reads the new version number from it.
+// While it can be seen, it asks once a minute whether index.html has changed, and reads the new version number from it. A hidden tab doesn't ask at all, so it can sleep. It asks at once when someone comes back.
 // Then it says so, with the new number and the one that's open, and counts down from 30, with a button to refresh now and one to cancel, which leaves the page alone until the next version. Someone who only just opened it, or came back to it, gets the new one at once.
 // It never refreshes over something that would be lost. The countdown waits while someone types, while a paper code is still being written down (data-hold), and while an app in a frame holds something.
 // Such an app tells it, and never what it is: { holds: true } or { holds: false }, whenever that changes. One that doesn't tell may hold something once it was used. That's only a guess, so it ends when nobody has touched the app for two minutes and another page is in front.
 // While it waits, it says for which page, and a tap on the name goes there.
 {
-  const RUNNING = /\d+(\.\d+)+/, EVERY = 5000, REST = 11, WAIT = 30, AFTER = 10, PAUSE = 5000, GUESS = 120000, GESTURE = 5200;      // REST: how many checks to leave out after one that got no answer; WAIT: seconds to count down; AFTER: the least of them that are left once nothing holds it any more; PAUSE: how long after the last letter someone is still typing; GUESS: how long an app that doesn't tell is waited for once it's left; GESTURE: a press counts as recent for this long in browsers
+  const RUNNING = /\d+(\.\d+)+/, EVERY = 60000, REST = 50000, WAIT = 30, AFTER = 10, PAUSE = 5000, GUESS = 120000, GESTURE = 5200;      // EVERY: how long between two looks; REST: how long it leaves out looks after one that got no answer; WAIT: seconds to count down; AFTER: the least of them that are left once nothing holds it any more; PAUSE: how long after the last letter someone is still typing; GUESS: how long an app that doesn't tell is waited for once it's left; GESTURE: a press counts as recent for this long in browsers
   const numberIn = text => RUNNING.exec(/class="version">([^<]*)/.exec(text)?.[1] || '')?.[0];
   const running = RUNNING.exec(document.querySelector('.version').textContent)[0];
   const newer = (a, b) => { const [x, y] = [a, b].map(v => v.split('.').map(Number)), i = x.findIndex((n, k) => n !== y[k]); return i >= 0 && x[i] > y[i]; };
@@ -70,7 +70,7 @@
   async function check() {
     if (asking || document.hidden) return;
     if (found && box) return;
-    if (rest) { rest--; return; }
+    if (performance.now() < rest) return;
     asking = true;
     try {
       const ask = method => fetch(`${location.pathname}?check=${Date.now()}`, { method, cache: 'no-store' }).then(r => { if (!r.ok) throw r.status; return r; });
@@ -78,11 +78,11 @@
       if (!mark || mark !== seen) {
         const page = numberIn(await (await ask('GET')).text()); seen = mark;
         if (page && newer(page, past)) {
-          if (visit.get(TRIED) === page) { visit.drop(TRIED); rest = REST; seen = null; }      // the refresh still brought the old page: give the new one time to arrive everywhere
+          if (visit.get(TRIED) === page) { visit.drop(TRIED); rest = performance.now() + REST; seen = null; }      // the refresh still brought the old page: give the new one time to arrive everywhere
           else { found = page; offer(); }
         }
       }
-    } catch { rest = REST; }
+    } catch { rest = performance.now() + REST; }
     asking = came = false;
   }
   check(); setInterval(check, EVERY); document.addEventListener('visibilitychange', () => { came = !document.hidden; check(); }); addEventListener('focus', check);
